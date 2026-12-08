@@ -29,7 +29,9 @@ pins/                 pin artwork (one .webp per pin)
 
 ## Updating club content (for officers)
 
-Everything that changes over the years lives in **`club.json`**. Edit it on github.com and every member's app picks it up the next time they open it. No code changes needed.
+**Easiest: the Control Center in the app.** Profile → Settings → **Officer tools** → sign in once with a GitHub access key (github.com → Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate, tick **public_repo**). Your GitHub account must be an owner or collaborator on this repo. Then **Open Control Center** to post announcements, schedule drops, add or edit pins (with photo upload), start a new season and add awards. Each save updates `club.json` here and goes live for everyone within a few minutes. Reports, the help inbox, the collector list and push alerts need the cloud backend and aren't in it yet.
+
+**By hand:** everything that changes over the years lives in **`club.json`**. Edit it on github.com and every member's app picks it up the next time they open it. No code changes needed.
 
 **How to edit:** open the repo on github.com → click `club.json` → pencil icon (Edit) → make your change → **Commit changes**. Copy an existing line and change it; keep the commas and quotes exactly like the lines around it. GitHub shows a red mark if the file is broken; if the app ever looks empty after an edit, undo the last change (History → revert).
 
