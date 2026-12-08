@@ -1467,13 +1467,14 @@ Only you see this
 <sc-if value="{{ ccHasError }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:14px;color:var(--gold-2);font-weight:600">{{ ccError }}</div></sc-if>
 
 <sc-if value="{{ ccOnNews }}" hint-placeholder-val="{{ true }}">
-<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:6px">New announcement</div>
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:6px">{{ nFormTitle }}</div>
 <div style="font-size:12.5px;line-height:1.45;color:var(--ink3);margin-bottom:12px">Posts show in every collector's notifications.</div>
 <label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Title</label>
 <input value="{{ nTitle }}" onInput="{{ onNTitle }}" placeholder="General meeting Thursday" style="width:100%;height:50px;box-sizing:border-box;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px">
 <label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Message</label>
 <textarea value="{{ nBody }}" onInput="{{ onNBody }}" rows="3" placeholder="7 PM in Sarratt 189. New pin reveal!" style="width:100%;box-sizing:border-box;padding:12px 16px;font:inherit;font-size:16px;line-height:1.4;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:22px;outline:none;resize:none;margin-bottom:14px"></textarea>
 <button onClick="{{ postNews }}" style="width:100%;height:50px;border:none;border-radius:999px;background:{{ ccBtnBg }};color:{{ ccBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">{{ ccSaveLabel }}</button>
+<sc-if value="{{ nEditing }}" hint-placeholder-val="{{ false }}"><button onClick="{{ cancelNewsEdit }}" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Cancel</button></sc-if>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:24px 0 10px">Posted</div>
 <sc-if value="{{ ccNoNews }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">No announcements yet.</div></sc-if>
 <div style="display:flex;flex-direction:column;gap:8px">
@@ -1586,7 +1587,7 @@ Only you see this
 <div style="flex:1;min-width:0"><input value="{{ newSeason }}" onInput="{{ onNewSeason }}" placeholder="{{ newSeasonHint }}" style="width:100%;height:50px;box-sizing:border-box;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px"></div>
 <button onClick="{{ addSeason }}" style="flex:none;height:50px;padding:0 18px;border:none;border-radius:999px;background:{{ ccBtnBg }};color:{{ ccBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Start season</button>
 </div>
-<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 6px">New award</div>
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 6px">{{ aFormTitle }}</div>
 <div style="font-size:12.5px;line-height:1.45;color:var(--ink3);margin-bottom:12px">Awards show on every collector's Profile and unlock automatically.</div>
 <div style="display:flex;gap:9px">
 <div style="flex:none;width:86px"><label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Badge</label><input value="{{ aMark }}" onInput="{{ onAMark }}" placeholder="10" maxlength="3" style="width:100%;height:50px;box-sizing:border-box;padding:0 12px;text-align:center;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px"></div>
@@ -1598,8 +1599,20 @@ Only you see this
 <option value="percent">owns a percent of official pins</option>
 <option value="secrets">finds a number of secret pins</option>
 <option value="season">completes a season</option>
+<option value="pins">owns specific pins</option>
+<option value="swaps">completes a number of swaps</option>
 </select>
 <sc-if value="{{ aNeedsValue }}" hint-placeholder-val="{{ true }}"><label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">{{ aValueLabel }}</label><input type="number" inputmode="numeric" value="{{ aValue }}" onInput="{{ onAValue }}" placeholder="10" style="width:100%;height:50px;box-sizing:border-box;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px"></sc-if>
+<sc-if value="{{ aNeedsPins }}" hint-placeholder-val="{{ false }}"><label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Pins · {{ aPinCount }} chosen</label>
+<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:14px">
+<sc-for list="{{ aPinTiles }}" as="p" hint-placeholder-count="10">
+<div onClick="{{ p.toggle }}" title="{{ p.name }}" style="position:relative;width:100%;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--surface);border:2.5px solid {{ p.ring }};cursor:pointer">
+<sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ p.img }}" alt="{{ p.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+<sc-if value="{{ p.check }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:2px;bottom:2px;width:17px;height:17px;border-radius:999px;background:var(--gold);color:var(--on-gold);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800">✓</div></sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
 <sc-if value="{{ aNeedsSeason }}" hint-placeholder-val="{{ false }}"><label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Season</label><div style="display:flex;gap:7px;margin-bottom:14px">
 <sc-for list="{{ aSeasonChips }}" as="c" hint-placeholder-count="4">
 <button onClick="{{ c.pick }}" style="flex:1;height:40px;border-radius:999px;border:1.5px solid {{ c.border }};background:{{ c.bg }};color:{{ c.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer">{{ c.label }}</button>
@@ -1607,6 +1620,7 @@ Only you see this
 </div>
 </sc-if>
 <button onClick="{{ saveAward }}" style="width:100%;height:50px;border:none;border-radius:999px;background:{{ ccBtnBg }};color:{{ ccBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">{{ ccSaveLabel }}</button>
+<sc-if value="{{ aEditing }}" hint-placeholder-val="{{ false }}"><button onClick="{{ cancelAwardEdit }}" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Cancel</button></sc-if>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:24px 0 10px">Awards</div>
 <div style="display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{ ccAwardRows }}" as="r" hint-placeholder-count="3">
@@ -1620,6 +1634,47 @@ Only you see this
 </div>
 </sc-for>
 </div>
+</sc-if>
+
+<sc-if value="{{ ccOnTeam }}" hint-placeholder-val="{{ false }}">
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:6px">Officers</div>
+<div style="font-size:12.5px;line-height:1.45;color:var(--ink3);margin-bottom:12px">Officers can open this Control Center. {{ teamNote }}</div>
+<sc-if value="{{ teamLoading }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Loading officers…</div></sc-if>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ teamRows }}" as="r" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:12px;padding:11px 12px 11px 14px;border-radius:20px;background:var(--card)">
+<div style="width:36px;height:36px;flex:none;border-radius:999px;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">{{ r.initial }}</div>
+<div style="flex:1;min-width:0">
+<div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.title }}</div>
+<div style="font-size:12px;line-height:1.35;color:var(--ink2)">{{ r.sub }}</div>
+</div>
+<sc-if value="{{ r.canRemove }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.remove }}" style="flex:none;height:32px;padding:0 12px;border:none;border-radius:999px;background:{{ r.rmBg }};color:{{ r.rmFg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.rmLabel }}</button></sc-if>
+</div>
+</sc-for>
+</div>
+
+<sc-if value="{{ teamHasInvites }}" hint-placeholder-val="{{ false }}">
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 10px">Invited, not accepted yet</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ teamInviteRows }}" as="r" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:12px;padding:11px 12px 11px 14px;border-radius:20px;background:var(--card)">
+<div style="width:36px;height:36px;flex:none;border-radius:999px;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">{{ r.initial }}</div>
+<div style="flex:1;min-width:0">
+<div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.title }}</div>
+<div style="font-size:12px;line-height:1.35;color:var(--ink2)">{{ r.sub }}</div>
+</div>
+<sc-if value="{{ r.canRemove }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.remove }}" style="flex:none;height:32px;padding:0 12px;border:none;border-radius:999px;background:{{ r.rmBg }};color:{{ r.rmFg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.rmLabel }}</button></sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ teamIsOwner }}" hint-placeholder-val="{{ false }}">
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:24px 0 6px">Add an officer</div>
+<div style="font-size:12.5px;line-height:1.45;color:var(--ink3);margin-bottom:12px">Enter their GitHub username. GitHub emails them an invite; once they accept, they make an access key and sign in under Officer tools.</div>
+<input value="{{ teamInvite }}" onInput="{{ onTeamInvite }}" placeholder="GitHub username" autocapitalize="off" autocomplete="off" spellcheck="false" style="width:100%;height:50px;box-sizing:border-box;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px">
+<button onClick="{{ sendInvite }}" style="width:100%;height:50px;border:none;border-radius:999px;background:{{ ccBtnBg }};color:{{ ccBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">{{ inviteLabel }}</button>
+</sc-if>
+<div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-top:22px"><strong style="color:var(--ink)">Handing over each year:</strong> add next year's officers here, then remove graduating ones. Keep the club's GitHub owner account (or club Gmail) with the president.</div>
 </sc-if>
 
 <div style="font-size:11.5px;line-height:1.45;color:var(--ink4);margin-top:22px">Reports, the help inbox, the collector list and push alerts arrive with the club's cloud backend.</div>
@@ -3112,6 +3167,17 @@ class Component extends DCLogic {
         throw err;
       });
   }
+  ccLoadTeam() {
+    const token = this.ccToken(), repo = ghRepo();
+    if (!token || !repo) return;
+    const base = "/repos/" + repo.o + "/" + repo.r;
+    this.setState({ teamLoading: true });
+    Promise.all([
+      ghFetch(token, base + "/collaborators?per_page=100").then(r => r.ok ? r.json() : []),
+      ghFetch(token, base + "/invitations?per_page=100").then(r => r.ok ? r.json() : [])
+    ]).then(([c, i]) => this.setState({ teamCollabs: Array.isArray(c) ? c : [], teamInvites: Array.isArray(i) ? i : [], teamLoading: false }))
+      .catch(() => this.setState({ teamLoading: false, ccError: "Couldn't load officers. Check your connection." }));
+  }
   ccVals() {
     const s = this.state;
     const token = this.ccToken();
@@ -3122,6 +3188,7 @@ class Component extends DCLogic {
     const pins = club.pins || [];
     const tab = s.ccTab || "news";
     const busy = !!s.ccBusy;
+    const nEditing = !!s.nEdit, aEditing = !!s.aEdit;
     const set = k => e => this.setState({ [k]: e.target.value, ccError: "" });
     const confirm = (key, fn) => () => { if (s.ccConfirm === key) fn(); else this.setState({ ccConfirm: key }); };
     const rm = key => ({ rmLabel: s.ccConfirm === key ? "Confirm" : "Remove", rmBg: s.ccConfirm === key ? "var(--gold)" : "var(--surface)", rmFg: s.ccConfirm === key ? "var(--on-gold)" : "var(--ink2)" });
@@ -3138,7 +3205,12 @@ class Component extends DCLogic {
     const pRarity = s.pRarity === undefined ? 1 : s.pRarity;
     const aType = s.aType || "count";
     const nextSeason = (() => { const m = /^(\d{4})-(\d{2})$/.exec(seasons[0] || ""); if (!m) return "2027-28"; const y = +m[1] + 1; return y + "-" + String((y + 1) % 100).padStart(2, "0"); })();
-    const saveLabel = busy ? "Saving…" : tab === "news" ? "Post announcement" : tab === "drops" ? (dEditing ? "Save drop" : "Schedule drop") : tab === "pins" ? (pEditing ? "Save pin" : "Add pin") : "Add award";
+    const saveLabel = busy ? "Saving…" : tab === "news" ? (nEditing ? "Save announcement" : "Post announcement") : tab === "more" ? (aEditing ? "Save award" : "Add award") : tab === "drops" ? (dEditing ? "Save drop" : "Schedule drop") : tab === "pins" ? (pEditing ? "Save pin" : "Add pin") : "Add award";
+    const admin = (() => { try { return localStorage.getItem("vp-gh-admin") === "1"; } catch (e) { return false; } })();
+    const repo = ghRepo();
+    const ghCall = (method, path, body) => ghFetch(token, "/repos/" + (repo ? repo.o + "/" + repo.r : "") + path, Object.assign({ method }, body ? { body: JSON.stringify(body) } : {}));
+    const aPins = s.aPins || [];
+    const resetAward = { aEdit: null, aName: "", aMark: "", aValue: "", aType: "count", aPins: [], aSeason: "" };
     const resetPin = { pEdit: null, pName: "", pSecret: false, pRarity: 1, pImg: null, pSeason: "" };
     return {
       officerSub: signedIn ? "Signed in · Control Center" : "Club officers only",
@@ -3154,30 +3226,70 @@ class Component extends DCLogic {
           .then(([r, u]) => Promise.all([r.ok ? r.json() : Promise.reject(r), u.ok ? u.json() : {}]))
           .then(([info, me]) => {
             if (!info.permissions || !info.permissions.push) throw { status: 403 };
-            try { localStorage.setItem("vp-gh-token", t); localStorage.setItem("vp-gh-user", me.login || ""); } catch (e) {}
+            try { localStorage.setItem("vp-gh-token", t); localStorage.setItem("vp-gh-user", me.login || ""); localStorage.setItem("vp-gh-admin", info.permissions.admin ? "1" : ""); } catch (e) {}
             this.setState({ ccChecking: false, ccTokenInput: "", ccMsg: "", toast: "Officer tools unlocked" });
           })
           .catch(err => this.setState({ ccChecking: false, ccMsg: err && err.status === 401 ? "That key didn't work. Check you copied all of it." : (err && (err.status === 403 || err.status === 404)) ? "That GitHub account can't edit the club's app. Ask the owner to add you as a collaborator." : "Couldn't reach GitHub. Check your connection." }));
       },
-      ccSignOut: () => { try { localStorage.removeItem("vp-gh-token"); localStorage.removeItem("vp-gh-user"); } catch (e) {} this.setState({ ccOpen: false, ccClub: null, toast: "Signed out of officer tools" }); },
+      ccSignOut: () => { try { localStorage.removeItem("vp-gh-token"); localStorage.removeItem("vp-gh-user"); localStorage.removeItem("vp-gh-admin"); } catch (e) {} this.setState({ ccOpen: false, ccClub: null, toast: "Signed out of officer tools" }); },
       openCC: () => { this.setState({ ccOpen: true, ccTab: s.ccTab || "news", ccConfirm: null }); this.ccLoad(); },
       closeCC: () => { if (s.ccDirty) { this.setState({ ccOpen: false }); setTimeout(() => location.reload(), 150); } else this.setState({ ccOpen: false }); },
       ccOpen: !!s.ccOpen, ccLoading: !!s.ccLoading, ccError: s.ccError || "", ccHasError: !!s.ccError,
-      ccTabs: [["news", "Announce"], ["drops", "Drops"], ["pins", "Pins"], ["more", "More"]].map(([k, l]) => ({ label: l, bg: tab === k ? "var(--bg)" : "transparent", fg: tab === k ? "var(--ink)" : "var(--ink3)", pick: () => this.setState({ ccTab: k, ccError: "", ccConfirm: null }) })),
-      ccOnNews: tab === "news", ccOnDrops: tab === "drops", ccOnPins: tab === "pins", ccOnMore: tab === "more",
+      ccTabs: [["news", "News"], ["drops", "Drops"], ["pins", "Pins"], ["more", "More"], ["team", "Team"]].map(([k, l]) => ({ label: l, bg: tab === k ? "var(--bg)" : "transparent", fg: tab === k ? "var(--ink)" : "var(--ink3)", pick: () => { this.setState({ ccTab: k, ccError: "", ccConfirm: null }); if (k === "team") this.ccLoadTeam(); } })),
+      ccOnNews: tab === "news", ccOnDrops: tab === "drops", ccOnPins: tab === "pins", ccOnMore: tab === "more", ccOnTeam: tab === "team",
+      // team
+      teamIsOwner: admin, teamLoading: !!s.teamLoading,
+      teamNote: admin ? "You're an owner, so you can add and remove officers." : "Only the club's owner account can add or remove officers.",
+      teamInvite: s.teamInvite || "", onTeamInvite: e => this.setState({ teamInvite: e.target.value.trim().replace(/^@/, ""), ccError: "" }),
+      inviteLabel: busy ? "Sending…" : "Send invite",
+      sendInvite: () => {
+        const u = (s.teamInvite || "").trim();
+        if (busy) return;
+        if (!/^[A-Za-z0-9-]{1,39}$/.test(u)) return fail("Enter a GitHub username (letters, numbers and dashes).");
+        this.setState({ ccBusy: true, ccError: "" });
+        ghCall("PUT", "/collaborators/" + encodeURIComponent(u), { permission: "push" }).then(r => {
+          if (r.status === 201) this.setState({ ccBusy: false, teamInvite: "", toast: "Invite sent to " + u });
+          else if (r.status === 204) this.setState({ ccBusy: false, teamInvite: "", toast: u + " is already an officer" });
+          else if (r.status === 404) this.setState({ ccBusy: false, ccError: "There's no GitHub user named " + u + "." });
+          else if (r.status === 403) this.setState({ ccBusy: false, ccError: "Only the club's owner account can add officers." });
+          else this.setState({ ccBusy: false, ccError: "Couldn't send the invite. Try again." });
+          this.ccLoadTeam();
+        }).catch(() => this.setState({ ccBusy: false, ccError: "Couldn't reach GitHub. Check your connection." }));
+      },
+      teamRows: (s.teamCollabs || []).map(c => Object.assign({
+        initial: (c.login || "?").charAt(0).toUpperCase(), title: c.login + (c.login === user ? " (you)" : ""),
+        sub: c.permissions && c.permissions.admin ? "Owner" : "Officer",
+        canRemove: admin && c.login !== user && !(c.permissions && c.permissions.admin),
+        remove: confirm("t" + c.login, () => { this.setState({ ccConfirm: null }); ghCall("DELETE", "/collaborators/" + encodeURIComponent(c.login)).then(r => { this.setState({ toast: r.ok ? c.login + " removed" : "Couldn't remove " + c.login }); this.ccLoadTeam(); }); })
+      }, rm("t" + c.login))),
+      teamHasInvites: (s.teamInvites || []).length > 0,
+      teamInviteRows: (s.teamInvites || []).map(iv => Object.assign({
+        initial: ((iv.invitee && iv.invitee.login) || "?").charAt(0).toUpperCase(), title: (iv.invitee && iv.invitee.login) || "Invited",
+        sub: "Invited" + (iv.created_at ? " " + new Date(iv.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : ""),
+        canRemove: admin,
+        remove: confirm("i" + iv.id, () => { this.setState({ ccConfirm: null }); ghCall("DELETE", "/invitations/" + iv.id).then(() => { this.setState({ toast: "Invite canceled" }); this.ccLoadTeam(); }); })
+      }, rm("i" + iv.id), { rmLabel: s.ccConfirm === "i" + iv.id ? "Confirm" : "Cancel" })),
       ccSaveLabel: saveLabel, ccBtnBg: busy ? "var(--surface4)" : "var(--gold)", ccBtnFg: busy ? "var(--ink5)" : "var(--on-gold)",
       // announcements
+      nEditing, nFormTitle: nEditing ? "Edit announcement" : "New announcement",
+      cancelNewsEdit: () => this.setState({ nEdit: null, nTitle: "", nBody: "" }),
       nTitle: s.nTitle || "", nBody: s.nBody || "", onNTitle: set("nTitle"), onNBody: set("nBody"),
       postNews: () => {
         if (busy) return;
         const title = (s.nTitle || "").trim(), body = (s.nBody || "").trim();
         if (!title) return fail("Give the announcement a title.");
-        this.ccSave(d => { d.announcements = (d.announcements || []).concat({ id: "n" + Date.now(), date: todayISO(), title, body }); }, "Announcement: " + title)
-          .then(() => this.setState({ nTitle: "", nBody: "" })).catch(() => {});
+        const editId = s.nEdit;
+        this.ccSave(d => {
+          d.announcements = d.announcements || [];
+          const ex = editId ? d.announcements.find(x => x.id === editId) : null;
+          if (ex) { ex.title = title; ex.body = body; } else d.announcements.push({ id: "n" + Date.now(), date: todayISO(), title, body });
+        }, (editId ? "Edit announcement: " : "Announcement: ") + title)
+          .then(() => this.setState({ nTitle: "", nBody: "", nEdit: null })).catch(() => {});
       },
       ccNoNews: !(club.announcements || []).length,
       ccNewsRows: (club.announcements || []).map((n, i) => Object.assign({
-        title: n.title || "Announcement", sub: (n.date ? n.date + " · " : "") + (n.body || ""), canEdit: false, hasImg: false,
+        title: n.title || "Announcement", sub: (n.date ? n.date + " · " : "") + (n.body || ""), canEdit: !!n.id, editLabel: "Edit", hasImg: false,
+        edit: () => this.setState({ nEdit: n.id, nTitle: n.title || "", nBody: n.body || "", ccError: "" }),
         remove: confirm("n" + i, () => this.ccSave(d => { d.announcements = (d.announcements || []).filter(x => !(x.id === n.id && x.title === n.title)); }, "Remove announcement: " + (n.title || "")).catch(() => {}))
       }, rm("n" + i))).reverse(),
       // drops
@@ -3267,8 +3379,11 @@ class Component extends DCLogic {
       },
       aMark: s.aMark || "", onAMark: set("aMark"), aName: s.aName || "", onAName: set("aName"),
       aType, onAType: set("aType"), aValue: s.aValue || "", onAValue: set("aValue"),
-      aNeedsValue: aType !== "season", aNeedsSeason: aType === "season",
-      aValueLabel: aType === "percent" ? "Percent (1–100)" : aType === "secrets" ? "Number of secret pins" : "Number of official pins",
+      aNeedsValue: aType !== "season" && aType !== "pins", aNeedsSeason: aType === "season", aNeedsPins: aType === "pins",
+      aEditing, aFormTitle: aEditing ? "Edit award" : "New award", cancelAwardEdit: () => this.setState(resetAward),
+      aPinCount: aPins.length,
+      aPinTiles: aType === "pins" ? pins.map(p => { const on = aPins.indexOf(p.id) > -1; return { id: p.id, name: p.name, img: pinImg(p), hasImg: !!pinImg(p), check: on, ring: on ? "var(--gold)" : "transparent", toggle: () => this.setState({ aPins: on ? aPins.filter(x => x !== p.id) : aPins.concat(p.id) }) }; }) : [],
+      aValueLabel: aType === "percent" ? "Percent (1–100)" : aType === "swaps" ? "Number of swaps" : aType === "secrets" ? "Number of secret pins" : "Number of official pins",
       aSeasonChips: seasons.slice(0, 4).map(y => chip((s.aSeason || seasons[0]) === y, y, () => this.setState({ aSeason: y }))),
       saveAward: () => {
         if (busy) return;
@@ -3276,18 +3391,30 @@ class Component extends DCLogic {
         if (!name) return fail("Give the award a name.");
         let rule, desc;
         if (aType === "season") { const y = s.aSeason || seasons[0]; rule = { type: "season", season: y }; desc = "Complete the " + y + " official set"; }
+        else if (aType === "pins") {
+          if (aPins.length < 2) return fail("Pick at least 2 pins.");
+          rule = { type: "pins", pins: aPins.slice() };
+          const names = aPins.map(pinName);
+          desc = "Own " + (names.length > 3 ? names.length + " specific pins" : names.slice(0, -1).join(", ") + " and " + names.slice(-1));
+        }
         else {
           const v = Math.round(Number(s.aValue));
           if (!(v >= 1) || (aType === "percent" && v > 100)) return fail(aType === "percent" ? "Enter a percent from 1 to 100." : "Enter a number.");
           rule = { type: aType, value: v };
-          desc = aType === "percent" ? "Collect " + v + "% of the official catalog" : aType === "secrets" ? "Find " + v + " secret pin" + (v === 1 ? "" : "s") : "Own " + v + " official pin" + (v === 1 ? "" : "s");
+          desc = aType === "percent" ? "Collect " + v + "% of the official catalog" : aType === "swaps" ? "Complete " + v + " swap" + (v === 1 ? "" : "s") : aType === "secrets" ? "Find " + v + " secret pin" + (v === 1 ? "" : "s") : "Own " + v + " official pin" + (v === 1 ? "" : "s");
         }
         const mark = (s.aMark || "").trim().slice(0, 3) || name.charAt(0).toUpperCase();
-        this.ccSave(d => { d.awards = (d.awards || []).concat({ id: "a" + Date.now(), mark, name, description: desc, rule }); }, "Add award: " + name)
-          .then(() => this.setState({ aName: "", aMark: "", aValue: "" })).catch(() => {});
+        const editId = s.aEdit;
+        this.ccSave(d => {
+          d.awards = d.awards || [];
+          const ex = editId ? d.awards.find(x => x.id === editId) : null;
+          if (ex) Object.assign(ex, { mark, name, description: desc, rule }); else d.awards.push({ id: "a" + Date.now(), mark, name, description: desc, rule });
+        }, (editId ? "Edit award: " : "Add award: ") + name)
+          .then(() => this.setState(resetAward)).catch(() => {});
       },
       ccAwardRows: (club.awards || []).map((a, i) => Object.assign({
-        title: (a.mark ? a.mark + " · " : "") + a.name, sub: a.description || "", canEdit: false, hasImg: false,
+        title: (a.mark ? a.mark + " · " : "") + a.name, sub: a.description || "", canEdit: !!a.id, editLabel: "Edit", hasImg: false,
+        edit: () => { const r = a.rule || {}; this.setState({ aEdit: a.id, aName: a.name || "", aMark: a.mark || "", aType: r.type || "count", aValue: r.value ? String(r.value) : "", aSeason: r.season || "", aPins: (r.pins || []).slice(), ccError: "" }); },
         remove: confirm("a" + i, () => this.ccSave(d => { d.awards = (d.awards || []).filter(x => !(x.id === a.id && x.name === a.name)); }, "Remove award: " + a.name).catch(() => {}))
       }, rm("a" + i)))
     };
