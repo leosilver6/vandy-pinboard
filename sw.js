@@ -1,7 +1,7 @@
 // Vandy Pinboard offline support.
 // Pages, code and styles: network first (so updates arrive right away), cached copy when offline.
 // Pin art, icons and fonts: cached after first view, served instantly.
-const CACHE = "pinboard-v2";
+const CACHE = "pinboard-v3";
 const CORE = [
   "./", "index.html", "privacy.html", "manifest.webmanifest", "club.json",
   "app/support.js", "app/ds-bundle.js", "app/styles.css", "app/ios-frame.js",
@@ -43,4 +43,40 @@ self.addEventListener("fetch", e => {
   if (url.origin !== self.location.origin && !fonts) return;
   if (fonts || /\.(webp|png|jpg|jpeg|gif|svg)$/i.test(url.pathname)) e.respondWith(cacheFirst(req));
   else e.respondWith(networkFirst(req));
+});
+
+// ---- Lock-screen alerts ----
+// Pushes carry no data; ask the club's alert worker (club.json "push") for the message, then always show something.
+function pushBase() {
+  return fetch("club.json", { cache: "no-cache" }).then(r => r.json()).catch(() => caches.match("club.json").then(r => r ? r.json() : {}))
+    .then(c => (c && c.push ? String(c.push).replace(/\/+$/, "") : ""));
+}
+async function myId() {
+  try {
+    const sub = await self.registration.pushManager.getSubscription(); if (!sub) return "";
+    const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(sub.endpoint));
+    let s = ""; new Uint8Array(d).forEach(b => { s += String.fromCharCode(b); });
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "").slice(0, 32);
+  } catch (e) { return ""; }
+}
+self.addEventListener("push", e => {
+  const fallback = { title: "Vandy Pinboard", body: "Open Pinboard for the latest club news.", url: "./" };
+  e.waitUntil((async () => {
+    let msg = fallback;
+    try { if (e.data) msg = Object.assign({}, fallback, e.data.json()); } catch (x) {}
+    if (msg === fallback) {
+      try {
+        const base = await pushBase(); const me = await myId();
+        if (base) { const r = await fetch(base + "/latest" + (me ? "?me=" + me : ""), { cache: "no-store" }); if (r.ok) msg = Object.assign({}, fallback, await r.json()); }
+      } catch (x) {}
+    }
+    await self.registration.showNotification(msg.title, { body: msg.body, tag: msg.tag || undefined, icon: "icons/icon-192.png", badge: "icons/icon-192.png", data: { url: msg.url || "./" } });
+  })());
+});
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(list => {
+    for (const c of list) if ("focus" in c) return c.focus();
+    return self.clients.openWindow((e.notification.data && e.notification.data.url) || "./");
+  }));
 });

@@ -64,7 +64,16 @@ Changes go live for everyone within a few minutes. Members see them the next tim
 
 ---
 
-## 6. Later: turning on the shared features (Firebase, free)
+## 6. Lock-screen alerts (Cloudflare, free)
+
+Members can turn on alerts (Home card or **Settings → Lock-screen alerts**). They then get:
+- every drop **1 hour before** and **when it starts** (automatic from the Drops tab)
+- announcements posted with **Also send as alert** (News tab; on by default)
+
+It runs on a free Cloudflare Worker (code in `push-worker/`). Nothing to do day to day. If alerts ever stop, check the worker's status page (its URL is the `push` value in `club.json`, plus `/status`).
+iPhones need iOS 16.4+ and Pinboard opened from the Home Screen.
+
+## 7. Later: turning on the shared features (Firebase, free)
 
 When the club wants a real shared leaderboard, messaging, online swap requests, reports and a help inbox:
 
@@ -78,7 +87,7 @@ Free limits are far above a club's needs (tens of thousands of reads and writes 
 
 ---
 
-## 7. If something goes wrong
+## 8. If something goes wrong
 
 - **App shows "Can't reach Pinboard":** no connection on the first open. After one successful open, it works offline.
 - **A change didn't show up:** wait 2 to 3 minutes and reopen the app. GitHub Pages takes a moment to publish.

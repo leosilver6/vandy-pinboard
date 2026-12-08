@@ -1,0 +1,15 @@
+# Cloudflare Worker for Vandy Pinboard lock-screen alerts (free plan).
+name = "pinboard-push"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+SITE = "https://leosilver6.github.io/vandy-pinboard/"
+
+# Create once:  npx wrangler kv namespace create PUSH   (then paste the id here)
+[[kv_namespaces]]
+binding = "PUSH"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[triggers]
+crons = ["* * * * *"]

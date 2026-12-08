@@ -304,6 +304,18 @@ button:active,a:active{transform:scale(.965)}
 
 </sc-if>
 
+<sc-if value="{{ pushInvite }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:13px;align-items:center;padding:15px 16px;margin-top:14px;border-radius:24px;background:var(--panel);color:var(--panel-fg)">
+<div style="flex:1;min-width:0">
+<div style="font-size:14.5px;font-weight:800;line-height:1.25">Never miss a drop</div>
+<div style="font-size:12.5px;line-height:1.4;opacity:.8;margin-top:3px">Get drops and club news on your lock screen.</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px;flex:none">
+<button onClick="{{ pushOn }}" style="height:34px;padding:0 14px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:800;cursor:pointer">Turn on</button>
+<button onClick="{{ pushDismiss }}" style="height:26px;border:none;background:transparent;color:var(--panel-fg);opacity:.7;font-family:'Figtree',system-ui,sans-serif;font-size:12px;font-weight:700;cursor:pointer">Not now</button>
+</div>
+</div>
+</sc-if>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 12px">Next pin drop</div>
 <sc-if value="{{ hasNextDrop }}" hint-placeholder-val="{{ false }}">
 <div onClick="{{ openDrops }}" style="display:flex;gap:14px;padding:16px;border-radius:26px;background:var(--card);cursor:pointer;box-shadow:0 2px 10px rgba(22,24,28,.05)">
@@ -848,6 +860,32 @@ Only you see this
 </div>
 </div>
 </sc-for>
+</div>
+</sc-if>
+</sc-if>
+<sc-if value="{{ pushAvailable }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ sec_alerts.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:none;border-top:1px solid var(--line2);background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="flex:1;min-width:0">
+<div style="font-size:14.5px;font-weight:700">Lock-screen alerts</div>
+<div style="font-size:12px;color:var(--ink3);margin-top:1px">{{ pushSub }}</div>
+</div>
+<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_alerts.rot }}deg);transition:transform .2s ease">›</div>
+</button>
+<sc-if value="{{ sec_alerts.open }}" hint-placeholder-val="{{ false }}">
+<div style="padding:2px 16px 16px;animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<sc-if value="{{ pushIsOn }}" hint-placeholder-val="{{ false }}">
+<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px">Alerts are on. You'll get pin drops 1 hour before and when they start, plus club announcements.</div>
+<button onClick="{{ pushTest }}" style="width:100%;height:46px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">{{ pushTestLabel }}</button>
+<button onClick="{{ pushOff }}" style="width:100%;height:44px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Turn off alerts</button>
+</sc-if>
+<sc-if value="{{ pushCanTurnOn }}" hint-placeholder-val="{{ true }}">
+<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px">Get pin drops (1 hour before and when they start) and club announcements on your lock screen, even when Pinboard is closed.</div>
+<button onClick="{{ pushOn }}" style="width:100%;height:46px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">{{ pushOnLabel }}</button>
+</sc-if>
+<sc-if value="{{ pushBlockedOrUnsupported }}" hint-placeholder-val="{{ false }}">
+<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px">{{ pushHelp }}</div>
+</sc-if>
+<div style="min-height:16px;font-size:12.5px;line-height:1.4;font-weight:600;color:var(--gold-2);margin-top:8px">{{ pushMsg }}</div>
 </div>
 </sc-if>
 </sc-if>
@@ -1514,6 +1552,13 @@ Only you see this
 <input value="{{ nTitle }}" onInput="{{ onNTitle }}" placeholder="General meeting Thursday" style="width:100%;height:50px;box-sizing:border-box;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px">
 <label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Message</label>
 <textarea value="{{ nBody }}" onInput="{{ onNBody }}" rows="3" placeholder="7 PM in Sarratt 189. New pin reveal!" style="width:100%;box-sizing:border-box;padding:12px 16px;font:inherit;font-size:16px;line-height:1.4;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:22px;outline:none;resize:none;margin-bottom:14px"></textarea>
+<sc-if value="{{ ccPushAvailable }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:7px;margin-bottom:14px">
+<sc-for list="{{ nPushChips }}" as="c" hint-placeholder-count="2">
+<button onClick="{{ c.pick }}" style="flex:1;height:40px;border-radius:999px;border:1.5px solid {{ c.border }};background:{{ c.bg }};color:{{ c.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer">{{ c.label }}</button>
+</sc-for>
+</div>
+</sc-if>
 <button onClick="{{ postNews }}" style="width:100%;height:50px;border:none;border-radius:999px;background:{{ ccBtnBg }};color:{{ ccBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">{{ ccSaveLabel }}</button>
 <sc-if value="{{ nEditing }}" hint-placeholder-val="{{ false }}"><button onClick="{{ cancelNewsEdit }}" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Cancel</button></sc-if>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:24px 0 10px">Posted</div>
@@ -2170,6 +2215,9 @@ function gridFor(pref, vw) {
   const opts = [base, base + 1, base + 3];
   return { cols: opts[idx], opts };
 }
+const PUSH_BASE = CLUB.push ? String(CLUB.push).replace(/\/+$/, "") : "";
+function pushSupported() { return !!(PUSH_BASE && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window); }
+function b64uToBytes(s) { s = String(s).replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
 function newSalt() {
   const a = new Uint8Array(16); crypto.getRandomValues(a);
   return Array.from(a, b => b.toString(16).padStart(2, "0")).join("");
@@ -2353,7 +2401,7 @@ class Component extends DCLogic {
           patch.owned = new Set(d.owned.map(String)); // keep ids not in today's list so a missing/old club.json never erases boards
           ["displayName", "handle", "classYear", "instagram", "favoritePin"].forEach(k => { if (d[k] !== undefined && d[k] !== null && d[k] !== "") patch[k] = d[k]; });
         }
-        ["themePref", "gridPref", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "bannerOff", "holdHintSeen", "seenNews", "wants", "extras", "extraCounts", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
+        ["themePref", "gridPref", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "bannerOff", "holdHintSeen", "pushOnDevice", "pushInviteOff", "seenNews", "wants", "extras", "extraCounts", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
         if (d.hasAccount && d.pwHash) Object.assign(patch, { hasAccount: true, email: d.email || "", stage: "app" });
         
         this._lastSnap = raw;
@@ -2363,7 +2411,7 @@ class Component extends DCLogic {
   }
   snapshot(owned) {
     const s = this.state;
-    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, bannerOff: s.bannerOff || "", holdHintSeen: !!s.holdHintSeen, seenNews: s.seenNews || [], wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {}, acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
+    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, bannerOff: s.bannerOff || "", holdHintSeen: !!s.holdHintSeen, pushOnDevice: !!s.pushOnDevice, pushInviteOff: !!s.pushInviteOff, seenNews: s.seenNews || [], wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {}, acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
   }
   persist(owned) {
     if (this.state.blank && !this.state.native) return;
@@ -3356,6 +3404,54 @@ class Component extends DCLogic {
       return d && d.v === 1 && Array.isArray(d.owned) ? d : null;
     } catch (e) { return null; }
   }
+  pushVals() {
+    const s = this.state;
+    const supported = pushSupported();
+    const perm = supported ? Notification.permission : "unsupported";
+    const on = supported && perm === "granted" && !!s.pushOnDevice;
+    const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    const standalone = window.navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+    const post = (path, body) => fetch(PUSH_BASE + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const turnOn = () => {
+      if (!supported) return this.setState({ pushMsg: isApple && !standalone ? "Open Pinboard from your Home Screen to turn on alerts." : "This phone can't receive alerts from web apps. iPhone needs iOS 16.4 or newer." });
+      this.setState({ pushBusy: true, pushMsg: "" });
+      Promise.resolve(Notification.requestPermission()).then(p => {
+        if (p !== "granted") throw { code: "denied" };
+        return Promise.all([navigator.serviceWorker.ready, fetch(PUSH_BASE + "/vapid").then(r => r.json())]);
+      }).then(([reg, v]) => reg.pushManager.getSubscription().then(old => old || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uToBytes(v.key) })))
+        .then(sub => post("/subscribe", { subscription: sub.toJSON() }).then(r => { if (!r.ok) throw { code: "server" }; }))
+        .then(() => this.setState({ pushBusy: false, pushOnDevice: true, pushInviteOff: true, toast: "Alerts are on" }, () => this.persist()))
+        .catch(err => this.setState({ pushBusy: false, pushInviteOff: true, pushMsg: err && err.code === "denied" ? "Alerts are blocked. Turn them on in iPhone Settings → Notifications → Pinboard." : "Couldn't turn on alerts. Check your connection and try again." }, () => this.persist()));
+    };
+    return {
+      pushAvailable: !!PUSH_BASE,
+      pushIsOn: on, pushCanTurnOn: !on && perm !== "denied" && supported,
+      pushBlockedOrUnsupported: !on && (perm === "denied" || !supported),
+      pushHelp: perm === "denied" ? "Alerts are blocked for Pinboard. Turn them on in iPhone Settings → Notifications → Pinboard, then come back here."
+        : isApple && !standalone ? "Open Pinboard from your Home Screen to turn on alerts." : "This phone can't receive alerts from web apps. iPhone needs iOS 16.4 or newer.",
+      pushSub: on ? "On · drops and club news" : "Off",
+      pushOnLabel: s.pushBusy ? "Turning on…" : "Turn on alerts",
+      pushMsg: s.pushMsg || "",
+      pushOn: turnOn,
+      pushInvite: !!PUSH_BASE && supported && standalone && !on && perm !== "denied" && !s.pushInviteOff,
+      pushDismiss: () => this.setState({ pushInviteOff: true }, () => this.persist()),
+      pushTestLabel: s.pushTesting ? "Sending…" : "Send me a test alert",
+      pushTest: () => {
+        this.setState({ pushTesting: true, pushMsg: "" });
+        navigator.serviceWorker.ready.then(reg => reg.pushManager.getSubscription()).then(sub => {
+          if (!sub) throw 0;
+          return post("/test", { endpoint: sub.endpoint }).then(r => r.json());
+        }).then(j => this.setState({ pushTesting: false, pushMsg: j && j.ok ? "Sent. It should appear in a few seconds." : "That didn't work. Turn alerts off and on again." }))
+          .catch(() => this.setState({ pushTesting: false, pushMsg: "That didn't work. Turn alerts off and on again." }));
+      },
+      pushOff: () => {
+        navigator.serviceWorker.ready.then(reg => reg.pushManager.getSubscription()).then(sub => {
+          if (!sub) return;
+          return post("/unsubscribe", { endpoint: sub.endpoint }).catch(() => {}).then(() => sub.unsubscribe());
+        }).catch(() => {}).then(() => this.setState({ pushOnDevice: false, pushMsg: "", toast: "Alerts are off" }, () => this.persist()));
+      }
+    };
+  }
   backupVals() {
     const s = this.state;
     const make = () => {
@@ -3544,6 +3640,8 @@ class Component extends DCLogic {
       // announcements
       nEditing, nFormTitle: nEditing ? "Edit announcement" : "New announcement",
       cancelNewsEdit: () => this.setState({ nEdit: null, nTitle: "", nBody: "" }),
+      ccPushAvailable: !!PUSH_BASE && !nEditing,
+      nPushChips: [[true, "Also send as alert"], [false, "Bell only"]].map(([v, l]) => chip((s.nPush !== false) === v, l, () => this.setState({ nPush: v }))),
       nTitle: s.nTitle || "", nBody: s.nBody || "", onNTitle: set("nTitle"), onNBody: set("nBody"),
       postNews: () => {
         if (busy) return;
@@ -3553,7 +3651,7 @@ class Component extends DCLogic {
         this.ccSave(d => {
           d.announcements = d.announcements || [];
           const ex = editId ? d.announcements.find(x => x.id === editId) : null;
-          if (ex) { ex.title = title; ex.body = body; } else d.announcements.push({ id: "n" + Date.now(), date: todayISO(), title, body });
+          if (ex) { ex.title = title; ex.body = body; } else d.announcements.push(Object.assign({ id: "n" + Date.now(), date: todayISO(), title, body }, PUSH_BASE && s.nPush !== false ? { push: true } : {}));
         }, (editId ? "Edit announcement: " : "Announcement: ") + title)
           .then(() => this.setState({ nTitle: "", nBody: "", nEdit: null })).catch(() => {});
       },
@@ -3921,7 +4019,7 @@ class Component extends DCLogic {
       settingsOpen: !!s.settingsOpen, settingsRot: s.settingsOpen ? 90 : 0,
       toggleSettings: () => this.setState({ settingsOpen: !s.settingsOpen }),
       sec_notifs: sec("notifs"), sec_look: sec("look"), sec_blocked: sec("blocked"),
-      sec_help: sec("help"), sec_officer: sec("officer"), sec_group: sec("group"), sec_acct: sec("acct"), sec_about: sec("about"),
+      sec_help: sec("help"), sec_officer: sec("officer"), sec_alerts: sec("alerts"), sec_group: sec("group"), sec_acct: sec("acct"), sec_about: sec("about"),
       themeOpts: seg([["system", "System"], ["light", "Light"], ["dark", "Dark"]], theme, "themePref"),
       gridOpts: seg((() => { const g = gridFor(3, s.vw || window.innerWidth || 390); return [[3, g.opts[0] + " across"], [4, g.opts[1] + " across"], [5, g.opts[2] + " across"]]; })(), s.gridPref || this.props.gridColumns || 3, "gridPref"),
       missOpts: seg([["Grayscale", "Grayscale"], ["Grayscale + dimmed", "Dimmed"]], s.missLook || this.props.missingPinTreatment || "Grayscale", "missLook"),
@@ -4003,7 +4101,7 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    return Object.assign({}, this.modeVals(), this.extraVals(), this.settingsVals(), this.pinVals(), this.notifVals(), this.historyVals(), this.authVals(), this.appVals(), this.collVals(), this.leadVals(), this.tradeVals(), this.profileVals(), this.detailVals(), this.dropsVals(), this.swapVals(), this.dmVals(), this.wantVals(), this.compareVals(), this.shareVals(), this.ccVals(), this.backupVals());
+    return Object.assign({}, this.modeVals(), this.extraVals(), this.settingsVals(), this.pinVals(), this.notifVals(), this.historyVals(), this.authVals(), this.appVals(), this.collVals(), this.leadVals(), this.tradeVals(), this.profileVals(), this.detailVals(), this.dropsVals(), this.swapVals(), this.dmVals(), this.wantVals(), this.compareVals(), this.shareVals(), this.ccVals(), this.backupVals(), this.pushVals());
   }
 }
 </script>
