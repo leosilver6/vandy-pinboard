@@ -1999,12 +1999,16 @@ function slugify(t) { return String(t || "").toLowerCase().replace(/[’']/g, ""
 function todayISO() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 function icsFor(d, name) {
   const fmt = t => new Date(t).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-  const esc = x => String(x || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+  const esc = x => String(x || "").replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r\n?|\n/g, "\\n");
+  const fold = line => { const out = []; let cur = ""; for (const ch of line) { if (new TextEncoder().encode(cur + ch).length > (out.length ? 74 : 75)) { out.push(cur); cur = ""; } cur += ch; } out.push(cur); return out.join("\r\n "); };
+  const ymd = iso => iso.replace(/-/g, "");
+  const next = iso => { const [y, m, dd] = iso.split("-").map(Number); const t = new Date(Date.UTC(y, m - 1, dd + 1)); return t.toISOString().slice(0, 10).replace(/-/g, ""); };
+  const when = d.allDay ? ["DTSTART;VALUE=DATE:" + ymd(d.isoDate), "DTEND;VALUE=DATE:" + next(d.isoDate)] : ["DTSTART:" + fmt(d.when), "DTEND:" + fmt(d.calEnd || d.when + 7200000)];
+  const alarm = d.allDay ? [] : ["BEGIN:VALARM", "TRIGGER:-PT1H", "ACTION:DISPLAY", "DESCRIPTION:" + esc("Pin drop in 1 hour: " + name), "END:VALARM"];
   return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Vandy Pinboard//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
-    "BEGIN:VEVENT", "UID:" + slugify(d.id) + "@vandy-pinboard", "DTSTAMP:" + fmt(Date.now()), "DTSTART:" + fmt(d.when), "DTEND:" + fmt(d.end || d.when + 7200000),
-    "SUMMARY:" + esc("Pin drop: " + name), "LOCATION:" + esc(d.place), "DESCRIPTION:" + esc((d.note ? d.note + "\n" : "") + "From Vandy Pinboard"),
-    "BEGIN:VALARM", "TRIGGER:-PT1H", "ACTION:DISPLAY", "DESCRIPTION:" + esc("Pin drop in 1 hour: " + name), "END:VALARM",
-    "END:VEVENT", "END:VCALENDAR"].join("\r\n") + "\r\n";
+    "BEGIN:VEVENT", "UID:" + encodeURIComponent(d.id) + "@vandy-pinboard", "DTSTAMP:" + fmt(Date.now())].concat(when,
+    ["SUMMARY:" + esc("Pin drop: " + name), "LOCATION:" + esc(d.place), "DESCRIPTION:" + esc((d.note ? d.note + "\n" : "") + "From Vandy Pinboard")],
+    alarm, ["END:VEVENT", "END:VCALENDAR"]).map(fold).join("\r\n") + "\r\n";
 }
 function validDate(iso) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "")); if (!m) return false;
@@ -2022,7 +2026,9 @@ function clubInstant(dateISO, hm) {
       return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute) - t;
     } catch (e) { return -new Date(t).getTimezoneOffset() * 60000; }
   };
-  let t = guess - offsetAt(guess); t = guess - offsetAt(t); return t;
+  let t = guess - offsetAt(guess); t = guess - offsetAt(t);
+  if (t + offsetAt(t) !== guess) t += 3600000; // 2:xx AM on spring-forward day does not exist: use 3:xx
+  return t;
 }
 const AWAY_FROM_CLUB = (() => {
   try {
@@ -2030,15 +2036,25 @@ const AWAY_FROM_CLUB = (() => {
     return f(CLUB_TZ) !== f(Intl.DateTimeFormat().resolvedOptions().timeZone);
   } catch (e) { return false; }
 })();
+function awayAt(t) {
+  try {
+    const f = tz => new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", day: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date(t));
+    return f(CLUB_TZ) !== f(Intl.DateTimeFormat().resolvedOptions().timeZone);
+  } catch (e) { return false; }
+}
 function dropInfo(d) {
   if (!validDate(d.date)) return { status: "past", when: 0, end: 0, date: "Invalid date", time: "", bad: true };
   const okT = t => /^\d{1,2}:\d{2}$/.test(t || "") && fmtTime(t) !== "";
   const st = okT(d.start) ? d.start : "", en = okT(d.end) ? d.end : "";
-  const a = clubInstant(d.date, st || "00:00"), b = clubInstant(d.date, en || "23:59"), now = Date.now();
+  const a = clubInstant(d.date, st || "00:00");
+  let b = clubInstant(d.date, en || "23:59");
+  if (st && en && b <= a) b += 864e5; // runs past midnight
+  const now = Date.now();
   const t1 = fmtTime(st), t2 = fmtTime(en);
   const dateLabel = new Date(a).toLocaleDateString("en-US", { timeZone: CLUB_TZ, weekday: "short", month: "short", day: "numeric" });
-  return { status: now < a ? "upcoming" : now <= b ? "live" : "past", when: a, end: b, date: dateLabel,
-    time: (t1 && t2 ? t1 + " – " + t2 : (t1 || "All day")) + (AWAY_FROM_CLUB && t1 ? " CT" : "") };
+  return { status: now < a ? "upcoming" : now <= b ? "live" : "past", when: a, end: b,
+    calEnd: st ? (en ? b : a + 7200000) : 0, allDay: !st, isoDate: d.date, date: dateLabel,
+    time: (t1 && t2 ? t1 + " – " + t2 : (t1 || "All day")) + (t1 && awayAt(a) ? " CT" : "") };
 }
 function squareImage(file) {
   return new Promise((res, rej) => {
@@ -2154,7 +2170,7 @@ function fmtTime(hm) { const m = /^(\d{1,2}):(\d{2})$/.exec(String(hm || "")); i
 const DROPS = (CLUB.drops || []).map((d, i) => {
   if (!d || !BY_ID[d.pin] || !validDate(d.date)) return null;
   const info = dropInfo(d);
-  return { id: "d-" + d.pin + "-" + d.date + "-" + (d.start || ""), pin: d.pin, status: info.status, when: info.when, end: info.end, date: info.date, time: info.time, place: String(d.place || ""), note: String(d.note || "") };
+  return { id: "d-" + d.pin + "-" + d.date + "-" + (d.start || ""), pin: d.pin, status: info.status, when: info.when, end: info.end, calEnd: info.calEnd, allDay: info.allDay, isoDate: info.isoDate, date: info.date, time: info.time, place: String(d.place || ""), note: String(d.note || "") };
 }).filter(d => d && (d.status !== "past" || Date.now() - d.when < 14 * 864e5))
   .sort((x, y) => ({ live: 0, upcoming: 1, past: 2 }[x.status] - { live: 0, upcoming: 1, past: 2 }[y.status]) || (x.status === "past" ? y.when - x.when : x.when - y.when));
 const NEWS = (CLUB.announcements || []).filter(n => n && (n.title || n.body)).map((n, i) => ({
@@ -2551,17 +2567,20 @@ class Component extends DCLogic {
           date: d.date, time: d.time, place: d.place, note: d.note,
           statusLabel: label[d.status], statusBg: bg[d.status], statusFg: fg[d.status],
           canRemind: d.status !== "past",
-          remindLabel: on ? "Added to calendar ✓" : "Add to calendar",
+          remindLabel: "Add to calendar",
           remindBg: "transparent",
           remindFg: "var(--gold-deep)",
-          remindBorder: on ? "var(--gold)" : "var(--line)",
+          remindBorder: "var(--line)",
           filter: s.owned.has(p.id) ? "none" : this.missingFilter(),
           toggleRemind: () => {
             const text = icsFor(d, p.name), name = slugify("pin-drop-" + p.name) + ".ics";
-            const a = document.createElement("a");
-            a.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(text); a.download = name; a.target = "_blank"; a.rel = "noopener";
-            document.body.appendChild(a); a.click(); a.remove();
-            this.setState({ reminders: on ? s.reminders : s.reminders.concat(d.id), toast: "Tap Add to put it in your calendar · alert 1 hour before" }, () => this.persist());
+            const file = new File([text], name, { type: "text/calendar" });
+            const open = () => { window.location.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(text); };
+            this.setState({ toast: "Opening your calendar · tap Add" + (d.allDay ? "" : " · alert 1 hour before") });
+            const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+            if (ios && navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], title: "Pin drop: " + p.name }).catch(open);
+            else if (ios) open();
+            else { const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
           }
         };
       })
@@ -3239,7 +3258,7 @@ class Component extends DCLogic {
       return "PINBOARD-BACKUP:" + b64enc(JSON.stringify(data)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     };
     const parse = txt => {
-      const m = /PINBOARD-BACKUP:([A-Za-z0-9_-]+)/.exec(String(txt || "").replace(/\s+/g, ""));
+      const m = /PINBOARD-BACKUP:\s*([A-Za-z0-9_-]+)/.exec(String(txt || ""));
       if (!m) return null;
       try {
         let b = m[1].replace(/-/g, "+").replace(/_/g, "/"); while (b.length % 4) b += "=";
@@ -3252,7 +3271,7 @@ class Component extends DCLogic {
     return {
       backupLabel: s.backupDone ? "Backup ready ✓" : "Save backup code",
       showBackupText: !!s.backupCode, backupCode: s.backupCode || "",
-      selectAll: e => { try { e.target.select(); } catch (x) {} },
+      selectAll: e => { try { e.target.focus(); e.target.setSelectionRange(0, 1e6); } catch (x) {} },
       saveBackup: () => {
         const code = make();
         const text = "My Vandy Pinboard backup (" + todayISO() + "). In Pinboard: Profile → Settings → Account → Restore from a backup code.\n\n" + code;
@@ -3271,9 +3290,10 @@ class Component extends DCLogic {
         if (!preview) return this.setState({ restoreText: s.restoreText || "" });
         if (!s.restoreArmed) return this.setState({ restoreArmed: true });
         const owned = new Set(preview.owned.map(String));
-        this.setState({ owned, wants: preview.wants || [], extras: preview.extras || [], extraCounts: preview.extraCounts || {},
+        const arr = x => Array.isArray(x) ? x.map(String) : [];
+        this.setState({ owned, wants: arr(preview.wants), extras: arr(preview.extras), extraCounts: (preview.extraCounts && typeof preview.extraCounts === "object") ? preview.extraCounts : {}, backupCode: "", backupDone: false,
           displayName: preview.displayName || s.displayName, handle: preview.handle || s.handle, classYear: preview.classYear || s.classYear,
-          instagram: preview.instagram || "", favoritePin: preview.favoritePin || null, history: preview.history || [],
+          instagram: String(preview.instagram || ""), favoritePin: preview.favoritePin || null, history: Array.isArray(preview.history) ? preview.history : [],
           restoreOpen: false, restoreText: "", restoreArmed: false, toast: "Board restored · " + known + " pins" }, () => this.persist(owned));
       }
     };
