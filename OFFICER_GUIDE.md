@@ -41,10 +41,10 @@ Changes go live for everyone within a few minutes. Members see them the next tim
 |---|---|
 | **News** | Post, edit or remove announcements. They show in every member's notifications. |
 | **Drops** | Schedule a drop: pin, date, start and end time (**Nashville time**), place, note. Members see *Upcoming*, then *Happening now*, and can add it to their calendar with a 1-hour alert. Edit or remove anytime. |
-| **Pins** | Add a pin: choose a photo (cropped and shrunk automatically), name, season, rarity (✪ 1 common, 1.5 rare, 2 very rare, or TBD), Official or Secret. Edit or replace photos later. Removing a pin also removes its drops and takes it out of awards. |
+| **Pins** | Each pin shows how many members own it, want it and have extras. Add a pin: choose a photo (cropped and shrunk automatically), name, season, rarity (✪ 1 common, 1.5 rare, 2 very rare, or TBD), Official or Secret. Edit or replace photos later. Removing a pin also removes its drops and takes it out of awards. |
 | **More** | Start the next season (do this each fall before adding that year's pins). Add, edit or remove awards: own N pins, own N% of pins, find N secret pins, complete a season, own specific pins, or complete N swaps. |
 | **Team** | (Owner only) Invite officers, cancel invites, remove officers. |
-| **Members** | **Overview** at the top: total members, new and active this week, swaps done, messages, phones with alerts on, plus anything waiting on you. Then every account: search, **Reset code** for a member who forgot their password (send it to them privately; it works 48 hours), **Remove** an account, **Export emails (.csv)**. |
+| **Members** | **Overview** at the top: total members, new and active this week, swaps done, messages, phones with alerts on, plus anything waiting on you, and pin popularity (most wanted, rarest in collections, most extras up for trade). Then every account: search, **Reset code** for a member who forgot their password (send it to them privately; it works 48 hours), **Remove** an account, **Export emails (.csv)**. |
 | **Reports** | Conversations members reported, with the last messages. **Dismiss**, or **Remove member**. |
 | **Help** | Questions sent from Profile → Settings → Questions & help. **Reply**: it shows in the member's notifications (and lock screen if alerts are on). |
 

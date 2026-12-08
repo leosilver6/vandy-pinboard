@@ -1754,6 +1754,24 @@ Only you see this
 </div>
 </sc-for>
 </div>
+<sc-if value="{{ admHasPop }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:9px;margin-bottom:10px">
+<sc-for list="{{ admPopLists }}" as="g" hint-placeholder-count="3">
+<div style="background:var(--card);border-radius:20px;padding:13px 14px">
+<div style="font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin-bottom:9px">{{ g.title }}</div>
+<div style="display:flex;gap:8px;overflow-x:auto">
+<sc-for list="{{ g.items }}" as="t" hint-placeholder-count="5">
+<div style="width:58px;flex:none">
+<div style="width:58px;height:58px;border-radius:14px;overflow:hidden;background:var(--surface)"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
+<div style="font-size:10px;font-weight:700;line-height:1.2;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ t.name }}</div>
+<div style="font-size:10px;font-weight:800;color:var(--gold-deep);margin-top:1px">{{ t.stat }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
 <sc-if value="{{ admHasTodo }}" hint-placeholder-val="{{ false }}"><div style="padding:11px 14px;border-radius:18px;background:var(--gold-tint2);font-size:12.5px;line-height:1.45;color:var(--ink);margin-bottom:10px">{{ admTodo }}</div></sc-if>
 <div style="height:12px"></div>
 </sc-if>
@@ -4117,9 +4135,14 @@ class Component extends DCLogic {
     this.setState({ admLoading: true, ccError: "" });
     apiCall("GET", path, undefined, { "X-GitHub-Token": tok }).then(r => {
       if (kind === "members") apiCall("GET", "/admin/stats", undefined, { "X-GitHub-Token": tok }).then(st => { if (st.ok) this.setState({ adm_stats: st.data.stats }); });
+      if (kind === "members") this.admLoadPins();
       if (!r.ok) return this.setState({ admLoading: false, ccError: r.status === 403 ? "Your officer key isn't allowed. Sign out of officer tools and sign in again." : (r.data.error || "Couldn't load. Check your connection.") });
       this.setState({ admLoading: false, ["adm_" + kind]: r.data[kind] });
     });
+  }
+  admLoadPins() {
+    if (!API || !this.ccToken()) return;
+    apiCall("GET", "/admin/pins", undefined, { "X-GitHub-Token": this.ccToken() }).then(r => { if (r.ok) this.setState({ adm_pins: r.data }); });
   }
   admCall(method, path, body) { return apiCall(method, path, body, { "X-GitHub-Token": this.ccToken() }); }
   ccVals() {
@@ -4179,7 +4202,7 @@ class Component extends DCLogic {
       openCC: () => { this.setState({ ccOpen: true, ccTab: s.ccTab || "news", ccConfirm: null }); this.ccLoad(); },
       closeCC: () => { if (s.ccDirty) { this.setState({ ccOpen: false }); setTimeout(() => location.reload(), 150); } else this.setState({ ccOpen: false }); },
       ccOpen: !!s.ccOpen, ccLoading: !!s.ccLoading, ccError: s.ccError || "", ccHasError: !!s.ccError,
-      ccTabs: [["news", "News"], ["drops", "Drops"], ["pins", "Pins"], ["more", "More"], ["team", "Team"]].map(([k, l]) => ({ label: l, bg: tab === k ? "var(--bg)" : "transparent", fg: tab === k ? "var(--ink)" : "var(--ink3)", pick: () => { this.setState({ ccTab: k, ccError: "", ccConfirm: null }); if (k === "team") this.ccLoadTeam(); } })),
+      ccTabs: [["news", "News"], ["drops", "Drops"], ["pins", "Pins"], ["more", "More"], ["team", "Team"]].map(([k, l]) => ({ label: l, bg: tab === k ? "var(--bg)" : "transparent", fg: tab === k ? "var(--ink)" : "var(--ink3)", pick: () => { this.setState({ ccTab: k, ccError: "", ccConfirm: null }); if (k === "team") this.ccLoadTeam(); if (k === "pins") this.admLoadPins(); } })),
       ccOnNews: tab === "news", ccOnDrops: tab === "drops", ccOnPins: tab === "pins", ccOnMore: tab === "more", ccOnTeam: tab === "team",
       ccHasServer: !!API, ccNoServerNote: !API,
       ccTabs2: [["members", "Members"], ["reports", "Reports"], ["help", "Help"]].map(([k, l]) => ({ label: l, bg: tab === k ? "var(--bg)" : "transparent", fg: tab === k ? "var(--ink)" : "var(--ink3)", pick: () => { this.setState({ ccTab: k, ccError: "", ccConfirm: null, admReply: null }); this.admLoad(k); } })),
@@ -4187,6 +4210,18 @@ class Component extends DCLogic {
       admLoading: !!s.admLoading,
       admMemberCount: (s.adm_members || []).length,
       admHasStats: !!s.adm_stats,
+      admHasPop: !!(s.adm_pins && s.adm_pins.members > 0),
+      admPopLists: (() => {
+        const pp = (s.adm_pins && s.adm_pins.pins) || {}, total = (s.adm_pins && s.adm_pins.members) || 0;
+        const list = PINS.map(p => Object.assign({ p }, { owned: 0, wanted: 0, extras: 0 }, pp[p.id] || {}));
+        const tile = (x, stat) => ({ name: x.p.name, img: x.p.img || "", hasImg: !!x.p.img, stat });
+        const pct = n => total ? Math.round(n / total * 100) + "%" : "0%";
+        return [
+          { title: "Most wanted", items: list.filter(x => x.wanted > 0).sort((a, b) => b.wanted - a.wanted).slice(0, 8).map(x => tile(x, x.wanted + " want")) },
+          { title: "Rarest in collections", items: list.slice().sort((a, b) => a.owned - b.owned).slice(0, 8).map(x => tile(x, x.owned + " own · " + pct(x.owned))) },
+          { title: "Most extras up for trade", items: list.filter(x => x.extras > 0).sort((a, b) => b.extras - a.extras).slice(0, 8).map(x => tile(x, x.extras + " extra" + (x.extras === 1 ? "" : "s"))) }
+        ].filter(g => g.items.length);
+      })(),
       admStatTiles: s.adm_stats ? [
         [s.adm_stats.members, "members"], [s.adm_stats.newWeek, "new this week"], [s.adm_stats.activeWeek, "active this week"],
         [s.adm_stats.swapsDone, "swaps done"], [s.adm_stats.messagesWeek, "messages this week"], [s.adm_stats.alerts, "phones with alerts on"]
@@ -4373,7 +4408,7 @@ class Component extends DCLogic {
       },
       ccPinCount: pins.length,
       ccPinRows: pins.slice().reverse().map(p => Object.assign({
-        title: p.name, sub: p.season + " · " + (p.secret ? "Secret" : "Official") + " · ✪ " + (typeof p.rarity === "number" ? p.rarity : "TBD"),
+        title: p.name, sub: p.season + " · " + (p.secret ? "Secret" : "Official") + " · ✪ " + (typeof p.rarity === "number" ? p.rarity : "TBD") + (s.adm_pins ? (q => " · owned by " + q.owned + " · wanted by " + q.wanted + " · " + q.extras + " extra" + (q.extras === 1 ? "" : "s"))(Object.assign({ owned: 0, wanted: 0, extras: 0 }, (s.adm_pins.pins || {})[p.id] || {})) : ""),
         img: pinImg(p), hasImg: !!pinImg(p), canEdit: true, editLabel: "Edit",
         edit: () => this.setState({ pEdit: p.id, pName: p.name, pSeason: p.season, pSecret: !!p.secret, pRarity: typeof p.rarity === "number" ? p.rarity : null, pImg: null, ccError: "" }),
         remove: confirm("p" + p.id, () => this.ccSave(d => { d.pins = (d.pins || []).filter(x => x.id !== p.id); d.drops = (d.drops || []).filter(x => x.pin !== p.id); (d.awards || []).forEach(a => { if (a.rule && Array.isArray(a.rule.pins)) a.rule.pins = a.rule.pins.filter(x => x !== p.id); }); }, "Remove pin: " + p.name).catch(() => {}))

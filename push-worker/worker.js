@@ -565,6 +565,19 @@ export class Club {
           const list = this.rows("SELECT id, email, name, handle, class_year, owned, created, seen, verified FROM users WHERE deleted = 0 ORDER BY created DESC");
           return json({ members: list.map(x => ({ id: x.id, email: x.email, name: x.name, handle: x.handle, classYear: x.class_year, pins: parse(x.owned, []).length, created: x.created, seen: x.seen, verified: !!x.verified })), admin: off.admin });
         }
+        if (path === "/admin/pins" && m === "GET") {
+          const pins = {};
+          const bump = (id, k, by) => { const p = pins[id] || (pins[id] = { owned: 0, wanted: 0, extras: 0 }); p[k] += by; };
+          let members = 0;
+          for (const u of this.rows("SELECT owned, wants, extras, counts FROM users WHERE deleted = 0")) {
+            members++;
+            const counts = parse(u.counts, {});
+            new Set(parse(u.owned, [])).forEach(id => bump(id, "owned", 1));
+            new Set(parse(u.wants, [])).forEach(id => bump(id, "wanted", 1));
+            new Set(parse(u.extras, [])).forEach(id => bump(id, "extras", Math.max(1, Number(counts[id]) || 1)));
+          }
+          return json({ members, pins });
+        }
         if (path === "/admin/stats" && m === "GET") {
           const now = Date.now(), day = 864e5, n = (q, ...a) => this.row(q, ...a).n;
           let alerts = 0; try { let cursor; do { const l = await this.env.PUSH.list({ prefix: "sub:", cursor }); alerts += l.keys.length; cursor = l.list_complete ? null : l.cursor; } while (cursor); } catch (e) {}
