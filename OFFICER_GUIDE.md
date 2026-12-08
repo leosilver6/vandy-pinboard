@@ -27,7 +27,7 @@ This is for whoever runs the Vanderbilt Pin Collecting Club's app. You don't nee
 
 1. Make a free GitHub account if you don't have one.
 2. The owner invites you: **Control Center → Team → Add an officer** (your GitHub username). Accept the email from GitHub.
-3. Make your access key (once): github.com → profile picture → **Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token**. Tick **public_repo**, choose an expiration (e.g. 1 year), generate, and copy it.
+3. Make your access key (once a year): open <https://github.com/settings/tokens/new?scopes=public_repo&description=Pinboard%20officer> (or tap **Get a key on GitHub** in the app's Officer tools). It pre-fills the note and the **public_repo** box. Choose an expiration (e.g. 1 year), tap **Generate token**, and copy the key (starts with `ghp_`).
 4. In Pinboard: **Profile → Settings → Officer tools →** paste the key → **Sign in** → **Open Control Center**.
 
 Treat the key like a password. If a phone is lost, delete the key on github.com (same page) and make a new one. Signing out of the app also removes it from that phone.
