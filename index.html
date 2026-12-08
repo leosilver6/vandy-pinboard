@@ -1309,24 +1309,50 @@ Only you see this
 </div>
 </sc-if>
 
-<sc-if value="{{ showSetup }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ showLogin }}" hint-placeholder-val="{{ false }}">
 <div style="flex:1;display:flex;flex-direction:column;padding:74px 26px 34px">
+<button onClick="{{ backToEmail }}" style="align-self:flex-start;border:none;background:none;padding:0 0 20px;font-size:15px;font-weight:600;color:var(--gold-deep);cursor:pointer">← Back</button>
+<div style="font-family:'Caprasimo',serif;font-size:30px;line-height:1.08;margin-bottom:10px">Welcome back</div>
+<p style="margin:0 0 28px;font-size:15px;line-height:1.5;color:var(--ink2)">Enter the password for <strong style="color:var(--ink)">{{ email }}</strong></p>
+<label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Password</label>
+<input type="password" value="{{ pw }}" onInput="{{ onPw }}" placeholder="Your password" autocomplete="current-password" style="width:100%;height:52px;padding:0 18px;font:inherit;font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
+<div style="min-height:22px;padding:7px 4px 0;font-size:13px;font-weight:600;color:var(--gold-2)">{{ loginError }}</div>
+<button onClick="{{ doLogin }}" style="width:100%;height:54px;margin-top:8px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Caprasimo',serif;font-size:17px;cursor:pointer" style-active="transform:scale(.98)">Sign in</button>
+<div style="flex:1"></div>
+<p style="margin:0;font-size:12px;line-height:1.5;color:var(--ink4);text-align:center">Forgot your password? <button onClick="{{ forgotPw }}" style="border:none;background:none;padding:0;font:inherit;font-weight:700;color:var(--gold-deep);cursor:pointer">Start over on this phone</button><br>This erases the board saved on this phone.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ showSetup }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:0;overflow-y:auto">
+<div style="min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:74px 26px 34px">
+<button onClick="{{ backToEmail }}" style="align-self:flex-start;border:none;background:none;padding:0 0 20px;font-size:15px;font-weight:600;color:var(--gold-deep);cursor:pointer">← Back</button>
 <div style="font-family:'Caprasimo',serif;font-size:30px;line-height:1.08;margin-bottom:10px">Set up your board</div>
-<p style="margin:0 0 28px;font-size:15px;line-height:1.5;color:var(--ink2)">This is how other collectors will find you on the leaderboard.</p>
+<p style="margin:0 0 28px;font-size:15px;line-height:1.5;color:var(--ink2)">Creating an account for <strong style="color:var(--ink)">{{ email }}</strong>. Your name and handle are how other collectors will find you on the leaderboard.</p>
+<sc-if value="{{ replacesAccount }}" hint-placeholder-val="{{ false }}">
+<div style="margin:-12px 0 20px;padding:12px 15px;border-radius:18px;background:var(--gold-tint3);border:1px solid var(--line);font-size:12.5px;line-height:1.45;color:var(--ink2)">This phone has a board saved for <strong style="color:var(--ink)">{{ savedEmail }}</strong>. Creating a new account here replaces it.</div>
+</sc-if>
 <label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Display name</label>
 <input value="{{ displayName }}" onInput="{{ onName }}" placeholder="Jordan M." style="width:100%;height:52px;padding:0 18px;font:inherit;font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
 <div style="min-height:19px;padding:6px 6px 0;margin-bottom:11px;font-size:12.5px;line-height:1.35;font-weight:600;color:{{ nameNoteColor }}">{{ nameNote }}</div>
 <label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Handle</label>
 <input value="{{ handle }}" onInput="{{ onHandle }}" placeholder="@jordanm" style="width:100%;height:52px;padding:0 18px;font:inherit;font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
 <div style="min-height:19px;padding:6px 6px 0;margin-bottom:11px;font-size:12.5px;line-height:1.35;font-weight:600;color:{{ handleNoteColor }}">{{ handleNote }}</div>
+<label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Password</label>
+<input type="password" value="{{ pw }}" onInput="{{ onPw }}" placeholder="At least 8 characters" autocomplete="new-password" style="width:100%;height:52px;padding:0 18px;font:inherit;font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
+<div style="height:11px"></div>
+<label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Confirm password</label>
+<input type="password" value="{{ pw2 }}" onInput="{{ onPw2 }}" placeholder="Type it again" autocomplete="new-password" style="width:100%;height:52px;padding:0 18px;font:inherit;font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
+<div style="min-height:19px;padding:6px 6px 0;margin-bottom:11px;font-size:12.5px;line-height:1.35;font-weight:600;color:{{ pwNoteColor }}">{{ pwNote }}</div>
 <label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Class year</label>
 <div style="display:flex;gap:9px">
 <sc-for list="{{ classYears }}" as="cy" hint-placeholder-count="4">
 <button onClick="{{ cy.pick }}" style="flex:1;height:48px;border-radius:999px;border:1.5px solid {{ cy.border }};background:{{ cy.bg }};color:{{ cy.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:700;cursor:pointer">{{ cy.label }}</button>
 </sc-for>
 </div>
-<div style="flex:1"></div>
+<div style="flex:1;min-height:24px"></div>
 <button onClick="{{ finishSetup }}" style="width:100%;height:54px;border:none;border-radius:999px;background:{{ setupBtnBg }};color:{{ setupBtnFg }};font-family:'Caprasimo',serif;font-size:17px;cursor:pointer" style-active="transform:scale(.98)">Start collecting</button>
+</div>
 </div>
 </sc-if>
 
@@ -1403,6 +1429,17 @@ function parsePinCode(raw) {
   const t = String(raw || "").toUpperCase().replace(/\s+/g, "");
   const m = /([A-Z0-9]{6})$/.exec(t);
   return m && CODE_TO_ID[m[1]] ? CODE_TO_ID[m[1]] : null;
+}
+function newSalt() {
+  const a = new Uint8Array(16); crypto.getRandomValues(a);
+  return Array.from(a, b => b.toString(16).padStart(2, "0")).join("");
+}
+// PBKDF2-SHA256; only the salted hash is stored, never the password
+function hashPw(pw, salt) {
+  const enc = new TextEncoder();
+  return crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveBits"])
+    .then(k => crypto.subtle.deriveBits({ name: "PBKDF2", salt: enc.encode(salt || ""), iterations: 150000, hash: "SHA-256" }, k, 256))
+    .then(b => Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, "0")).join(""));
 }
 function nativePost(name, body) {
   try {
@@ -1566,8 +1603,8 @@ class Component extends DCLogic {
           patch.owned = new Set(d.owned.filter(id => BY_ID[id]));
           ["displayName", "handle", "classYear", "instagram", "favoritePin"].forEach(k => { if (d[k] !== undefined && d[k] !== null && d[k] !== "") patch[k] = d[k]; });
         }
-        ["themePref", "gridPref", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
-        if (d.hasAccount) Object.assign(patch, { hasAccount: true, email: d.email || "", stage: "app" });
+        ["themePref", "gridPref", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
+        if (d.hasAccount && d.pwHash) Object.assign(patch, { hasAccount: true, email: d.email || "", stage: "app" });
         
         this._lastSnap = raw;
         this.setState(patch);
@@ -1576,7 +1613,7 @@ class Component extends DCLogic {
   }
   snapshot(owned) {
     const s = this.state;
-    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, skipped: s.stage === "app" });
+    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
   }
   persist(owned) {
     if (this.state.blank && !this.state.native) return;
@@ -1647,19 +1684,43 @@ class Component extends DCLogic {
     const chars = s.code.split("");
     const nameChk = this.nameCheck(s.displayName, "name");
     const handleChk = this.nameCheck(s.handle, "handle");
+    const pwA = s.pw || "", pwB = s.pw2 || "";
+    const pwChk = !pwA ? { ok: false, msg: "", tone: "muted" }
+      : pwA.length < 8 ? { ok: false, msg: "Use at least 8 characters.", tone: "bad" }
+      : !pwB ? { ok: false, msg: "Type it again to confirm.", tone: "muted" }
+      : pwA !== pwB ? { ok: false, msg: "Passwords don't match.", tone: "bad" }
+      : { ok: true, msg: "Looks good.", tone: "good" };
     const toneColor = t => t === "good" ? "var(--navy-fg)" : t === "bad" ? "var(--gold-2)" : "var(--ink4)";
     return {
       nameNote: nameChk.msg, nameNoteColor: toneColor(nameChk.tone),
       handleNote: handleChk.msg, handleNoteColor: toneColor(handleChk.tone),
       nameTaken: !nameChk.ok && !!(s.displayName || "").trim(),
-      setupBtnBg: nameChk.ok && handleChk.ok ? "var(--gold)" : "var(--surface)",
-      setupBtnFg: nameChk.ok && handleChk.ok ? "var(--on-gold)" : "var(--ink4)",
+      setupBtnBg: nameChk.ok && handleChk.ok && pwChk.ok ? "var(--gold)" : "var(--surface)",
+      setupBtnFg: nameChk.ok && handleChk.ok && pwChk.ok ? "var(--on-gold)" : "var(--ink4)",
       saveBtnBg: nameChk.ok ? "var(--gold)" : "var(--surface)",
       saveBtnFg: nameChk.ok ? "var(--on-gold)" : "var(--ink4)",
       isAuthed: s.stage === "app",
       showEmail: s.stage === "email",
       showCode: s.stage === "code",
       showSetup: s.stage === "setup",
+      showLogin: s.stage === "login",
+      pw: s.pw || "", pw2: s.pw2 || "", loginError: s.loginError || "",
+      onPw: e => this.setState({ pw: e.target.value, loginError: "" }),
+      onPw2: e => this.setState({ pw2: e.target.value }),
+      pwNote: pwChk.msg, pwNoteColor: toneColor(pwChk.tone),
+      savedEmail: s.acctEmail || "",
+      replacesAccount: !!(s.acctEmail && s.acctEmail !== (s.email || "").trim().toLowerCase()),
+      doLogin: () => {
+        hashPw(s.pw || "", s.pwSalt).then(h => {
+          if (h !== s.pwHash) return this.setState({ loginError: "That password isn't right." });
+          this.setState({ stage: "app", hasAccount: true, email: s.acctEmail, pw: "", pw2: "", loginError: "", tab: "home", toast: "Signed in" }, () => this.persist());
+        });
+      },
+      forgotPw: () => {
+        try { window.localStorage.removeItem(SAVE_KEY); } catch (e) {}
+        this._lastSnap = null;
+        this.setState(Object.assign(modeState(true), { native: s.native, stage: "setup", email: s.email, acctEmail: "", pwSalt: "", pwHash: "", pw: "", pw2: "", loginError: "", toast: "Saved board erased · create a new password" }));
+      },
       email: s.email, emailError: s.emailError, codeError: s.codeError,
       displayName: s.displayName, handle: s.handle,
       onEmail: e => this.setState({ email: e.target.value, emailError: "" }),
@@ -1668,9 +1729,10 @@ class Component extends DCLogic {
       sendCode: () => {
         const v = s.email.trim().toLowerCase();
         if (!/^[^@\s]+@vanderbilt\.edu$/.test(v)) return this.setState({ emailError: v ? "Use your @vanderbilt.edu address." : "Enter your Vanderbilt email." });
-        this.setState({ stage: "setup", code: "", codeError: "" });
+        if (s.pwHash && v === s.acctEmail) return this.setState({ stage: "login", email: v, pw: "", loginError: "" });
+        this.setState({ stage: "setup", email: v, code: "", codeError: "", pw: "", pw2: "", displayName: s.acctEmail ? "" : s.displayName, handle: s.acctEmail ? "" : s.handle });
       },
-      backToEmail: () => this.setState({ stage: "email", code: "", codeError: "" }),
+      backToEmail: () => this.setState({ stage: "email", code: "", codeError: "", pw: "", pw2: "", loginError: "" }),
       codeBoxes: [0,1,2,3,4,5].map(i => ({
         char: chars[i] || "",
         bg: chars[i] ? "var(--card)" : "var(--surface)",
@@ -1696,8 +1758,15 @@ class Component extends DCLogic {
         pick: () => this.setState({ classYear: y })
       })),
       finishSetup: () => {
-        if (!nameChk.ok || !handleChk.ok) return;
-        this.setState({ stage: "app", hasAccount: true, tab: "home", toast: "Account created · you'll stay signed in" }, () => { this.persist(); nativePost("vpPush", { action: "register" }); });
+        if (!nameChk.ok || !handleChk.ok || !pwChk.ok) return;
+        const email = s.email.trim().toLowerCase();
+        const fresh = !!(s.acctEmail && s.acctEmail !== email);
+        const salt = newSalt();
+        hashPw(s.pw, salt).then(h => {
+          const patch = { stage: "app", hasAccount: true, email, acctEmail: email, pwSalt: salt, pwHash: h, pw: "", pw2: "", tab: "home", toast: "Account created · you'll stay signed in" };
+          if (fresh) Object.assign(patch, { owned: new Set(), history: [], reminders: [], scanned: [], blocked: [], instagram: "", favoritePin: null });
+          this.setState(patch, () => { this.persist(); nativePost("vpPush", { action: "register" }); });
+        });
       },
     };
   }
@@ -2037,9 +2106,7 @@ class Component extends DCLogic {
       { id:"a3", mark:"100", name:"The Full Set", req:"Collect every official pin", earned: st.pct >= 100 },
       { id:"a4", mark:"S", name:"Secret Keeper", req:"Find 3 secret pins", earned: st.secretOwned >= 3 },
       { id:"a5", mark:"’26", name:"Year One, Done", req:"Complete the 2025–26 official set", earned: y1.perfect },
-      { id:"a6", mark:"IRL", name:"In the Room", req:"Attend 3 pin drops in person", earned: s.attended.length >= 3 },
       { id:"a7", mark:"↔", name:"Dealmaker", req:"Complete 3 swaps", earned: swapsDone >= 3 },
-      { id:"a8", mark:"V", name:SETS.athletics.name, req:SETS.athletics.req, earned: setEarned("athletics") },
       { id:"a9", mark:"R", name:SETS.dining.name, req:SETS.dining.req, earned: setEarned("dining") },
       { id:"a10", mark:"L", name:SETS.libraries.name, req:SETS.libraries.req, earned: setEarned("libraries") }
     ];
@@ -2106,7 +2173,7 @@ class Component extends DCLogic {
       onInstagram: e => this.setState({ instagram: e.target.value }),
       openFavPicker: () => this.setState({ picker: "favorite" }),
       resetDemo: () => { const b = this.state.blank; const base = b ? new Set() : new Set(ME_START); this.persist(base); this.setState({ owned: base, requested: [], resolved: {}, swaps: [], toast: b ? "Board cleared" : "Demo board reset" }); },
-      signOut: () => this.setState({ stage: "email", hasAccount: false, email: "", code: "" }, () => this.persist()),
+      signOut: () => this.setState({ stage: "email", hasAccount: false, email: "", code: "", pw: "", pw2: "", settingsOpen: false, settingsSec: null }, () => this.persist()),
       pickerOpen: s.picker === "favorite",
       pickerTiles: PINS.filter(p => s.owned.has(p.id) && p.img).map(p => ({
         id: p.id, name: p.name, img: p.img,
@@ -2509,7 +2576,7 @@ class Component extends DCLogic {
         try { window.localStorage.removeItem(SAVE_KEY); } catch (e) {}
         this._lastSnap = undefined;
         this.setState(Object.assign(modeState(true), {
-          native: s.native, stage: "email", tab: "home", deleteOpen: false, deleteText: "",
+          native: s.native, stage: "email", acctEmail: "", pwSalt: "", pwHash: "", pw: "", pw2: "", tab: "home", deleteOpen: false, deleteText: "",
           settingsOpen: false, settingsSec: null, themePref: undefined, gridPref: undefined, missLook: undefined,
           pushToken: "", scan: null, scanOpen: false, toast: "Your account and data were deleted"
         }));
