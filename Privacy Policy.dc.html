@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--card:#faf1de;--ink:#16181c;--ink2:#57534a;--ink4:#7f7869;--line:#e0d7c2;--gold-deep:#7a6110}
+@media (prefers-color-scheme: dark){:root{--bg:#101215;--card:#1b1f25;--ink:#f2efe6;--ink2:#bdb7a8;--ink4:#98917f;--line:#363d47;--gold-deep:#e6c86a}}
+[data-t="light"]{--bg:#ffffff;--card:#faf1de;--ink:#16181c;--ink2:#57534a;--ink4:#7f7869;--line:#e0d7c2;--gold-deep:#7a6110}
+[data-t="dark"]{--bg:#101215;--card:#1b1f25;--ink:#f2efe6;--ink2:#bdb7a8;--ink4:#98917f;--line:#363d47;--gold-deep:#e6c86a}
+body{margin:0;font-family:"Figtree",system-ui,sans-serif}
+a{color:var(--gold-deep)}a:hover{color:var(--gold-deep);opacity:.8}
+</style>
+</helmet>
+<div data-t="{{ theme }}" style="min-height:100vh;background:var(--bg);color:var(--ink)">
+<div style="max-width:640px;margin:0 auto;padding:{{ pad }};display:flex;flex-direction:column;gap:22px">
+<div>
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:6px">Vandy Pinboard</div>
+<div style="font-family:'Caprasimo',serif;font-size:30px;line-height:1.08">Privacy policy & community rules</div>
+<div style="font-size:13px;color:var(--ink4);margin-top:8px">Effective November 22, 2026</div>
+</div>
+<div style="font-size:14.5px;line-height:1.6;color:var(--ink2);text-wrap:pretty">Vandy Pinboard is run by the Vanderbilt Pin Collectors Club (VPCC), a student organization. This page explains what the app stores, who can see it, and how to delete it.</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="font-family:'Caprasimo',serif;font-size:19px">What we collect</div>
+<div style="font-size:14px;line-height:1.6;color:var(--ink2)">If you create an account: your Vanderbilt email, display name, handle and class year, plus an Instagram handle and favorite pin if you add them.</div>
+<div style="font-size:14px;line-height:1.6;color:var(--ink2)">As you use the app: which pins you own, swap requests, messages with other collectors, your private swap history and ratings, reports, help messages, and drop reminders.</div>
+<div style="font-size:14px;line-height:1.6;color:var(--ink2)">If you allow notifications: a push token so we can send alerts.</div>
+<div style="font-size:14px;line-height:1.6;color:var(--ink2)">Without an account, your board stays on your phone and nothing is sent to us.</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="font-family:'Caprasimo',serif;font-size:19px">Who sees what</div>
+<div style="font-size:14px;line-height:1.6;color:var(--ink2)">Other collectors see your display name, handle, class year, Instagram (if added), which pins you own, and your rank.</div>
+<div style="font-size:14px;line-height:1.6;color:var(--ink2)">Only you see your swap history. Messages are visible to you and the other person.</div>
+<div style="font-size:14px;line-height:1.6;color:var(--ink2)">The six VPCC officers see your email, reports you send or receive, swap ratings, and help messages. They can review a reported conversation.</div>
+<div style="font-size:14px;line-height:1.6;color:var(--ink2)">We don't sell data, show ads, or use third-party tracking. Data is stored with our hosting provider only to run the app.</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="font-family:'Caprasimo',serif;font-size:19px">Deleting your data</div>
+<div style="font-size:14px;line-height:1.6;color:var(--ink2)">Go to Profile → Settings → Account → Delete account. Your account, board, profile, messages and swap history are removed within 30 days. Reports you were part of are kept for up to one year for safety review, then deleted.</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="font-family:'Caprasimo',serif;font-size:19px">Community rules</div>
+<div style="font-size:14px;line-height:1.6;color:var(--ink2)">Be kind. Profanity, insults and harassment are blocked and can get your account removed.</div>
+<div style="font-size:14px;line-height:1.6;color:var(--ink2)">Don't impersonate officers or other collectors.</div>
+<div style="font-size:14px;line-height:1.6;color:var(--ink2)">Log only pins you actually have. No selling pins for money through the app.</div>
+<div style="font-size:14px;line-height:1.6;color:var(--ink2)">Meet in public campus spaces for swaps. Report anything that feels wrong; officers review every report.</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px;padding:18px 20px;border-radius:22px;background:var(--card)">
+<div style="font-family:'Caprasimo',serif;font-size:19px">Contact</div>
+<div style="font-size:14px;line-height:1.6;color:var(--ink2)">Use Profile → Questions & help in the app, or email <a href="mailto:vpcc@vanderbilt.edu">vpcc@vanderbilt.edu</a>.</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const q = new URLSearchParams(window.location.search);
+    const t = q.get("theme");
+    return {
+      theme: t === "light" || t === "dark" ? t : "system",
+      pad: q.get("embed") === "1" ? "8px 20px 40px" : "48px 24px 64px"
+    };
+  }
+}
+</script>
+</body>
+</html>

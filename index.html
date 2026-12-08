@@ -1,0 +1,2490 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Vandy Pinboard</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pinboard">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101215" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<script>window.__VP_NATIVE = true; window.__VP_WEB = true;</script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="_ds_bundle.js"></script>
+<style>
+:root{color-scheme:light dark;
+--bg:#ffffff;--card:#faf1de;--surface:#f2e6c8;--surface2:#f4e8cd;--surface3:#f7f4ec;--surface4:#e8e3d6;
+--line:#e0d7c2;--line2:#f0e9d9;--bar:rgba(255,255,255,.93);
+--ink:#16181c;--ink2:#57534a;--ink3:#7c7568;--ink4:#7f7869;--ink5:#a99f8a;--ink6:#8d8778;
+--panel:#16181c;--panel2:#22262c;--panel-fg:#ffffff;--on-gold:#16181c;
+--gold:#c19a2e;--gold-deep:#7a6110;--gold-2:#9c7d1c;--gold-3:#6b5410;--gold-mid:#d2ab48;--gold-soft:#e6c86a;
+--gold-tint:#f3dc97;--gold-tint2:#faedc4;--gold-tint3:#fdf7e3;
+--blue:#6d90ad;--blue2:#7fa3bf;--blue-l:#a6c4d8;--blue-tint:#c5dbe8;--blue-tint2:#dbeaf3;--blue-tint3:#eef6fb;
+--navy:#23384a;--navy-fg:#2f4a5e;--navy-deep:#1d2a36;
+--page1:#e6dcc4;--page2:#ded2b8;}
+@media (prefers-color-scheme: dark){:root{
+--bg:#101215;--card:#1b1f25;--surface:#262b33;--surface2:#2d333c;--surface3:#1e222a;--surface4:#333944;
+--line:#363d47;--line2:#2b313a;--bar:rgba(16,18,21,.94);
+--ink:#f2efe6;--ink2:#bdb7a8;--ink3:#9c9587;--ink4:#98917f;--ink5:#7d776b;--ink6:#857f72;
+--panel:#262b33;--panel2:#2b3138;--panel-fg:#f2efe6;
+--gold-deep:#e6c86a;--gold-2:#d2ab48;
+--gold-tint:#4b3d14;--gold-tint2:#3b3114;--gold-tint3:#2a2e36;
+--blue-tint:#2a3c4b;--blue-tint2:#1f2e3a;--blue-tint3:#cfe2ee;
+--navy:#16222c;--navy-fg:#a6c4d8;
+--page1:#0b0d10;--page2:#05070a;}}
+body{margin:0;background:var(--page1);font-family:"Figtree",system-ui,sans-serif}
+[data-vp-theme="light"]{color-scheme:light;
+--bg:#ffffff;--card:#faf1de;--surface:#f2e6c8;--surface2:#f4e8cd;--surface3:#f7f4ec;--surface4:#e8e3d6;
+--line:#e0d7c2;--line2:#f0e9d9;--bar:rgba(255,255,255,.93);
+--ink:#16181c;--ink2:#57534a;--ink3:#7c7568;--ink4:#7f7869;--ink5:#a99f8a;--ink6:#8d8778;
+--panel:#16181c;--panel2:#22262c;--panel-fg:#ffffff;--on-gold:#16181c;
+--gold:#c19a2e;--gold-deep:#7a6110;--gold-2:#9c7d1c;--gold-3:#6b5410;--gold-mid:#d2ab48;--gold-soft:#e6c86a;
+--gold-tint:#f3dc97;--gold-tint2:#faedc4;--gold-tint3:#fdf7e3;
+--blue:#6d90ad;--blue2:#7fa3bf;--blue-l:#a6c4d8;--blue-tint:#c5dbe8;--blue-tint2:#dbeaf3;--blue-tint3:#eef6fb;
+--navy:#23384a;--navy-fg:#2f4a5e;--navy-deep:#1d2a36;
+--page1:#e6dcc4;--page2:#ded2b8;}
+[data-vp-theme="dark"]{color-scheme:dark;
+--bg:#ffffff;--card:#faf1de;--surface:#f2e6c8;--surface2:#f4e8cd;--surface3:#f7f4ec;--surface4:#e8e3d6;
+--line:#e0d7c2;--line2:#f0e9d9;--bar:rgba(255,255,255,.93);
+--ink:#16181c;--ink2:#57534a;--ink3:#7c7568;--ink4:#7f7869;--ink5:#a99f8a;--ink6:#8d8778;
+--panel:#16181c;--panel2:#22262c;--panel-fg:#ffffff;--on-gold:#16181c;
+--gold:#c19a2e;--gold-deep:#7a6110;--gold-2:#9c7d1c;--gold-3:#6b5410;--gold-mid:#d2ab48;--gold-soft:#e6c86a;
+--gold-tint:#f3dc97;--gold-tint2:#faedc4;--gold-tint3:#fdf7e3;
+--blue:#6d90ad;--blue2:#7fa3bf;--blue-l:#a6c4d8;--blue-tint:#c5dbe8;--blue-tint2:#dbeaf3;--blue-tint3:#eef6fb;
+--navy:#23384a;--navy-fg:#2f4a5e;--navy-deep:#1d2a36;
+--page1:#e6dcc4;--page2:#ded2b8;
+--bg:#101215;--card:#1b1f25;--surface:#262b33;--surface2:#2d333c;--surface3:#1e222a;--surface4:#333944;
+--line:#363d47;--line2:#2b313a;--bar:rgba(16,18,21,.94);
+--ink:#f2efe6;--ink2:#bdb7a8;--ink3:#9c9587;--ink4:#98917f;--ink5:#7d776b;--ink6:#857f72;
+--panel:#262b33;--panel2:#2b3138;--panel-fg:#f2efe6;
+--gold-deep:#e6c86a;--gold-2:#d2ab48;
+--gold-tint:#4b3d14;--gold-tint2:#3b3114;--gold-tint3:#2a2e36;
+--blue-tint:#2a3c4b;--blue-tint2:#1f2e3a;--blue-tint3:#cfe2ee;
+--navy:#16222c;--navy-fg:#a6c4d8;
+--page1:#0b0d10;--page2:#05070a;}
+a{color:var(--gold-deep)}a:hover{color:var(--gold-2)}
+*{-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+::-webkit-scrollbar{width:0;height:0;display:none}
+input::placeholder{color:var(--ink5)}
+button,a,input,textarea,[role=button]{transition:background-color .17s ease,border-color .17s ease,color .17s ease,box-shadow .17s ease,opacity .17s ease,transform .13s cubic-bezier(.2,.8,.3,1)}
+button:active,a:active{transform:scale(.965)}
+#appscroll{-webkit-overflow-scrolling:touch}
+@keyframes vpFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes vpSheet{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes vpPanel{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes vpVeil{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:28px 16px 36px;background:radial-gradient(120% 90% at 50% 0%, var(--surface2) 0%, var(--page2) 100%)">
+<div style="display:flex;align-items:center;gap:6px;padding:5px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 10px rgba(22,24,28,.07)">
+<button onClick="{{ useDemoData }}" style="height:34px;padding:0 16px;border:none;border-radius:999px;background:{{ demoBtnBg }};color:{{ demoBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.03em;cursor:pointer">Demo data</button>
+<button onClick="{{ useBlankApp }}" style="height:34px;padding:0 16px;border:none;border-radius:999px;background:{{ blankBtnBg }};color:{{ blankBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.03em;cursor:pointer">Blank app</button>
+</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div data-vp-theme="{{ themeAttr }}" style="height:100%;display:flex;flex-direction:column;background:var(--bg);font-family:'Figtree',system-ui,sans-serif;color:var(--ink);position:relative;overflow:hidden">
+
+<sc-if value="{{ isAuthed }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:0;display:flex;flex-direction:column;position:relative">
+
+<div style="position:absolute;top:0;left:0;right:0;height:52px;background:var(--bg);z-index:5;pointer-events:none"></div>
+<div style="position:absolute;top:52px;left:0;right:0;height:44px;display:flex;align-items:center;justify-content:center;background:var(--bg);border-bottom:1px solid var(--line2);z-index:4;pointer-events:none;opacity:{{ barOpacity }};transition:opacity .16s ease">
+<div style="font-family:'Caprasimo',serif;font-size:16px;line-height:1;color:var(--ink)">{{ screenTitle }}</div>
+</div>
+
+<div id="appscroll" style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:58px 0 104px">
+
+<sc-if value="{{ onHome }}" hint-placeholder-val="{{ true }}">
+<div style="padding:0 20px;animation:vpFade .26s cubic-bezier(.2,.8,.3,1) both">
+<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px">
+<div style="display:flex;align-items:center;gap:12px">
+<div style="width:44px;height:44px;flex:none;border-radius:14px;overflow:hidden;box-shadow:0 3px 10px rgba(22,24,28,.18)">
+<svg viewBox="0 0 64 64" role="img" aria-label="Vandy Pinboard" style="width:100%;height:100%;display:block">
+<rect width="64" height="64" rx="19" fill="#16181c"></rect>
+<circle cx="24" cy="26" r="12" fill="#d2ab48"></circle>
+<circle cx="24" cy="26" r="6.8" fill="none" stroke="#ffffff" stroke-width="2.6"></circle>
+<circle cx="45" cy="22" r="8.5" fill="#7fa3bf"></circle>
+<circle cx="45" cy="22" r="4.4" fill="none" stroke="#eef6fb" stroke-width="2.1"></circle>
+<circle cx="39" cy="45" r="10" fill="#f4e8cd"></circle>
+<circle cx="39" cy="45" r="5.4" fill="none" stroke="#c19a2e" stroke-width="2.3"></circle>
+<circle cx="17" cy="47" r="6" fill="none" stroke="#57534a" stroke-width="2.3"></circle>
+</svg>
+</div>
+<div>
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:3px">{{ greeting }}</div>
+<div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1.05">{{ firstName }}</div>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:8px">
+<button onClick="{{ openNotifs }}" aria-label="Notifications" style="position:relative;width:46px;height:46px;flex:none;border:none;border-radius:999px;background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(22,24,28,.06)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+<sc-if value="{{ hasUnread }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;top:7px;right:7px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:999px;background:var(--gold);color:var(--on-gold);border:2px solid var(--card);font-size:9.5px;font-weight:800;display:flex;align-items:center;justify-content:center">{{ unreadCount }}</div>
+</sc-if>
+</button>
+<div style="width:46px;height:46px;flex:none;border-radius:999px;background:var(--panel);color:var(--panel-fg);display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:18px">{{ myInitial }}</div>
+</div>
+</div>
+
+<sc-if value="{{ bannerOn }}" hint-placeholder-val="{{ true }}">
+<div onClick="{{ openDrops }}" style="display:flex;align-items:center;gap:12px;padding:11px 12px;margin-bottom:18px;border-radius:20px;background:var(--panel);color:var(--panel-fg);cursor:pointer">
+<div style="width:44px;height:44px;flex:none;border-radius:13px;overflow:hidden"><sc-if value="{{ newestHasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ newestImg }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
+<div style="flex:1;min-width:0">
+<div style="font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-soft)">New pin drop</div>
+<div style="font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ newestName }}</div>
+</div>
+<button onClick="{{ dismissBanner }}" style="flex:none;width:30px;height:30px;border:none;border-radius:999px;background:rgba(255,255,255,.14);color:var(--panel-fg);font-size:15px;cursor:pointer">✕</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ firstRun }}" hint-placeholder-val="{{ false }}">
+<div style="background:var(--card);border-radius:28px;padding:24px 22px;margin-bottom:14px;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:8px">Welcome</div>
+<div style="font-family:'Caprasimo',serif;font-size:27px;line-height:1.08;margin-bottom:10px;text-wrap:pretty">Your board is empty</div>
+<div style="font-size:13.5px;line-height:1.5;color:var(--ink2);margin-bottom:20px;text-wrap:pretty">There are {{ myTotal }} official pins this season, plus {{ mySecretTotal }} secret ones. Log what you already have, then fill the gaps at drops and swaps.</div>
+<div style="display:flex;flex-direction:column;gap:11px">
+<div style="display:flex;gap:13px;align-items:flex-start">
+<div style="width:27px;height:27px;flex:none;border-radius:999px;background:var(--gold);color:var(--on-gold);display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:13px">1</div>
+<div style="flex:1;min-width:0;padding-top:3px">
+<div style="font-size:14px;font-weight:800;line-height:1.25">Log the pins you own</div>
+<div style="font-size:12.5px;line-height:1.4;color:var(--ink2);margin-top:2px">Tap any pin on your Collection to mark it.</div>
+</div>
+</div>
+<div style="display:flex;gap:13px;align-items:flex-start">
+<div style="width:27px;height:27px;flex:none;border-radius:999px;background:var(--surface);color:var(--ink3);display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:13px">2</div>
+<div style="flex:1;min-width:0;padding-top:3px">
+<div style="font-size:14px;font-weight:800;line-height:1.25">Catch the next drop</div>
+<div style="font-size:12.5px;line-height:1.4;color:var(--ink2);margin-top:2px">Turn on a reminder so you don't miss it.</div>
+</div>
+</div>
+<div style="display:flex;gap:13px;align-items:flex-start">
+<div style="width:27px;height:27px;flex:none;border-radius:999px;background:var(--surface);color:var(--ink3);display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:13px">3</div>
+<div style="flex:1;min-width:0;padding-top:3px">
+<div style="font-size:14px;font-weight:800;line-height:1.25">Find your first swap</div>
+<div style="font-size:12.5px;line-height:1.4;color:var(--ink2);margin-top:2px">Matches shows collectors holding what you need.</div>
+</div>
+</div>
+</div>
+<button onClick="{{ goCollection }}" style="width:100%;height:50px;margin-top:22px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">Start logging pins</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ notFirstRun }}" hint-placeholder-val="{{ true }}">
+<div style="background:var(--card);border-radius:28px;padding:22px 20px;margin-bottom:14px;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div style="display:flex;align-items:center;gap:20px">
+<div style="width:126px;height:126px;flex:none;border-radius:999px;padding:11px;background:conic-gradient(var(--gold) {{ pctDeg }}, var(--surface) 0)">
+<div style="width:100%;height:100%;border-radius:999px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center">
+<div style="font-family:'Caprasimo',serif;font-size:31px;line-height:1">{{ myOwned }}</div>
+<div style="font-size:12px;font-weight:600;color:var(--ink3);margin-top:2px">of {{ myTotal }}</div>
+</div>
+</div>
+<div style="flex:1;min-width:0">
+<div style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:{{ myRankBg }};color:{{ myRankFg }};font-size:12.5px;font-weight:800;margin-bottom:9px">{{ myRank }}</div>
+<div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1;margin-bottom:6px">{{ myPct }}%</div>
+<div style="font-size:13px;line-height:1.4;color:var(--ink2)">official pins collected</div>
+</div>
+</div>
+</div>
+
+<div onClick="{{ goLeaderboard }}" style="background:var(--card);border-radius:28px;padding:18px 20px;margin-bottom:14px;cursor:pointer;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px">
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Leaderboard</div>
+<div style="font-size:13px;font-weight:700;color:var(--gold-deep)">See all →</div>
+</div>
+<div style="display:flex;align-items:baseline;gap:9px;margin-bottom:14px">
+<div style="font-family:'Caprasimo',serif;font-size:38px;line-height:1">#{{ myPlace }}</div>
+<div style="font-size:14px;color:var(--ink2)">of {{ boardCount }} collectors</div>
+</div>
+<sc-if value="{{ hasAhead }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:18px;background:var(--surface2)">
+<div style="width:34px;height:34px;flex:none;border-radius:999px;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">{{ aheadInitial }}</div>
+<div style="flex:1;min-width:0">
+<div style="font-size:14px;font-weight:700">{{ aheadName }}</div>
+<div style="font-size:12px;color:var(--ink2)">{{ aheadGap }}</div>
+</div>
+<div style="font-size:13px;font-weight:800;color:var(--ink3)">#{{ aheadPlace }}</div>
+</div>
+</sc-if>
+</div>
+
+<div style="display:flex;gap:12px;margin-bottom:14px">
+<div style="flex:1;background:var(--navy);color:var(--blue-tint3);border-radius:24px;padding:17px 16px">
+<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-tint);margin-bottom:8px">Secret bonus</div>
+<div style="font-family:'Caprasimo',serif;font-size:30px;line-height:1">{{ mySecretOwned }}<span style="font-size:16px;color:var(--blue-l)">/{{ mySecretTotal }}</span></div>
+<div style="font-size:11.5px;line-height:1.35;color:var(--blue-tint);margin-top:6px">Outside the completion count</div>
+</div>
+<div onClick="{{ goCollection }}" style="flex:1;background:var(--surface);border-radius:24px;padding:17px 16px;cursor:pointer">
+<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px">Still missing</div>
+<div style="font-family:'Caprasimo',serif;font-size:30px;line-height:1">{{ myMissing }}</div>
+<div style="font-size:11.5px;line-height:1.35;color:var(--ink2);margin-top:6px">Tap to log what you have</div>
+</div>
+</div>
+
+</sc-if>
+
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 12px">Next pin drop</div>
+<div onClick="{{ openDrops }}" style="display:flex;gap:14px;padding:16px;border-radius:26px;background:var(--card);cursor:pointer;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div style="width:74px;height:74px;flex:none;border-radius:18px;overflow:hidden;background:var(--surface)">
+<sc-if value="{{ nextDropHasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ nextDropImg }}" alt="{{ nextDropName }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+</div>
+<div style="flex:1;min-width:0">
+<div style="display:inline-block;padding:2px 9px;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:9.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin-bottom:6px">{{ nextDropStatus }}</div>
+<div style="font-size:15px;font-weight:800;line-height:1.2">{{ nextDropName }}</div>
+<div style="font-size:12px;color:var(--ink2);margin-top:4px">{{ nextDropDate }} · {{ nextDropTime }}</div>
+<div style="font-size:12px;color:var(--ink4);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ nextDropPlace }}</div>
+</div>
+<div style="align-self:center;font-size:18px;color:var(--ink5)">›</div>
+</div>
+
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 12px">Latest drops</div>
+<div style="display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;margin:0 -20px;padding-left:20px;padding-right:20px">
+<sc-for list="{{ latest }}" as="pin" hint-placeholder-count="5">
+<div onClick="{{ pin.open }}" style="width:118px;flex:none;cursor:pointer">
+<div style="width:118px;height:118px;border-radius:20px;overflow:hidden;background:var(--surface);filter:{{ pin.filter }};box-shadow:0 2px 8px rgba(22,24,28,.08)"><sc-if value="{{ pin.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ pin.img }}" alt="{{ pin.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
+<div style="font-size:12.5px;font-weight:700;line-height:1.25;margin-top:8px">{{ pin.name }}</div>
+<div style="font-size:11px;color:var(--ink4);margin-top:2px">{{ pin.status }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ onColl }}" hint-placeholder-val="{{ false }}">
+<div style="padding:0 20px;animation:vpFade .26s cubic-bezier(.2,.8,.3,1) both">
+<div style="font-family:'Caprasimo',serif;font-size:29px;line-height:1.05;margin-bottom:16px;text-align:center">My collection</div>
+<div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:10px">
+<sc-for list="{{ yearChips }}" as="chip" hint-placeholder-count="3">
+<button onClick="{{ chip.pick }}" style="flex:1;height:38px;border:none;border-radius:999px;background:{{ chip.bg }};color:{{ chip.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer">{{ chip.label }}</button>
+</sc-for>
+</div>
+
+<div style="display:flex;gap:8px;margin-bottom:10px">
+<div style="position:relative;flex:1;min-width:0">
+<div style="position:absolute;left:16px;top:0;bottom:0;display:flex;align-items:center;pointer-events:none;color:var(--ink4)">
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.3-4.3"></path></svg>
+</div>
+<input value="{{ query }}" onChange="{{ setQuery }}" placeholder="Search pins" style="width:100%;height:44px;box-sizing:border-box;padding:0 42px 0 42px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;outline:none">
+<sc-if value="{{ hasQuery }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ clearQuery }}" style="position:absolute;right:8px;top:7px;width:30px;height:30px;border:none;border-radius:999px;background:var(--surface);color:var(--ink3);font-size:14px;cursor:pointer">✕</button>
+</sc-if>
+</div>
+</div>
+
+<div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:16px">
+<sc-for list="{{ ownChips }}" as="chip" hint-placeholder-count="3">
+<button onClick="{{ chip.pick }}" style="flex:1;height:34px;border:none;border-radius:999px;background:{{ chip.bg }};color:{{ chip.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:700;cursor:pointer">{{ chip.label }}</button>
+</sc-for>
+</div>
+
+<div style="background:var(--card);border-radius:26px;padding:18px 20px;margin-bottom:20px;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:12px">
+<div>
+<div style="font-family:'Caprasimo',serif;font-size:27px;line-height:1">{{ collOwned }} <span style="font-size:16px;color:var(--ink4)">/ {{ collTotal }}</span></div>
+<div style="font-size:12.5px;color:var(--ink2);margin-top:4px">official pins · {{ collPct }}%</div>
+</div>
+<div style="padding:5px 12px;border-radius:999px;background:{{ collRankBg }};color:{{ collRankFg }};font-size:12px;font-weight:800">{{ collRank }}</div>
+</div>
+<div style="height:9px;border-radius:999px;background:var(--surface);overflow:hidden"><div style="height:100%;border-radius:999px;background:var(--gold);width:{{ collPctW }}"></div></div>
+<div style="display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:13px;border-top:1px solid rgba(22,24,28,.1)">
+<div style="width:8px;height:8px;border-radius:2px;background:var(--blue)"></div>
+<div style="font-size:12.5px;color:var(--ink2);flex:1">Secret pins <strong style="color:var(--ink)">{{ collSecretOwned }}/{{ collSecretTotal }}</strong></div>
+<div style="font-size:11.5px;color:var(--ink4)">bonus only</div>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:{{ gridCols }};gap:12px">
+<sc-for list="{{ collPins }}" as="pin" hint-placeholder-count="12">
+<div onPointerDown="{{ pin.down }}" onPointerUp="{{ pin.up }}" onPointerLeave="{{ pin.up }}" onPointerCancel="{{ pin.up }}" onContextMenu="{{ pin.ctx }}" onClick="{{ pin.click }}" style="min-width:0;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation">
+<div style="position:relative;width:100%;aspect-ratio:1;border-radius:18px;overflow:hidden;background:var(--surface);border:2px solid {{ pin.ring }};box-shadow:0 2px 8px rgba(22,24,28,.07);transform:scale({{ pin.scale }});transition:transform .18s ease">
+<sc-if value="{{ pin.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ pin.img }}" alt="{{ pin.name }}" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;filter:{{ pin.filter }};pointer-events:none"></sc-if>
+<sc-if value="{{ pin.noImg }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px;text-align:center;background:var(--surface);font-size:10.5px;font-weight:700;color:var(--ink3);filter:{{ pin.filter }}">Image coming soon</div>
+</sc-if>
+<sc-if value="{{ pin.secret }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;top:6px;left:6px;padding:2px 7px;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;pointer-events:none">Secret</div>
+</sc-if>
+<sc-if value="{{ pin.have }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;right:6px;bottom:6px;width:24px;height:24px;border-radius:999px;background:var(--gold);color:var(--on-gold);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;pointer-events:none">✓</div>
+</sc-if>
+</div>
+<div style="font-size:11.5px;font-weight:700;line-height:1.25;margin-top:7px;color:{{ pin.nameColor }}">{{ pin.name }}</div>
+<div style="font-size:10.5px;color:var(--ink4);margin-top:1px">✪ {{ pin.rarity }}</div>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ collEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="background:var(--card);border-radius:24px;padding:26px 20px;text-align:center">
+<div style="font-family:'Caprasimo',serif;font-size:19px;line-height:1.15;margin-bottom:7px">No pins match</div>
+<div style="font-size:13px;line-height:1.5;color:var(--ink2)">Try a different search or filter.</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ onLead }}" hint-placeholder-val="{{ false }}">
+<div style="padding:0 20px;animation:vpFade .26s cubic-bezier(.2,.8,.3,1) both">
+<div style="font-family:'Caprasimo',serif;font-size:29px;line-height:1.05;margin-bottom:16px;text-align:center">Leaderboard</div>
+<div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:18px">
+<sc-for list="{{ yearChips }}" as="chip" hint-placeholder-count="3">
+<button onClick="{{ chip.pick }}" style="flex:1;height:38px;border:none;border-radius:999px;background:{{ chip.bg }};color:{{ chip.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer">{{ chip.label }}</button>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:9px">
+<sc-for list="{{ leadRows }}" as="row" hint-placeholder-count="8">
+<div onClick="{{ row.open }}" style="display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:22px;background:{{ row.bg }};border:1.5px solid {{ row.border }};cursor:pointer;box-shadow:0 2px 8px rgba(22,24,28,.05)">
+<div style="width:26px;flex:none;text-align:center;font-family:'Caprasimo',serif;font-size:16px;color:{{ row.placeColor }}">{{ row.place }}</div>
+<div style="width:40px;height:40px;flex:none;border-radius:999px;background:{{ row.avatarBg }};color:{{ row.avatarFg }};display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px">{{ row.initial }}</div>
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:7px">
+<div style="font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ row.name }}</div>
+<sc-if value="{{ row.isMe }}" hint-placeholder-val="{{ false }}">
+<span style="padding:1px 7px;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase">You</span>
+</sc-if>
+</div>
+<div style="height:6px;border-radius:999px;background:var(--page1);overflow:hidden;margin:7px 0 5px"><div style="height:100%;border-radius:999px;background:{{ row.barColor }};width:{{ row.pctW }}"></div></div>
+<div style="font-size:11.5px;color:var(--ink3)">{{ row.owned }}/{{ row.total }} official · {{ row.secretOwned }} secret</div>
+</div>
+<div style="flex:none;padding:4px 10px;border-radius:999px;background:{{ row.rankBg }};color:{{ row.rankFg }};font-size:11px;font-weight:800">{{ row.rank }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ onTrade }}" hint-placeholder-val="{{ false }}">
+<div style="padding:0 20px;animation:vpFade .26s cubic-bezier(.2,.8,.3,1) both">
+<div style="font-family:'Caprasimo',serif;font-size:29px;line-height:1.05;margin-bottom:16px;text-align:center">Trade</div>
+<div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:18px">
+<button onClick="{{ pickMessages }}" style="flex:1;height:38px;border:none;border-radius:999px;background:{{ msgBg }};color:{{ msgFg }};font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:700;cursor:pointer">Messages</button>
+<button onClick="{{ pickInbox }}" style="flex:1;height:38px;border:none;border-radius:999px;background:{{ inboxBg }};color:{{ inboxFg }};font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:700;cursor:pointer">Requests</button>
+<button onClick="{{ pickMatches }}" style="flex:1;height:38px;border:none;border-radius:999px;background:{{ matchBg }};color:{{ matchFg }};font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:700;cursor:pointer">Matches</button>
+</div>
+
+<sc-if value="{{ onMessages }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:flex-start;gap:10px;padding:13px 15px;margin-bottom:14px;border-radius:20px;background:var(--blue-tint2)">
+<div style="flex:none;width:22px;height:22px;border-radius:999px;background:var(--navy-fg);color:var(--blue-tint3);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800">!</div>
+<div style="font-size:11.5px;line-height:1.45;color:var(--navy-fg)">Keep it kind. Messages containing profanity, insults, or unkind language will not send — you'll be asked to reword them before they reach another collector.</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{ threadList }}" as="th" hint-placeholder-count="3">
+<div onClick="{{ th.open }}" style="display:flex;align-items:center;gap:12px;padding:14px 15px;border-radius:22px;background:var(--card);cursor:pointer;box-shadow:0 2px 8px rgba(22,24,28,.05)">
+<div style="width:40px;height:40px;flex:none;border-radius:999px;background:var(--blue-tint);color:var(--navy-fg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px">{{ th.initial }}</div>
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:baseline;gap:7px">
+<div style="font-size:14.5px;font-weight:700">{{ th.name }}</div>
+<div style="font-size:10.5px;font-weight:800;color:var(--gold-deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">· {{ th.subject }}</div>
+</div>
+<div style="font-size:12px;color:var(--ink4);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ th.preview }}</div>
+</div>
+<div style="font-size:17px;color:var(--ink5)">›</div>
+</div>
+</sc-for>
+</div>
+<div style="font-size:11.5px;line-height:1.45;color:var(--ink4);margin:16px 4px 0">To start a new conversation, open a collector from the leaderboard and tap Message — the first message has to be about a specific pin.</div>
+</sc-if>
+
+<sc-if value="{{ onInbox }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ hasOutgoing }}" hint-placeholder-val="{{ false }}">
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:0 4px 10px">Sent by you</div>
+<div style="display:flex;flex-direction:column;gap:10px;margin-bottom:22px">
+<sc-for list="{{ outgoing }}" as="sw" hint-placeholder-count="1">
+<div style="background:var(--card);border-radius:22px;padding:15px;box-shadow:0 2px 8px rgba(22,24,28,.05)">
+<div style="display:flex;align-items:center;gap:11px;margin-bottom:11px">
+<div style="width:34px;height:34px;flex:none;border-radius:999px;background:var(--gold-tint);color:var(--gold-3);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">{{ sw.initial }}</div>
+<div style="flex:1;min-width:0;font-size:14px;font-weight:700">{{ sw.name }}</div>
+<div style="padding:3px 10px;border-radius:999px;background:var(--surface);color:var(--ink3);font-size:10.5px;font-weight:800">Pending</div>
+</div>
+<div style="font-size:12px;line-height:1.5;color:var(--ink2)"><strong style="color:var(--ink)">You bring:</strong> {{ sw.giveLine }}</div>
+<div style="font-size:12px;line-height:1.5;color:var(--ink2)"><strong style="color:var(--ink)">You want:</strong> {{ sw.getLine }}</div>
+<button onClick="{{ sw.complete }}" style="width:100%;height:40px;margin-top:12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:800;cursor:pointer">We met and swapped</button>
+</div>
+</sc-for>
+</div>
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:0 4px 10px">Incoming</div>
+</sc-if>
+<div style="display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{ inboxRows }}" as="req" hint-placeholder-count="3">
+<div style="background:var(--card);border-radius:24px;padding:16px;box-shadow:0 2px 8px rgba(22,24,28,.05)">
+<div style="display:flex;align-items:center;gap:11px;margin-bottom:12px">
+<div style="width:38px;height:38px;flex:none;border-radius:999px;background:var(--surface);color:var(--ink2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px">{{ req.initial }}</div>
+<div style="flex:1;min-width:0">
+<div style="font-size:14.5px;font-weight:700">{{ req.name }}</div>
+<div style="font-size:11.5px;color:var(--ink4)">{{ req.handle }} · wants to see</div>
+</div>
+<div style="width:44px;height:44px;flex:none;border-radius:13px;overflow:hidden;background:var(--surface)"><sc-if value="{{ req.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ req.pinImg }}" alt="{{ req.pinName }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
+</div>
+<div style="font-size:13px;line-height:1.45;color:var(--ink2);padding:11px 13px;border-radius:16px;background:var(--surface2);margin-bottom:12px">“{{ req.note }}”</div>
+<sc-if value="{{ req.open }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;gap:9px">
+<button onClick="{{ req.accept }}" style="flex:1;height:44px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Accept</button>
+<button onClick="{{ req.decline }}" style="flex:1;height:44px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">Decline</button>
+</div>
+</sc-if>
+<sc-if value="{{ req.done }}" hint-placeholder-val="{{ false }}">
+<div style="padding:11px;border-radius:16px;background:{{ req.statusBg }};color:{{ req.statusFg }};font-size:13px;font-weight:700;text-align:center">{{ req.statusText }}</div>
+</sc-if>
+<sc-if value="{{ req.canComplete }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ req.complete }}" style="width:100%;height:40px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:800;cursor:pointer">We met and swapped</button>
+</sc-if>
+</div>
+</sc-for>
+<sc-if value="{{ requestsEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="background:var(--card);border-radius:24px;padding:26px 20px;text-align:center">
+<div style="font-family:'Caprasimo',serif;font-size:19px;line-height:1.15;margin-bottom:7px">No swap requests</div>
+<div style="font-size:13px;line-height:1.5;color:var(--ink2)">Offers you send and offers you get will show up here.</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ onMatches }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{ matchRows }}" as="m" hint-placeholder-count="5">
+<div style="background:var(--card);border-radius:24px;padding:16px;box-shadow:0 2px 8px rgba(22,24,28,.05)">
+<div onClick="{{ m.open }}" style="display:flex;align-items:center;gap:11px;margin-bottom:13px;cursor:pointer">
+<div style="width:38px;height:38px;flex:none;border-radius:999px;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px">{{ m.initial }}</div>
+<div style="flex:1;min-width:0">
+<div style="font-size:14.5px;font-weight:700">{{ m.name }}</div>
+<div style="font-size:11.5px;color:var(--ink4)">{{ m.countLabel }}</div>
+</div>
+<div style="font-size:17px;color:var(--ink5)">›</div>
+</div>
+<div style="display:flex;gap:8px;margin-bottom:13px">
+<sc-for list="{{ m.thumbs }}" as="t" hint-placeholder-count="4">
+<div style="flex:1;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--surface)"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
+</sc-for>
+</div>
+<button onClick="{{ m.request }}" style="width:100%;height:44px;border:none;border-radius:999px;background:{{ m.btnBg }};color:{{ m.btnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">{{ m.btnLabel }}</button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ onProf }}" hint-placeholder-val="{{ false }}">
+<div style="padding:0 20px;animation:vpFade .26s cubic-bezier(.2,.8,.3,1) both">
+<div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+<div onClick="{{ openFavPicker }}" style="position:relative;width:70px;height:70px;flex:none;border-radius:999px;overflow:hidden;background:var(--panel);color:var(--panel-fg);display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:26px;cursor:pointer;border:2.5px solid var(--gold)">
+<sc-if value="{{ profHasAvatar }}" hint-placeholder-val="{{ false }}"><img src="{{ profAvatar }}" alt="{{ profFavName }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+<sc-if value="{{ profNoAvatar }}" hint-placeholder-val="{{ true }}"><span>{{ profInitial }}</span></sc-if>
+</div>
+<div style="flex:1;min-width:0">
+<div style="font-family:'Caprasimo',serif;font-size:24px;line-height:1.05">{{ profName }}</div>
+<div style="font-size:13px;color:var(--ink4);margin-top:3px">{{ profHandle }} · Class of {{ profClass }}</div>
+<div style="font-size:12.5px;color:var(--gold-deep);font-weight:700;margin-top:2px">{{ profInstagram }}</div>
+</div>
+<button onClick="{{ toggleEdit }}" style="flex:none;height:34px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">Edit</button>
+</div>
+
+<sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}">
+<div style="background:var(--card);border-radius:26px;padding:18px;margin-bottom:18px;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:12px">Edit profile</div>
+<label style="display:block;font-size:11.5px;font-weight:700;color:var(--ink3);margin-bottom:6px">Display name</label>
+<input value="{{ displayName }}" onInput="{{ onName }}" style="width:100%;height:46px;padding:0 16px;font:inherit;font-size:15px;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;outline:none">
+<div style="min-height:18px;padding:5px 6px 0;margin-bottom:9px;font-size:12px;line-height:1.35;font-weight:600;color:{{ nameNoteColor }}">{{ nameNote }}</div>
+<label style="display:block;font-size:11.5px;font-weight:700;color:var(--ink3);margin-bottom:6px">Instagram</label>
+<input value="{{ profInstagram }}" onInput="{{ onInstagram }}" placeholder="@yourhandle" style="width:100%;height:46px;margin-bottom:14px;padding:0 16px;font:inherit;font-size:15px;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;outline:none">
+<label style="display:block;font-size:11.5px;font-weight:700;color:var(--ink3);margin-bottom:6px">Grade level</label>
+<div style="display:flex;gap:8px;margin-bottom:14px">
+<sc-for list="{{ classYears }}" as="cy" hint-placeholder-count="4">
+<button onClick="{{ cy.pick }}" style="flex:1;height:42px;border-radius:999px;border:1.5px solid {{ cy.border }};background:{{ cy.bg }};color:{{ cy.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer">{{ cy.label }}</button>
+</sc-for>
+</div>
+<label style="display:block;font-size:11.5px;font-weight:700;color:var(--ink3);margin-bottom:6px">Profile photo</label>
+<button onClick="{{ openFavPicker }}" style="display:flex;align-items:center;gap:11px;width:100%;padding:9px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;text-align:left">
+<span style="width:34px;height:34px;flex:none;border-radius:999px;overflow:hidden;background:var(--surface);display:block">
+<sc-if value="{{ profHasAvatar }}" hint-placeholder-val="{{ false }}"><img src="{{ profAvatar }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+</span>
+<span style="flex:1;min-width:0;font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;color:var(--ink)">{{ profFavName }}</span>
+<span style="color:var(--ink5);font-size:16px">›</span>
+</button>
+<button onClick="{{ toggleEdit }}" style="width:100%;height:46px;margin-top:16px;border:none;border-radius:999px;background:{{ saveBtnBg }};color:{{ saveBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">Save profile</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ noAccount }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;align-items:center;gap:13px;padding:15px 16px;margin-bottom:16px;border-radius:24px;background:var(--panel);color:var(--panel-fg)">
+<div style="width:42px;height:42px;flex:none;border-radius:13px;overflow:hidden;background:var(--panel2)">
+<svg viewBox="0 0 64 64" role="img" aria-label="Vandy Pinboard" style="width:100%;height:100%;display:block">
+<rect width="64" height="64" rx="19" fill="#22262c"></rect>
+<circle cx="24" cy="26" r="12" fill="#d2ab48"></circle>
+<circle cx="24" cy="26" r="6.8" fill="none" stroke="#ffffff" stroke-width="2.6"></circle>
+<circle cx="45" cy="22" r="8.5" fill="#7fa3bf"></circle>
+<circle cx="45" cy="22" r="4.4" fill="none" stroke="#eef6fb" stroke-width="2.1"></circle>
+<circle cx="39" cy="45" r="10" fill="#f4e8cd"></circle>
+<circle cx="39" cy="45" r="5.4" fill="none" stroke="#c19a2e" stroke-width="2.3"></circle>
+<circle cx="17" cy="47" r="6" fill="none" stroke="#7c7568" stroke-width="2.3"></circle>
+</svg>
+</div>
+<div style="flex:1;min-width:0">
+<div style="font-size:14px;font-weight:800;margin-bottom:2px">Save your board</div>
+<div style="font-size:11.5px;line-height:1.35;color:var(--ink5)">Create an account with your Vanderbilt email</div>
+</div>
+<button onClick="{{ startSignUp }}" style="flex:none;height:36px;padding:0 15px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:800;cursor:pointer">Create</button>
+</div>
+</sc-if>
+
+<div style="display:flex;gap:10px;margin-bottom:18px">
+<div style="flex:1;background:var(--card);border-radius:22px;padding:15px 14px;text-align:center">
+<div style="font-family:'Caprasimo',serif;font-size:24px;line-height:1">#{{ profPlace }}</div>
+<div style="font-size:11px;color:var(--ink4);margin-top:5px">Rank</div>
+</div>
+<div style="flex:1;background:var(--card);border-radius:22px;padding:15px 14px;text-align:center">
+<div style="font-family:'Caprasimo',serif;font-size:24px;line-height:1">{{ profOwned }}/{{ profTotal }}</div>
+<div style="font-size:11px;color:var(--ink4);margin-top:5px">Official</div>
+</div>
+<div style="flex:1;background:var(--navy);color:var(--blue-tint3);border-radius:22px;padding:15px 14px;text-align:center">
+<div style="font-family:'Caprasimo',serif;font-size:24px;line-height:1">{{ profSecret }}/{{ profSecretTotal }}</div>
+<div style="font-size:11px;color:var(--blue-tint);margin-top:5px">Secret</div>
+</div>
+</div>
+
+<div style="display:flex;align-items:center;gap:9px;margin-bottom:14px">
+<div style="padding:5px 13px;border-radius:999px;background:{{ profRankBg }};color:{{ profRankFg }};font-size:12.5px;font-weight:800">{{ profRank }}</div>
+<div style="font-size:13px;color:var(--ink2)">{{ profPct }}% complete</div>
+</div>
+
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin:22px 0 12px">
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Awards</div>
+<div style="font-size:12px;font-weight:700;color:var(--gold-deep)">{{ awardsEarned }} of {{ awardsTotal }} earned</div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:20px">
+<sc-for list="{{ awardList }}" as="a" hint-placeholder-count="10">
+<div style="background:{{ a.cardBg }};border:1.5px solid {{ a.ring }};border-radius:22px;padding:15px 14px;display:flex;flex-direction:column;gap:9px">
+<div style="width:44px;height:44px;border-radius:999px;background:{{ a.badgeBg }};color:{{ a.badgeFg }};display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:15px">{{ a.mark }}</div>
+<div style="font-size:13.5px;font-weight:800;line-height:1.2;color:{{ a.nameColor }}">{{ a.name }}</div>
+<div style="font-size:11px;line-height:1.35;color:{{ a.reqColor }}">{{ a.req }}</div>
+</div>
+</sc-for>
+</div>
+
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 10px">
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Swap history</div>
+<div style="display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--ink4)">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+Only you see this
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ historyList }}" as="h" hint-placeholder-count="2">
+<div style="padding:13px 15px;border-radius:22px;background:var(--card)">
+<div style="display:flex;align-items:center;gap:11px">
+<div style="width:34px;height:34px;flex:none;border-radius:999px;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">{{ h.initial }}</div>
+<div style="flex:1;min-width:0">
+<div style="font-size:14px;font-weight:700">{{ h.name }}</div>
+<div style="font-size:11.5px;color:var(--ink4)">{{ h.date }}</div>
+</div>
+<sc-if value="{{ h.rated }}" hint-placeholder-val="{{ true }}">
+<div style="flex:none;padding:4px 10px;border-radius:999px;background:{{ h.tagBg }};color:{{ h.tagFg }};font-size:11px;font-weight:800">{{ h.tag }}</div>
+</sc-if>
+<sc-if value="{{ h.unrated }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ h.rate }}" style="flex:none;height:30px;padding:0 13px;border:1.5px solid var(--gold);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12px;font-weight:800;cursor:pointer">Rate</button>
+</sc-if>
+</div>
+<div style="font-size:12px;line-height:1.5;color:var(--ink2);margin-top:9px">{{ h.line }}</div>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ historyEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Swaps you finish in person will be logged here.</div>
+</sc-if>
+
+<div style="margin-top:26px;background:var(--card);border-radius:26px;overflow:hidden;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<button onClick="{{ toggleSettings }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="width:36px;height:36px;flex:none;border-radius:999px;background:var(--surface);color:var(--ink2);display:flex;align-items:center;justify-content:center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+</div>
+<div style="flex:1;min-width:0;font-size:15.5px;font-weight:800">Settings</div>
+<div style="flex:none;color:var(--ink4);font-size:17px;font-weight:800;transform:rotate({{ settingsRot }}deg);transition:transform .2s ease">›</div>
+</button>
+<sc-if value="{{ settingsOpen }}" hint-placeholder-val="{{ false }}">
+<div style="animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<button onClick="{{ sec_notifs.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:none;border-top:1px solid var(--line2);background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="flex:1;min-width:0">
+<div style="font-size:14.5px;font-weight:700">Notifications</div>
+<div style="font-size:12px;color:var(--ink3);margin-top:1px">Choose what alerts you get</div>
+</div>
+<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_notifs.rot }}deg);transition:transform .2s ease">›</div>
+</button>
+<sc-if value="{{ sec_notifs.open }}" hint-placeholder-val="{{ false }}">
+<div style="padding:2px 16px 16px;animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<sc-for list="{{ notifPrefList }}" as="p" hint-placeholder-count="5">
+<div onClick="{{ p.toggle }}" style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid {{ p.rule }};cursor:pointer">
+<div style="flex:1;min-width:0">
+<div style="font-size:13.5px;font-weight:700">{{ p.label }}</div>
+<div style="font-size:12px;line-height:1.35;color:var(--ink3);margin-top:1px">{{ p.sub }}</div>
+</div>
+<div style="width:46px;height:28px;flex:none;border-radius:999px;background:{{ p.track }};padding:3px;box-sizing:border-box;display:flex;justify-content:{{ p.align }};transition:background-color .18s ease">
+<div style="width:22px;height:22px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(22,24,28,.25)"></div>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<button onClick="{{ sec_look.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:none;border-top:1px solid var(--line2);background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="flex:1;min-width:0">
+<div style="font-size:14.5px;font-weight:700">Appearance</div>
+<div style="font-size:12px;color:var(--ink3);margin-top:1px">Theme, grid size and missing pins</div>
+</div>
+<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_look.rot }}deg);transition:transform .2s ease">›</div>
+</button>
+<sc-if value="{{ sec_look.open }}" hint-placeholder-val="{{ false }}">
+<div style="padding:2px 16px 16px;animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin:12px 0 7px">Theme</div>
+<div style="display:flex;gap:5px;padding:4px;border-radius:999px;background:var(--surface)">
+<sc-for list="{{ themeOpts }}" as="o" hint-placeholder-count="3">
+<button onClick="{{ o.pick }}" style="flex:1;height:34px;border:none;border-radius:999px;background:{{ o.bg }};color:{{ o.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:700;cursor:pointer">{{ o.label }}</button>
+</sc-for>
+</div>
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin:12px 0 7px">Collection grid</div>
+<div style="display:flex;gap:5px;padding:4px;border-radius:999px;background:var(--surface)">
+<sc-for list="{{ gridOpts }}" as="o" hint-placeholder-count="3">
+<button onClick="{{ o.pick }}" style="flex:1;height:34px;border:none;border-radius:999px;background:{{ o.bg }};color:{{ o.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:700;cursor:pointer">{{ o.label }}</button>
+</sc-for>
+</div>
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin:12px 0 7px">Missing pins</div>
+<div style="display:flex;gap:5px;padding:4px;border-radius:999px;background:var(--surface)">
+<sc-for list="{{ missOpts }}" as="o" hint-placeholder-count="3">
+<button onClick="{{ o.pick }}" style="flex:1;height:34px;border:none;border-radius:999px;background:{{ o.bg }};color:{{ o.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:700;cursor:pointer">{{ o.label }}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<button onClick="{{ sec_blocked.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:none;border-top:1px solid var(--line2);background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="flex:1;min-width:0">
+<div style="font-size:14.5px;font-weight:700">Blocked collectors</div>
+<div style="font-size:12px;color:var(--ink3);margin-top:1px">{{ blockedSub }}</div>
+</div>
+<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_blocked.rot }}deg);transition:transform .2s ease">›</div>
+</button>
+<sc-if value="{{ sec_blocked.open }}" hint-placeholder-val="{{ false }}">
+<div style="padding:2px 16px 16px;animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<sc-if value="{{ hasBlocked }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ blockedList }}" as="b" hint-placeholder-count="1">
+<div style="display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:18px;background:var(--bg)">
+<div style="width:32px;height:32px;flex:none;border-radius:999px;background:var(--surface);color:var(--ink3);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px">{{ b.initial }}</div>
+<div style="flex:1;min-width:0;font-size:14px;font-weight:700">{{ b.name }}</div>
+<button onClick="{{ b.unblock }}" style="flex:none;height:32px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:700;cursor:pointer">Unblock</button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ noBlocked }}" hint-placeholder-val="{{ true }}">
+<div style="font-size:13px;line-height:1.5;color:var(--ink2)">You haven't blocked anyone. You can block someone from the ⋯ menu in a conversation.</div>
+</sc-if>
+</div>
+</sc-if>
+<button onClick="{{ sec_help.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:none;border-top:1px solid var(--line2);background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="flex:1;min-width:0">
+<div style="font-size:14.5px;font-weight:700">Questions & help</div>
+<div style="font-size:12px;color:var(--ink3);margin-top:1px">Message the officers</div>
+</div>
+<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_help.rot }}deg);transition:transform .2s ease">›</div>
+</button>
+<sc-if value="{{ sec_help.open }}" hint-placeholder-val="{{ false }}">
+<div style="padding:2px 16px 16px;animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px;text-wrap:pretty">Ask an officer anything, suggest a pin, or flag a problem with the app.</div>
+<div style="display:flex;gap:7px;margin-bottom:12px">
+<sc-for list="{{ helpKinds }}" as="k" hint-placeholder-count="3">
+<button onClick="{{ k.pick }}" style="flex:1;height:36px;border-radius:999px;border:1.5px solid {{ k.border }};background:{{ k.bg }};color:{{ k.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:700;cursor:pointer">{{ k.label }}</button>
+</sc-for>
+</div>
+<textarea value="{{ helpText }}" onChange="{{ onHelpText }}" rows="3" placeholder="{{ helpPlaceholder }}" style="width:100%;box-sizing:border-box;padding:12px 15px;font:inherit;font-size:14px;line-height:1.45;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:20px;outline:none;resize:none"></textarea>
+<button onClick="{{ sendHelp }}" style="width:100%;height:44px;margin-top:10px;border:none;border-radius:999px;background:{{ helpBtnBg }};color:{{ helpBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Send to officers</button>
+</div>
+</sc-if>
+<button onClick="{{ sec_group.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:none;border-top:1px solid var(--line2);background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="flex:1;min-width:0">
+<div style="font-size:14.5px;font-weight:700">Club GroupMe</div>
+<div style="font-size:12px;color:var(--ink3);margin-top:1px">Join the group chat</div>
+</div>
+<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_group.rot }}deg);transition:transform .2s ease">›</div>
+</button>
+<sc-if value="{{ sec_group.open }}" hint-placeholder-val="{{ false }}">
+<div style="padding:2px 16px 16px;animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px;text-wrap:pretty">Day-to-day chatter lives in the club GroupMe.</div>
+<a href="https://groupme.com/join_group/113953985/wTyqZvW5" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;box-sizing:border-box;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;text-decoration:none">Join the GroupMe <span style="font-size:15px">↗</span></a>
+</div>
+</sc-if>
+<button onClick="{{ sec_about.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:none;border-top:1px solid var(--line2);background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="flex:1;min-width:0">
+<div style="font-size:14.5px;font-weight:700">Privacy & about</div>
+<div style="font-size:12px;color:var(--ink3);margin-top:1px">What we store and who sees it</div>
+</div>
+<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_about.rot }}deg);transition:transform .2s ease">›</div>
+</button>
+<sc-if value="{{ sec_about.open }}" hint-placeholder-val="{{ false }}">
+<div style="padding:2px 16px 16px;animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<div style="display:flex;flex-direction:column;gap:12px;padding:6px 0 14px">
+<div>
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin-bottom:3px">Club members see</div>
+<div style="font-size:13px;line-height:1.45;color:var(--ink2)">Your display name, handle, class year, Instagram if you add it, and your board.</div>
+</div>
+<div>
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin-bottom:3px">Only you see</div>
+<div style="font-size:13px;line-height:1.45;color:var(--ink2)">Your swap history and the swap ratings you leave.</div>
+</div>
+<div>
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin-bottom:3px">Officers see</div>
+<div style="font-size:13px;line-height:1.45;color:var(--ink2)">Your Vanderbilt email, reports you send or receive, and help messages.</div>
+</div>
+<div style="font-size:13px;line-height:1.45;color:var(--ink2)">VPCC never sells your data or shows ads.</div>
+</div>
+<button onClick="{{ openPolicy }}" style="width:100%;height:46px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">Privacy policy & community rules</button>
+<div style="font-size:11.5px;color:var(--ink4);text-align:center;margin-top:12px">Vandy Pinboard · Version {{ appVersion }}</div>
+</div>
+</sc-if>
+<button onClick="{{ sec_acct.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:none;border-top:1px solid var(--line2);background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="flex:1;min-width:0">
+<div style="font-size:14.5px;font-weight:700">Account</div>
+<div style="font-size:12px;color:var(--ink3);margin-top:1px">{{ acctSub }}</div>
+</div>
+<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_acct.rot }}deg);transition:transform .2s ease">›</div>
+</button>
+<sc-if value="{{ sec_acct.open }}" hint-placeholder-val="{{ false }}">
+<div style="padding:2px 16px 16px;animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<button onClick="{{ resetDemo }}" style="width:100%;height:46px;margin-bottom:9px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">{{ resetLabel }}</button>
+<sc-if value="{{ hasAccount }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ signOut }}" style="width:100%;height:46px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">Sign out</button>
+<button onClick="{{ openDelete }}" style="width:100%;height:44px;margin-top:6px;border:none;background:transparent;color:var(--ink3);font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer">Delete account</button>
+</sc-if>
+<sc-if value="{{ noAccount }}" hint-placeholder-val="{{ true }}">
+<div style="font-size:12.5px;line-height:1.45;color:var(--ink3);text-align:center">Not signed in. Your board is saved on this phone only.</div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+</div>
+
+<div style="position:absolute;left:0;right:0;bottom:0;height:92px;padding:8px 8px 0;display:flex;background:var(--bar);backdrop-filter:blur(18px);border-top:1px solid rgba(22,24,28,.08)">
+<button onClick="{{ goCollection }}" style="flex:1;border:none;background:none;padding:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;color:{{ cColl }}">
+<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"></rect></svg>
+<span style="font-size:10.5px;font-weight:700">Collection</span>
+</button>
+<button onClick="{{ goLeaderboard }}" style="flex:1;border:none;background:none;padding:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;color:{{ cLead }}">
+<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"></path><path d="M7 5H4v2a3 3 0 0 0 3 3"></path><path d="M17 5h3v2a3 3 0 0 1-3 3"></path><path d="M9.5 20h5"></path><path d="M12 14v6"></path></svg>
+<span style="font-size:10.5px;font-weight:700">Ranks</span>
+</button>
+<button onClick="{{ goHome }}" style="flex:1;border:none;background:none;padding:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;color:{{ cHome }}">
+<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5.5 9.5V20h13V9.5"></path></svg>
+<span style="font-size:10.5px;font-weight:700">Home</span>
+</button>
+<button onClick="{{ goTrade }}" style="flex:1;border:none;background:none;padding:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;color:{{ cTrade }};position:relative">
+<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3.5-3.5"></path><path d="M20 16H7l3.5 3.5"></path></svg>
+<span style="font-size:10.5px;font-weight:700">Trade</span>
+<sc-if value="{{ hasBadge }}" hint-placeholder-val="{{ true }}">
+<span style="position:absolute;top:2px;right:22px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:11px;font-weight:800;line-height:18px;text-align:center">{{ badgeCount }}</span>
+</sc-if>
+</button>
+<button onClick="{{ goProfile }}" style="flex:1;border:none;background:none;padding:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;color:{{ cProf }}">
+<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path></svg>
+<span style="font-size:10.5px;font-weight:700">Profile</span>
+</button>
+</div>
+
+<sc-if value="{{ onDetail }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;top:0;left:0;right:0;bottom:92px;background:var(--bg);overflow-y:auto;padding:56px 20px 24px;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
+<button onClick="{{ closeDetail }}" style="display:inline-flex;align-items:center;gap:6px;border:none;background:none;padding:0 0 16px;font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Leaderboard</button>
+
+<div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+<div style="width:60px;height:60px;flex:none;border-radius:999px;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:24px">{{ detailInitial }}</div>
+<div style="flex:1;min-width:0">
+<div style="font-family:'Caprasimo',serif;font-size:25px;line-height:1.05">{{ detailName }}</div>
+<div style="font-size:13px;color:var(--ink4);margin-top:3px">{{ detailHandle }} · {{ detailClass }}</div>
+</div>
+<div style="flex:none;padding:5px 12px;border-radius:999px;background:{{ detailRankBg }};color:{{ detailRankFg }};font-size:12px;font-weight:800">{{ detailRank }}</div>
+</div>
+
+<div style="background:var(--card);border-radius:26px;padding:18px 20px;margin-bottom:16px;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:12px">
+<div>
+<div style="font-family:'Caprasimo',serif;font-size:27px;line-height:1">{{ detailOwned }} <span style="font-size:16px;color:var(--ink4)">/ {{ detailTotal }}</span></div>
+<div style="font-size:12.5px;color:var(--ink2);margin-top:4px">official pins · {{ detailPct }}%</div>
+</div>
+<div style="text-align:right">
+<div style="font-family:'Caprasimo',serif;font-size:27px;line-height:1">#{{ detailPlace }}</div>
+<div style="font-size:12.5px;color:var(--ink2);margin-top:4px">overall</div>
+</div>
+</div>
+<div style="height:9px;border-radius:999px;background:var(--surface);overflow:hidden"><div style="height:100%;border-radius:999px;background:var(--blue-l);width:{{ detailPctW }}"></div></div>
+<div style="display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:13px;border-top:1px solid rgba(22,24,28,.1)">
+<div style="width:8px;height:8px;border-radius:2px;background:var(--blue)"></div>
+<div style="font-size:12.5px;color:var(--ink2);flex:1">Secret pins <strong style="color:var(--ink)">{{ detailSecret }}/{{ detailSecretTotal }}</strong></div>
+</div>
+</div>
+
+<sc-if value="{{ detailNotMe }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;gap:10px;margin-bottom:18px">
+<div style="flex:1;background:var(--surface);border-radius:20px;padding:14px">
+<div style="font-family:'Caprasimo',serif;font-size:22px;line-height:1">{{ detailTheyHave }}</div>
+<div style="font-size:11.5px;line-height:1.35;color:var(--ink2);margin-top:5px">they have that you need</div>
+</div>
+<div style="flex:1;background:var(--surface);border-radius:20px;padding:14px">
+<div style="font-family:'Caprasimo',serif;font-size:22px;line-height:1">{{ detailTheyNeed }}</div>
+<div style="font-size:11.5px;line-height:1.35;color:var(--ink2);margin-top:5px">you have that they need</div>
+</div>
+</div>
+<div style="display:flex;gap:10px;margin-bottom:22px">
+<button onClick="{{ detailRequest }}" style="flex:1;height:48px;border:none;border-radius:999px;background:{{ detailBtnBg }};color:{{ detailBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">{{ detailBtnLabel }}</button>
+<button onClick="{{ detailMessage }}" style="flex:none;height:48px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Message</button>
+</div>
+</sc-if>
+
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px">
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Their board</div>
+<div style="font-size:11.5px;color:var(--ink4)">{{ detailBoardCount }} pins owned</div>
+</div>
+<div style="display:grid;grid-template-columns:{{ gridCols }};gap:10px">
+<sc-for list="{{ detailTiles }}" as="tile" hint-placeholder-count="12">
+<div>
+<div style="position:relative;width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--surface);border:2px solid {{ tile.ring }}">
+<sc-if value="{{ tile.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ tile.img }}" alt="{{ tile.name }}" style="width:100%;height:100%;object-fit:cover;display:block;filter:{{ tile.filter }}"></sc-if>
+<sc-if value="{{ tile.noImg }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:6px;text-align:center;background:var(--surface);font-size:9.5px;font-weight:700;color:var(--ink3);filter:{{ tile.filter }}">Image coming soon</div>
+</sc-if>
+<sc-if value="{{ tile.secret }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;top:5px;left:5px;padding:1px 6px;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-size:8.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase">Secret</div>
+</sc-if>
+</div>
+<div style="font-size:10.5px;font-weight:700;line-height:1.25;margin-top:6px;color:{{ tile.nameColor }}">{{ tile.name }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ pinOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closePin }}" style="position:absolute;inset:0;background:rgba(22,24,28,.44);backdrop-filter:blur(2px);animation:vpVeil .22s ease both"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;max-height:84%;overflow-y:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 20px 26px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .3s cubic-bezier(.2,.85,.3,1) both">
+<div style="display:flex;justify-content:center;padding-bottom:12px"><div style="width:42px;height:4.5px;border-radius:999px;background:var(--line)"></div></div>
+<div style="display:flex;gap:16px;margin-bottom:18px">
+<div style="width:112px;height:112px;flex:none;border-radius:24px;overflow:hidden;background:var(--surface);border:2.5px solid {{ pinRing }}">
+<sc-if value="{{ pinHasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ pinImg }}" alt="{{ pinName }}" style="width:100%;height:100%;object-fit:cover;display:block;filter:{{ pinFilter }}"></sc-if>
+<sc-if value="{{ pinNoImg }}" hint-placeholder-val="{{ false }}">
+<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;font-size:11px;font-weight:700;color:var(--ink3)">Image coming soon</div>
+</sc-if>
+</div>
+<div style="flex:1;min-width:0;padding-top:2px">
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px">
+<div style="padding:4px 11px;border-radius:999px;background:{{ pinStatusBg }};color:{{ pinStatusFg }};font-size:11.5px;font-weight:800">{{ pinStatusText }}</div>
+<sc-if value="{{ pinSecret }}" hint-placeholder-val="{{ false }}">
+<div style="padding:4px 11px;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-size:11.5px;font-weight:800">Secret</div>
+</sc-if>
+</div>
+<div style="font-family:'Caprasimo',serif;font-size:23px;line-height:1.1;text-wrap:pretty">{{ pinName }}</div>
+<div style="font-size:12.5px;color:var(--ink2);margin-top:6px">{{ pinYear }} season</div>
+</div>
+</div>
+
+<sc-if value="{{ pinSecret }}" hint-placeholder-val="{{ false }}">
+<div style="padding:12px 15px;border-radius:20px;background:var(--navy);color:var(--blue-tint3);font-size:12.5px;line-height:1.45;margin-bottom:14px">Secret pins are a bonus tally. This one does not count toward your completion percentage or your rank.</div>
+</sc-if>
+
+<div style="display:flex;gap:10px;margin-bottom:14px">
+<div style="flex:1;background:var(--card);border-radius:22px;padding:15px 14px;text-align:center">
+<div style="font-family:'Caprasimo',serif;font-size:22px;line-height:1">✪ {{ pinRarity }}</div>
+<div style="font-size:11px;color:var(--ink4);margin-top:5px">{{ pinRarityLabel }}</div>
+</div>
+<div style="flex:1;background:var(--card);border-radius:22px;padding:15px 14px;text-align:center">
+<div style="font-family:'Caprasimo',serif;font-size:22px;line-height:1">{{ pinHolders }}</div>
+<div style="font-size:11px;color:var(--ink4);margin-top:5px">of {{ pinBoardCount }} have it</div>
+</div>
+<div style="flex:1;background:var(--card);border-radius:22px;padding:15px 14px;text-align:center">
+<div style="font-family:'Caprasimo',serif;font-size:22px;line-height:1">{{ pinHolderPct }}%</div>
+<div style="font-size:11px;color:var(--ink4);margin-top:5px">Circulation</div>
+</div>
+</div>
+
+<sc-if value="{{ pinHasDrop }}" hint-placeholder-val="{{ false }}">
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:18px 0 10px">{{ pinDropKicker }}</div>
+<div style="background:var(--card);border-radius:22px;padding:15px 17px;margin-bottom:6px">
+<div style="font-size:15px;font-weight:800;margin-bottom:5px">{{ pinDropDate }} · {{ pinDropTime }}</div>
+<div style="font-size:13px;line-height:1.45;color:var(--ink2)">{{ pinDropPlace }}</div>
+<div style="font-size:12px;line-height:1.4;color:var(--ink4);margin-top:5px">{{ pinDropNote }}</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ pinNoDrop }}" hint-placeholder-val="{{ false }}">
+<div style="font-size:12.5px;line-height:1.45;color:var(--ink3);padding:0 2px 4px">No drop on the schedule for this pin.</div>
+</sc-if>
+
+<sc-if value="{{ pinTradeable }}" hint-placeholder-val="{{ false }}">
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:18px 0 10px">Who has it</div>
+<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:6px">
+<sc-for list="{{ pinHolderList }}" as="h" hint-placeholder-count="3">
+<div onClick="{{ h.open }}" style="display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:20px;background:var(--card);cursor:pointer">
+<div style="width:34px;height:34px;flex:none;border-radius:999px;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">{{ h.initial }}</div>
+<div style="flex:1;min-width:0">
+<div style="font-size:14px;font-weight:700">{{ h.name }}</div>
+<div style="font-size:12px;color:var(--ink2)">{{ h.handle }}</div>
+</div>
+<div style="font-size:13px;font-weight:800;color:var(--ink4)">→</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<button onClick="{{ pinToggle }}" style="width:100%;height:50px;margin-top:18px;border:none;border-radius:999px;background:{{ pinBtnBg }};color:{{ pinBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">{{ pinBtnText }}</button>
+<button onClick="{{ closePin }}" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Close</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ notifOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;top:0;left:0;right:0;bottom:92px;background:var(--bg);overflow-y:auto;padding:56px 20px 24px;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
+<button onClick="{{ closeNotifs }}" style="display:inline-flex;align-items:center;gap:6px;border:none;background:none;padding:0 0 14px;font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Home</button>
+<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px">
+<div style="font-family:'Caprasimo',serif;font-size:28px;line-height:1.05">Notifications</div>
+<sc-if value="{{ hasUnread }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ markAllRead }}" style="flex:none;border:none;background:none;padding:0 0 4px;font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:700;color:var(--gold-deep);cursor:pointer">Mark all read</button>
+</sc-if>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:9px">
+<sc-for list="{{ notifList }}" as="n" hint-placeholder-count="4">
+<div onClick="{{ n.open }}" style="display:flex;gap:12px;align-items:flex-start;padding:14px 15px;border-radius:22px;background:{{ n.bg }};cursor:pointer">
+<div style="width:38px;height:38px;flex:none;border-radius:999px;background:{{ n.iconBg }};color:{{ n.iconFg }};display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:14px"><sc-if value="{{ n.isMsg }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg></sc-if><sc-if value="{{ n.isNews }}" hint-placeholder-val="{{ false }}"><svg viewBox="8 12 48 44" width="26" height="26" style="display:block"><circle cx="24" cy="26" r="12" fill="#d2ab48"></circle><circle cx="24" cy="26" r="6.8" fill="none" stroke="#ffffff" stroke-width="2.6"></circle><circle cx="45" cy="22" r="8.5" fill="#7fa3bf"></circle><circle cx="45" cy="22" r="4.4" fill="none" stroke="#eef6fb" stroke-width="2.1"></circle><circle cx="39" cy="45" r="10" fill="#f4e8cd"></circle><circle cx="39" cy="45" r="5.4" fill="none" stroke="#c19a2e" stroke-width="2.3"></circle><circle cx="17" cy="47" r="6" fill="none" stroke="#8d8778" stroke-width="2.3"></circle></svg></sc-if><sc-if value="{{ n.plainMark }}" hint-placeholder-val="{{ true }}">{{ n.mark }}</sc-if></div>
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
+<div style="font-size:14px;font-weight:800;line-height:1.3">{{ n.title }}</div>
+<div style="flex:none;font-size:11px;color:var(--ink4)">{{ n.when }}</div>
+</div>
+<div style="font-size:12.5px;line-height:1.45;color:var(--ink2);margin-top:2px;text-wrap:pretty">{{ n.body }}</div>
+</div>
+<sc-if value="{{ n.unread }}" hint-placeholder-val="{{ false }}"><div style="width:9px;height:9px;flex:none;margin-top:6px;border-radius:999px;background:var(--gold)"></div></sc-if>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ notifEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="background:var(--card);border-radius:24px;padding:26px 20px;text-align:center">
+<div style="font-family:'Caprasimo',serif;font-size:19px;line-height:1.15;margin-bottom:7px">You're all caught up</div>
+<div style="font-size:13px;line-height:1.5;color:var(--ink2)">Pin drops, swap updates and club news will land here.</div>
+</div>
+</sc-if>
+
+</div>
+</sc-if>
+
+<sc-if value="{{ rateOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ skipRate }}" style="position:absolute;inset:0;background:rgba(22,24,28,.44);animation:vpVeil .22s ease both;z-index:20"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;z-index:21;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 20px 26px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .3s cubic-bezier(.2,.85,.3,1) both">
+<div style="display:flex;justify-content:center;padding-bottom:14px"><div style="width:42px;height:4.5px;border-radius:999px;background:var(--line)"></div></div>
+<div style="font-family:'Caprasimo',serif;font-size:22px;line-height:1.12;margin-bottom:6px">How did the swap with {{ rateName }} go?</div>
+<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:16px;text-wrap:pretty">Only club moderators see this. {{ rateName }} is never told what you picked.</div>
+<div style="display:flex;gap:9px;margin-bottom:14px">
+<button onClick="{{ rateGood }}" style="flex:1;padding:15px 12px;border-radius:22px;border:1.5px solid {{ rateGoodBorder }};background:{{ rateGoodBg }};color:var(--ink);font-family:'Figtree',system-ui,sans-serif;cursor:pointer">
+<div style="font-family:'Caprasimo',serif;font-size:20px;line-height:1;margin-bottom:6px">✓</div>
+<div style="font-size:13.5px;font-weight:800">Went smoothly</div>
+</button>
+<button onClick="{{ rateBad }}" style="flex:1;padding:15px 12px;border-radius:22px;border:1.5px solid {{ rateBadBorder }};background:{{ rateBadBg }};color:var(--ink);font-family:'Figtree',system-ui,sans-serif;cursor:pointer">
+<div style="font-family:'Caprasimo',serif;font-size:20px;line-height:1;margin-bottom:6px">!</div>
+<div style="font-size:13.5px;font-weight:800">Had a problem</div>
+</button>
+</div>
+<sc-if value="{{ rateIsBad }}" hint-placeholder-val="{{ false }}">
+<textarea value="{{ rateNote }}" onChange="{{ onRateNote }}" rows="3" placeholder="What happened? A moderator will follow up." style="width:100%;box-sizing:border-box;padding:12px 15px;font:inherit;font-size:14px;line-height:1.45;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:20px;outline:none;resize:none;margin-bottom:4px"></textarea>
+</sc-if>
+<button onClick="{{ submitRate }}" style="width:100%;height:50px;margin-top:10px;border:none;border-radius:999px;background:{{ rateBtnBg }};color:{{ rateBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">Submit</button>
+<button onClick="{{ skipRate }}" style="width:100%;height:44px;margin-top:8px;border:none;border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">Skip for now</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ dropsOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;top:0;left:0;right:0;bottom:92px;background:var(--bg);overflow-y:auto;padding:56px 20px 24px;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
+<button onClick="{{ closeDrops }}" style="display:inline-flex;align-items:center;gap:6px;border:none;background:none;padding:0 0 14px;font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Home</button>
+<div style="font-family:'Caprasimo',serif;font-size:28px;line-height:1.05;margin-bottom:6px">Pin drops</div>
+<p style="margin:0 0 20px;font-size:13.5px;line-height:1.5;color:var(--ink2)">Where and when each pin is handed out. Turn on a reminder and we'll nudge you the morning of.</p>
+<div style="display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{ dropRows }}" as="d" hint-placeholder-count="6">
+<div style="background:var(--card);border-radius:24px;padding:16px;box-shadow:0 2px 8px rgba(22,24,28,.05)">
+<div style="display:flex;gap:13px;margin-bottom:13px">
+<div style="width:62px;height:62px;flex:none;border-radius:16px;overflow:hidden;background:var(--surface)">
+<sc-if value="{{ d.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ d.img }}" alt="{{ d.pinName }}" style="width:100%;height:100%;object-fit:cover;display:block;filter:{{ d.filter }}"></sc-if>
+</div>
+<div style="flex:1;min-width:0">
+<div style="display:inline-block;padding:2px 9px;border-radius:999px;background:{{ d.statusBg }};color:{{ d.statusFg }};font-size:9.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin-bottom:6px">{{ d.statusLabel }}</div>
+<div style="font-size:15px;font-weight:800;line-height:1.2">{{ d.pinName }}</div>
+<div style="font-size:12px;color:var(--ink2);margin-top:4px">{{ d.date }} · {{ d.time }}</div>
+</div>
+</div>
+<div style="display:flex;align-items:flex-start;gap:8px;padding:11px 13px;border-radius:16px;background:var(--surface2);margin-bottom:12px">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7a6110" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+<div style="flex:1;min-width:0">
+<div style="font-size:12.5px;font-weight:700;line-height:1.35">{{ d.place }}</div>
+<div style="font-size:11.5px;color:var(--ink4);margin-top:2px">{{ d.note }}</div>
+</div>
+</div>
+<sc-if value="{{ d.canRemind }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ d.toggleRemind }}" style="width:100%;height:42px;border-radius:999px;border:1.5px solid {{ d.remindBorder }};background:{{ d.remindBg }};color:{{ d.remindFg }};font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:800;cursor:pointer">{{ d.remindLabel }}</button>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ swapOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;top:0;left:0;right:0;bottom:0;background:var(--bg);overflow-y:auto;padding:56px 20px 24px;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
+<button onClick="{{ closeSwap }}" style="display:inline-flex;align-items:center;gap:6px;border:none;background:none;padding:0 0 14px;font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Cancel</button>
+<div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1.05;margin-bottom:6px">Swap with {{ swapName }}</div>
+<p style="margin:0 0 20px;font-size:13px;line-height:1.5;color:var(--ink2)">Pick what you'd bring and what you'd like back. Nothing moves on either board until you both confirm at the meetup.</p>
+
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px">
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">You bring</div>
+<div style="font-size:12px;font-weight:800;color:var(--gold-deep)">{{ swapGiveCount }} selected</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:22px">
+<sc-for list="{{ swapGiveList }}" as="p" hint-placeholder-count="8">
+<div onClick="{{ p.toggle }}" style="position:relative;width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--surface);border:2.5px solid {{ p.ring }};cursor:pointer">
+<sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ p.img }}" alt="{{ p.name }}" style="width:100%;height:100%;object-fit:cover;display:block;filter:{{ p.dim }}"></sc-if>
+<sc-if value="{{ p.check }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;right:3px;bottom:3px;width:19px;height:19px;border-radius:999px;background:var(--gold);color:var(--on-gold);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800">✓</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px">
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">You want back</div>
+<div style="font-size:12px;font-weight:800;color:var(--gold-deep)">{{ swapGetCount }} selected</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:24px">
+<sc-for list="{{ swapGetList }}" as="p" hint-placeholder-count="8">
+<div onClick="{{ p.toggle }}" style="position:relative;width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--surface);border:2.5px solid {{ p.ring }};cursor:pointer">
+<sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ p.img }}" alt="{{ p.name }}" style="width:100%;height:100%;object-fit:cover;display:block;filter:{{ p.dim }}"></sc-if>
+<sc-if value="{{ p.check }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;right:3px;bottom:3px;width:19px;height:19px;border-radius:999px;background:var(--gold);color:var(--on-gold);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800">✓</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<button onClick="{{ sendSwap }}" style="width:100%;height:50px;border:none;border-radius:999px;background:{{ swapBtnBg }};color:{{ swapBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">Send swap request</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ threadOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;top:0;left:0;right:0;bottom:0;background:var(--bg);display:flex;flex-direction:column;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
+<div style="flex:none;padding:52px 18px 12px;border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:11px">
+<button onClick="{{ closeThread }}" style="flex:none;border:none;background:none;padding:0;font-size:19px;color:var(--gold-deep);cursor:pointer">←</button>
+<div style="width:36px;height:36px;flex:none;border-radius:999px;background:var(--blue-tint);color:var(--navy-fg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">{{ threadInitial }}</div>
+<div style="flex:1;min-width:0">
+<div style="font-size:15px;font-weight:800">{{ threadName }}</div>
+<div style="font-size:11.5px;color:var(--gold-deep);font-weight:700">About: {{ threadSubject }}</div>
+</div>
+<button onClick="{{ openSafety }}" aria-label="Report or block" style="flex:none;width:34px;height:34px;border:none;border-radius:999px;background:var(--surface);color:var(--ink3);font-size:15px;font-weight:800;line-height:1;cursor:pointer">⋯</button>
+</div>
+<div style="flex:1;min-height:0;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:9px">
+<div style="align-self:center;max-width:280px;text-align:center;font-size:11px;line-height:1.45;color:var(--ink4);padding:9px 13px;border-radius:14px;background:var(--surface3);margin-bottom:4px">Be kind and specific. Profanity, insults, and unkind language are blocked before they send.</div>
+<sc-for list="{{ threadMsgs }}" as="m" hint-placeholder-count="2">
+<div style="align-self:{{ m.align }};max-width:78%;padding:10px 14px;border-radius:{{ m.radius }};background:{{ m.bg }};color:{{ m.fg }};font-size:14px;line-height:1.4">{{ m.text }}</div>
+</sc-for>
+</div>
+<div style="flex:none;padding:10px 16px 34px;border-top:1px solid var(--line2)">
+<sc-if value="{{ draftError }}" hint-placeholder-val="{{ false }}">
+<div style="padding:9px 12px;margin-bottom:9px;border-radius:14px;background:var(--gold-tint2);color:var(--gold-deep);font-size:12px;line-height:1.4;font-weight:600">{{ draftError }}</div>
+</sc-if>
+<div style="display:flex;gap:9px;align-items:center">
+<input value="{{ draft }}" onInput="{{ onDraft }}" placeholder="Message about this pin…" style="flex:1;min-width:0;height:46px;padding:0 16px;font:inherit;font-size:14.5px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
+<button onClick="{{ sendMsg }}" style="flex:none;width:46px;height:46px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:17px;font-weight:800;cursor:pointer">↑</button>
+</div>
+</div>
+
+<sc-if value="{{ safetyOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeSafety }}" style="position:absolute;inset:0;background:rgba(22,24,28,.44);animation:vpVeil .22s ease both"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 20px 26px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .3s cubic-bezier(.2,.85,.3,1) both">
+<div style="display:flex;justify-content:center;padding-bottom:14px"><div style="width:42px;height:4.5px;border-radius:999px;background:var(--line)"></div></div>
+
+<sc-if value="{{ safetyMenu }}" hint-placeholder-val="{{ true }}">
+<div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1.12;margin-bottom:6px">{{ threadName }}</div>
+<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:18px;text-wrap:pretty">If a conversation makes you uncomfortable, you can report it or stop it entirely. Both are private — they are never shown to the other collector.</div>
+<div style="display:flex;flex-direction:column;gap:9px">
+<button onClick="{{ goReport }}" style="width:100%;padding:15px 17px;text-align:left;border:1.5px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;cursor:pointer">
+<div style="font-size:14.5px;font-weight:800">Report this conversation</div>
+<div style="font-size:12.5px;line-height:1.4;color:var(--ink2);margin-top:3px">Sends the messages to a club moderator to review.</div>
+</button>
+<button onClick="{{ goBlock }}" style="width:100%;padding:15px 17px;text-align:left;border:1.5px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;cursor:pointer">
+<div style="font-size:14.5px;font-weight:800">Block {{ threadName }}</div>
+<div style="font-size:12.5px;line-height:1.4;color:var(--ink2);margin-top:3px">Hides this thread and stops any new messages or swap offers.</div>
+</button>
+</div>
+<button onClick="{{ closeSafety }}" style="width:100%;height:46px;margin-top:12px;border:none;border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Cancel</button>
+</sc-if>
+
+<sc-if value="{{ safetyReport }}" hint-placeholder-val="{{ false }}">
+<div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1.12;margin-bottom:6px">What happened?</div>
+<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:16px">Pick the closest reason. A moderator sees the full thread.</div>
+<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">
+<sc-for list="{{ reportReasons }}" as="r" hint-placeholder-count="5">
+<button onClick="{{ r.pick }}" style="width:100%;display:flex;align-items:center;gap:11px;padding:13px 15px;text-align:left;border:1.5px solid {{ r.border }};border-radius:20px;background:{{ r.bg }};color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">
+<div style="flex:none;width:19px;height:19px;border-radius:999px;border:2px solid {{ r.dotBorder }};background:{{ r.dot }}"></div>
+<div style="flex:1;min-width:0">{{ r.label }}</div>
+</button>
+</sc-for>
+</div>
+<label style="display:block;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin-bottom:7px">Anything else (optional)</label>
+<textarea value="{{ reportNote }}" onChange="{{ onReportNote }}" rows="3" placeholder="Add context for the moderator" style="width:100%;box-sizing:border-box;padding:12px 15px;font:inherit;font-size:14px;line-height:1.45;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:20px;outline:none;resize:none"></textarea>
+<div style="display:flex;align-items:flex-start;gap:10px;padding:12px 14px;margin-top:14px;border-radius:18px;background:var(--blue-tint2)">
+<div style="flex:none;width:20px;height:20px;border-radius:999px;background:var(--navy-fg);color:var(--blue-tint3);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800">i</div>
+<div style="font-size:11.5px;line-height:1.45;color:var(--navy-fg)">Reports go to the club's moderators, not to other collectors. If you are in danger, contact VUPD at 615-421-1911.</div>
+</div>
+<button onClick="{{ submitReport }}" style="width:100%;height:50px;margin-top:16px;border:none;border-radius:999px;background:{{ reportBtnBg }};color:{{ reportBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">Send report</button>
+<button onClick="{{ backSafety }}" style="width:100%;height:44px;margin-top:8px;border:none;border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">Back</button>
+</sc-if>
+
+<sc-if value="{{ safetyBlock }}" hint-placeholder-val="{{ false }}">
+<div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1.12;margin-bottom:6px">Block {{ threadName }}?</div>
+<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:8px;text-wrap:pretty">They will not be able to message you or send you swap offers, and this thread leaves your inbox. They are not told they were blocked.</div>
+<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:18px">You can undo this on your profile under Blocked collectors.</div>
+<button onClick="{{ confirmBlock }}" style="width:100%;height:50px;border:none;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">Block collector</button>
+<button onClick="{{ backSafety }}" style="width:100%;height:44px;margin-top:8px;border:none;border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">Back</button>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ pickerOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;top:0;left:0;right:0;bottom:0;background:var(--bg);overflow-y:auto;padding:56px 20px 24px;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
+<button onClick="{{ closePicker }}" style="display:inline-flex;align-items:center;gap:6px;border:none;background:none;padding:0 0 14px;font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Profile</button>
+<div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1.05;margin-bottom:6px">Pick your photo</div>
+<p style="margin:0 0 18px;font-size:13px;line-height:1.5;color:var(--ink2)">Choose a favorite from the pins you own.</p>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:11px">
+<sc-for list="{{ pickerTiles }}" as="p" hint-placeholder-count="9">
+<div onClick="{{ p.choose }}" style="cursor:pointer">
+<div style="width:100%;aspect-ratio:1;border-radius:18px;overflow:hidden;background:var(--surface);border:2.5px solid {{ p.ring }}"><img src="{{ p.img }}" alt="{{ p.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<div style="font-size:11px;font-weight:700;line-height:1.25;margin-top:6px">{{ p.name }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+
+<sc-if value="{{ deleteOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeDelete }}" style="position:absolute;inset:0;background:rgba(22,24,28,.44);animation:vpVeil .22s ease both;z-index:20"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;z-index:21;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 20px 30px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .3s cubic-bezier(.2,.8,.3,1) both">
+<div style="display:flex;justify-content:center;padding-bottom:14px"><div style="width:42px;height:4.5px;border-radius:999px;background:var(--line)"></div></div>
+<div style="font-family:'Caprasimo',serif;font-size:22px;line-height:1.12;margin-bottom:8px">Delete your account?</div>
+<div style="font-size:13.5px;line-height:1.5;color:var(--ink2);margin-bottom:8px;text-wrap:pretty">This permanently deletes your account and everything tied to it: your board, profile, messages, swap requests and swap history. Your name comes off the leaderboard.</div>
+<div style="font-size:13.5px;line-height:1.5;color:var(--ink2);margin-bottom:16px;text-wrap:pretty">Reports already sent to moderators are kept for safety review. This can't be undone.</div>
+<label style="display:block;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin-bottom:7px">Type DELETE to confirm</label>
+<input value="{{ deleteText }}" onInput="{{ onDeleteText }}" autocapitalize="characters" autocomplete="off" spellcheck="false" style="width:100%;height:50px;padding:0 18px;font:inherit;font-size:16px;font-weight:700;letter-spacing:.08em;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
+<button onClick="{{ confirmDelete }}" style="width:100%;height:50px;margin-top:14px;border:none;border-radius:999px;background:{{ deleteBtnBg }};color:{{ deleteBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">Delete account</button>
+<button onClick="{{ closeDelete }}" style="width:100%;height:44px;margin-top:8px;border:none;border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">Cancel</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ policyOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
+<div style="flex:none;padding:56px 20px 6px;border-bottom:1px solid var(--line2)">
+<button onClick="{{ closePolicy }}" style="display:inline-flex;align-items:center;gap:6px;border:none;background:none;padding:0 0 10px;font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Profile</button>
+</div>
+<iframe src="{{ policySrc }}" title="Privacy policy and community rules" style="flex:1;min-height:0;width:100%;border:0;background:var(--bg)"></iframe>
+</div>
+</sc-if>
+
+<sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:20px;right:20px;bottom:104px;padding:12px 16px;border-radius:18px;background:var(--panel);color:var(--panel-fg);font-size:13.5px;font-weight:600;text-align:center">{{ toast }}</div>
+</sc-if>
+
+</div>
+</sc-if>
+
+<sc-if value="{{ showEmail }}" hint-placeholder-val="{{ true }}">
+<div style="flex:1;display:flex;flex-direction:column;padding:78px 26px 34px">
+<div style="width:104px;height:104px;border-radius:30px;overflow:hidden;box-shadow:0 14px 30px rgba(22,24,28,.22);margin-bottom:26px">
+<svg viewBox="0 0 64 64" role="img" aria-label="Vandy Pinboard" style="width:100%;height:100%;display:block">
+<rect width="64" height="64" rx="19" fill="#16181c"></rect>
+<circle cx="24" cy="26" r="12" fill="#d2ab48"></circle>
+<circle cx="24" cy="26" r="6.8" fill="none" stroke="#ffffff" stroke-width="2.6"></circle>
+<circle cx="45" cy="22" r="8.5" fill="#7fa3bf"></circle>
+<circle cx="45" cy="22" r="4.4" fill="none" stroke="#eef6fb" stroke-width="2.1"></circle>
+<circle cx="39" cy="45" r="10" fill="#f4e8cd"></circle>
+<circle cx="39" cy="45" r="5.4" fill="none" stroke="#c19a2e" stroke-width="2.3"></circle>
+<circle cx="17" cy="47" r="6" fill="none" stroke="#57534a" stroke-width="2.3"></circle>
+</svg>
+</div>
+<div style="font-family:'Caprasimo',serif;font-size:40px;line-height:1.02;letter-spacing:-.02em;margin-bottom:12px">Vandy<br>Pinboard</div>
+<p style="margin:0 0 30px;font-size:15.5px;line-height:1.5;color:var(--ink2);max-width:290px">Track every Vanderbilt pin you collect and see where you stand against the rest of campus.</p>
+<label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Vanderbilt email</label>
+<input type="email" value="{{ email }}" onInput="{{ onEmail }}" placeholder="you@vanderbilt.edu" autocomplete="off" style="width:100%;height:54px;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
+<div style="min-height:22px;padding:7px 4px 0;font-size:13px;font-weight:600;color:var(--gold-2)">{{ emailError }}</div>
+<button onClick="{{ sendCode }}" style="width:100%;height:54px;margin-top:8px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Caprasimo',serif;font-size:17px;cursor:pointer" style-active="transform:scale(.98)">Send my code</button>
+<button onClick="{{ skipSignIn }}" style="width:100%;height:46px;margin-top:10px;border:none;background:none;font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;color:var(--gold-deep);cursor:pointer">Skip — I'll do this later</button>
+<div style="flex:1"></div>
+<p style="margin:0;font-size:12px;line-height:1.5;color:var(--ink4);text-align:center">Prototype · @vanderbilt.edu addresses only<br>Real pin catalog, demo collector data</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ showCode }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;display:flex;flex-direction:column;padding:74px 26px 26px">
+<button onClick="{{ backToEmail }}" style="align-self:flex-start;border:none;background:none;padding:0 0 20px;font-size:15px;font-weight:600;color:var(--gold-deep);cursor:pointer">← Back</button>
+<div style="font-family:'Caprasimo',serif;font-size:30px;line-height:1.08;margin-bottom:10px">Check your inbox</div>
+<p style="margin:0 0 26px;font-size:15px;line-height:1.5;color:var(--ink2)">We sent a six-digit code to <strong style="color:var(--ink)">{{ email }}</strong></p>
+<div style="display:flex;gap:9px;margin-bottom:14px">
+<sc-for list="{{ codeBoxes }}" as="box" hint-placeholder-count="6">
+<div style="flex:1;height:62px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;background:{{ box.bg }};border:1.5px solid {{ box.border }}">{{ box.char }}</div>
+</sc-for>
+</div>
+<div style="min-height:20px;font-size:13px;font-weight:600;color:var(--gold-2);text-align:center">{{ codeError }}</div>
+<div style="flex:1"></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:11px">
+<sc-for list="{{ keypad }}" as="key" hint-placeholder-count="12">
+<button onClick="{{ key.press }}" style="height:56px;border:none;border-radius:18px;background:{{ key.bg }};font-family:'Figtree',system-ui,sans-serif;font-size:22px;font-weight:600;color:var(--ink);cursor:pointer" style-active="transform:scale(.96)">{{ key.label }}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showSetup }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;display:flex;flex-direction:column;padding:74px 26px 34px">
+<div style="font-family:'Caprasimo',serif;font-size:30px;line-height:1.08;margin-bottom:10px">Set up your board</div>
+<p style="margin:0 0 28px;font-size:15px;line-height:1.5;color:var(--ink2)">This is how other collectors will find you on the leaderboard.</p>
+<label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Display name</label>
+<input value="{{ displayName }}" onInput="{{ onName }}" placeholder="Jordan M." style="width:100%;height:52px;padding:0 18px;font:inherit;font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
+<div style="min-height:19px;padding:6px 6px 0;margin-bottom:11px;font-size:12.5px;line-height:1.35;font-weight:600;color:{{ nameNoteColor }}">{{ nameNote }}</div>
+<label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Handle</label>
+<input value="{{ handle }}" onInput="{{ onHandle }}" placeholder="@jordanm" style="width:100%;height:52px;padding:0 18px;font:inherit;font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
+<div style="min-height:19px;padding:6px 6px 0;margin-bottom:11px;font-size:12.5px;line-height:1.35;font-weight:600;color:{{ handleNoteColor }}">{{ handleNote }}</div>
+<label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Class year</label>
+<div style="display:flex;gap:9px">
+<sc-for list="{{ classYears }}" as="cy" hint-placeholder-count="4">
+<button onClick="{{ cy.pick }}" style="flex:1;height:48px;border-radius:999px;border:1.5px solid {{ cy.border }};background:{{ cy.bg }};color:{{ cy.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:700;cursor:pointer">{{ cy.label }}</button>
+</sc-for>
+</div>
+<div style="flex:1"></div>
+<button onClick="{{ finishSetup }}" style="width:100%;height:54px;border:none;border-radius:999px;background:{{ setupBtnBg }};color:{{ setupBtnFg }};font-family:'Caprasimo',serif;font-size:17px;cursor:pointer" style-active="transform:scale(.98)">Start collecting</button>
+</div>
+</sc-if>
+
+</div>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:480,&quot;height&quot;:960},&quot;requireSignIn&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behavior&quot;,&quot;label&quot;:&quot;Force sign-in before the app&quot;},&quot;showDropBanner&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behavior&quot;},&quot;missingPinTreatment&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Grayscale&quot;,&quot;Grayscale + dimmed&quot;,&quot;Full color&quot;],&quot;default&quot;:&quot;Grayscale&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Pins&quot;},&quot;gridColumns&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:3,&quot;min&quot;:2,&quot;max&quot;:4,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Pins&quot;},&quot;showSecretBadges&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Pins&quot;}}">
+const RAW = [
+["home-sweet-home","Home Sweet Home","2025-26",0,1,1],
+["first-day-of-class","First Day of Class","2025-26",0,1,1],
+["vandy-cares","Vandy Cares","2025-26",0,1,1],
+["v150-ceremony-celebration","V150 Ceremony Celebration","2025-26",0,1.5,1],
+["southern-festival-books-2025","Southern Festival of Books (2025)","2025-26",0,1.5,1],
+["immersion-vanderbilt","Immersion Vanderbilt","2025-26",0,1,1],
+["randwich","Randwich","2025-26",0,1,1],
+["vu-4-life","VU 4 Life","2025-26",0,1.5,1],
+["homecoming-2025","Homecoming","2025-26",1,2,1],
+["institute-national-security","Institute of National Security","2025-26",0,1,1],
+["parking-services","Parking Services","2025-26",0,1,1],
+["holiday-gift-guide","Holiday Gift Guide","2025-26",0,1,1],
+["nyc-launch-party","NYC Launch Party","2025-26",0,1.5,1],
+["turkey-toss","Turkey Toss","2025-26",0,1.5,1],
+["mlk-legacy","MLK Legacy","2025-26",0,1.5,1],
+["commons-ball","Commons Ball","2025-26",0,1.5,1],
+["housing","Housing","2025-26",0,1.5,1],
+["study-abroad","Study Abroad","2025-26",0,1,1],
+["divinity-school","Divinity School","2025-26",0,1,1],
+["writing-studio","Writing Studio","2025-26",0,1.5,1],
+["live-learn-lead","Live Learn Lead Symposium","2025-26",0,1,1],
+["celebrate-you-journey","Celebrate You and Your Journey","2025-26",0,1.5,1],
+["vanderbilt-athletics-baseball","Vanderbilt Athletics (Baseball)","2025-26",0,1,1],
+["mr-c","Mr. C","2025-26",0,1.5,1],
+["officer-jack","Officer Jack","2025-26",0,1.5,1],
+["quantum-potential","Quantum Potential","2025-26",0,1,1],
+["salute-to-service","Salute to Service","2025-26",0,1.5,1],
+["dare-to-espresso","Dare to Espresso","2025-26",0,1,1],
+["class-2030-anchor-day","Class of 2030 (Anchor Day)","2025-26",1,2,1],
+["giving-day-10","Giving Day 10","2025-26",0,1,1],
+["rand-cookie","Rand Cookie","2025-26",0,1,1],
+["computing-for-all","Computing for All","2025-26",0,1,1],
+["graduate","Graduate","2025-26",1,2,0],
+["arbor-day","Arbor Day","2025-26",0,1.5,1],
+["2026-graduation","2026 Graduation","2025-26",1,1,0],
+["welcome-to-vanderbilt","Welcome to Vanderbilt","2026-27",0,null,1],
+["move-crew","Move Crew","2026-27",1,null,1],
+["class-of-2030","Class of 2030","2026-27",1,null,1],
+["dare-to-grow","Dare to Grow","2026-27",0,null,1],
+["new-york-grand-opening-nasdaq","New York Grand Opening – NASDAQ","2026-27",0,null,1],
+["get-connected","Get Connected","2026-27",0,null,1],
+["analog-party","Analog Party","2026-27",0,null,1],
+["southern-festival-books-2026","Southern Festival of Books 2026","2026-27",0,null,1],
+["career-center","Career Center","2026-27",0,null,1],
+["soccer","Soccer","2026-27",0,null,1]
+];
+const PINS = RAW.map(r => ({ id:r[0], name:r[1], year:r[2], secret:!!r[3], rarity:r[4], img:r[5] ? r[0]+".webp" : null }));
+const BY_ID = {}; PINS.forEach(p => { BY_ID[p.id] = p; });
+const OFFICIAL = PINS.filter(p => !p.secret);
+const SECRET = PINS.filter(p => p.secret);
+const IS_NATIVE = !!(window.__VP_NATIVE || /[?&]app=1\b/.test(window.location.search));
+const APP_VERSION = "1.0 (1)";
+const SAVE_KEY = IS_NATIVE ? "vandy-pinboard-native-v1" : "vandy-pinboard-app-v3";
+// Short code printed under each pin's QR. Must match Pin QR Codes.dc.html. Production: replace with signed per-drop codes from the server.
+const CODE_ALPHA = "ACDEFGHJKMNPQRTUVWXY34679";
+function pinCode(id) {
+  let h = 2166136261;
+  for (let i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  let out = "";
+  for (let i = 0; i < 6; i++) { out += CODE_ALPHA[h % 25]; h = Math.floor(h / 25); }
+  return out;
+}
+const CODE_TO_ID = {}; PINS.forEach(p => { CODE_TO_ID[pinCode(p.id)] = p.id; });
+function parsePinCode(raw) {
+  const t = String(raw || "").toUpperCase().replace(/\s+/g, "");
+  const m = /([A-Z0-9]{6})$/.exec(t);
+  return m && CODE_TO_ID[m[1]] ? CODE_TO_ID[m[1]] : null;
+}
+function nativePost(name, body) {
+  try {
+    const h = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers[name];
+    if (h) { h.postMessage(body || {}); return true; }
+  } catch (e) {}
+  return false;
+}
+const off = y => OFFICIAL.filter(p => p.year === y).map(p => p.id);
+const sec = y => SECRET.filter(p => p.year === y).map(p => p.id);
+
+function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+function pick(list, n, seed) {
+  const r = rng(seed);
+  return list.map(x => [r(), x]).sort((a, b) => a[0] - b[0]).map(p => p[1]).slice(0, Math.max(0, n));
+}
+function buildOwned(c) {
+  return new Set([].concat(
+    pick(off("2025-26"), c.o25, c.seed),
+    pick(off("2026-27"), c.o26, c.seed + 7),
+    pick(sec("2025-26"), c.s25, c.seed + 13),
+    pick(sec("2026-27"), c.s26, c.seed + 19)
+  ));
+}
+
+const OTHERS = [
+  { id:"c1", name:"Alex R.", handle:"@alexpins", classYear:2028, o25:30, o26:8, s25:3, s26:1, seed:101 },
+  { id:"c2", name:"Spencer L.", handle:"@spencerl", classYear:2028, o25:30, o26:7, s25:2, s26:1, seed:202 },
+  { id:"c3", name:"Maya T.", handle:"@mayat", classYear:2027, o25:28, o26:8, s25:4, s26:1, seed:303 },
+  { id:"c4", name:"Ben K.", handle:"@benk", classYear:2029, o25:28, o26:7, s25:1, s26:1, seed:404 },
+  { id:"c5", name:"Sophie T.", handle:"@sophiet", classYear:2028, o25:26, o26:7, s25:2, s26:1, seed:505 },
+  { id:"c6", name:"Ethan P.", handle:"@ethanp", classYear:2027, o25:25, o26:6, s25:3, s26:1, seed:606 },
+  { id:"c7", name:"Nora J.", handle:"@noraj", classYear:2029, o25:22, o26:6, s25:1, s26:0, seed:707 },
+  { id:"c8", name:"Liam S.", handle:"@liams", classYear:2028, o25:20, o26:5, s25:2, s26:0, seed:808 },
+  { id:"c9", name:"Ava C.", handle:"@avac", classYear:2030, o25:17, o26:5, s25:0, s26:1, seed:909 },
+  { id:"c10", name:"Noah W.", handle:"@noahw", classYear:2029, o25:15, o26:5, s25:0, s26:0, seed:111 }
+];
+OTHERS.forEach(c => { c.owned = buildOwned(c); });
+const ME_START = buildOwned({ o25:24, o26:6, s25:1, s26:1, seed:4242 });
+
+const YEARS = ["Overall", "2026-27", "2025-26"];
+const RANKS = [[0.95,"Grand Master"],[0.85,"Master"],[0.70,"Diamond"],[0.50,"Gold"],[0.20,"Silver"],[0,"Bronze"]];
+const RANK_COLOR = { "Bronze":"var(--gold-deep)", "Silver":"var(--ink2)", "Gold":"var(--gold-2)", "Diamond":"var(--navy-fg)", "Master":"var(--gold-3)", "Grand Master":"var(--navy-deep)" };
+const RANK_BG = { "Bronze":"var(--gold-tint2)", "Silver":"var(--line2)", "Gold":"var(--gold-tint)", "Diamond":"var(--blue-tint)", "Master":"var(--gold-soft)", "Grand Master":"var(--blue-l)" };
+
+const INBOX = [
+  { id:"r1", from:"c3", pin:"mr-c", note:"Saw you got Mr. C at the WBB game — can I see it in person Thursday?" },
+  { id:"r2", from:"c7", pin:"turkey-toss", note:"Need Turkey Toss for the 2025–26 sweep. Rand at noon?" },
+  { id:"r3", from:"c9", pin:"arbor-day", note:"Last one I need from spring. Happy to meet at Alumni Lawn." }
+];
+
+const DROPS = [
+  { id:"d1", pin:"soccer", date:"Fri, Sep 11", time:"4:00 – 6:00 PM", place:"Vanderbilt Soccer Complex", note:"Gate A table · first 200 fans", status:"live" },
+  { id:"d2", pin:"career-center", date:"Tue, Sep 15", time:"11:00 AM – 1:00 PM", place:"Career Center, Student Life Center", note:"Drop-in résumé lab", status:"upcoming" },
+  { id:"d3", pin:"southern-festival-books-2026", date:"Sat, Sep 19", time:"10:00 AM – 4:00 PM", place:"Bicentennial Mall, Nashville", note:"Heard Libraries booth", status:"upcoming" },
+  { id:"d4", pin:"analog-party", date:"Fri, Sep 25", time:"8:00 – 11:00 PM", place:"The Commons Center Lawn", note:"Film cameras provided", status:"upcoming" },
+  { id:"d5", pin:"get-connected", date:"Wed, Sep 2", time:"12:00 – 2:00 PM", place:"Alumni Lawn", note:"Student organization fair", status:"past" },
+  { id:"d6", pin:"dare-to-grow", date:"Mon, Aug 24", time:"9:00 AM – 12:00 PM", place:"Rand Terrace", note:"Move-in week", status:"past" }
+];
+const SETS = {
+  athletics: { name:"Full-Court Press", pins:["vanderbilt-athletics-baseball","soccer","homecoming-2025"], req:"Own the baseball, soccer and homecoming pins" },
+  dining: { name:"Rand Regular", pins:["rand-cookie","randwich","dare-to-espresso"], req:"Own the Rand Cookie, Randwich and Dare to Espresso pins" },
+  libraries: { name:"Stacks Pass", pins:["writing-studio","southern-festival-books-2025","southern-festival-books-2026"], req:"Own both Southern Festival pins and the Writing Studio pin" }
+};
+const BLOCKED = ["fuck","fucking","fucker","shit","bullshit","bitch","ass","asshole","bastard","dick","piss","cunt","whore","slut","damn","crap","hell","retard","retarded","stupid","idiot","idiotic","dumb","ugly","loser","trash","freak","jerk","moron","moronic","pathetic","worthless","scum","nasty","gross","suck","sucks","shut up","kill yourself","kys","hate you","i hate you","screw you","go away","nobody likes you"];
+const RESERVED = ["admin","administrator","moderator","mod","vpcc","vpccofficial","vanderbilt","vanderbiltpinclub","official","support","staff","officer","help"];
+function normId(s) {
+  return (s || "").toLowerCase()
+    .replace(/[0@]/g, "o").replace(/[1!|]/g, "i").replace(/3/g, "e").replace(/4/g, "a")
+    .replace(/[5$]/g, "s").replace(/7/g, "t")
+    .replace(/[^a-z]/g, "");
+}
+function flagged(text) {
+  const norm = text.toLowerCase()
+    .replace(/[0@]/g, "o").replace(/[1!|]/g, "i").replace(/3/g, "e").replace(/4/g, "a")
+    .replace(/[5$]/g, "s").replace(/7/g, "t").replace(/[^a-z\s]/g, " ")
+    .replace(/(.)\1{2,}/g, "$1$1").replace(/\s+/g, " ").trim();
+  const words = norm.split(" ").filter(Boolean);
+  for (const w of BLOCKED) {
+    if (w.indexOf(" ") > -1) { if ((" " + norm + " ").indexOf(" " + w + " ") > -1) return w; continue; }
+    if (words.some(x => x === w || x === w + "s" || x === w + "es" || x === w + "ed" || x === w + "ing" || x === w + "er")) return w;
+  }
+  return null;
+}
+const SEED_NOTIFS = [
+  { id:"n1", kind:"drop", title:"Drop is live", body:"Soccer pins are being handed out at the Soccer Complex, Gate A.", when:"2m", unread:true, go:"drops" },
+  { id:"n2", kind:"swap", title:"New swap request", body:"Maya wants to see your Mr. C pin.", when:"1h", unread:true, go:"requests" },
+  { id:"n3", kind:"msg", title:"Message from Sophie", body:"Rand at noon for the Randwich drop? I'll save you a spot in line.", when:"3h", unread:false, go:"messages" },
+  { id:"n4", kind:"news", title:"Admin", body:"General meeting Thursday 7 PM in Sarratt 189. New pin reveal.", when:"Yesterday", unread:false, go:null }
+];
+const SEED_HISTORY = [
+  { id:"h1", with:"c5", date:"Sep 4", gave:["Randwich"], got:["Commodore Ball"], rating:"good" },
+  { id:"h2", with:"c8", date:"Aug 28", gave:["Rites of Spring"], got:["Arbor Day"], rating:null }
+];
+const NOTIF_PREFS = [
+  { key:"drops", label:"Pin drops", sub:"When a drop goes live" },
+  { key:"reminders", label:"Drop reminders", sub:"Morning of drops you saved" },
+  { key:"swaps", label:"Swap updates", sub:"Requests, accepts and declines" },
+  { key:"messages", label:"Messages", sub:"New messages from collectors" },
+  { key:"news", label:"Club announcements", sub:"From VPCC officers" }
+];
+const SEED_THREADS = [
+  { id:"t1", with:"c3", subject:"mr-c", msgs:[{ me:false, text:"Do you still need Mr. C? I can bring mine to show you Thursday." }, { me:true, text:"Yes please — I've been chasing that one all season." }] },
+  { id:"t2", with:"c5", subject:"randwich", msgs:[{ me:false, text:"Rand at noon for the Randwich drop? I'll save you a spot in line." }] },
+  { id:"t3", with:"c8", subject:"graduate", msgs:[{ me:true, text:"Congrats on the run this year — what's left for you?" }, { me:false, text:"Just Graduate and the 2026 Graduation pin. Both brutal." }] }
+];
+
+function modeState(blank) {
+  if (blank) return {
+    blank: true, stage: "email", hasAccount: false,
+    email: "", emailError: "", code: "", codeError: "",
+    displayName: "", handle: "", classYear: 2029, instagram: "", favoritePin: null,
+    tab: "home", year: "Overall", viewId: null, tradeTab: "messages",
+    query: "", ownFilter: "All", pinId: null,
+    blocked: [], safety: null, reportReason: "", reportNote: "",
+    notifs: [], notifOpen: false, notifPrefs: { drops:true, reminders:true, swaps:true, messages:true, news:true },
+    history: [], rateFor: null, rateVal: "", rateNote: "",
+    owned: new Set(), requested: [], resolved: {}, banner: true, toast: "", editing: false,
+    dropsOpen: false, reminders: [], attended: [],
+    swapWith: null, swapGive: [], swapGet: [], swaps: [],
+    threads: [], threadId: null, draft: "", draftError: "", picker: null, scanned: []
+  };
+  return {
+    blank: false, stage: "app", hasAccount: false,
+    email: "", emailError: "", code: "", codeError: "",
+    displayName: "Jordan M.", handle: "@jordanm", classYear: 2029,
+    instagram: "@jordan.pins", favoritePin: "commons-ball",
+    tab: "home", year: "Overall", viewId: null, tradeTab: "messages",
+    query: "", ownFilter: "All", pinId: null,
+    blocked: [], safety: null, reportReason: "", reportNote: "",
+    notifs: SEED_NOTIFS.map(n => Object.assign({}, n)), notifOpen: false, notifPrefs: { drops:true, reminders:true, swaps:true, messages:true, news:true },
+    history: SEED_HISTORY.map(x => Object.assign({}, x)), rateFor: null, rateVal: "", rateNote: "",
+    owned: new Set(ME_START), requested: [], resolved: {}, banner: true, toast: "", editing: false,
+    dropsOpen: false, reminders: ["d2"], attended: ["d5","d6"],
+    swapWith: null, swapGive: [], swapGet: [], swaps: [],
+    threads: SEED_THREADS.map(t => ({ id:t.id, with:t.with, subject:t.subject, msgs:t.msgs.slice() })),
+    threadId: null, draft: "", draftError: "", picker: null, scanned: []
+  };
+}
+
+class Component extends DCLogic {
+  state = Object.assign({
+    blank: false,
+    stage: this.props.requireSignIn ? "email" : "app", hasAccount: false,
+    email: "", emailError: "", code: "", codeError: "",
+    displayName: "Jordan M.", handle: "@jordanm", classYear: 2029,
+    tab: "home", year: "Overall", viewId: null, tradeTab: "messages",
+    query: "", ownFilter: "All", pinId: null, pressId: null,
+    blocked: [], safety: null, reportReason: "", reportNote: "",
+    notifs: SEED_NOTIFS.map(n => Object.assign({}, n)), notifOpen: false, notifPrefs: { drops:true, reminders:true, swaps:true, messages:true, news:true },
+    history: SEED_HISTORY.map(x => Object.assign({}, x)), rateFor: null, rateVal: "", rateNote: "",
+    helpKind: "Question", helpText: "",
+    owned: ME_START, requested: [], resolved: {}, banner: true, toast: "",
+    instagram: "@jordan.pins", favoritePin: "commons-ball", editing: false,
+    dropsOpen: false, reminders: ["d2"], attended: ["d5","d6"],
+    swapWith: null, swapGive: [], swapGet: [], swaps: [],
+    threads: SEED_THREADS.map(t => ({ id:t.id, with:t.with, subject:t.subject, msgs:t.msgs.slice() })),
+    threadId: null, draft: "", draftError: "", picker: null
+  }, IS_NATIVE ? modeState(true) : {}, { native: IS_NATIVE, scanned: [], scan: null, scanOpen: false, deleteOpen: false, deleteText: "", policyOpen: false });
+
+  componentDidMount() {
+    this._onScroll = () => {
+      const el = document.getElementById("appscroll");
+      if (!el) return;
+      const on = el.scrollTop > 28;
+      if (on !== this.state.scrolled) this.setState({ scrolled: on });
+    };
+    document.addEventListener("scroll", this._onScroll, true);
+    this._scrollPoll = setInterval(this._onScroll, 160);
+    window.vpOnPushToken = token => this.setState({ pushToken: String(token || "") });
+    nativePost("vpTheme", { theme: this.state.themePref || "system" });
+    if (this.state.blank && !this.state.native) return;
+    try {
+      const raw = window.localStorage.getItem(SAVE_KEY);
+      if (raw) {
+        const d = JSON.parse(raw) || {};
+        const patch = {};
+        if (Array.isArray(d.owned) && (this.state.native || (d.owned.length > 0 && d.owned.length < PINS.length))) {
+          patch.owned = new Set(d.owned.filter(id => BY_ID[id]));
+          ["displayName", "handle", "classYear", "instagram", "favoritePin"].forEach(k => { if (d[k] !== undefined && d[k] !== null && d[k] !== "") patch[k] = d[k]; });
+        }
+        ["themePref", "gridPref", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
+        if (d.hasAccount) Object.assign(patch, { hasAccount: true, email: d.email || "", stage: "app" });
+        else if (this.state.native && d.skipped) patch.stage = "app";
+        this._lastSnap = raw;
+        this.setState(patch);
+      }
+    } catch (e) {}
+  }
+  snapshot(owned) {
+    const s = this.state;
+    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, skipped: s.stage === "app" });
+  }
+  persist(owned) {
+    if (this.state.blank && !this.state.native) return;
+    try {
+      const snap = this.snapshot(owned);
+      if (snap !== this._lastSnap) { window.localStorage.setItem(SAVE_KEY, snap); this._lastSnap = snap; }
+    } catch (e) {}
+  }
+  handleScan(raw) {
+    const id = parsePinCode(raw);
+    if (!id) return this.setState({ scanOpen: true, scan: null, scanError: "That code isn't a VPCC pin. Check the card and try again." });
+    const s = this.state;
+    const had = s.owned.has(id);
+    const owned = new Set(s.owned); owned.add(id);
+    const prev = s.scanned || [];
+    this.setState({ scanOpen: true, owned, scanned: prev.indexOf(id) > -1 ? prev : prev.concat(id), scan: { id, had }, scanError: "", scanCode: "" });
+  }
+
+  me() { return { id:"me", name:this.state.displayName || "You", handle:this.state.handle || "@you", classYear:this.state.classYear, owned:this.state.owned, isMe:true }; }
+  everyone() { return [this.me()].concat(OTHERS); }
+
+  statsFor(person, year) {
+    const officials = year === "Overall" ? OFFICIAL : OFFICIAL.filter(p => p.year === year);
+    const secrets = year === "Overall" ? SECRET : SECRET.filter(p => p.year === year);
+    const ownedOfficial = officials.filter(p => person.owned.has(p.id));
+    const pct = officials.length ? (ownedOfficial.length / officials.length) * 100 : 0;
+    let rank = "Bronze";
+    for (const [t, r] of RANKS) { if (pct / 100 >= t) { rank = r; break; } }
+    return {
+      owned: ownedOfficial.length, total: officials.length, pct, rank,
+      rarity: ownedOfficial.reduce((s, p) => s + (p.rarity || 0), 0),
+      secretOwned: secrets.filter(p => person.owned.has(p.id)).length,
+      secretTotal: secrets.length,
+      perfect: officials.length > 0 && ownedOfficial.length === officials.length
+    };
+  }
+  board(year) {
+    const list = year === "Overall" ? this.everyone() : this.everyone();
+    return list.map(p => ({ person:p, s:this.statsFor(p, year) }))
+      .sort((a, b) => b.s.owned - a.s.owned || b.s.rarity - a.s.rarity || a.person.name.localeCompare(b.person.name))
+      .map((row, i) => Object.assign(row, { place: i + 1 }));
+  }
+
+  toggle(id) {
+    const owned = new Set(this.state.owned);
+    if (owned.has(id)) owned.delete(id); else owned.add(id);
+    const scanned = owned.has(id) ? this.state.scanned : (this.state.scanned || []).filter(x => x !== id);
+    this.persist(owned);
+    this.setState({ owned, scanned, toast: (owned.has(id) ? "Added " : "Removed ") + BY_ID[id].name });
+  }
+
+  nameCheck(value, kind) {
+    const raw = (value || "").trim();
+    const norm = normId(raw);
+    if (!raw) return { ok: false, msg: "", tone: "idle" };
+    if (kind === "handle" && norm.length < 3) return { ok: false, msg: "Handles need at least 3 characters.", tone: "bad" };
+    if (kind === "name" && raw.length < 2) return { ok: false, msg: "Enter your name.", tone: "bad" };
+    const hit = flagged(raw);
+    if (hit) return { ok: false, msg: "“" + hit + "” isn't allowed in a profile.", tone: "bad" };
+    if (RESERVED.indexOf(norm) !== -1) return { ok: false, msg: "That name is reserved for club officers.", tone: "bad" };
+    const taken = OTHERS.some(c => normId(kind === "handle" ? c.handle : c.name) === norm);
+    if (taken) return { ok: false, msg: kind === "handle" ? "That handle is taken." : "Someone already collects under that name. Pick something only you use.", tone: "bad" };
+    return { ok: true, msg: kind === "handle" ? "Handle is available." : "Name is available.", tone: "good" };
+  }
+
+  authVals() {
+    const s = this.state;
+    const chars = s.code.split("");
+    const nameChk = this.nameCheck(s.displayName, "name");
+    const handleChk = this.nameCheck(s.handle, "handle");
+    const toneColor = t => t === "good" ? "var(--navy-fg)" : t === "bad" ? "var(--gold-2)" : "var(--ink4)";
+    return {
+      nameNote: nameChk.msg, nameNoteColor: toneColor(nameChk.tone),
+      handleNote: handleChk.msg, handleNoteColor: toneColor(handleChk.tone),
+      nameTaken: !nameChk.ok && !!(s.displayName || "").trim(),
+      setupBtnBg: nameChk.ok && handleChk.ok ? "var(--gold)" : "var(--surface)",
+      setupBtnFg: nameChk.ok && handleChk.ok ? "var(--on-gold)" : "var(--ink4)",
+      saveBtnBg: nameChk.ok ? "var(--gold)" : "var(--surface)",
+      saveBtnFg: nameChk.ok ? "var(--on-gold)" : "var(--ink4)",
+      isAuthed: s.stage === "app",
+      showEmail: s.stage === "email",
+      showCode: s.stage === "code",
+      showSetup: s.stage === "setup",
+      email: s.email, emailError: s.emailError, codeError: s.codeError,
+      displayName: s.displayName, handle: s.handle,
+      onEmail: e => this.setState({ email: e.target.value, emailError: "" }),
+      onName: e => this.setState({ displayName: e.target.value }),
+      onHandle: e => this.setState({ handle: e.target.value }),
+      sendCode: () => {
+        const v = s.email.trim().toLowerCase();
+        if (!/^[^@\s]+@vanderbilt\.edu$/.test(v)) return this.setState({ emailError: v ? "Use your @vanderbilt.edu address." : "Enter your Vanderbilt email." });
+        this.setState({ stage: "code", code: "", codeError: "" });
+      },
+      backToEmail: () => this.setState({ stage: "email", code: "", codeError: "" }),
+      codeBoxes: [0,1,2,3,4,5].map(i => ({
+        char: chars[i] || "",
+        bg: chars[i] ? "var(--card)" : "var(--surface)",
+        border: i === chars.length ? "var(--gold)" : (chars[i] ? "var(--line)" : "transparent")
+      })),
+      keypad: ["1","2","3","4","5","6","7","8","9","","0","⌫"].map(k => ({
+        label: k,
+        bg: k === "" ? "transparent" : (k === "⌫" ? "var(--surface)" : "var(--card)"),
+        press: () => {
+          if (k === "") return;
+          if (k === "⌫") return this.setState({ code: s.code.slice(0, -1), codeError: "" });
+          if (s.code.length >= 6) return;
+          const next = s.code + k;
+          this.setState({ code: next, codeError: "" });
+          if (next.length === 6) setTimeout(() => this.setState({ stage: "setup" }), 320);
+        }
+      })),
+      classYears: [2027,2028,2029,2030].map(y => ({
+        label: "’" + String(y).slice(-2),
+        bg: s.classYear === y ? "var(--gold)" : "var(--card)",
+        fg: s.classYear === y ? "var(--on-gold)" : "var(--ink)",
+        border: s.classYear === y ? "var(--gold)" : "var(--line)",
+        pick: () => this.setState({ classYear: y })
+      })),
+      finishSetup: () => {
+        if (!nameChk.ok || !handleChk.ok) return;
+        this.setState({ stage: "app", hasAccount: true, tab: "profile", toast: "Account created · you'll stay signed in" }, () => { this.persist(); nativePost("vpPush", { action: "register" }); });
+      },
+      skipSignIn: () => this.setState({ stage: "app" })
+    };
+  }
+
+  missingFilter() {
+    const t = this.state.missLook || this.props.missingPinTreatment || "Grayscale";
+    if (t === "Full color") return "none";
+    if (t === "Grayscale + dimmed") return "grayscale(1) opacity(.55)";
+    return "grayscale(1)";
+  }
+
+  collVals() {
+    const s = this.state;
+    const st = this.statsFor(this.me(), s.year);
+    const yearPool = s.year === "Overall" ? PINS : PINS.filter(p => p.year === s.year);
+    const q = (s.query || "").trim().toLowerCase();
+    const own = s.ownFilter || "All";
+    const pool = yearPool.filter(p => {
+      if (q && p.name.toLowerCase().indexOf(q) === -1) return false;
+      if (own === "Owned" && !s.owned.has(p.id)) return false;
+      if (own === "Missing" && s.owned.has(p.id)) return false;
+      return true;
+    });
+    return {
+      query: s.query || "",
+      hasQuery: !!(s.query || "").length,
+      setQuery: e => this.setState({ query: e.target.value }),
+      clearQuery: () => this.setState({ query: "" }),
+      ownChips: ["All", "Owned", "Missing"].map(f => ({
+        label: f === "All" ? "All pins" : f,
+        bg: own === f ? "var(--card)" : "transparent",
+        fg: own === f ? "var(--ink)" : "var(--ink3)",
+        pick: () => this.setState({ ownFilter: f })
+      })),
+      collEmpty: pool.length === 0,
+      yearChips: YEARS.map(y => ({
+        label: y === "Overall" ? "All years" : y,
+        bg: s.year === y ? "var(--card)" : "transparent",
+        fg: s.year === y ? "var(--ink)" : "var(--ink3)",
+        pick: () => this.setState({ year: y })
+      })),
+      collOwned: st.owned, collTotal: st.total, collPct: st.pct.toFixed(0),
+      collPctW: st.pct.toFixed(1) + "%",
+      collRank: st.rank, collRankBg: RANK_BG[st.rank], collRankFg: RANK_COLOR[st.rank],
+      collSecretOwned: st.secretOwned, collSecretTotal: st.secretTotal,
+      collPins: pool.map(p => {
+        const have = s.owned.has(p.id);
+        return {
+          id: p.id, name: p.name, img: p.img || "", noImg: !p.img, hasImg: !!p.img,
+          have, secret: p.secret && (this.props.showSecretBadges ?? true),
+          filter: have ? "none" : this.missingFilter(),
+          ring: have ? "var(--gold)" : "transparent",
+          nameColor: have ? "var(--ink)" : "var(--ink3)",
+          rarity: p.rarity === null ? "TBD" : String(p.rarity),
+          scale: s.pressId === p.id ? 0.93 : 1,
+          down: () => this.pressStart(p.id),
+          up: () => this.pressEnd(),
+          ctx: e => { e.preventDefault(); },
+          click: () => { if (this._held) { this._held = false; return; } this.toggle(p.id); }
+        };
+      })
+    };
+  }
+
+  tiles(person, year) {
+    const pool = year === "Overall" ? PINS : PINS.filter(p => p.year === year);
+    return pool.map(p => {
+      const have = person.owned.has(p.id);
+      return {
+        id: p.id, name: p.name, img: p.img || "", noImg: !p.img, hasImg: !!p.img,
+        have, secret: p.secret && (this.props.showSecretBadges ?? true),
+        filter: have ? "none" : this.missingFilter(),
+        ring: have ? "var(--gold)" : "transparent",
+        nameColor: have ? "var(--ink)" : "var(--ink3)"
+      };
+    });
+  }
+
+  dropsVals() {
+    const s = this.state;
+    const label = { live:"Happening now", upcoming:"Upcoming", past:"Past drop" };
+    const bg = { live:"var(--gold)", upcoming:"var(--blue-tint)", past:"var(--line2)" };
+    const fg = { live:"var(--on-gold)", upcoming:"var(--navy-fg)", past:"var(--ink3)" };
+    const next = DROPS.find(d => d.status === "live") || DROPS.find(d => d.status === "upcoming");
+    return {
+      dropsOpen: s.dropsOpen,
+      openDrops: () => this.setState({ dropsOpen: true }),
+      closeDrops: () => this.setState({ dropsOpen: false }),
+      nextDropName: BY_ID[next.pin].name, nextDropDate: next.date,
+      nextDropPlace: next.place, nextDropTime: next.time,
+      nextDropImg: BY_ID[next.pin].img, nextDropHasImg: !!BY_ID[next.pin].img,
+      nextDropStatus: label[next.status],
+      dropRows: DROPS.map(d => {
+        const p = BY_ID[d.pin];
+        const on = s.reminders.indexOf(d.id) > -1;
+        return {
+          id: d.id, pinName: p.name, img: p.img || "", hasImg: !!p.img,
+          date: d.date, time: d.time, place: d.place, note: d.note,
+          statusLabel: label[d.status], statusBg: bg[d.status], statusFg: fg[d.status],
+          canRemind: d.status !== "past",
+          remindLabel: on ? "Reminder on" : "Remind me",
+          remindBg: on ? "var(--gold)" : "transparent",
+          remindFg: on ? "var(--on-gold)" : "var(--gold-deep)",
+          remindBorder: on ? "var(--gold)" : "var(--line)",
+          filter: s.owned.has(p.id) ? "none" : this.missingFilter(),
+          toggleRemind: () => this.setState({
+            reminders: on ? s.reminders.filter(x => x !== d.id) : s.reminders.concat(d.id),
+            toast: on ? "Reminder removed" : "We'll remind you before " + p.name
+          })
+        };
+      })
+    };
+  }
+
+  swapVals() {
+    const s = this.state;
+    const other = s.swapWith ? OTHERS.find(c => c.id === s.swapWith) : null;
+    if (!other) return { swapOpen: false, swapGiveList: [], swapGetList: [] };
+    const give = PINS.filter(p => s.owned.has(p.id) && !other.owned.has(p.id));
+    const get = PINS.filter(p => other.owned.has(p.id) && !s.owned.has(p.id));
+    const tile = (p, sel, on) => ({
+      id: p.id, name: p.name, img: p.img || "", hasImg: !!p.img,
+      ring: sel ? "var(--gold)" : "transparent",
+      dim: sel ? "none" : "grayscale(.35)",
+      check: sel, toggle: on
+    });
+    return {
+      swapOpen: true, swapName: other.name, swapInitial: other.name.charAt(0),
+      swapGiveList: give.map(p => tile(p, s.swapGive.indexOf(p.id) > -1, () => this.setState({
+        swapGive: s.swapGive.indexOf(p.id) > -1 ? s.swapGive.filter(x => x !== p.id) : s.swapGive.concat(p.id)
+      }))),
+      swapGetList: get.map(p => tile(p, s.swapGet.indexOf(p.id) > -1, () => this.setState({
+        swapGet: s.swapGet.indexOf(p.id) > -1 ? s.swapGet.filter(x => x !== p.id) : s.swapGet.concat(p.id)
+      }))),
+      swapGiveCount: s.swapGive.length, swapGetCount: s.swapGet.length,
+      swapReady: s.swapGive.length > 0 || s.swapGet.length > 0,
+      swapBtnBg: (s.swapGive.length || s.swapGet.length) ? "var(--gold)" : "var(--surface4)",
+      swapBtnFg: (s.swapGive.length || s.swapGet.length) ? "var(--on-gold)" : "var(--ink5)",
+      closeSwap: () => this.setState({ swapWith: null, swapGive: [], swapGet: [] }),
+      sendSwap: () => {
+        if (!s.swapGive.length && !s.swapGet.length) return;
+        this.setState({
+          swaps: s.swaps.concat({ id: "s" + Date.now(), with: other.id, give: s.swapGive, get: s.swapGet }),
+          requested: s.requested.indexOf(other.id) > -1 ? s.requested : s.requested.concat(other.id),
+          swapWith: null, swapGive: [], swapGet: [],
+          toast: "Swap request sent to " + other.name
+        });
+      }
+    };
+  }
+
+  dmVals() {
+    const s = this.state;
+    const thread = s.threadId ? s.threads.find(t => t.id === s.threadId) : null;
+    const nameOf = id => (OTHERS.find(c => c.id === id) || { name: "Collector" }).name;
+    const blocked = s.blocked || [];
+    const step = s.safety;
+    const reasons = ["Unkind or insulting language", "Harassment or repeated contact", "Asking to meet somewhere unsafe", "Scam or bad-faith swap", "Something else"];
+    return {
+      safetyOpen: !!step,
+      safetyMenu: step === "menu",
+      safetyReport: step === "report",
+      safetyBlock: step === "block",
+      openSafety: () => this.setState({ safety: "menu" }),
+      closeSafety: () => this.setState({ safety: null, reportReason: "", reportNote: "" }),
+      backSafety: () => this.setState({ safety: "menu" }),
+      goReport: () => this.setState({ safety: "report" }),
+      goBlock: () => this.setState({ safety: "block" }),
+      reportReasons: reasons.map(r => {
+        const on = s.reportReason === r;
+        return {
+          label: r,
+          bg: on ? "var(--gold-tint2)" : "var(--card)",
+          border: on ? "var(--gold)" : "var(--line)",
+          dot: on ? "var(--gold)" : "transparent",
+          dotBorder: on ? "var(--gold)" : "var(--line)",
+          pick: () => this.setState({ reportReason: r })
+        };
+      }),
+      reportNote: s.reportNote || "",
+      onReportNote: e => this.setState({ reportNote: e.target.value }),
+      reportBtnBg: s.reportReason ? "var(--gold)" : "var(--surface)",
+      reportBtnFg: s.reportReason ? "var(--on-gold)" : "var(--ink4)",
+      submitReport: () => {
+        if (!s.reportReason) return;
+        this.setState({ safety: null, reportReason: "", reportNote: "", threadId: null, toast: "Report sent to a moderator" });
+      },
+      confirmBlock: () => {
+        if (!thread) return;
+        this.setState({
+          blocked: blocked.concat(thread.with),
+          safety: null, threadId: null, draft: "", draftError: "",
+          toast: nameOf(thread.with) + " blocked"
+        });
+      },
+      blockedList: blocked.map(id => ({
+        id, name: nameOf(id), initial: nameOf(id).charAt(0),
+        unblock: () => this.setState({ blocked: (this.state.blocked || []).filter(b => b !== id), toast: nameOf(id) + " unblocked" })
+      })),
+      hasBlocked: blocked.length > 0,
+      threadList: s.threads.filter(t => blocked.indexOf(t.with) === -1).map(t => {
+        const last = t.msgs[t.msgs.length - 1];
+        return {
+          id: t.id, name: nameOf(t.with), initial: nameOf(t.with).charAt(0),
+          subject: BY_ID[t.subject] ? BY_ID[t.subject].name : "a pin",
+          preview: last.text.length > 58 ? last.text.slice(0, 58) + "…" : last.text,
+          mine: last.me, open: () => this.setState({ threadId: t.id, draft: "", draftError: "" })
+        };
+      }),
+      threadOpen: !!thread,
+      threadName: thread ? nameOf(thread.with) : "",
+      threadInitial: thread ? nameOf(thread.with).charAt(0) : "",
+      threadSubject: thread && BY_ID[thread.subject] ? BY_ID[thread.subject].name : "",
+      threadMsgs: thread ? thread.msgs.map((m, i) => ({
+        key: i, text: m.text,
+        bg: m.me ? "var(--gold)" : "var(--card)", fg: m.me ? "var(--on-gold)" : "var(--ink)",
+        align: m.me ? "flex-end" : "flex-start",
+        radius: m.me ? "18px 18px 6px 18px" : "18px 18px 18px 6px"
+      })) : [],
+      draft: s.draft, draftError: s.draftError,
+      onDraft: e => this.setState({ draft: e.target.value, draftError: "" }),
+      closeThread: () => this.setState({ threadId: null, draft: "", draftError: "" }),
+      sendMsg: () => {
+        const text = s.draft.trim();
+        if (!text) return;
+        const hit = flagged(text);
+        if (hit) return this.setState({ draftError: "Not sent — “" + hit + "” isn’t allowed here. Rewrite the message kindly and it will go through." });
+        this.setState({
+          threads: s.threads.map(t => t.id === s.threadId ? Object.assign({}, t, { msgs: t.msgs.concat({ me: true, text }) }) : t),
+          draft: "", draftError: ""
+        });
+      },
+      startThread: id => {
+        const other = OTHERS.find(c => c.id === id);
+        const existing = s.threads.find(t => t.with === id);
+        if (existing) return this.setState({ tab: "trade", tradeTab: "messages", viewId: null, threadId: existing.id });
+        const subjectPin = PINS.find(p => other.owned.has(p.id) && !s.owned.has(p.id)) || PINS.find(p => other.owned.has(p.id));
+        const t = { id: "t" + Date.now(), with: id, subject: subjectPin.id, msgs: [] };
+        this.setState({ threads: s.threads.concat(t), tab: "trade", tradeTab: "messages", viewId: null, threadId: t.id, toast: "Started a message about " + subjectPin.name });
+      }
+    };
+  }
+
+  tradeVals() {
+    const s = this.state;
+    const mine = this.state.owned;
+    const matches = OTHERS.filter(c => (s.blocked || []).indexOf(c.id) === -1).map(c => {
+      const has = PINS.filter(p => c.owned.has(p.id) && !mine.has(p.id));
+      return { c, has };
+    }).filter(m => m.has.length > 0).sort((a, b) => b.has.length - a.has.length).slice(0, 6);
+    return {
+      onMessages: s.tradeTab === "messages" && !s.threadId,
+      onInbox: s.tradeTab === "inbox", onMatches: s.tradeTab === "matches",
+      msgBg: s.tradeTab === "messages" ? "var(--bg)" : "transparent",
+      msgFg: s.tradeTab === "messages" ? "var(--ink)" : "var(--ink3)",
+      inboxBg: s.tradeTab === "inbox" ? "var(--bg)" : "transparent",
+      inboxFg: s.tradeTab === "inbox" ? "var(--ink)" : "var(--ink3)",
+      matchBg: s.tradeTab === "matches" ? "var(--bg)" : "transparent",
+      matchFg: s.tradeTab === "matches" ? "var(--ink)" : "var(--ink3)",
+      pickMessages: () => this.setState({ tradeTab: "messages", threadId: null }),
+      pickInbox: () => this.setState({ tradeTab: "inbox" }),
+      pickMatches: () => this.setState({ tradeTab: "matches" }),
+      outgoing: s.swaps.map(sw => {
+        const other = OTHERS.find(c => c.id === sw.with);
+        return {
+          id: sw.id, name: other.name, initial: other.name.charAt(0),
+          giveLine: sw.give.length ? sw.give.map(id => BY_ID[id].name).join(", ") : "Nothing yet",
+          getLine: sw.get.length ? sw.get.map(id => BY_ID[id].name).join(", ") : "Nothing yet",
+          complete: () => {
+            const owned = new Set(s.owned);
+            sw.get.forEach(id => owned.add(id));
+            sw.give.forEach(id => owned.delete(id));
+            this.persist(owned);
+            this.logSwap({ with: sw.with, gave: sw.give.map(id => BY_ID[id].name), got: sw.get.map(id => BY_ID[id].name) },
+              { owned, swaps: s.swaps.filter(x => x.id !== sw.id), requested: s.requested.filter(x => x !== sw.with) });
+          }
+        };
+      }),
+      hasOutgoing: s.swaps.length > 0,
+      requestsEmpty: s.swaps.length === 0 && (s.blank ? true : INBOX.length === 0),
+      inboxRows: (s.blank ? [] : INBOX).map(r => {
+        const from = OTHERS.find(c => c.id === r.from);
+        const pin = BY_ID[r.pin];
+        const status = s.resolved[r.id];
+        return {
+          id: r.id, name: from.name, handle: from.handle, initial: from.name.charAt(0),
+          pinName: pin.name, pinImg: pin.img, hasImg: !!pin.img, note: r.note,
+          open: !status, done: !!status, canComplete: status === "accepted",
+          complete: () => this.logSwap({ with: from.id, gave: [], got: [], about: pin.name },
+            { resolved: Object.assign({}, s.resolved, { [r.id]: "completed" }) }),
+          statusText: status === "accepted" ? "Accepted — sort out a time in Messages" : status === "completed" ? "Swap logged in your history" : "Declined",
+          statusBg: status === "accepted" || status === "completed" ? "var(--blue-tint2)" : "var(--line2)",
+          statusFg: status === "accepted" || status === "completed" ? "var(--navy)" : "var(--ink2)",
+          accept: () => {
+            const existing = s.threads.find(t => t.with === from.id);
+            const opener = { me: false, text: "Swap accepted — I've got the " + pin.name + " pin. When works for you?" };
+            const threads = existing
+              ? s.threads.map(t => t.id === existing.id ? Object.assign({}, t, { msgs: t.msgs.concat(opener) }) : t)
+              : s.threads.concat({ id: "t" + Date.now(), with: from.id, subject: pin.id, msgs: [opener] });
+            this.setState({
+              resolved: Object.assign({}, s.resolved, { [r.id]: "accepted" }),
+              threads, tradeTab: "messages",
+              threadId: existing ? existing.id : threads[threads.length - 1].id,
+              draft: "", draftError: "",
+              toast: "Swap accepted · pick a time with " + from.name
+            });
+          },
+          decline: () => this.setState({ resolved: Object.assign({}, s.resolved, { [r.id]: "declined" }) })
+        };
+      }),
+      matchRows: matches.map(m => ({
+        id: m.c.id, name: m.c.name, handle: m.c.handle, initial: m.c.name.charAt(0),
+        count: m.has.length,
+        countLabel: m.has.length + " pin" + (m.has.length === 1 ? "" : "s") + " you need",
+        thumbs: m.has.filter(p => p.img).slice(0, 4).map(p => ({ img: p.img, name: p.name, hasImg: true })),
+        requested: s.requested.indexOf(m.c.id) > -1,
+        btnLabel: s.requested.indexOf(m.c.id) > -1 ? "Requested" : "Build a swap",
+        btnBg: s.requested.indexOf(m.c.id) > -1 ? "var(--surface)" : "var(--gold)",
+        btnFg: s.requested.indexOf(m.c.id) > -1 ? "var(--ink2)" : "var(--on-gold)",
+        request: () => this.setState({ swapWith: m.c.id, swapGive: [], swapGet: [] }),
+        open: () => this.setState({ viewId: m.c.id })
+      }))
+    };
+  }
+
+  awards() {
+    const s = this.state;
+    const st = this.statsFor(this.me(), "Overall");
+    const y1 = this.statsFor(this.me(), "2025-26");
+    const swapsDone = (s.history || []).length;
+    const setEarned = k => SETS[k].pins.every(id => s.owned.has(id));
+    const list = [
+      { id:"a1", mark:"25", name:"Quarter Board", req:"Collect 25% of the official catalog", earned: st.pct >= 25 },
+      { id:"a2", mark:"50", name:"Halfway There", req:"Collect 50% of the official catalog", earned: st.pct >= 50 },
+      { id:"a3", mark:"100", name:"The Full Set", req:"Collect every official pin", earned: st.pct >= 100 },
+      { id:"a4", mark:"S", name:"Secret Keeper", req:"Find 3 secret pins", earned: st.secretOwned >= 3 },
+      { id:"a5", mark:"’26", name:"Year One, Done", req:"Complete the 2025–26 official set", earned: y1.perfect },
+      { id:"a6", mark:"IRL", name:"In the Room", req:"Attend 3 pin drops in person", earned: s.attended.length >= 3 },
+      { id:"a7", mark:"↔", name:"Dealmaker", req:"Complete 3 swaps", earned: swapsDone >= 3 },
+      { id:"a8", mark:"V", name:SETS.athletics.name, req:SETS.athletics.req, earned: setEarned("athletics") },
+      { id:"a9", mark:"R", name:SETS.dining.name, req:SETS.dining.req, earned: setEarned("dining") },
+      { id:"a10", mark:"L", name:SETS.libraries.name, req:SETS.libraries.req, earned: setEarned("libraries") }
+    ];
+    return list.map(a => ({
+      id: a.id, mark: a.mark, name: a.name, req: a.req, earned: a.earned,
+      cardBg: a.earned ? "var(--card)" : "var(--surface3)",
+      badgeBg: a.earned ? "var(--gold)" : "var(--surface4)",
+      badgeFg: a.earned ? "var(--on-gold)" : "var(--ink5)",
+      nameColor: a.earned ? "var(--ink)" : "var(--ink6)",
+      reqColor: a.earned ? "var(--ink2)" : "var(--ink5)",
+      ring: a.earned ? "var(--gold-soft)" : "transparent"
+    }));
+  }
+
+  profileVals() {
+    const s = this.state;
+    const me = this.me();
+    const st = this.statsFor(me, "Overall");
+    const place = this.board("Overall").find(r => r.person.isMe).place;
+    const fav = s.favoritePin && s.owned.has(s.favoritePin) ? BY_ID[s.favoritePin] : null;
+    const awards = this.awards();
+    return {
+      profName: me.name, profHandle: me.handle, profClass: String(me.classYear),
+      profInstagram: s.instagram,
+      profInitial: me.name.charAt(0).toUpperCase(),
+      profAvatar: fav ? fav.img : "", profHasAvatar: !!fav, profNoAvatar: !fav,
+      profFavName: fav ? fav.name : "No favorite pin yet",
+      profOwned: st.owned, profTotal: st.total, profPct: st.pct.toFixed(0),
+      profRank: st.rank, profRankBg: RANK_BG[st.rank], profRankFg: RANK_COLOR[st.rank],
+      profSecret: st.secretOwned, profSecretTotal: st.secretTotal, profPlace: place,
+      awardsEarned: awards.filter(a => a.earned).length, awardsTotal: awards.length,
+      awardList: awards,
+      helpKinds: ["Question", "Suggestion", "Problem"].map(k => {
+        const on = (s.helpKind || "Question") === k;
+        return {
+          label: k,
+          bg: on ? "var(--gold-tint2)" : "var(--bg)",
+          border: on ? "var(--gold)" : "var(--line)",
+          fg: on ? "var(--gold-deep)" : "var(--ink3)",
+          pick: () => this.setState({ helpKind: k })
+        };
+      }),
+      helpPlaceholder: ({
+        Question: "How do secret pins work?",
+        Suggestion: "A pin for the rowing team would be great.",
+        Problem: "My pin count looks wrong after a swap."
+      })[s.helpKind || "Question"],
+      helpText: s.helpText || "",
+      onHelpText: e => this.setState({ helpText: e.target.value }),
+      helpBtnBg: (s.helpText || "").trim() ? "var(--gold)" : "var(--surface)",
+      helpBtnFg: (s.helpText || "").trim() ? "var(--on-gold)" : "var(--ink4)",
+      sendHelp: () => {
+        const text = (s.helpText || "").trim();
+        if (!text) return;
+        const hit = flagged(text);
+        if (hit) return this.setState({ toast: "Not sent — reword “" + hit + "”" });
+        this.setState({ helpText: "", toast: (s.helpKind || "Question") + " sent to officers" });
+      },
+      editing: s.editing, notEditing: !s.editing,
+      toggleEdit: () => {
+        if (s.editing && !this.nameCheck(s.displayName, "name").ok) return;
+        this.setState({ editing: !s.editing, toast: s.editing ? "Profile saved" : "" });
+      },
+      onInstagram: e => this.setState({ instagram: e.target.value }),
+      openFavPicker: () => this.setState({ picker: "favorite" }),
+      resetDemo: () => { const b = this.state.blank; const base = b ? new Set() : new Set(ME_START); this.persist(base); this.setState({ owned: base, requested: [], resolved: {}, swaps: [], toast: b ? "Board cleared" : "Demo board reset" }); },
+      signOut: () => this.setState({ stage: "email", hasAccount: false, email: "", code: "" }, () => this.persist()),
+      pickerOpen: s.picker === "favorite",
+      pickerTiles: PINS.filter(p => s.owned.has(p.id) && p.img).map(p => ({
+        id: p.id, name: p.name, img: p.img,
+        ring: s.favoritePin === p.id ? "var(--gold)" : "transparent",
+        choose: () => this.setState({ favoritePin: p.id, picker: null, toast: p.name + " is your photo" })
+      })),
+      closePicker: () => this.setState({ picker: null })
+    };
+  }
+
+  detailVals() {
+    const id = this.state.viewId;
+    const person = id ? this.everyone().find(p => p.id === id) : null;
+    if (!person) return { detailName: "", detailTiles: [] };
+    const st = this.statsFor(person, "Overall");
+    const place = this.board("Overall").find(r => r.person.id === id).place;
+    const theyHave = PINS.filter(p => person.owned.has(p.id) && !this.state.owned.has(p.id)).length;
+    const theyNeed = PINS.filter(p => !person.owned.has(p.id) && this.state.owned.has(p.id)).length;
+    return {
+      detailName: person.name, detailHandle: person.handle,
+      detailInitial: person.name.charAt(0),
+      detailClass: "Class of " + person.classYear,
+      detailOwned: st.owned, detailTotal: st.total, detailPct: st.pct.toFixed(0),
+      detailPctW: st.pct.toFixed(1) + "%",
+      detailRank: st.rank, detailRankBg: RANK_BG[st.rank], detailRankFg: RANK_COLOR[st.rank],
+      detailSecret: st.secretOwned, detailSecretTotal: st.secretTotal,
+      detailPlace: place, detailIsMe: !!person.isMe, detailNotMe: !person.isMe,
+      detailTheyHave: theyHave, detailTheyNeed: theyNeed,
+      detailRequested: this.state.requested.indexOf(id) > -1,
+      detailBtnLabel: this.state.requested.indexOf(id) > -1 ? "Swap requested" : "Build a swap",
+      detailBtnBg: this.state.requested.indexOf(id) > -1 ? "var(--surface)" : "var(--gold)",
+      detailBtnFg: this.state.requested.indexOf(id) > -1 ? "var(--ink2)" : "var(--on-gold)",
+      detailRequest: () => this.setState({ swapWith: id, swapGive: [], swapGet: [] }),
+      detailMessage: () => this.dmVals().startThread(id),
+      detailTiles: this.tiles(person, "Overall").filter(t => t.have),
+      detailBoardCount: PINS.filter(p => person.owned.has(p.id)).length,
+      closeDetail: () => this.setState({ viewId: null })
+    };
+  }
+
+  leadVals() {
+    const s = this.state;
+    const medals = { 1: "①", 2: "②", 3: "③" };
+    return {
+      leadRows: this.board(s.year).map(r => ({
+        place: "#" + r.place,
+        placeColor: r.place <= 3 ? "var(--gold)" : "var(--ink4)",
+        initial: r.person.name.charAt(0),
+        name: r.person.name, isMe: !!r.person.isMe,
+        avatarBg: r.person.isMe ? "var(--panel)" : "var(--surface)",
+        avatarFg: r.person.isMe ? "var(--panel-fg)" : "var(--ink2)",
+        bg: r.person.isMe ? "var(--gold-tint3)" : "var(--card)",
+        border: r.person.isMe ? "var(--gold-soft)" : "transparent",
+        barColor: r.person.isMe ? "var(--gold)" : "var(--blue-l)",
+        owned: r.s.owned, total: r.s.total,
+        pctW: r.s.pct.toFixed(1) + "%",
+        secretOwned: r.s.secretOwned,
+        rank: r.s.rank, rankBg: RANK_BG[r.s.rank], rankFg: RANK_COLOR[r.s.rank],
+        open: () => this.setState({ viewId: r.person.id })
+      }))
+    };
+  }
+
+  appVals() {
+    const s = this.state;
+    const me = this.me();
+    const rows = this.board("Overall");
+    const mine = rows.find(r => r.person.isMe);
+    const ahead = rows[mine.place - 2];
+    const st = mine.s;
+    const newest = PINS[PINS.length - 1];
+    const inbox = s.blank ? [] : INBOX.filter(r => !s.resolved[r.id]);
+    const tint = id => s.owned.has(id) ? "none" : this.missingFilter();
+    return {
+      gridCols: "repeat(" + (s.gridPref || this.props.gridColumns || 3) + ",1fr)",
+      hasAccount: s.hasAccount, noAccount: !s.hasAccount,
+      startSignUp: () => this.setState({ stage: "email", email: "", code: "", emailError: "", codeError: "" }),
+      onHome: !s.viewId && s.tab === "home",
+      onColl: !s.viewId && s.tab === "collection",
+      onLead: !s.viewId && s.tab === "leaderboard",
+      onTrade: !s.viewId && s.tab === "trade",
+      onProf: !s.viewId && s.tab === "profile",
+      onDetail: !!s.viewId,
+      greeting: "Anchor down",
+      firstName: (s.displayName || "You").split(" ")[0],
+      myInitial: (s.displayName || "Y").trim().charAt(0).toUpperCase(),
+      bannerOn: s.banner && (this.props.showDropBanner ?? true),
+      dismissBanner: () => this.setState({ banner: false }),
+      newestImg: newest.img, newestHasImg: !!newest.img, newestName: newest.name,
+      pctDeg: st.pct.toFixed(1) + "%",
+      myOwned: st.owned, myTotal: st.total, myPct: st.pct.toFixed(0),
+      myRank: st.rank, myRankBg: RANK_BG[st.rank], myRankFg: RANK_COLOR[st.rank],
+      myMissing: st.total - st.owned,
+      mySecretOwned: st.secretOwned, mySecretTotal: st.secretTotal,
+      myPlace: mine.place, boardCount: rows.length,
+      hasAhead: !!ahead,
+      aheadName: ahead ? ahead.person.name : "",
+      aheadInitial: ahead ? ahead.person.name.charAt(0) : "",
+      aheadPlace: ahead ? ahead.place : "",
+      aheadGap: ahead ? (ahead.s.owned - st.owned) + " pin" + (ahead.s.owned - st.owned === 1 ? "" : "s") + " ahead of you" : "",
+      latest: PINS.filter(p => p.year === "2026-27").slice().reverse().slice(0, 6).map(p => ({
+        img: p.img, name: p.name, hasImg: !!p.img, filter: tint(p.id),
+        status: s.owned.has(p.id) ? "In your board" : (p.secret ? "Secret · missing" : "Missing"),
+        open: () => this.toggle(p.id)
+      })),
+      goHome: () => this.setState({ scanOpen: false, scan: null, deleteOpen: false, policyOpen: false, tab: "home", viewId: null, dropsOpen: false, notifOpen: false, threadId: null, swapWith: null, pinId: null, picker: null, safety: null, editing: false, settingsSec: null }),
+      goCollection: () => this.setState({ tab: "collection", viewId: null }),
+      goLeaderboard: () => this.setState({ tab: "leaderboard", viewId: null }),
+      goTrade: () => this.setState({ tab: "trade", viewId: null }),
+      goProfile: () => this.setState({ tab: "profile", viewId: null }),
+      cHome: !s.viewId && s.tab === "home" ? "var(--gold-deep)" : "var(--ink3)",
+      cColl: !s.viewId && s.tab === "collection" ? "var(--gold-deep)" : "var(--ink3)",
+      cLead: !s.viewId && s.tab === "leaderboard" ? "var(--gold-deep)" : "var(--ink3)",
+      cTrade: !s.viewId && s.tab === "trade" ? "var(--gold-deep)" : "var(--ink3)",
+      cProf: !s.viewId && s.tab === "profile" ? "var(--gold-deep)" : "var(--ink3)",
+      hasBadge: inbox.length > 0, badgeCount: inbox.length,
+      toastOn: !!s.toast, toast: s.toast
+    };
+  }
+
+  logSwap(entry, extra) {
+    const s = this.state;
+    const d = new Date();
+    const id = "h" + Date.now();
+    const rec = Object.assign({ id, date: d.toLocaleDateString("en-US", { month: "short", day: "numeric" }), rating: null }, entry);
+    this.setState(Object.assign({ history: [rec].concat(s.history || []), rateFor: id, rateVal: "", rateNote: "" }, extra || {}));
+  }
+
+  historyVals() {
+    const s = this.state;
+    const hist = s.history || [];
+    const nameOf = id => (OTHERS.find(c => c.id === id) || { name: "Collector" }).name;
+    const rec = s.rateFor ? hist.find(x => x.id === s.rateFor) : null;
+    const v = s.rateVal;
+    const canSubmit = v === "good" || (v === "bad" && (s.rateNote || "").trim().length > 0);
+    return {
+      historyList: hist.map(x => {
+        const parts = [];
+        if (x.gave && x.gave.length) parts.push("You gave " + x.gave.join(", "));
+        if (x.got && x.got.length) parts.push("You got " + x.got.join(", "));
+        if (!parts.length && x.about) parts.push("Swap about " + x.about);
+        return {
+          id: x.id, name: nameOf(x.with), initial: nameOf(x.with).charAt(0), date: x.date,
+          line: parts.join(" · "),
+          rated: !!x.rating, unrated: !x.rating,
+          tag: x.rating === "good" ? "Smooth" : "Reported",
+          tagBg: x.rating === "good" ? "var(--blue-tint2)" : "var(--gold-tint2)",
+          tagFg: x.rating === "good" ? "var(--navy)" : "var(--gold-deep)",
+          rate: () => this.setState({ rateFor: x.id, rateVal: "", rateNote: "" })
+        };
+      }),
+      historyEmpty: hist.length === 0,
+      rateOpen: !!rec,
+      rateName: rec ? nameOf(rec.with) : "",
+      rateIsBad: v === "bad",
+      rateGoodBg: v === "good" ? "var(--blue-tint2)" : "var(--card)",
+      rateGoodBorder: v === "good" ? "var(--navy-fg)" : "var(--line)",
+      rateBadBg: v === "bad" ? "var(--gold-tint2)" : "var(--card)",
+      rateBadBorder: v === "bad" ? "var(--gold)" : "var(--line)",
+      rateGood: () => this.setState({ rateVal: "good" }),
+      rateBad: () => this.setState({ rateVal: "bad" }),
+      rateNote: s.rateNote || "",
+      onRateNote: e => this.setState({ rateNote: e.target.value }),
+      rateBtnBg: canSubmit ? "var(--gold)" : "var(--surface)",
+      rateBtnFg: canSubmit ? "var(--on-gold)" : "var(--ink4)",
+      submitRate: () => {
+        if (!canSubmit || !rec) return;
+        this.setState({
+          history: hist.map(x => x.id === rec.id ? Object.assign({}, x, { rating: v, note: s.rateNote || "" }) : x),
+          rateFor: null, rateVal: "", rateNote: "",
+          toast: v === "good" ? "Thanks — swap logged" : "Sent to a moderator"
+        });
+      },
+      skipRate: () => this.setState({ rateFor: null, rateVal: "", rateNote: "", toast: "Swap logged · rate it later in Profile" })
+    };
+  }
+
+  notifVals() {
+    const s = this.state;
+    const list = s.notifs || [];
+    const prefs = s.notifPrefs || {};
+    const kindPref = { drop: "drops", swap: "swaps", msg: "messages", news: "news" };
+    const shown = list.filter(n => prefs[kindPref[n.kind]] !== false);
+    const unread = shown.filter(n => n.unread).length;
+    const look = {
+      drop: { mark: "◉", bg: "var(--gold)", fg: "var(--on-gold)" },
+      swap: { mark: "↔", bg: "var(--blue-tint)", fg: "var(--navy)" },
+      msg: { mark: "M", bg: "var(--surface)", fg: "var(--ink2)" },
+      news: { mark: "", bg: "#16181c", fg: "#ffffff" }
+    };
+    return {
+      hasUnread: unread > 0, unreadCount: unread,
+      notifOpen: !!s.notifOpen,
+      openNotifs: () => this.setState({ notifOpen: true }),
+      closeNotifs: () => this.setState({ notifOpen: false }),
+      markAllRead: () => this.setState({ notifs: list.map(n => Object.assign({}, n, { unread: false })) }),
+      notifEmpty: shown.length === 0,
+      notifList: shown.map(n => {
+        const l = look[n.kind];
+        return {
+          id: n.id, title: n.title, body: n.body, when: n.when, unread: n.unread, mark: l.mark, isMsg: n.kind === "msg", isNews: n.kind === "news", plainMark: n.kind !== "msg" && n.kind !== "news",
+          iconBg: l.bg, iconFg: l.fg,
+          bg: n.unread ? "var(--card)" : "transparent",
+          open: () => {
+            const next = { notifs: list.map(x => x.id === n.id ? Object.assign({}, x, { unread: false }) : x) };
+            if (n.go === "drops") Object.assign(next, { notifOpen: false, dropsOpen: true });
+            if (n.go === "requests") Object.assign(next, { notifOpen: false, tab: "trade", tradeTab: "requests" });
+            if (n.go === "messages") Object.assign(next, { notifOpen: false, tab: "trade", tradeTab: "messages" });
+            this.setState(next);
+          }
+        };
+      }),
+      notifPrefList: NOTIF_PREFS.map((p, i) => {
+        const on = prefs[p.key] !== false;
+        return {
+          label: p.label, sub: p.sub,
+          rule: i === NOTIF_PREFS.length - 1 ? "transparent" : "var(--line2)",
+          track: on ? "var(--gold)" : "var(--line)",
+          align: on ? "flex-end" : "flex-start",
+          toggle: () => this.setState({ notifPrefs: Object.assign({}, prefs, { [p.key]: !on }) })
+        };
+      })
+    };
+  }
+
+  pressStart(id) {
+    this._held = false;
+    clearTimeout(this._pressTimer);
+    this.setState({ pressId: id });
+    this._pressTimer = setTimeout(() => {
+      this._held = true;
+      try { if (navigator.vibrate) navigator.vibrate(14); } catch (e) {}
+      this.setState({ pressId: null, pinId: id });
+    }, 420);
+  }
+
+  pressEnd() {
+    clearTimeout(this._pressTimer);
+    if (this.state.pressId) this.setState({ pressId: null });
+  }
+
+  componentDidUpdate() {
+    const s = this.state;
+    if (s.toast !== this._lastToast) {
+      this._lastToast = s.toast;
+      clearTimeout(this._toastT);
+      if (s.toast) this._toastT = setTimeout(() => this.setState({ toast: "" }), 2400);
+    }
+    if ((s.themePref || "system") !== this._lastTheme) { this._lastTheme = s.themePref || "system"; nativePost("vpTheme", { theme: this._lastTheme }); }
+    this.persist();
+    const key = s.tab + "|" + (s.viewId || "");
+    const changed = this._lastNavKey !== undefined && this._lastNavKey !== key;
+    this._lastNavKey = key;
+    if (!changed) return;
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ease = "cubic-bezier(.2,.8,.3,1)";
+    if (!reduce) {
+      const sc = document.getElementById("appscroll");
+      if (sc) {
+        sc.scrollTop = 0;
+        const el = sc.firstElementChild ? sc : null;
+        if (el && el.animate) el.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: ease });
+      }
+    }
+  }
+
+  componentWillUnmount() {
+    clearTimeout(this._pressTimer);
+    clearTimeout(this._toastT);
+    clearInterval(this._scrollPoll);
+    if (this._onScroll) document.removeEventListener("scroll", this._onScroll, true);
+  }
+
+  pinVals() {
+    const s = this.state;
+    const p = s.pinId ? BY_ID[s.pinId] : null;
+    if (!p) return { pinOpen: false, closePin: () => this.setState({ pinId: null }) };
+    const have = s.owned.has(p.id);
+    const holders = OTHERS.filter(c => c.owned.has(p.id));
+    const total = OTHERS.length + 1;
+    const count = holders.length + (have ? 1 : 0);
+    const drop = DROPS.find(d => d.pin === p.id) || null;
+    const dropKicker = drop ? (drop.status === "past" ? "Dropped at" : drop.status === "live" ? "Dropping now at" : "Dropping at") : "";
+    return {
+      pinOpen: true,
+      closePin: () => this.setState({ pinId: null }),
+      pinName: p.name, pinYear: p.year,
+      pinImg: p.img || "", pinHasImg: !!p.img, pinNoImg: !p.img,
+      pinSecret: p.secret,
+      pinFilter: have ? "none" : this.missingFilter(),
+      pinRing: have ? "var(--gold)" : "var(--line)",
+      pinStatusText: have ? "In your collection" : "Still missing", pinScanned: (s.scanned || []).indexOf(p.id) > -1,
+      pinStatusBg: have ? "var(--gold)" : "var(--surface)",
+      pinStatusFg: have ? "var(--on-gold)" : "var(--ink3)",
+      pinRarity: p.rarity === null ? "TBD" : String(p.rarity),
+      pinRarityLabel: p.rarity === null ? "Rarity pending" : p.rarity >= 2 ? "Very rare" : p.rarity >= 1.5 ? "Rare" : "Common",
+      pinHolders: count, pinBoardCount: total,
+      pinHolderPct: Math.round((count / total) * 100),
+      pinHasDrop: !!drop, pinNoDrop: !drop, pinDropKicker: dropKicker,
+      pinDropDate: drop ? drop.date : "", pinDropTime: drop ? drop.time : "",
+      pinDropPlace: drop ? drop.place : "", pinDropNote: drop ? drop.note : "",
+      pinTradeable: !have && holders.length > 0,
+      pinHolderList: holders.slice(0, 4).map(c => ({
+        id: c.id, name: c.name, handle: c.handle, initial: c.name.charAt(0),
+        open: () => this.setState({ pinId: null, viewId: c.id })
+      })),
+      pinBtnText: have ? "Remove from my board" : "Mark as collected",
+      pinBtnBg: have ? "transparent" : "var(--gold)",
+      pinBtnFg: have ? "var(--gold-deep)" : "var(--on-gold)",
+      pinToggle: () => { this.toggle(p.id); }
+    };
+  }
+
+  settingsVals() {
+    const s = this.state;
+    const seg = (opts, cur, key) => opts.map(o => ({
+      label: o[1], bg: cur === o[0] ? "var(--card)" : "transparent", fg: cur === o[0] ? "var(--ink)" : "var(--ink3)",
+      pick: () => this.setState({ [key]: o[0] })
+    }));
+    const sec = k => ({ open: s.settingsSec === k, rot: s.settingsSec === k ? 90 : 0, toggle: () => this.setState({ settingsSec: s.settingsSec === k ? null : k }) });
+    const nb = (s.blocked || []).length;
+    const theme = s.themePref || "system";
+    return {
+      themeAttr: theme === "system" ? "" : theme,
+      settingsOpen: !!s.settingsOpen, settingsRot: s.settingsOpen ? 90 : 0,
+      toggleSettings: () => this.setState({ settingsOpen: !s.settingsOpen }),
+      sec_notifs: sec("notifs"), sec_look: sec("look"), sec_blocked: sec("blocked"),
+      sec_help: sec("help"), sec_group: sec("group"), sec_acct: sec("acct"), sec_about: sec("about"),
+      themeOpts: seg([["system", "System"], ["light", "Light"], ["dark", "Dark"]], theme, "themePref"),
+      gridOpts: seg([[3, "3 across"], [4, "4 across"]], s.gridPref || this.props.gridColumns || 3, "gridPref"),
+      missOpts: seg([["Grayscale", "Grayscale"], ["Grayscale + dimmed", "Dimmed"]], s.missLook || this.props.missingPinTreatment || "Grayscale", "missLook"),
+      noBlocked: nb === 0,
+      blockedSub: nb === 0 ? "No one blocked" : nb + " blocked",
+      acctSub: s.hasAccount ? (s.email || s.handle || "Signed in") : "Not signed in"
+    };
+  }
+
+  modeVals() {
+    const b = this.state.blank;
+    return {
+      blankMode: b,
+      resetLabel: b ? "Clear my board" : "Reset demo board",
+      barOpacity: this.state.scrolled ? 1 : 0,
+      screenTitle: ({
+        home: this.state.displayName ? this.state.displayName.split(" ")[0] : "Pinboard",
+        collection: "My collection",
+        leaderboard: "Leaderboard",
+        trade: "Trade",
+        profile: "Profile"
+      })[this.state.tab] || "Pinboard",
+      firstRun: this.state.owned.size === 0,
+      notFirstRun: this.state.owned.size > 0,
+      demoBtnBg: b ? "transparent" : "var(--panel)",
+      demoBtnFg: b ? "var(--ink3)" : "var(--panel-fg)",
+      blankBtnBg: b ? "var(--panel)" : "transparent",
+      blankBtnFg: b ? "var(--panel-fg)" : "var(--ink3)",
+      useDemoData: () => { if (this.state.blank) this.setState(modeState(false)); },
+      useBlankApp: () => { if (!this.state.blank) this.setState(modeState(true)); }
+    };
+  }
+
+  extraVals() {
+    const s = this.state;
+    const r = s.scan ? BY_ID[s.scan.id] : null;
+    const deleteReady = (s.deleteText || "").trim().toUpperCase() === "DELETE";
+    return {
+      appVersion: APP_VERSION,
+      scanOpen: !!s.scanOpen, scanIdle: !s.scan, scanHasResult: !!s.scan,
+      openScan: () => this.setState({ scanOpen: true, scan: null, scanError: "", scanCode: "" }),
+      closeScan: () => this.setState({ scanOpen: false, scan: null, scanError: "", scanCode: "" }),
+      scanBtnLabel: s.native ? "Open camera" : "Try a sample scan",
+      scanWebNote: !s.native,
+      startScan: () => {
+        if (s.native && nativePost("vpScan", { action: "start" })) return;
+        const missing = PINS.filter(p => !s.owned.has(p.id));
+        const pick = missing.length ? missing[Math.floor(Math.random() * missing.length)] : PINS[0];
+        this.handleScan("VPCC:" + pinCode(pick.id));
+      },
+      scanCode: s.scanCode || "",
+      onScanCode: e => this.setState({ scanCode: e.target.value.toUpperCase().slice(0, 12), scanError: "" }),
+      submitScanCode: () => { if ((s.scanCode || "").trim()) this.handleScan(s.scanCode); else this.setState({ scanError: "Type the 6-letter code printed under the QR." }); },
+      scanError: s.scanError || "",
+      scanName: r ? r.name : "", scanImg: r && r.img ? r.img : "",
+      scanHasImg: !!(r && r.img), scanNoImg: !!(r && !r.img), scanInitial: r ? r.name.charAt(0) : "",
+      scanKicker: s.scan ? (s.scan.had ? "Already on your board" : "Added to your board") : "",
+      scanSecret: !!(r && r.secret),
+      scanAgain: () => this.setState({ scan: null, scanError: "", scanCode: "" }),
+      deleteOpen: !!s.deleteOpen,
+      openDelete: () => this.setState({ deleteOpen: true, deleteText: "" }),
+      closeDelete: () => this.setState({ deleteOpen: false, deleteText: "" }),
+      deleteText: s.deleteText || "",
+      onDeleteText: e => this.setState({ deleteText: e.target.value }),
+      deleteBtnBg: deleteReady ? "var(--ink)" : "var(--surface)",
+      deleteBtnFg: deleteReady ? "var(--bg)" : "var(--ink5)",
+      confirmDelete: () => {
+        if (!deleteReady) return;
+        nativePost("vpAccount", { action: "delete", email: s.email });
+        try { window.localStorage.removeItem(SAVE_KEY); } catch (e) {}
+        this._lastSnap = undefined;
+        this.setState(Object.assign(modeState(true), {
+          native: s.native, stage: "app", tab: "home", deleteOpen: false, deleteText: "",
+          settingsOpen: false, settingsSec: null, themePref: undefined, gridPref: undefined, missLook: undefined,
+          pushToken: "", scan: null, scanOpen: false, toast: "Your account and data were deleted"
+        }));
+      },
+      policyOpen: !!s.policyOpen,
+      openPolicy: () => this.setState({ policyOpen: true }),
+      closePolicy: () => this.setState({ policyOpen: false }),
+      policySrc: "Privacy%20Policy.dc.html?embed=1&theme=" + (s.themePref || "system")
+    };
+  }
+
+  renderVals() {
+    return Object.assign({}, this.modeVals(), this.extraVals(), this.settingsVals(), this.pinVals(), this.notifVals(), this.historyVals(), this.authVals(), this.appVals(), this.collVals(), this.leadVals(), this.tradeVals(), this.profileVals(), this.detailVals(), this.dropsVals(), this.swapVals(), this.dmVals());
+  }
+}
+</script>
+</body>
+</html>
