@@ -24,31 +24,52 @@
   else document.write('<script src="app/support.js"><\/script>');
 })();
 </script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 #vp-install{display:none}
-html.vp-gate,html.vp-gate body{margin:0;min-height:100%;background:#16181c}
+html.vp-gate,html.vp-gate body{margin:0;min-height:100%;background:#ffffff}
 html.vp-gate x-dc{display:none !important}
-html.vp-gate #vp-install{display:flex;min-height:100vh;box-sizing:border-box;flex-direction:column;align-items:center;justify-content:center;padding:48px 22px;font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:#f7f4ec;text-align:center}
-#vp-install img{width:104px;height:104px;border-radius:24px;box-shadow:0 14px 34px rgba(210,171,72,.28)}
-#vp-install h1{margin:26px 0 10px;font-size:34px;line-height:1.08;letter-spacing:-.02em;color:#d2ab48}
-#vp-install .sub{margin:0 0 26px;font-size:16px;color:#a99f8a}
-#vp-install ol{margin:0;padding:22px 22px 22px 44px;max-width:420px;text-align:left;background:#1f2228;border:1px solid #2d3038;border-radius:22px;font-size:16.5px;line-height:1.45;font-weight:600}
-#vp-install li{margin:6px 0}
-#vp-install li span{color:#a99f8a;font-weight:500}
-#vp-install .foot{margin:22px 0 0;font-size:13.5px;color:#7f7869}
+html.vp-gate #vp-install{display:flex;flex-direction:column;min-height:100vh;box-sizing:border-box;max-width:460px;margin:0 auto;padding:78px 26px 34px;font-family:'Figtree',system-ui,sans-serif;color:#16181c}
+#vp-install .icon{width:104px;height:104px;border-radius:30px;overflow:hidden;box-shadow:0 14px 30px rgba(22,24,28,.22);margin-bottom:26px}
+#vp-install .icon svg{width:100%;height:100%;display:block}
+#vp-install h1{margin:0 0 12px;font-family:'Caprasimo',serif;font-weight:400;font-size:40px;line-height:1.02;letter-spacing:-.02em}
+#vp-install .sub{margin:0 0 26px;font-size:15.5px;line-height:1.5;color:#57534a;max-width:300px}
+#vp-install .card{background:#faf1de;border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 2px 10px rgba(22,24,28,.05)}
+#vp-install .step{display:flex;gap:13px;align-items:flex-start}
+#vp-install .num{width:27px;height:27px;flex:none;border-radius:999px;background:#c19a2e;color:#16181c;display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:13px}
+#vp-install .t{flex:1;min-width:0;padding-top:3px;font-size:14px;font-weight:800;line-height:1.25}
+#vp-install .t span{display:block;margin-top:3px;font-size:12.5px;line-height:1.4;font-weight:500;color:#57534a}
+#vp-install .foot{margin:auto 0 0;padding-top:28px;font-size:12px;line-height:1.5;color:#7f7869;text-align:center}
+@media (prefers-color-scheme: dark){
+html.vp-gate,html.vp-gate body{background:#101215}
+html.vp-gate #vp-install{color:#f2efe6}
+#vp-install .sub,#vp-install .t span{color:#bdb7a8}
+#vp-install .card{background:#1b1f25}
+#vp-install .foot{color:#98917f}
+}
 </style>
 </head>
 <body>
 <div id="vp-install">
-<img src="icons/icon-192.png" alt="Vandy Pinboard">
-<h1>Get the Vandy Pinboard app</h1>
-<p class="sub">Vandy Pinboard only opens from your Home Screen. It takes 10 seconds:</p>
-<ol>
-<li>Tap the <b>Share</b> button <span>(the square with an arrow, at the bottom of Safari or top right in Chrome)</span>.</li>
-<li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
-<li>Close this page and open <b>Pinboard</b> from your Home Screen.</li>
-</ol>
-<p class="foot">Already added it? Open <b>Pinboard</b> from your Home Screen instead of this page.</p>
+<div class="icon"><svg viewBox="0 0 64 64" role="img" aria-label="Vandy Pinboard">
+<rect width="64" height="64" rx="19" fill="#16181c"></rect>
+<circle cx="24" cy="26" r="12" fill="#d2ab48"></circle>
+<circle cx="24" cy="26" r="6.8" fill="none" stroke="#ffffff" stroke-width="2.6"></circle>
+<circle cx="45" cy="22" r="8.5" fill="#7fa3bf"></circle>
+<circle cx="45" cy="22" r="4.4" fill="none" stroke="#eef6fb" stroke-width="2.1"></circle>
+<circle cx="39" cy="45" r="10" fill="#f4e8cd"></circle>
+<circle cx="39" cy="45" r="5.4" fill="none" stroke="#c19a2e" stroke-width="2.3"></circle>
+<circle cx="17" cy="47" r="6" fill="none" stroke="#57534a" stroke-width="2.3"></circle>
+</svg></div>
+<h1>Vandy<br>Pinboard</h1>
+<p class="sub">Vandy Pinboard opens from your Home Screen. Add it once. It takes 10 seconds.</p>
+<div class="card">
+<div class="step"><div class="num">1</div><div class="t">Tap the Share button<span>The square with an arrow, at the bottom of Safari (top right in Chrome).</span></div></div>
+<div class="step"><div class="num">2</div><div class="t">Tap Add to Home Screen<span>Scroll down if you don't see it, then tap Add.</span></div></div>
+<div class="step"><div class="num">3</div><div class="t">Open Pinboard from your Home Screen<span>You can close this page.</span></div></div>
+</div>
+<p class="foot">For Vanderbilt students · @vanderbilt.edu addresses only</p>
 </div>
 <x-dc>
 <helmet>
