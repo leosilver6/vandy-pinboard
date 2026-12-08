@@ -565,6 +565,23 @@ export class Club {
           const list = this.rows("SELECT id, email, name, handle, class_year, owned, created, seen, verified FROM users WHERE deleted = 0 ORDER BY created DESC");
           return json({ members: list.map(x => ({ id: x.id, email: x.email, name: x.name, handle: x.handle, classYear: x.class_year, pins: parse(x.owned, []).length, created: x.created, seen: x.seen, verified: !!x.verified })), admin: off.admin });
         }
+        if (path === "/admin/stats" && m === "GET") {
+          const now = Date.now(), day = 864e5, n = (q, ...a) => this.row(q, ...a).n;
+          let alerts = 0; try { let cursor; do { const l = await this.env.PUSH.list({ prefix: "sub:", cursor }); alerts += l.keys.length; cursor = l.list_complete ? null : l.cursor; } while (cursor); } catch (e) {}
+          return json({ stats: {
+            members: n("SELECT COUNT(*) AS n FROM users WHERE deleted = 0"),
+            verified: n("SELECT COUNT(*) AS n FROM users WHERE deleted = 0 AND verified = 1"),
+            newWeek: n("SELECT COUNT(*) AS n FROM users WHERE deleted = 0 AND created > ?", now - 7 * day),
+            activeWeek: n("SELECT COUNT(*) AS n FROM users WHERE deleted = 0 AND seen > ?", now - 7 * day),
+            activeToday: n("SELECT COUNT(*) AS n FROM users WHERE deleted = 0 AND seen > ?", now - day),
+            swapsDone: n("SELECT COUNT(*) AS n FROM swaps WHERE status = 'completed'"),
+            swapsOpen: n("SELECT COUNT(*) AS n FROM swaps WHERE status IN ('pending','accepted')"),
+            messagesWeek: n("SELECT COUNT(*) AS n FROM messages WHERE created > ?", now - 7 * day),
+            openReports: n("SELECT COUNT(*) AS n FROM reports WHERE status = 'open'"),
+            helpWaiting: n("SELECT COUNT(*) AS n FROM help WHERE reply IS NULL"),
+            alerts
+          } });
+        }
         if ((mm = /^\/admin\/members\/([\w-]+)$/.exec(path)) && m === "DELETE") { this.removeUser(mm[1]); return json({ ok: true }); }
         if ((mm = /^\/admin\/members\/([\w-]+)\/reset$/.exec(path)) && m === "POST") {
           const u = this.row("SELECT id FROM users WHERE id = ? AND deleted = 0", mm[1]); if (!u) fail(404, "Member not found.");

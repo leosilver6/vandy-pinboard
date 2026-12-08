@@ -1744,6 +1744,19 @@ Only you see this
 </sc-if>
 
 <sc-if value="{{ ccOnMembers }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ admHasStats }}" hint-placeholder-val="{{ false }}">
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:10px">Overview</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:10px">
+<sc-for list="{{ admStatTiles }}" as="t" hint-placeholder-count="6">
+<div style="background:var(--card);border-radius:20px;padding:13px 12px;text-align:center">
+<div style="font-family:'Caprasimo',serif;font-size:22px;line-height:1">{{ t.value }}</div>
+<div style="font-size:11px;line-height:1.3;color:var(--ink4);margin-top:5px">{{ t.label }}</div>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ admHasTodo }}" hint-placeholder-val="{{ false }}"><div style="padding:11px 14px;border-radius:18px;background:var(--gold-tint2);font-size:12.5px;line-height:1.45;color:var(--ink);margin-bottom:10px">{{ admTodo }}</div></sc-if>
+<div style="height:12px"></div>
+</sc-if>
 <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Collectors · {{ admMemberCount }}</div>
 <button onClick="{{ admExport }}" style="border:none;background:none;padding:0;font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;color:var(--gold-deep);cursor:pointer">Export emails (.csv)</button>
@@ -4103,6 +4116,7 @@ class Component extends DCLogic {
     const path = { members: "/admin/members", reports: "/admin/reports", help: "/admin/help" }[kind];
     this.setState({ admLoading: true, ccError: "" });
     apiCall("GET", path, undefined, { "X-GitHub-Token": tok }).then(r => {
+      if (kind === "members") apiCall("GET", "/admin/stats", undefined, { "X-GitHub-Token": tok }).then(st => { if (st.ok) this.setState({ adm_stats: st.data.stats }); });
       if (!r.ok) return this.setState({ admLoading: false, ccError: r.status === 403 ? "Your officer key isn't allowed. Sign out of officer tools and sign in again." : (r.data.error || "Couldn't load. Check your connection.") });
       this.setState({ admLoading: false, ["adm_" + kind]: r.data[kind] });
     });
@@ -4172,6 +4186,18 @@ class Component extends DCLogic {
       ccOnMembers: tab === "members", ccOnReports: tab === "reports", ccOnHelp: tab === "help",
       admLoading: !!s.admLoading,
       admMemberCount: (s.adm_members || []).length,
+      admHasStats: !!s.adm_stats,
+      admStatTiles: s.adm_stats ? [
+        [s.adm_stats.members, "members"], [s.adm_stats.newWeek, "new this week"], [s.adm_stats.activeWeek, "active this week"],
+        [s.adm_stats.swapsDone, "swaps done"], [s.adm_stats.messagesWeek, "messages this week"], [s.adm_stats.alerts, "phones with alerts on"]
+      ].map(([v, l]) => ({ value: String(v || 0), label: l })) : [],
+      admHasTodo: !!(s.adm_stats && (s.adm_stats.openReports || s.adm_stats.helpWaiting || (s.emailOn && s.adm_stats.members - s.adm_stats.verified))),
+      admTodo: s.adm_stats ? [
+        s.adm_stats.openReports ? s.adm_stats.openReports + " open report" + (s.adm_stats.openReports === 1 ? "" : "s") + " (Reports tab)" : "",
+        s.adm_stats.helpWaiting ? s.adm_stats.helpWaiting + " help message" + (s.adm_stats.helpWaiting === 1 ? "" : "s") + " waiting (Help tab)" : "",
+        s.emailOn && s.adm_stats.members - s.adm_stats.verified ? (s.adm_stats.members - s.adm_stats.verified) + " not verified yet" : "",
+        "Active today: " + s.adm_stats.activeToday + " · open swaps: " + s.adm_stats.swapsOpen
+      ].filter(Boolean).join(" · ") : "",
       admQuery: s.admQuery || "", onAdmQuery: e => this.setState({ admQuery: e.target.value }),
       admNoMembers: !s.admLoading && (s.adm_members || []).length === 0,
       admMemberRows: (s.adm_members || []).filter(m => { const q = (s.admQuery || "").trim().toLowerCase(); return !q || [m.name, m.handle, m.email].some(x => String(x || "").toLowerCase().indexOf(q) > -1); }).map(m => Object.assign({
