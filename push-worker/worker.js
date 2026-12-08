@@ -311,7 +311,14 @@ export class Club {
   }
   async hashPw(pwKey, salt) { return sha256(salt + ":" + pwKey); }
   checkPwKey(k) { if (typeof k !== "string" || !/^[A-Za-z0-9_-]{40,64}$/.test(k)) fail(400, "Bad password data. Update Pinboard and try again."); return k; }
-  checkEmail(e) { const v = str(e, 80).toLowerCase(); if (!/^[^@\s]{1,64}@vanderbilt\.edu$/.test(v)) fail(400, "Use your @vanderbilt.edu address."); return v; }
+  checkEmail(e) {
+    let v = str(e, 80).toLowerCase().replace(/\s+/g, "");
+    if (!/^[^@\s]{1,64}@vanderbilt\.edu$/.test(v)) fail(400, "Use your @vanderbilt.edu address.");
+    // name+anything@vanderbilt.edu reaches the same inbox: treat it as the same email (one account per inbox)
+    const [local, domain] = v.split("@"); v = local.split("+")[0] + "@" + domain;
+    if (!/^[^@\s]{1,64}@vanderbilt\.edu$/.test(v)) fail(400, "Use your @vanderbilt.edu address.");
+    return v;
+  }
 
   emailOn() { return !!(this.env.EMAIL_URL && this.env.EMAIL_SECRET); }
   async sendCode(email, purpose) {

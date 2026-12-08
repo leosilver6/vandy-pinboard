@@ -2080,7 +2080,7 @@ Only you see this
 <input type="email" value="{{ siEmail }}" onInput="{{ onSiEmail }}" placeholder="you@vanderbilt.edu" autocomplete="username" autocapitalize="off" style="width:100%;height:52px;padding:0 18px;font:inherit;font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
 <div style="height:14px"></div>
 <label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Reset code</label>
-<input value="{{ resetCode }}" onInput="{{ onResetCode }}" placeholder="6 letters and numbers" autocapitalize="characters" autocomplete="off" spellcheck="false" style="width:100%;height:52px;padding:0 18px;font:inherit;font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
+<input value="{{ resetCode }}" onInput="{{ onResetCode }}" placeholder="{{ resetCodeHint }}" autocapitalize="characters" autocomplete="off" spellcheck="false" style="width:100%;height:52px;padding:0 18px;font:inherit;font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
 <sc-if value="{{ resetCanEmail }}" hint-placeholder-val="{{ false }}"><button onClick="{{ emailResetCode }}" style="align-self:flex-start;height:36px;margin:8px 0 0;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:800;cursor:pointer">{{ resetEmailLabel }}</button></sc-if>
 <div style="height:14px"></div>
 <label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">New password</label>
@@ -2386,7 +2386,9 @@ function apiCall(method, path, body, headers) {
     .catch(() => ({ status: 0, ok: false, data: { error: "You're offline. Try again when you have signal." } }));
 }
 // Password is stretched on the phone; the server only ever sees this key, never the password.
+function canonEmail(v) { v = String(v || "").trim().toLowerCase().replace(/\s+/g, ""); const i = v.indexOf("@"); if (i < 0) return v; return v.slice(0, i).split("+")[0] + v.slice(i); }
 function deriveKey(email, pw) {
+  email = canonEmail(email);
   const e = new TextEncoder();
   return crypto.subtle.importKey("raw", e.encode(pw), "PBKDF2", false, ["deriveBits"])
     .then(k => crypto.subtle.deriveBits({ name: "PBKDF2", salt: e.encode("vandy-pinboard:" + String(email).trim().toLowerCase()), iterations: 150000, hash: "SHA-256" }, k, 256))
@@ -3759,7 +3761,8 @@ class Component extends DCLogic {
         });
       },
       canResetPw: !!API, openReset: () => this.setState({ stage: "reset", resetError: "", pw: "", pw2: "", resetCode: "", resetSent: false }),
-      resetIntro: s.emailOn ? "Enter your email and tap Email me a code. An officer can also give you a code from the GroupMe." : "Message an officer in the club GroupMe for a reset code. It works for 48 hours.",
+      resetIntro: s.emailOn ? "Enter your Vanderbilt email and tap Email me a code. Then choose a new password." : "Message an officer in the club GroupMe for a reset code. It works for 48 hours.",
+      resetCodeHint: s.emailOn ? "6-digit code from the email" : "6 letters and numbers",
       resetCanEmail: !!(API && s.emailOn), resetEmailLabel: s.resetSending ? "Sending…" : s.resetSent ? "Code sent · resend" : "Email me a code",
       emailResetCode: () => {
         const v = (s.siEmail || "").trim().toLowerCase();
