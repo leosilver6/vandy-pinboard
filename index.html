@@ -1865,7 +1865,8 @@ Only you see this
 <label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Vanderbilt email</label>
 <input type="email" value="{{ email }}" onInput="{{ onEmail }}" placeholder="you@vanderbilt.edu" autocomplete="off" style="width:100%;height:54px;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
 <div style="min-height:22px;padding:7px 4px 0;font-size:13px;font-weight:600;color:var(--gold-2)">{{ emailError }}</div>
-<button onClick="{{ sendCode }}" style="width:100%;height:54px;margin-top:8px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Caprasimo',serif;font-size:17px;cursor:pointer" style-active="transform:scale(.98)">Continue</button>
+<button onClick="{{ sendCode }}" style="width:100%;height:54px;margin-top:8px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Caprasimo',serif;font-size:17px;cursor:pointer" style-active="transform:scale(.98)">Create account</button>
+<button onClick="{{ openSignIn }}" style="width:100%;height:46px;margin-top:10px;border:none;background:none;font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;color:var(--gold-deep);cursor:pointer">Already have an account? Sign in</button>
 <div style="flex:1"></div>
 <p style="margin:0;font-size:12px;line-height:1.5;color:var(--ink4);text-align:center">For Vanderbilt students · @vanderbilt.edu addresses only</p>
 </div>
@@ -1891,6 +1892,47 @@ Only you see this
 </div>
 </sc-if>
 
+<sc-if value="{{ showSignIn }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:0;overflow-y:auto">
+<div style="min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:74px 26px 34px">
+<button onClick="{{ backToEmail }}" style="align-self:flex-start;border:none;background:none;padding:0 0 20px;font-size:15px;font-weight:600;color:var(--gold-deep);cursor:pointer">← Back</button>
+<div style="font-family:'Caprasimo',serif;font-size:30px;line-height:1.08;margin-bottom:10px">Sign in</div>
+<p style="margin:0 0 26px;font-size:15px;line-height:1.5;color:var(--ink2)">Welcome back. Use the email and password you signed up with.</p>
+<label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Vanderbilt email</label>
+<input type="email" value="{{ siEmail }}" onInput="{{ onSiEmail }}" placeholder="you@vanderbilt.edu" autocomplete="username" autocapitalize="off" style="width:100%;height:52px;padding:0 18px;font:inherit;font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
+<div style="height:14px"></div>
+<label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Password</label>
+<input type="password" value="{{ pw }}" onInput="{{ onPw }}" placeholder="Your password" autocomplete="current-password" style="width:100%;height:52px;padding:0 18px;font:inherit;font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
+<div style="min-height:22px;padding:7px 4px 0;font-size:13px;line-height:1.4;font-weight:600;color:var(--gold-2)">{{ signInError }}</div>
+<button onClick="{{ doSignIn }}" style="width:100%;height:54px;margin-top:8px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Caprasimo',serif;font-size:17px;cursor:pointer" style-active="transform:scale(.98)">{{ signInLabel }}</button>
+<sc-if value="{{ signInOffersRestore }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:18px;padding:14px 16px;border-radius:20px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)"><strong style="color:var(--ink)">On a new phone?</strong> For now your account lives on the phone where you made it. If you saved a backup code, you can bring your board here.</div>
+<button onClick="{{ openSignInRestore }}" style="width:100%;height:46px;margin-top:10px;border:none;background:none;font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;color:var(--gold-deep);cursor:pointer">Restore from a backup code</button>
+</sc-if>
+<div style="flex:1;min-height:20px"></div>
+<button onClick="{{ backToEmail }}" style="border:none;background:none;font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;color:var(--ink3);cursor:pointer">New here? Create an account</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showSignInRestore }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:0;overflow-y:auto">
+<div style="min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:74px 26px 34px">
+<button onClick="{{ openSignIn }}" style="align-self:flex-start;border:none;background:none;padding:0 0 20px;font-size:15px;font-weight:600;color:var(--gold-deep);cursor:pointer">← Back</button>
+<div style="font-family:'Caprasimo',serif;font-size:30px;line-height:1.08;margin-bottom:10px">Move your board here</div>
+<p style="margin:0 0 24px;font-size:15px;line-height:1.5;color:var(--ink2)">Paste the backup code you saved (it starts with PINBOARD-BACKUP). Next you'll choose a password for this phone.</p>
+<label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Vanderbilt email</label>
+<input type="email" value="{{ siEmail }}" onInput="{{ onSiEmail }}" placeholder="you@vanderbilt.edu" autocomplete="username" autocapitalize="off" style="width:100%;height:52px;padding:0 18px;font:inherit;font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
+<div style="height:14px"></div>
+<label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Backup code</label>
+<textarea value="{{ restoreText }}" onInput="{{ onRestoreText }}" rows="4" placeholder="Paste your backup code" autocapitalize="off" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box;padding:12px 18px;font:inherit;font-size:16px;line-height:1.35;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:22px;outline:none;resize:none"></textarea>
+<div style="min-height:22px;padding:7px 4px 0;font-size:13px;line-height:1.4;font-weight:600;color:{{ restoreNoteColor }}">{{ siRestoreNote }}</div>
+<button onClick="{{ continueSignInRestore }}" style="width:100%;height:54px;margin-top:8px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Caprasimo',serif;font-size:17px;cursor:pointer" style-active="transform:scale(.98)">Continue</button>
+<div style="flex:1"></div>
+</div>
+</div>
+</sc-if>
+
 <sc-if value="{{ showLogin }}" hint-placeholder-val="{{ false }}">
 <div style="flex:1;display:flex;flex-direction:column;padding:74px 26px 34px">
 <button onClick="{{ backToEmail }}" style="align-self:flex-start;border:none;background:none;padding:0 0 20px;font-size:15px;font-weight:600;color:var(--gold-deep);cursor:pointer">← Back</button>
@@ -1911,6 +1953,9 @@ Only you see this
 <button onClick="{{ backToEmail }}" style="align-self:flex-start;border:none;background:none;padding:0 0 20px;font-size:15px;font-weight:600;color:var(--gold-deep);cursor:pointer">← Back</button>
 <div style="font-family:'Caprasimo',serif;font-size:30px;line-height:1.08;margin-bottom:10px">Set up your board</div>
 <p style="margin:0 0 28px;font-size:15px;line-height:1.5;color:var(--ink2)">Creating an account for <strong style="color:var(--ink)">{{ email }}</strong>. Your name and handle are how other collectors will find you on the leaderboard.</p>
+<sc-if value="{{ restoringBoard }}" hint-placeholder-val="{{ false }}">
+<div style="margin:-12px 0 20px;padding:12px 15px;border-radius:18px;background:var(--gold-tint3);border:1px solid var(--line);font-size:12.5px;line-height:1.45;color:var(--ink2)">Restoring <strong style="color:var(--ink)">{{ restoringSummary }}</strong> from your backup. Choose a password to finish.</div>
+</sc-if>
 <sc-if value="{{ replacesAccount }}" hint-placeholder-val="{{ false }}">
 <div style="margin:-12px 0 20px;padding:12px 15px;border-radius:18px;background:var(--gold-tint3);border:1px solid var(--line);font-size:12.5px;line-height:1.45;color:var(--ink2)">This phone has a board saved for <strong style="color:var(--ink)">{{ savedEmail }}</strong>. Creating a new account here replaces it.</div>
 </sc-if>
@@ -2400,6 +2445,33 @@ class Component extends DCLogic {
       showCode: s.stage === "code",
       showSetup: s.stage === "setup",
       showLogin: s.stage === "login",
+      showSignIn: s.stage === "signin", showSignInRestore: s.stage === "signinRestore",
+      openSignIn: () => this.setState({ stage: "signin", siEmail: s.siEmail || s.email || "", pw: "", signInError: "", signInMissing: false }),
+      siEmail: s.siEmail || "", onSiEmail: e => this.setState({ siEmail: e.target.value, signInError: "" }),
+      signInError: s.signInError || "", signInLabel: s.signingIn ? "Signing in…" : "Sign in",
+      signInOffersRestore: !!s.signInMissing,
+      doSignIn: () => {
+        const v = (s.siEmail || "").trim().toLowerCase();
+        if (!/^[^@\s]+@vanderbilt\.edu$/.test(v)) return this.setState({ signInError: v ? "Use your @vanderbilt.edu address." : "Enter your Vanderbilt email." });
+        if (!s.pw) return this.setState({ signInError: "Enter your password." });
+        if (!s.pwHash || s.acctEmail !== v) return this.setState({ signInMissing: true, signInError: s.acctEmail ? "This phone has a different account (" + s.acctEmail + ")." : "There's no account for " + v + " on this phone yet." });
+        this.setState({ signingIn: true });
+        hashPw(s.pw, s.pwSalt).then(h => {
+          if (h !== s.pwHash) return this.setState({ signingIn: false, signInError: "That password isn't right." });
+          this.setState({ signingIn: false, stage: "app", hasAccount: true, email: s.acctEmail, pw: "", pw2: "", signInError: "", tab: "home", toast: "Signed in" }, () => this.persist());
+        });
+      },
+      openSignInRestore: () => this.setState({ stage: "signinRestore", restoreText: "", signInError: "" }),
+      siRestoreNote: (() => { const pv = this.parseBackup(s.restoreText); return !s.restoreText ? "" : pv ? "Backup of " + (pv.displayName || "a board") + " · " + pv.owned.filter(id => BY_ID[id]).length + " pins" + (pv.made ? " · saved " + pv.made : "") : "That doesn't look like a Pinboard backup code."; })(),
+      continueSignInRestore: () => {
+        const v = (s.siEmail || "").trim().toLowerCase();
+        const pv = this.parseBackup(s.restoreText);
+        if (!/^[^@\s]+@vanderbilt\.edu$/.test(v)) return this.setState({ restoreText: s.restoreText || "", siEmail: s.siEmail || "" }, () => this.setState({ toast: "Enter your @vanderbilt.edu email" }));
+        if (!pv) return this.setState({ toast: "Paste your backup code first" });
+        this.setState({ stage: "setup", email: v, pendingRestore: pv, displayName: pv.displayName || "", handle: pv.handle || "", classYear: pv.classYear || s.classYear, pw: "", pw2: "" });
+      },
+      restoringBoard: !!s.pendingRestore && s.stage === "setup",
+      restoringSummary: s.pendingRestore ? s.pendingRestore.owned.filter(id => BY_ID[id]).length + " pins" : "",
       pw: s.pw || "", pw2: s.pw2 || "", loginError: s.loginError || "",
       onPw: e => this.setState({ pw: e.target.value, loginError: "" }),
       onPw2: e => this.setState({ pw2: e.target.value }),
@@ -2428,7 +2500,7 @@ class Component extends DCLogic {
         if (s.pwHash && v === s.acctEmail) return this.setState({ stage: "login", email: v, pw: "", loginError: "" });
         this.setState({ stage: "setup", email: v, code: "", codeError: "", pw: "", pw2: "", displayName: s.acctEmail ? "" : s.displayName, handle: s.acctEmail ? "" : s.handle });
       },
-      backToEmail: () => this.setState({ stage: "email", code: "", codeError: "", pw: "", pw2: "", loginError: "" }),
+      backToEmail: () => this.setState({ stage: "email", code: "", codeError: "", pw: "", pw2: "", loginError: "", signInError: "", pendingRestore: null }),
       codeBoxes: [0,1,2,3,4,5].map(i => ({
         char: chars[i] || "",
         bg: chars[i] ? "var(--card)" : "var(--surface)",
@@ -2460,7 +2532,16 @@ class Component extends DCLogic {
         const salt = newSalt();
         hashPw(s.pw, salt).then(h => {
           const patch = { stage: "app", hasAccount: true, email, acctEmail: email, pwSalt: salt, pwHash: h, pw: "", pw2: "", tab: "home", toast: "Account created · you'll stay signed in" };
-          if (fresh) Object.assign(patch, freshUser());
+          if (fresh || s.pendingRestore) Object.assign(patch, freshUser());
+          const pr = s.pendingRestore;
+          if (pr) {
+            const arr = x => Array.isArray(x) ? x.map(String) : [];
+            Object.assign(patch, { owned: new Set(pr.owned.map(String)), wants: arr(pr.wants), extras: arr(pr.extras),
+              extraCounts: (pr.extraCounts && typeof pr.extraCounts === "object") ? pr.extraCounts : {},
+              instagram: String(pr.instagram || ""), favoritePin: pr.favoritePin || null, history: Array.isArray(pr.history) ? pr.history : [],
+              toast: "Board restored · you're signed in" });
+          }
+          patch.pendingRestore = null;
           this.setState(patch, () => { this.persist(); nativePost("vpPush", { action: "register" }); });
         });
       },
@@ -3249,6 +3330,15 @@ class Component extends DCLogic {
       }, "image/png");
     }).catch(() => this.setState({ sharing: false, toast: "Couldn't make the image. Try again." }));
   }
+  parseBackup(txt) {
+    const m = /PINBOARD-BACKUP:\s*([A-Za-z0-9_-]+)/.exec(String(txt || ""));
+    if (!m) return null;
+    try {
+      let b = m[1].replace(/-/g, "+").replace(/_/g, "/"); while (b.length % 4) b += "=";
+      const d = JSON.parse(b64dec(b));
+      return d && d.v === 1 && Array.isArray(d.owned) ? d : null;
+    } catch (e) { return null; }
+  }
   backupVals() {
     const s = this.state;
     const make = () => {
@@ -3257,15 +3347,7 @@ class Component extends DCLogic {
         history: s.history || [], made: todayISO() };
       return "PINBOARD-BACKUP:" + b64enc(JSON.stringify(data)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     };
-    const parse = txt => {
-      const m = /PINBOARD-BACKUP:\s*([A-Za-z0-9_-]+)/.exec(String(txt || ""));
-      if (!m) return null;
-      try {
-        let b = m[1].replace(/-/g, "+").replace(/_/g, "/"); while (b.length % 4) b += "=";
-        const d = JSON.parse(b64dec(b));
-        return d && d.v === 1 && Array.isArray(d.owned) ? d : null;
-      } catch (e) { return null; }
-    };
+    const parse = txt => this.parseBackup(txt);
     const preview = parse(s.restoreText);
     const known = preview ? preview.owned.filter(id => BY_ID[id]).length : 0;
     return {

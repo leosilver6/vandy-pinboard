@@ -84,4 +84,4 @@ Free limits are far above a club's needs (tens of thousands of reads and writes 
 - **A change didn't show up:** wait 2 to 3 minutes and reopen the app. GitHub Pages takes a moment to publish.
 - **Control Center says the key was rejected:** it expired. Make a new one (section 3) and sign in again.
 - **Something looks broken after an edit:** on github.com, open `club.json` → **History** → pick the last good version → view the file and copy its contents back, or ask a technical member to revert the commit. Every change is saved, so nothing is ever truly lost.
-- **Member lost their phone:** if they saved a backup code, they install the app on the new phone, sign up, then **Profile → Settings → Account → Restore from a backup code**.
+- **Member lost their phone:** if they saved a backup code, they add the app on the new phone, tap **Already have an account? Sign in → Restore from a backup code**, paste the code and choose a password.
