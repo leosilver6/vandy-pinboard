@@ -20,6 +20,7 @@
     !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.vpTheme) ||
     /[?&]app=1\b/.test(window.location.search);
   window.__VP_GATE = !installed;
+  if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
   if (!installed) document.documentElement.className += " vp-gate";
   else document.write('<script src="app/support.js"><\/script>');
 })();
@@ -524,7 +525,7 @@ button:active,a:active{transform:scale(.965)}
 <sc-if value="{{ hasMyExtras }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px">
 <sc-for list="{{ myExtras }}" as="t" hint-placeholder-count="4">
-<div onClick="{{ t.open }}" style="width:52px;height:52px;flex:none;border-radius:14px;overflow:hidden;background:var(--surface);cursor:pointer"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
+<div onClick="{{ t.open }}" style="position:relative;width:52px;height:52px;flex:none;border-radius:14px;overflow:hidden;background:var(--surface);cursor:pointer"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ t.multi }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:4px;bottom:4px;padding:1px 6px;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:10.5px;font-weight:800">×{{ t.count }}</div></sc-if></div>
 </sc-for>
 </div>
 </sc-if>
@@ -532,6 +533,8 @@ button:active,a:active{transform:scale(.965)}
 <div style="font-size:12.5px;line-height:1.45;color:var(--ink2)">Have duplicates? Tap <strong style="color:var(--ink)">+ Add</strong> to list them for trade.</div>
 </sc-if>
 </div>
+
+<button onClick="{{ openCompare }}" style="width:100%;height:46px;margin-top:12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">Swap in person · scan codes</button>
 
 <sc-if value="{{ hasPerfect }}" hint-placeholder-val="{{ false }}">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 10px">Perfect swaps</div>
@@ -731,7 +734,7 @@ button:active,a:active{transform:scale(.965)}
 <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin:0 -20px;padding-left:20px;padding-right:20px">
 <sc-for list="{{ myExtras }}" as="t" hint-placeholder-count="4">
 <div onClick="{{ t.open }}" style="width:76px;flex:none;cursor:pointer">
-<div style="width:76px;height:76px;border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:0 2px 8px rgba(22,24,28,.08)"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
+<div style="position:relative;width:76px;height:76px;border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:0 2px 8px rgba(22,24,28,.08)"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ t.multi }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:4px;bottom:4px;padding:1px 6px;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:10.5px;font-weight:800">×{{ t.count }}</div></sc-if></div>
 <div style="font-size:11px;font-weight:700;line-height:1.25;margin-top:6px">{{ t.name }}</div>
 </div>
 </sc-for>
@@ -1158,6 +1161,16 @@ Only you see this
 
 <button onClick="{{ pinWantToggle }}" style="width:100%;height:50px;margin-top:18px;border:1.5px solid {{ pinWantBorder }};border-radius:999px;background:{{ pinWantBg }};color:{{ pinWantFg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">{{ pinWantLabel }}</button>
 <div style="font-size:12px;line-height:1.4;color:var(--ink4);text-align:center;margin-top:7px">{{ pinWantNote }}</div>
+<sc-if value="{{ pinShowCount }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:10px 12px 10px 17px;border-radius:22px;background:var(--card)">
+<div style="font-size:14px;font-weight:700">How many extras?</div>
+<div style="display:flex;align-items:center;gap:12px">
+<button onClick="{{ pinCountDown }}" aria-label="One fewer" style="width:36px;height:36px;border:none;border-radius:999px;background:var(--surface);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:18px;font-weight:800;cursor:pointer">−</button>
+<div style="min-width:18px;text-align:center;font-family:'Caprasimo',serif;font-size:20px">{{ pinExtraCount }}</div>
+<button onClick="{{ pinCountUp }}" aria-label="One more" style="width:36px;height:36px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:18px;font-weight:800;cursor:pointer">+</button>
+</div>
+</div>
+</sc-if>
 <button onClick="{{ pinToggle }}" style="width:100%;height:50px;margin-top:18px;border:none;border-radius:999px;background:{{ pinBtnBg }};color:{{ pinBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">{{ pinBtnText }}</button>
 <button onClick="{{ closePin }}" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Close</button>
 </div>
@@ -1399,6 +1412,78 @@ Only you see this
 </sc-if>
 
 
+<sc-if value="{{ cmpOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;top:0;left:0;right:0;bottom:0;background:var(--bg);overflow-y:auto;padding:56px 20px 24px;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
+<button onClick="{{ closeCompare }}" style="display:inline-flex;align-items:center;gap:6px;border:none;background:none;padding:0 0 14px;font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Trade</button>
+<div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1.05;margin-bottom:6px">{{ cmpTitle }}</div>
+
+<sc-if value="{{ cmpShow }}" hint-placeholder-val="{{ true }}">
+<p style="margin:0 0 18px;font-size:13px;line-height:1.5;color:var(--ink2)">Meeting another collector? One of you scans the other's code in Pinboard, and you'll see which duplicates line up. Works without signal.</p>
+<div style="background:var(--card);border-radius:28px;padding:22px;display:flex;flex-direction:column;align-items:center;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div style="width:220px;height:220px;border-radius:18px;background:#ffffff;display:flex;align-items:center;justify-content:center;overflow:hidden">
+<sc-if value="{{ cmpHasQr }}" hint-placeholder-val="{{ false }}"><img src="{{ cmpQr }}" alt="Your Pinboard code" style="width:204px;height:204px;display:block;image-rendering:pixelated"></sc-if>
+<sc-if value="{{ cmpNoQr }}" hint-placeholder-val="{{ true }}"><div style="font-size:12.5px;font-weight:700;color:#7f7869">Making your code…</div></sc-if>
+</div>
+<div style="font-family:'Caprasimo',serif;font-size:19px;line-height:1.1;margin-top:14px">{{ cmpMyName }}</div>
+<div style="font-size:12px;color:var(--ink3);margin-top:4px">{{ cmpMySummary }}</div>
+</div>
+<button onClick="{{ startScan }}" style="width:100%;height:50px;margin-top:18px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">Scan their code</button>
+<div style="font-size:12px;line-height:1.4;color:var(--ink4);text-align:center;margin-top:9px">Update your looking-for list and extras first. Your code shows them.</div>
+</sc-if>
+
+<sc-if value="{{ cmpScan }}" hint-placeholder-val="{{ false }}">
+<p style="margin:0 0 18px;font-size:13px;line-height:1.5;color:var(--ink2)">Point your camera at the other collector's Pinboard code.</p>
+<div style="position:relative;width:100%;aspect-ratio:1;border-radius:28px;overflow:hidden;background:#16181c">
+<video id="vp-cmp-video" style="width:100%;height:100%;object-fit:cover;display:block"></video>
+<div style="position:absolute;inset:18%;border:3px solid var(--gold);border-radius:22px;pointer-events:none"></div>
+</div>
+<div style="min-height:22px;padding:9px 4px 0;font-size:13px;line-height:1.4;font-weight:600;color:var(--gold-2);text-align:center">{{ cmpErr }}</div>
+<button onClick="{{ backToMyCode }}" style="width:100%;height:46px;margin-top:10px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Show my code instead</button>
+</sc-if>
+
+<sc-if value="{{ cmpResult }}" hint-placeholder-val="{{ false }}">
+<p style="margin:0 0 18px;font-size:13px;line-height:1.5;color:var(--ink2)">{{ cmpHeadline }}</p>
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px">
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">You can give</div>
+<div style="font-size:12px;font-weight:800;color:var(--gold-deep)">{{ cmpGiveCount }}</div>
+</div>
+<sc-if value="{{ cmpNoGive }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:22px">None of your extras are pins {{ cmpOtherName }} is missing.</div></sc-if>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:22px">
+<sc-for list="{{ cmpGive }}" as="p" hint-placeholder-count="4">
+<div onClick="{{ p.open }}" style="cursor:pointer">
+<div style="position:relative;width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--surface);border:2.5px solid {{ p.ring }}">
+<sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ p.img }}" alt="{{ p.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+<sc-if value="{{ p.wanted }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:3px;right:3px;bottom:3px;padding:1px 0;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:9px;font-weight:800;text-align:center;letter-spacing:.03em">WANTED</div></sc-if>
+</div>
+<div style="font-size:10.5px;font-weight:700;line-height:1.2;margin-top:5px">{{ p.name }}</div>
+</div>
+</sc-for>
+</div>
+
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px">
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">You can get</div>
+<div style="font-size:12px;font-weight:800;color:var(--gold-deep)">{{ cmpGetCount }}</div>
+</div>
+<sc-if value="{{ cmpNoGet }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:22px">{{ cmpOtherName }} has no extras you're missing.</div></sc-if>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:22px">
+<sc-for list="{{ cmpGet }}" as="p" hint-placeholder-count="4">
+<div onClick="{{ p.open }}" style="cursor:pointer">
+<div style="position:relative;width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--surface);border:2.5px solid {{ p.ring }}">
+<sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ p.img }}" alt="{{ p.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+<sc-if value="{{ p.wanted }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:3px;right:3px;bottom:3px;padding:1px 0;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:9px;font-weight:800;text-align:center;letter-spacing:.03em">WANTED</div></sc-if>
+</div>
+<div style="font-size:10.5px;font-weight:700;line-height:1.2;margin-top:5px">{{ p.name }}</div>
+</div>
+</sc-for>
+</div>
+
+<div style="font-size:12px;line-height:1.4;color:var(--ink4);margin:-8px 0 16px">After you swap, mark your new pin on your Collection and lower your extras count.</div>
+<button onClick="{{ startScan }}" style="width:100%;height:46px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">Scan someone else</button>
+<button onClick="{{ closeCompare }}" style="width:100%;height:50px;margin-top:9px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">Done</button>
+</sc-if>
+</div>
+</sc-if>
+
 <sc-if value="{{ tradePickerOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:var(--bg);overflow-y:auto;padding:56px 20px 24px;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
 <button onClick="{{ closePicker }}" style="display:inline-flex;align-items:center;gap:6px;border:none;background:none;padding:0 0 14px;font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Done</button>
@@ -1620,6 +1705,35 @@ function parsePinCode(raw) {
   const m = /([A-Z0-9]{6})$/.exec(t);
   return m && CODE_TO_ID[m[1]] ? CODE_TO_ID[m[1]] : null;
 }
+const _scripts = {};
+function loadScript(src) {
+  if (!_scripts[src]) _scripts[src] = new Promise((res, rej) => {
+    const el = document.createElement("script"); el.src = src;
+    el.onload = () => res(); el.onerror = () => { delete _scripts[src]; rej(new Error("load " + src)); };
+    document.head.appendChild(el);
+  });
+  return _scripts[src];
+}
+// In-person compare code: pin sets as bitmasks over the catalog order
+function pinBits(ids) { let n = 0n; PINS.forEach((p, i) => { if (ids.has(p.id)) n |= 1n << BigInt(i); }); return n.toString(36); }
+function bitPins(str) {
+  let n = 0n;
+  for (const ch of String(str)) { const d = parseInt(ch, 36); if (isNaN(d)) return null; n = n * 36n + BigInt(d); }
+  const out = new Set(); PINS.forEach((p, i) => { if ((n >> BigInt(i)) & 1n) out.add(p.id); }); return out;
+}
+function encodeCompare(name, owned, wants, extras) {
+  return ["VPB1", PINS.length, pinBits(owned), pinBits(new Set(wants)), pinBits(new Set(extras)), encodeURIComponent(String(name || "Collector").slice(0, 40))].join(".");
+}
+function decodeCompare(text) {
+  const all = String(text || "").trim().split(".");
+  const parts = all.slice(0, 5).concat(all.slice(5).join("."));
+  if (all.length < 6 || parts[0] !== "VPB1") return { error: "That's not a Pinboard code." };
+  if (Number(parts[1]) !== PINS.length) return { error: "One of you has an older pin list. Close and reopen Pinboard on both phones, then try again." };
+  const owned = bitPins(parts[2]), wants = bitPins(parts[3]), extras = bitPins(parts[4]);
+  if (!owned || !wants || !extras) return { error: "That code didn't read cleanly. Try again." };
+  let name = "Collector"; try { name = decodeURIComponent(parts[5]) || name; } catch (e) {}
+  return { name, owned, wants, extras };
+}
 function newSalt() {
   const a = new Uint8Array(16); crypto.getRandomValues(a);
   return Array.from(a, b => b.toString(16).padStart(2, "0")).join("");
@@ -1770,7 +1884,7 @@ class Component extends DCLogic {
     swapWith: null, swapGive: [], swapGet: [], swaps: [],
     threads: SEED_THREADS.map(t => ({ id:t.id, with:t.with, subject:t.subject, msgs:t.msgs.slice() })),
     threadId: null, draft: "", draftError: "", picker: null
-  }, IS_NATIVE ? modeState(true) : {}, { native: IS_NATIVE, wants: [], extras: [], scanned: [], scan: null, scanOpen: false, deleteOpen: false, deleteText: "", policyOpen: false });
+  }, IS_NATIVE ? modeState(true) : {}, { native: IS_NATIVE, wants: [], extras: [], extraCounts: {}, scanned: [], scan: null, scanOpen: false, deleteOpen: false, deleteText: "", policyOpen: false });
 
   componentDidMount() {
     this._onScroll = () => {
@@ -1793,7 +1907,7 @@ class Component extends DCLogic {
           patch.owned = new Set(d.owned.filter(id => BY_ID[id]));
           ["displayName", "handle", "classYear", "instagram", "favoritePin"].forEach(k => { if (d[k] !== undefined && d[k] !== null && d[k] !== "") patch[k] = d[k]; });
         }
-        ["themePref", "gridPref", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "wants", "extras", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
+        ["themePref", "gridPref", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "wants", "extras", "extraCounts", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
         if (d.hasAccount && d.pwHash) Object.assign(patch, { hasAccount: true, email: d.email || "", stage: "app" });
         
         this._lastSnap = raw;
@@ -1803,7 +1917,7 @@ class Component extends DCLogic {
   }
   snapshot(owned) {
     const s = this.state;
-    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, wants: s.wants || [], extras: s.extras || [], acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
+    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {}, acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
   }
   persist(owned) {
     if (this.state.blank && !this.state.native) return;
@@ -1853,8 +1967,9 @@ class Component extends DCLogic {
     const scanned = owned.has(id) ? this.state.scanned : (this.state.scanned || []).filter(x => x !== id);
     const wants = owned.has(id) ? (this.state.wants || []).filter(x => x !== id) : (this.state.wants || []);
     const extras = owned.has(id) ? (this.state.extras || []) : (this.state.extras || []).filter(x => x !== id);
+    const extraCounts = Object.assign({}, this.state.extraCounts || {}); if (!owned.has(id)) delete extraCounts[id];
     this.persist(owned);
-    this.setState({ owned, scanned, wants, extras, toast: (owned.has(id) ? "Added " : "Removed ") + BY_ID[id].name });
+    this.setState({ owned, scanned, wants, extras, extraCounts, toast: (owned.has(id) ? "Added " : "Removed ") + BY_ID[id].name });
   }
 
   nameCheck(value, kind) {
@@ -1911,7 +2026,7 @@ class Component extends DCLogic {
       forgotPw: () => {
         try { window.localStorage.removeItem(SAVE_KEY); } catch (e) {}
         this._lastSnap = null;
-        this.setState(Object.assign(modeState(true), { native: s.native, stage: "setup", email: s.email, wants: [], extras: [], acctEmail: "", pwSalt: "", pwHash: "", pw: "", pw2: "", loginError: "", toast: "Saved board erased · create a new password" }));
+        this.setState(Object.assign(modeState(true), { native: s.native, stage: "setup", email: s.email, wants: [], extras: [], extraCounts: {}, acctEmail: "", pwSalt: "", pwHash: "", pw: "", pw2: "", loginError: "", toast: "Saved board erased · create a new password" }));
       },
       email: s.email, emailError: s.emailError, codeError: s.codeError,
       displayName: s.displayName, handle: s.handle,
@@ -1956,7 +2071,7 @@ class Component extends DCLogic {
         const salt = newSalt();
         hashPw(s.pw, salt).then(h => {
           const patch = { stage: "app", hasAccount: true, email, acctEmail: email, pwSalt: salt, pwHash: h, pw: "", pw2: "", tab: "home", toast: "Account created · you'll stay signed in" };
-          if (fresh) Object.assign(patch, { owned: new Set(), wants: [], extras: [], history: [], reminders: [], scanned: [], blocked: [], instagram: "", favoritePin: null });
+          if (fresh) Object.assign(patch, { owned: new Set(), wants: [], extras: [], extraCounts: {}, history: [], reminders: [], scanned: [], blocked: [], instagram: "", favoritePin: null });
           this.setState(patch, () => { this.persist(); nativePost("vpPush", { action: "register" }); });
         });
       },
@@ -2644,11 +2759,88 @@ class Component extends DCLogic {
     if (this._onScroll) document.removeEventListener("scroll", this._onScroll, true);
   }
 
+  stopCamera() {
+    clearInterval(this._scanLoop); this._scanLoop = null;
+    if (this._stream) { this._stream.getTracks().forEach(t => t.stop()); this._stream = null; }
+  }
+  compareVals() {
+    const s = this.state;
+    const wants = (s.wants || []).filter(id => BY_ID[id] && !s.owned.has(id));
+    const extras = (s.extras || []).filter(id => BY_ID[id] && s.owned.has(id));
+    const stage = s.cmpStage || "show";
+    const o = s.cmpOther;
+    const tiles = (ids, wantedSet) => ids.map(id => ({ id, name: BY_ID[id].name, img: BY_ID[id].img || "", hasImg: !!BY_ID[id].img,
+      wanted: wantedSet.has(id), ring: wantedSet.has(id) ? "var(--gold)" : "transparent", open: () => {} }));
+    let give = [], get = [];
+    if (o) {
+      give = extras.filter(id => !o.owned.has(id)).sort((a, b) => o.wants.has(b) - o.wants.has(a));
+      const mw = new Set(wants);
+      get = PINS.map(p => p.id).filter(id => o.extras.has(id) && !s.owned.has(id)).sort((a, b) => mw.has(b) - mw.has(a));
+    }
+    const nGive = give.length, nGet = get.length;
+    const begin = () => {
+      this.stopCamera();
+      this.setState({ cmpStage: "scan", cmpErr: "", cmpOther: null }, () => {
+        const fail = msg => this.setState({ cmpErr: msg });
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return fail("This phone can't open the camera here. Have them scan your code instead.");
+        Promise.all([loadScript("app/vendor/jsQR.js"), navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false })])
+          .then(([, stream]) => {
+            if (!this.state.cmpOpen || this.state.cmpStage !== "scan") { stream.getTracks().forEach(t => t.stop()); return; }
+            this._stream = stream;
+            const video = document.getElementById("vp-cmp-video");
+            if (!video) return;
+            video.setAttribute("playsinline", ""); video.muted = true; video.srcObject = stream;
+            video.play().catch(() => {});
+            const canvas = document.createElement("canvas"); const ctx = canvas.getContext("2d", { willReadFrequently: true });
+            this._scanLoop = setInterval(() => {
+              if (!video.videoWidth || !window.jsQR) return;
+              const w = 480, h = Math.round(480 * video.videoHeight / video.videoWidth);
+              canvas.width = w; canvas.height = h; ctx.drawImage(video, 0, 0, w, h);
+              const hit = window.jsQR(ctx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: "dontInvert" });
+              if (!hit || !hit.data) return;
+              const d = decodeCompare(hit.data);
+              if (d.error) return this.setState({ cmpErr: d.error });
+              this.stopCamera();
+              try { if (navigator.vibrate) navigator.vibrate(20); } catch (e) {}
+              this.setState({ cmpStage: "result", cmpOther: d, cmpErr: "" });
+            }, 220);
+          })
+          .catch(() => fail("Camera unavailable. Allow camera access for Pinboard (iPhone Settings → Safari → Camera), then try again."));
+      });
+    };
+    return {
+      cmpOpen: !!s.cmpOpen,
+      cmpShow: stage === "show", cmpScan: stage === "scan", cmpResult: stage === "result" && !!o,
+      cmpTitle: stage === "result" && o ? "You and " + o.name : "Swap in person",
+      cmpQr: s.cmpQr || "", cmpHasQr: !!s.cmpQr, cmpNoQr: !s.cmpQr,
+      cmpMyName: s.displayName || "You",
+      cmpMySummary: wants.length + " looking for · " + extras.reduce((n, id) => n + ((s.extraCounts || {})[id] || 1), 0) + " extras",
+      cmpErr: s.cmpErr || "",
+      cmpOtherName: o ? o.name : "",
+      cmpHeadline: !o ? "" : (nGive && nGet ? "You can swap! Pins marked Wanted are on someone's looking-for list."
+        : nGet ? o.name + " has extras you're missing. Pins marked Wanted are on your list."
+        : nGive ? "You have extras " + o.name + " is missing." : "No duplicates line up this time."),
+      cmpGive: o ? tiles(give, o.wants) : [], cmpGet: o ? tiles(get, new Set(wants)) : [],
+      cmpGiveCount: nGive, cmpGetCount: nGet, cmpNoGive: !!o && nGive === 0, cmpNoGet: !!o && nGet === 0,
+      openCompare: () => {
+        const code = encodeCompare(s.displayName, s.owned, wants, extras);
+        this.setState({ cmpOpen: true, cmpStage: "show", cmpErr: "", cmpOther: null, cmpQr: "" });
+        loadScript("app/vendor/qrcode.js").then(() => {
+          const q = window.qrcode(0, "M"); q.addData(code); q.make();
+          this.setState({ cmpQr: q.createDataURL(6, 2) });
+        }).catch(() => this.setState({ cmpErr: "Couldn't make your code. Check your connection once, then it works offline." }));
+      },
+      startScan: begin,
+      backToMyCode: () => { this.stopCamera(); this.setState({ cmpStage: "show", cmpErr: "" }); },
+      closeCompare: () => { this.stopCamera(); this.setState({ cmpOpen: false, cmpStage: "show", cmpOther: null, cmpErr: "" }); }
+    };
+  }
   wantVals() {
     const s = this.state;
     const wants = (s.wants || []).filter(id => BY_ID[id] && !s.owned.has(id));
     const extras = (s.extras || []).filter(id => BY_ID[id] && s.owned.has(id));
-    const thumbs = ids => ids.filter(id => BY_ID[id]).map(id => ({ id, name: BY_ID[id].name, img: BY_ID[id].img || "", hasImg: !!BY_ID[id].img, open: () => this.setState({ pinId: id }) }));
+    const counts = s.extraCounts || {};
+    const thumbs = ids => ids.filter(id => BY_ID[id]).map(id => ({ id, name: BY_ID[id].name, img: BY_ID[id].img || "", hasImg: !!BY_ID[id].img, count: counts[id] || 1, multi: (counts[id] || 1) > 1, open: () => this.setState({ pinId: id }) }));
     const others = OTHERS.filter(c => (s.blocked || []).indexOf(c.id) === -1);
     const perfect = [], has = [], wanted = [];
     others.forEach(c => {
@@ -2682,7 +2874,7 @@ class Component extends DCLogic {
       hasRows: has.slice(0, 8).map(m => card(m.c, m.get, m.n ? "Has " + m.n + " you're looking for" : "Has " + plural(m.total, "extra") + " you're missing", m.pre, [])),
       hasPerfect: perfect.length > 0, hasHas: has.length > 0,
       wantEditLabel: wants.length ? "Edit · " + wants.length : "+ Add",
-      extraEditLabel: extras.length ? "Edit · " + extras.length : "+ Add",
+      extraEditLabel: extras.length ? "Edit · " + extras.reduce((n, id) => n + (counts[id] || 1), 0) : "+ Add",
       editWants: () => this.setState({ picker: "wants" }),
       editExtras: () => this.setState({ picker: "extras" }),
       tradePickerOpen: s.picker === "wants" || s.picker === "extras",
@@ -2693,7 +2885,7 @@ class Component extends DCLogic {
       tradePickerTiles: (s.picker === "wants" || s.picker === "extras") ? PINS.filter(p => s.picker === "extras" ? s.owned.has(p.id) : !s.owned.has(p.id)).map(p => {
         const key = s.picker, list = s[key] || [], on = list.indexOf(p.id) > -1;
         return { id: p.id, name: p.name, img: p.img || "", hasImg: !!p.img, check: on, ring: on ? "var(--gold)" : "transparent",
-          toggle: () => this.setState({ [key]: on ? list.filter(x => x !== p.id) : list.concat(p.id) }, () => this.persist()) };
+          toggle: () => { const patch = { [key]: on ? list.filter(x => x !== p.id) : list.concat(p.id) }; if (key === "extras" && on) { const c = Object.assign({}, s.extraCounts || {}); delete c[p.id]; patch.extraCounts = c; } this.setState(patch, () => this.persist()); } };
       }) : [],
       wantedRows: wanted.slice(0, 25).map(w => {
         const p = BY_ID[w.id];
@@ -2750,6 +2942,15 @@ class Component extends DCLogic {
       })),
       pinWantLabel: have ? (isExtra ? "✓ Extra up for trade" : "I have an extra to trade") : (isWant ? "✓ On your looking-for list" : "I'm looking for this"),
       pinWantNote: have ? (isExtra ? "Members looking for this pin can offer you a swap." : "Only for duplicates. Your own copy stays on your board.") : (isWant ? "Members with an extra can see you're looking." : "Members with an extra will see you're looking."),
+      pinShowCount: have && isExtra,
+      pinExtraCount: Math.max(1, (s.extraCounts || {})[p.id] || 1),
+      pinCountUp: () => { const c = Object.assign({}, s.extraCounts || {}); c[p.id] = Math.min(9, (c[p.id] || 1) + 1); this.setState({ extraCounts: c }, () => this.persist()); },
+      pinCountDown: () => {
+        const c = Object.assign({}, s.extraCounts || {}); const n = (c[p.id] || 1) - 1;
+        if (n >= 1) { c[p.id] = n; return this.setState({ extraCounts: c }, () => this.persist()); }
+        delete c[p.id];
+        this.setState({ extraCounts: c, extras: (s.extras || []).filter(x => x !== p.id), toast: "Removed from your extras" }, () => this.persist());
+      },
       pinWantBg: (have ? isExtra : isWant) ? "var(--gold-tint2)" : "transparent",
       pinWantFg: "var(--gold-deep)",
       pinWantBorder: (have ? isExtra : isWant) ? "var(--gold)" : "var(--line)",
@@ -2757,7 +2958,8 @@ class Component extends DCLogic {
         const key = have ? "extras" : "wants";
         const list = s[key] || [];
         const on = list.indexOf(p.id) > -1;
-        this.setState({ [key]: on ? list.filter(x => x !== p.id) : list.concat(p.id),
+        const cc = Object.assign({}, s.extraCounts || {}); if (have && on) delete cc[p.id];
+        this.setState({ [key]: on ? list.filter(x => x !== p.id) : list.concat(p.id), extraCounts: cc,
           toast: on ? (have ? "Removed from your extras" : "Removed from your looking-for list") : (have ? p.name + " is up for trade" : "Looking for " + p.name) }, () => this.persist());
       },
       pinHolderList: extraHolders.slice(0, 4).map(c => ({
@@ -2860,7 +3062,7 @@ class Component extends DCLogic {
         try { window.localStorage.removeItem(SAVE_KEY); } catch (e) {}
         this._lastSnap = undefined;
         this.setState(Object.assign(modeState(true), {
-          native: s.native, stage: "email", wants: [], extras: [], acctEmail: "", pwSalt: "", pwHash: "", pw: "", pw2: "", tab: "home", deleteOpen: false, deleteText: "",
+          native: s.native, stage: "email", wants: [], extras: [], extraCounts: {}, acctEmail: "", pwSalt: "", pwHash: "", pw: "", pw2: "", tab: "home", deleteOpen: false, deleteText: "",
           settingsOpen: false, settingsSec: null, themePref: undefined, gridPref: undefined, missLook: undefined,
           pushToken: "", scan: null, scanOpen: false, toast: "Your account and data were deleted"
         }));
@@ -2873,7 +3075,7 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    return Object.assign({}, this.modeVals(), this.extraVals(), this.settingsVals(), this.pinVals(), this.notifVals(), this.historyVals(), this.authVals(), this.appVals(), this.collVals(), this.leadVals(), this.tradeVals(), this.profileVals(), this.detailVals(), this.dropsVals(), this.swapVals(), this.dmVals(), this.wantVals());
+    return Object.assign({}, this.modeVals(), this.extraVals(), this.settingsVals(), this.pinVals(), this.notifVals(), this.historyVals(), this.authVals(), this.appVals(), this.collVals(), this.leadVals(), this.tradeVals(), this.profileVals(), this.detailVals(), this.dropsVals(), this.swapVals(), this.dmVals(), this.wantVals(), this.compareVals());
   }
 }
 </script>
