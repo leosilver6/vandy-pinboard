@@ -11,18 +11,18 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101215" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
 <script>window.__VP_NATIVE = true; window.__VP_WEB = true;</script>
-<script src="./support.js"></script>
+<script src="app/support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app/styles.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="_ds_bundle.js"></script>
+<script src="app/ds-bundle.js"></script>
 <style>
 :root{color-scheme:light dark;
 --bg:#ffffff;--card:#faf1de;--surface:#f2e6c8;--surface2:#f4e8cd;--surface3:#f7f4ec;--surface4:#e8e3d6;
@@ -93,7 +93,7 @@ button:active,a:active{transform:scale(.965)}
 <button onClick="{{ useDemoData }}" style="height:34px;padding:0 16px;border:none;border-radius:999px;background:{{ demoBtnBg }};color:{{ demoBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.03em;cursor:pointer">Demo data</button>
 <button onClick="{{ useBlankApp }}" style="height:34px;padding:0 16px;border:none;border-radius:999px;background:{{ blankBtnBg }};color:{{ blankBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.03em;cursor:pointer">Blank app</button>
 </div>
-<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<x-import component-from-global-scope="IOSDevice" from="app/ios-frame.jsx" hint-size="402px,874px">
 <div data-vp-theme="{{ themeAttr }}" style="height:100%;display:flex;flex-direction:column;background:var(--bg);font-family:'Figtree',system-ui,sans-serif;color:var(--ink);position:relative;overflow:hidden">
 
 <sc-if value="{{ isAuthed }}" hint-placeholder-val="{{ false }}">
@@ -1327,7 +1327,7 @@ const RAW = [
 ["career-center","Career Center","2026-27",0,null,1],
 ["soccer","Soccer","2026-27",0,null,1]
 ];
-const PINS = RAW.map(r => ({ id:r[0], name:r[1], year:r[2], secret:!!r[3], rarity:r[4], img:r[5] ? r[0]+".webp" : null }));
+const PINS = RAW.map(r => ({ id:r[0], name:r[1], year:r[2], secret:!!r[3], rarity:r[4], img:r[5] ? "pins/"+r[0]+".webp" : null }));
 const BY_ID = {}; PINS.forEach(p => { BY_ID[p.id] = p; });
 const OFFICIAL = PINS.filter(p => !p.secret);
 const SECRET = PINS.filter(p => p.secret);
@@ -2477,7 +2477,7 @@ class Component extends DCLogic {
       policyOpen: !!s.policyOpen,
       openPolicy: () => this.setState({ policyOpen: true }),
       closePolicy: () => this.setState({ policyOpen: false }),
-      policySrc: "Privacy%20Policy.dc.html?embed=1&theme=" + (s.themePref || "system")
+      policySrc: "privacy.html?embed=1&theme=" + (s.themePref || "system")
     };
   }
 

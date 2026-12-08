@@ -1,16 +1,20 @@
-# Vandy Pinboard (web app)
+# Vandy Pinboard
 
-Live at: https://leosilver6.github.io/vandy-pinboard/
+The Vanderbilt Pin Collecting Club app, as a web app you can add to your iPhone Home Screen.
 
-## Put it online (GitHub Pages)
-1. github.com → **New repository** → name it `vandy-pinboard` → Public → Create.
-2. **Add file → Upload files**. Drag in every file in this folder (no subfolders needed) → Commit.
-3. **Settings → Pages** → Source: *Deploy from a branch* → Branch: `main`, folder `/ (root)` → Save.
-4. Wait ~1 minute, then open https://leosilver6.github.io/vandy-pinboard/
+**Open it:** https://leosilver6.github.io/vandy-pinboard/
+On iPhone: open the link in Safari → Share → **Add to Home Screen**.
 
-## Add to your Home Screen
-iPhone Safari → open the link → Share → **Add to Home Screen** → Add.
+## What's in here
+```
+index.html            the app
+privacy.html          privacy policy + community rules
+manifest.webmanifest  Home Screen name and icon
+app/                  runtime, styles, phone-frame helper
+icons/                app icons
+pins/                 pin artwork (one .webp per pin)
+```
 
 ## Notes
-- Your collection saves on that phone only (no accounts, rankings or messaging until the backend is set up).
-- To update: upload the changed files to the repo again; the Home Screen app picks them up next launch.
+- Collections save on the phone only. Accounts, rankings and messaging need the backend (see the handoff folder).
+- To update the app, upload the changed file over the old one.
