@@ -2666,9 +2666,12 @@ class Component extends DCLogic {
   }
   board(year) {
     const list = year === "Overall" ? this.everyone() : this.everyone();
-    return list.map(p => ({ person:p, s:this.statsFor(p, year) }))
-      .sort((a, b) => b.s.owned - a.s.owned || b.s.rarity - a.s.rarity || a.person.name.localeCompare(b.person.name))
-      .map((row, i) => Object.assign(row, { place: i + 1 }));
+    // Same number of official pins = same place (1, 1, 3…). Within a shared place, the hidden rarity score orders the list.
+    const rows = list.map(p => ({ person:p, s:this.statsFor(p, year) }))
+      .sort((a, b) => b.s.owned - a.s.owned || b.s.rarity - a.s.rarity || a.person.name.localeCompare(b.person.name));
+    rows.forEach((row, i) => { row.place = i > 0 && row.s.owned === rows[i - 1].s.owned ? rows[i - 1].place : i + 1; });
+    rows.forEach(row => { row.tied = rows.filter(r => r.place === row.place).length > 1; });
+    return rows;
   }
 
   toggle(id) {
@@ -3386,7 +3389,7 @@ class Component extends DCLogic {
     const me = this.me();
     const rows = this.board("Overall");
     const mine = rows.find(r => r.person.isMe);
-    const ahead = rows[mine.place - 2];
+    const ahead = rows.filter(r => r.s.owned > mine.s.owned).slice(-1)[0];
     const st = mine.s;
     const nextDrop = DROPS.find(d => d.status !== "past");
     const newest = nextDrop ? BY_ID[nextDrop.pin] : (PINS[PINS.length - 1] || { name: "", img: null });
