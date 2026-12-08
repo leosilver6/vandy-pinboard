@@ -213,7 +213,7 @@ button:active,a:active{transform:scale(.965)}
 <div style="font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-soft)">New pin drop</div>
 <div style="font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ newestName }}</div>
 </div>
-<button onClick="{{ dismissBanner }}" style="flex:none;width:30px;height:30px;border:none;border-radius:999px;background:rgba(255,255,255,.14);color:var(--panel-fg);font-size:15px;cursor:pointer">✕</button>
+<button onClick="{{ dismissBanner }}" aria-label="Dismiss" style="flex:none;width:30px;height:30px;border:none;border-radius:999px;background:rgba(255,255,255,.14);color:var(--panel-fg);font-size:15px;cursor:pointer">✕</button>
 </div>
 </sc-if>
 
@@ -359,7 +359,7 @@ button:active,a:active{transform:scale(.965)}
 </div>
 <input value="{{ query }}" onChange="{{ setQuery }}" placeholder="Search pins" style="width:100%;height:44px;box-sizing:border-box;padding:0 42px 0 42px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;outline:none">
 <sc-if value="{{ hasQuery }}" hint-placeholder-val="{{ false }}">
-<button onClick="{{ clearQuery }}" style="position:absolute;right:8px;top:7px;width:30px;height:30px;border:none;border-radius:999px;background:var(--surface);color:var(--ink3);font-size:14px;cursor:pointer">✕</button>
+<button onClick="{{ clearQuery }}" aria-label="Clear search" style="position:absolute;right:8px;top:7px;width:30px;height:30px;border:none;border-radius:999px;background:var(--surface);color:var(--ink3);font-size:14px;cursor:pointer">✕</button>
 </sc-if>
 </div>
 <div role="group" aria-label="Pins per row" style="flex:none;display:flex;gap:3px;padding:4px;border-radius:999px;background:var(--surface)">
@@ -374,6 +374,12 @@ button:active,a:active{transform:scale(.965)}
 <button onClick="{{ chip.pick }}" style="flex:1;height:34px;border:none;border-radius:999px;background:{{ chip.bg }};color:{{ chip.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:700;cursor:pointer">{{ chip.label }}</button>
 </sc-for>
 </div>
+<sc-if value="{{ showHoldHint }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;gap:10px;margin:-6px 0 14px;padding:10px 12px 10px 14px;border-radius:18px;background:var(--card);font-size:12.5px;line-height:1.4;color:var(--ink2)">
+<div style="flex:1;min-width:0"><strong style="color:var(--ink)">Tap</strong> a pin to mark it collected. <strong style="color:var(--ink)">Press and hold</strong> for details, your looking-for list and trading.</div>
+<button onClick="{{ hideHoldHint }}" aria-label="Got it" style="flex:none;height:30px;padding:0 12px;border:none;border-radius:999px;background:var(--surface);color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:12px;font-weight:800;cursor:pointer">Got it</button>
+</div>
+</sc-if>
 
 <div style="background:var(--card);border-radius:26px;padding:18px 20px;margin-bottom:20px;box-shadow:0 2px 10px rgba(22,24,28,.05)">
 <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:12px">
@@ -441,7 +447,7 @@ button:active,a:active{transform:scale(.965)}
 </sc-if>
 </div>
 <div style="height:6px;border-radius:999px;background:var(--page1);overflow:hidden;margin:7px 0 5px"><div style="height:100%;border-radius:999px;background:{{ row.barColor }};width:{{ row.pctW }}"></div></div>
-<div style="font-size:11.5px;color:var(--ink3)">{{ row.owned }}/{{ row.total }} official · {{ row.secretOwned }} secret</div>
+<div style="font-size:11.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ row.owned }}/{{ row.total }} official · {{ row.secretOwned }} secret</div>
 </div>
 <div style="flex:none;padding:4px 10px;border-radius:999px;background:{{ row.rankBg }};color:{{ row.rankFg }};font-size:11px;font-weight:800">{{ row.rank }}</div>
 </div>
@@ -1390,7 +1396,7 @@ Only you see this
 <sc-if value="{{ threadOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:var(--bg);display:flex;flex-direction:column;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
 <div style="flex:none;padding:52px 18px 12px;border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:11px">
-<button onClick="{{ closeThread }}" style="flex:none;border:none;background:none;padding:0;font-size:19px;color:var(--gold-deep);cursor:pointer">←</button>
+<button onClick="{{ closeThread }}" aria-label="Back to messages" style="flex:none;border:none;background:none;padding:0;font-size:19px;color:var(--gold-deep);cursor:pointer">←</button>
 <div style="width:36px;height:36px;flex:none;border-radius:999px;background:var(--blue-tint);color:var(--navy-fg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">{{ threadInitial }}</div>
 <div style="flex:1;min-width:0">
 <div style="font-size:15px;font-weight:800">{{ threadName }}</div>
@@ -1410,7 +1416,7 @@ Only you see this
 </sc-if>
 <div style="display:flex;gap:9px;align-items:center">
 <input value="{{ draft }}" onInput="{{ onDraft }}" placeholder="Message about this pin…" style="flex:1;min-width:0;height:46px;padding:0 16px;font:inherit;font-size:14.5px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
-<button onClick="{{ sendMsg }}" style="flex:none;width:46px;height:46px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:17px;font-weight:800;cursor:pointer">↑</button>
+<button onClick="{{ sendMsg }}" aria-label="Send message" style="flex:none;width:46px;height:46px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:17px;font-weight:800;cursor:pointer">↑</button>
 </div>
 </div>
 
@@ -2273,7 +2279,7 @@ class Component extends DCLogic {
           patch.owned = new Set(d.owned.map(String)); // keep ids not in today's list so a missing/old club.json never erases boards
           ["displayName", "handle", "classYear", "instagram", "favoritePin"].forEach(k => { if (d[k] !== undefined && d[k] !== null && d[k] !== "") patch[k] = d[k]; });
         }
-        ["themePref", "gridPref", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "bannerOff", "seenNews", "wants", "extras", "extraCounts", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
+        ["themePref", "gridPref", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "bannerOff", "holdHintSeen", "seenNews", "wants", "extras", "extraCounts", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
         if (d.hasAccount && d.pwHash) Object.assign(patch, { hasAccount: true, email: d.email || "", stage: "app" });
         
         this._lastSnap = raw;
@@ -2283,7 +2289,7 @@ class Component extends DCLogic {
   }
   snapshot(owned) {
     const s = this.state;
-    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, bannerOff: s.bannerOff || "", seenNews: s.seenNews || [], wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {}, acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
+    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, bannerOff: s.bannerOff || "", holdHintSeen: !!s.holdHintSeen, seenNews: s.seenNews || [], wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {}, acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
   }
   persist(owned) {
     if (this.state.blank && !this.state.native) return;
@@ -2469,6 +2475,8 @@ class Component extends DCLogic {
       hasQuery: !!(s.query || "").length,
       setQuery: e => this.setState({ query: e.target.value }),
       clearQuery: () => this.setState({ query: "" }),
+      showHoldHint: !s.holdHintSeen,
+      hideHoldHint: () => this.setState({ holdHintSeen: true }, () => this.persist()),
       ownChips: ["All", "Owned", "Missing"].map(f => ({
         label: f === "All" ? "All pins" : f,
         bg: own === f ? "var(--card)" : "transparent",
@@ -3106,7 +3114,7 @@ class Component extends DCLogic {
     this._pressTimer = setTimeout(() => {
       this._held = true;
       try { if (navigator.vibrate) navigator.vibrate(14); } catch (e) {}
-      this.setState({ pressId: null, pinId: id });
+      this.setState({ pressId: null, pinId: id, holdHintSeen: true });
     }, 420);
   }
 
