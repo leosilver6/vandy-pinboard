@@ -13,6 +13,7 @@ index.html            the app
 privacy.html          privacy policy + community rules
 manifest.webmanifest  Home Screen name and icon
 app/                  runtime, styles, phone-frame helper
+app/vendor/           React and Babel, served locally (no CDN needed)
 icons/                app icons
 pins/                 pin artwork (one .webp per pin)
 ```
@@ -20,4 +21,5 @@ pins/                 pin artwork (one .webp per pin)
 ## Notes
 - Collections and profiles save on the phone only. There is no cloud backend yet, so other members, rankings, messaging and officer tools are not live.
 - Sign-in is required, but the email is not verified yet (that needs the backend).
+- Drops are announced in the club GroupMe for now. Notification settings and the in-app help form are hidden until the backend is connected (`backendLive` in index.html).
 - To update the app, upload the changed file over the old one.

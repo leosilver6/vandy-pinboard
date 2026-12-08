@@ -183,14 +183,14 @@ button:active,a:active{transform:scale(.965)}
 <div style="width:27px;height:27px;flex:none;border-radius:999px;background:var(--surface);color:var(--ink3);display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:13px">2</div>
 <div style="flex:1;min-width:0;padding-top:3px">
 <div style="font-size:14px;font-weight:800;line-height:1.25">Catch the next drop</div>
-<div style="font-size:12.5px;line-height:1.4;color:var(--ink2);margin-top:2px">Turn on a reminder so you don't miss it.</div>
+<div style="font-size:12.5px;line-height:1.4;color:var(--ink2);margin-top:2px">Drops are announced on short notice in the club GroupMe.</div>
 </div>
 </div>
 <div style="display:flex;gap:13px;align-items:flex-start">
 <div style="width:27px;height:27px;flex:none;border-radius:999px;background:var(--surface);color:var(--ink3);display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:13px">3</div>
 <div style="flex:1;min-width:0;padding-top:3px">
 <div style="font-size:14px;font-weight:800;line-height:1.25">Find your first swap</div>
-<div style="font-size:12.5px;line-height:1.4;color:var(--ink2);margin-top:2px">Matches shows collectors holding what you need.</div>
+<div style="font-size:12.5px;line-height:1.4;color:var(--ink2);margin-top:2px">Once members join, Matches shows who has what you need.</div>
 </div>
 </div>
 </div>
@@ -252,6 +252,7 @@ button:active,a:active{transform:scale(.965)}
 </sc-if>
 
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 12px">Next pin drop</div>
+<sc-if value="{{ hasNextDrop }}" hint-placeholder-val="{{ false }}">
 <div onClick="{{ openDrops }}" style="display:flex;gap:14px;padding:16px;border-radius:26px;background:var(--card);cursor:pointer;box-shadow:0 2px 10px rgba(22,24,28,.05)">
 <div style="width:74px;height:74px;flex:none;border-radius:18px;overflow:hidden;background:var(--surface)">
 <sc-if value="{{ nextDropHasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ nextDropImg }}" alt="{{ nextDropName }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
@@ -264,8 +265,21 @@ button:active,a:active{transform:scale(.965)}
 </div>
 <div style="align-self:center;font-size:18px;color:var(--ink5)">›</div>
 </div>
+</sc-if>
+<sc-if value="{{ noNextDrop }}" hint-placeholder-val="{{ true }}">
+<a href="https://groupme.com/join_group/113953985/wTyqZvW5" target="_blank" rel="noopener" style="display:flex;gap:14px;align-items:center;padding:16px;border-radius:26px;background:var(--card);color:var(--ink);text-decoration:none;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div style="width:52px;height:52px;flex:none;border-radius:16px;background:var(--surface);color:var(--gold-deep);display:flex;align-items:center;justify-content:center">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 14v-3z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path></svg>
+</div>
+<div style="flex:1;min-width:0">
+<div style="font-size:15px;font-weight:800;line-height:1.2">No drop announced yet</div>
+<div style="font-size:12.5px;line-height:1.4;color:var(--ink2);margin-top:4px">Drops are announced on short notice. Join the club GroupMe so you hear first.</div>
+</div>
+<div style="align-self:center;font-size:18px;color:var(--ink5)">›</div>
+</a>
+</sc-if>
 
-<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 12px">Latest drops</div>
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 12px">Newest pins</div>
 <div style="display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;margin:0 -20px;padding-left:20px;padding-right:20px">
 <sc-for list="{{ latest }}" as="pin" hint-placeholder-count="5">
 <div onClick="{{ pin.open }}" style="width:118px;flex:none;cursor:pointer">
@@ -629,6 +643,7 @@ Only you see this
 </button>
 <sc-if value="{{ settingsOpen }}" hint-placeholder-val="{{ false }}">
 <div style="animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<sc-if value="{{ backendLive }}" hint-placeholder-val="{{ false }}">
 <button onClick="{{ sec_notifs.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:none;border-top:1px solid var(--line2);background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
 <div style="flex:1;min-width:0">
 <div style="font-size:14.5px;font-weight:700">Notifications</div>
@@ -650,6 +665,7 @@ Only you see this
 </div>
 </sc-for>
 </div>
+</sc-if>
 </sc-if>
 <button onClick="{{ sec_look.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:none;border-top:1px solid var(--line2);background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
 <div style="flex:1;min-width:0">
@@ -705,6 +721,7 @@ Only you see this
 </sc-if>
 </div>
 </sc-if>
+<sc-if value="{{ backendLive }}" hint-placeholder-val="{{ false }}">
 <button onClick="{{ sec_help.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:none;border-top:1px solid var(--line2);background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
 <div style="flex:1;min-width:0">
 <div style="font-size:14.5px;font-weight:700">Questions & help</div>
@@ -724,16 +741,17 @@ Only you see this
 <button onClick="{{ sendHelp }}" style="width:100%;height:44px;margin-top:10px;border:none;border-radius:999px;background:{{ helpBtnBg }};color:{{ helpBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Send to officers</button>
 </div>
 </sc-if>
+</sc-if>
 <button onClick="{{ sec_group.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:none;border-top:1px solid var(--line2);background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
 <div style="flex:1;min-width:0">
 <div style="font-size:14.5px;font-weight:700">Club GroupMe</div>
-<div style="font-size:12px;color:var(--ink3);margin-top:1px">Join the group chat</div>
+<div style="font-size:12px;color:var(--ink3);margin-top:1px">Drop announcements, questions and chat</div>
 </div>
 <div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_group.rot }}deg);transition:transform .2s ease">›</div>
 </button>
 <sc-if value="{{ sec_group.open }}" hint-placeholder-val="{{ false }}">
 <div style="padding:2px 16px 16px;animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
-<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px;text-wrap:pretty">Day-to-day chatter lives in the club GroupMe.</div>
+<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px;text-wrap:pretty">Pin drops are announced here first, often on short notice. It's also the place to ask an officer a question, suggest a pin, or report a problem with the app.</div>
 <a href="https://groupme.com/join_group/113953985/wTyqZvW5" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;box-sizing:border-box;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;text-decoration:none">Join the GroupMe <span style="font-size:15px">↗</span></a>
 </div>
 </sc-if>
@@ -780,7 +798,7 @@ Only you see this
 <button onClick="{{ openDelete }}" style="width:100%;height:44px;margin-top:6px;border:none;background:transparent;color:var(--ink3);font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer">Delete account</button>
 </sc-if>
 <sc-if value="{{ noAccount }}" hint-placeholder-val="{{ true }}">
-<div style="font-size:12.5px;line-height:1.45;color:var(--ink3);text-align:center">Not signed in. Your board is saved on this phone only.</div>
+<div style="font-size:12.5px;line-height:1.45;color:var(--ink3);text-align:center">Your board is saved on this phone.</div>
 </sc-if>
 </div>
 </sc-if>
@@ -1404,14 +1422,7 @@ const INBOX = [
   { id:"r3", from:"c9", pin:"arbor-day", note:"Last one I need from spring. Happy to meet at Alumni Lawn." }
 ];
 
-const DROPS = [
-  { id:"d1", pin:"soccer", date:"Fri, Sep 11", time:"4:00 – 6:00 PM", place:"Vanderbilt Soccer Complex", note:"Gate A table · first 200 fans", status:"live" },
-  { id:"d2", pin:"career-center", date:"Tue, Sep 15", time:"11:00 AM – 1:00 PM", place:"Career Center, Student Life Center", note:"Drop-in résumé lab", status:"upcoming" },
-  { id:"d3", pin:"southern-festival-books-2026", date:"Sat, Sep 19", time:"10:00 AM – 4:00 PM", place:"Bicentennial Mall, Nashville", note:"Heard Libraries booth", status:"upcoming" },
-  { id:"d4", pin:"analog-party", date:"Fri, Sep 25", time:"8:00 – 11:00 PM", place:"The Commons Center Lawn", note:"Film cameras provided", status:"upcoming" },
-  { id:"d5", pin:"get-connected", date:"Wed, Sep 2", time:"12:00 – 2:00 PM", place:"Alumni Lawn", note:"Student organization fair", status:"past" },
-  { id:"d6", pin:"dare-to-grow", date:"Mon, Aug 24", time:"9:00 AM – 12:00 PM", place:"Rand Terrace", note:"Move-in week", status:"past" }
-];
+const DROPS = []; // drops are announced on short notice; officers will post them once the backend is connected
 const SETS = {
   athletics: { name:"Full-Court Press", pins:["vanderbilt-athletics-baseball","soccer","homecoming-2025"], req:"Own the baseball, soccer and homecoming pins" },
   dining: { name:"Rand Regular", pins:["rand-cookie","randwich","dare-to-espresso"], req:"Own the Rand Cookie, Randwich and Dare to Espresso pins" },
@@ -1750,14 +1761,16 @@ class Component extends DCLogic {
     const bg = { live:"var(--gold)", upcoming:"var(--blue-tint)", past:"var(--line2)" };
     const fg = { live:"var(--on-gold)", upcoming:"var(--navy-fg)", past:"var(--ink3)" };
     const next = DROPS.find(d => d.status === "live") || DROPS.find(d => d.status === "upcoming");
+    const np = next ? BY_ID[next.pin] : null;
     return {
+      hasNextDrop: !!next, noNextDrop: !next,
       dropsOpen: s.dropsOpen,
       openDrops: () => this.setState({ dropsOpen: true }),
       closeDrops: () => this.setState({ dropsOpen: false }),
-      nextDropName: BY_ID[next.pin].name, nextDropDate: next.date,
-      nextDropPlace: next.place, nextDropTime: next.time,
-      nextDropImg: BY_ID[next.pin].img, nextDropHasImg: !!BY_ID[next.pin].img,
-      nextDropStatus: label[next.status],
+      nextDropName: np ? np.name : "", nextDropDate: next ? next.date : "",
+      nextDropPlace: next ? next.place : "", nextDropTime: next ? next.time : "",
+      nextDropImg: np && np.img ? np.img : "", nextDropHasImg: !!(np && np.img),
+      nextDropStatus: next ? label[next.status] : "",
       dropRows: DROPS.map(d => {
         const p = BY_ID[d.pin];
         const on = s.reminders.indexOf(d.id) > -1;
@@ -2159,7 +2172,7 @@ class Component extends DCLogic {
       greeting: "Anchor down",
       firstName: (s.displayName || "You").split(" ")[0],
       myInitial: (s.displayName || "Y").trim().charAt(0).toUpperCase(),
-      bannerOn: s.banner && (this.props.showDropBanner ?? true),
+      bannerOn: DROPS.length > 0 && s.banner && (this.props.showDropBanner ?? true),
       dismissBanner: () => this.setState({ banner: false }),
       newestImg: newest.img, newestHasImg: !!newest.img, newestName: newest.name,
       pctDeg: st.pct.toFixed(1) + "%",
@@ -2392,6 +2405,7 @@ class Component extends DCLogic {
       label: o[1], bg: cur === o[0] ? "var(--card)" : "transparent", fg: cur === o[0] ? "var(--ink)" : "var(--ink3)",
       pick: () => this.setState({ [key]: o[0] })
     }));
+    const backendLive = false; // flip to true once Firebase is connected
     const sec = k => ({ open: s.settingsSec === k, rot: s.settingsSec === k ? 90 : 0, toggle: () => this.setState({ settingsSec: s.settingsSec === k ? null : k }) });
     const nb = (s.blocked || []).length;
     const theme = s.themePref || "system";
@@ -2406,6 +2420,7 @@ class Component extends DCLogic {
       missOpts: seg([["Grayscale", "Grayscale"], ["Grayscale + dimmed", "Dimmed"]], s.missLook || this.props.missingPinTreatment || "Grayscale", "missLook"),
       noBlocked: nb === 0,
       blockedSub: nb === 0 ? "No one blocked" : nb + " blocked",
+      backendLive,
       acctSub: s.hasAccount ? (s.email || s.handle || "Signed in") : "Not signed in"
     };
   }
