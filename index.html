@@ -1312,7 +1312,7 @@ Only you see this
 <div style="position:absolute;top:0;left:0;right:0;bottom:92px;background:var(--bg);overflow-y:auto;padding:56px 20px 24px;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
 <button onClick="{{ closeDrops }}" style="display:inline-flex;align-items:center;gap:6px;border:none;background:none;padding:0 0 14px;font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Home</button>
 <div style="font-family:'Caprasimo',serif;font-size:28px;line-height:1.05;margin-bottom:6px">Pin drops</div>
-<p style="margin:0 0 20px;font-size:13.5px;line-height:1.5;color:var(--ink2)">Where and when each pin is handed out. Turn on a reminder and we'll nudge you the morning of.</p>
+<p style="margin:0 0 20px;font-size:13.5px;line-height:1.5;color:var(--ink2)">Where and when each pin is handed out. Add a drop to your calendar to get an alert an hour before.</p>
 <div style="display:flex;flex-direction:column;gap:12px">
 <sc-for list="{{ dropRows }}" as="d" hint-placeholder-count="6">
 <div style="background:var(--card);border-radius:24px;padding:16px;box-shadow:0 2px 8px rgba(22,24,28,.05)">
@@ -1991,20 +1991,48 @@ function formatClub(d) {
 }
 function slugify(t) { return String(t || "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48) || "pin"; }
 function todayISO() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function icsFor(d, name) {
+  const fmt = t => new Date(t).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const esc = x => String(x || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Vandy Pinboard//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    "BEGIN:VEVENT", "UID:" + slugify(d.id) + "@vandy-pinboard", "DTSTAMP:" + fmt(Date.now()), "DTSTART:" + fmt(d.when), "DTEND:" + fmt(d.end || d.when + 7200000),
+    "SUMMARY:" + esc("Pin drop: " + name), "LOCATION:" + esc(d.place), "DESCRIPTION:" + esc((d.note ? d.note + "\n" : "") + "From Vandy Pinboard"),
+    "BEGIN:VALARM", "TRIGGER:-PT1H", "ACTION:DISPLAY", "DESCRIPTION:" + esc("Pin drop in 1 hour: " + name), "END:VALARM",
+    "END:VEVENT", "END:VCALENDAR"].join("\r\n") + "\r\n";
+}
 function validDate(iso) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "")); if (!m) return false;
   const t = new Date(+m[1], +m[2] - 1, +m[3]); return t.getFullYear() === +m[1] && t.getMonth() === +m[2] - 1 && t.getDate() === +m[3];
 }
+// Drop times in club.json are Nashville (Central) wall-clock times, whatever time zone the phone is in.
+const CLUB_TZ = "America/Chicago";
+function clubInstant(dateISO, hm) {
+  const [y, mo, da] = dateISO.split("-").map(Number); const [h, mi] = String(hm).split(":").map(Number);
+  const guess = Date.UTC(y, mo - 1, da, h, mi);
+  const offsetAt = t => {
+    try {
+      const p = {}; new Intl.DateTimeFormat("en-US", { timeZone: CLUB_TZ, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" })
+        .formatToParts(new Date(t)).forEach(x => { p[x.type] = x.value; });
+      return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute) - t;
+    } catch (e) { return -new Date(t).getTimezoneOffset() * 60000; }
+  };
+  let t = guess - offsetAt(guess); t = guess - offsetAt(t); return t;
+}
+const AWAY_FROM_CLUB = (() => {
+  try {
+    const n = new Date(), f = tz => new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", day: "2-digit", hour: "2-digit", minute: "2-digit" }).format(n);
+    return f(CLUB_TZ) !== f(Intl.DateTimeFormat().resolvedOptions().timeZone);
+  } catch (e) { return false; }
+})();
 function dropInfo(d) {
-  if (!validDate(d.date)) return { status: "past", when: 0, date: "Invalid date", time: "", bad: true };
+  if (!validDate(d.date)) return { status: "past", when: 0, end: 0, date: "Invalid date", time: "", bad: true };
   const okT = t => /^\d{1,2}:\d{2}$/.test(t || "") && fmtTime(t) !== "";
-  d = Object.assign({}, d, { start: okT(d.start) ? d.start : "", end: okT(d.end) ? d.end : "" });
-  const at = (t, fb) => new Date(d.date + "T" + (/^\d{1,2}:\d{2}$/.test(t || "") ? String(t).padStart(5, "0") : fb));
-  const a = at(d.start, "00:00"), b = at(d.end, "23:59"), now = new Date();
-  const t1 = fmtTime(d.start), t2 = fmtTime(d.end);
-  return { status: now < a ? "upcoming" : now <= b ? "live" : "past", when: a.getTime(),
-    date: a.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }),
-    time: t1 && t2 ? t1 + " – " + t2 : (t1 || "All day") };
+  const st = okT(d.start) ? d.start : "", en = okT(d.end) ? d.end : "";
+  const a = clubInstant(d.date, st || "00:00"), b = clubInstant(d.date, en || "23:59"), now = Date.now();
+  const t1 = fmtTime(st), t2 = fmtTime(en);
+  const dateLabel = new Date(a).toLocaleDateString("en-US", { timeZone: CLUB_TZ, weekday: "short", month: "short", day: "numeric" });
+  return { status: now < a ? "upcoming" : now <= b ? "live" : "past", when: a, end: b, date: dateLabel,
+    time: (t1 && t2 ? t1 + " – " + t2 : (t1 || "All day")) + (AWAY_FROM_CLUB && t1 ? " CT" : "") };
 }
 function squareImage(file) {
   return new Promise((res, rej) => {
@@ -2120,7 +2148,7 @@ function fmtTime(hm) { const m = /^(\d{1,2}):(\d{2})$/.exec(String(hm || "")); i
 const DROPS = (CLUB.drops || []).map((d, i) => {
   if (!d || !BY_ID[d.pin] || !validDate(d.date)) return null;
   const info = dropInfo(d);
-  return { id: "d-" + d.pin + "-" + d.date + "-" + (d.start || ""), pin: d.pin, status: info.status, when: info.when, date: info.date, time: info.time, place: String(d.place || ""), note: String(d.note || "") };
+  return { id: "d-" + d.pin + "-" + d.date + "-" + (d.start || ""), pin: d.pin, status: info.status, when: info.when, end: info.end, date: info.date, time: info.time, place: String(d.place || ""), note: String(d.note || "") };
 }).filter(d => d && (d.status !== "past" || Date.now() - d.when < 14 * 864e5))
   .sort((x, y) => ({ live: 0, upcoming: 1, past: 2 }[x.status] - { live: 0, upcoming: 1, past: 2 }[y.status]) || (x.status === "past" ? y.when - x.when : x.when - y.when));
 const NEWS = (CLUB.announcements || []).filter(n => n && (n.title || n.body)).map((n, i) => ({
@@ -2515,15 +2543,18 @@ class Component extends DCLogic {
           date: d.date, time: d.time, place: d.place, note: d.note,
           statusLabel: label[d.status], statusBg: bg[d.status], statusFg: fg[d.status],
           canRemind: d.status !== "past",
-          remindLabel: on ? "Reminder on" : "Remind me",
-          remindBg: on ? "var(--gold)" : "transparent",
-          remindFg: on ? "var(--on-gold)" : "var(--gold-deep)",
+          remindLabel: on ? "Added to calendar ✓" : "Add to calendar",
+          remindBg: "transparent",
+          remindFg: "var(--gold-deep)",
           remindBorder: on ? "var(--gold)" : "var(--line)",
           filter: s.owned.has(p.id) ? "none" : this.missingFilter(),
-          toggleRemind: () => this.setState({
-            reminders: on ? s.reminders.filter(x => x !== d.id) : s.reminders.concat(d.id),
-            toast: on ? "Reminder removed" : "We'll remind you before " + p.name
-          })
+          toggleRemind: () => {
+            const text = icsFor(d, p.name), name = slugify("pin-drop-" + p.name) + ".ics";
+            const a = document.createElement("a");
+            a.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(text); a.download = name; a.target = "_blank"; a.rel = "noopener";
+            document.body.appendChild(a); a.click(); a.remove();
+            this.setState({ reminders: on ? s.reminders : s.reminders.concat(d.id), toast: "Tap Add to put it in your calendar · alert 1 hour before" }, () => this.persist());
+          }
         };
       })
     };
