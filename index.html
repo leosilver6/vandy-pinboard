@@ -50,6 +50,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 #vp-install{display:none}
+html:not(.vp-gate) body{background:#ded2b8}
+@media (prefers-color-scheme: dark){html:not(.vp-gate) body{background:#05070a}}
 #vp-loaderr{display:none}
 html.vp-loaderr #vp-install{display:none !important}
 html.vp-loaderr #vp-loaderr{display:flex;flex-direction:column;justify-content:center;min-height:100vh;box-sizing:border-box;max-width:460px;margin:0 auto;padding:40px 26px;font-family:'Figtree',system-ui,sans-serif;color:#16181c}
@@ -2658,7 +2660,7 @@ class Component extends DCLogic {
             const file = new File([text], name, { type: "text/calendar" });
             const open = () => { window.location.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(text); };
             this.setState({ toast: "Opening your calendar · tap Add" + (d.allDay ? "" : " · alert 1 hour before") });
-            const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+            const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1); // iPadOS reports itself as a Mac
             if (ios && navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], title: "Pin drop: " + p.name }).catch(open);
             else if (ios) open();
             else { const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
