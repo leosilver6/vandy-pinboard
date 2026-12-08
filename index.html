@@ -2162,6 +2162,14 @@ function freshUser() {
     ccOpen: false, ccClub: null, ccTokenInput: "", ccMsg: "", ccDirty: false, cmpOpen: false, cmpOther: null, cmpQr: "", picker: null, pinId: null, viewId: null, swapWith: null
   };
 }
+// Pins per row. The saved choice is 3/4/5 ("big / medium / small"); wide screens (iPad) get more columns for each choice.
+function gridFor(pref, vw) {
+  const idx = Math.max(0, [3, 4, 5].indexOf(Number(pref) || 3));
+  if (vw < 700) return { cols: [3, 4, 5][idx], opts: [3, 4, 5] };
+  const base = Math.max(5, Math.round((vw - 40) / 165));
+  const opts = [base, base + 1, base + 3];
+  return { cols: opts[idx], opts };
+}
 function newSalt() {
   const a = new Uint8Array(16); crypto.getRandomValues(a);
   return Array.from(a, b => b.toString(16).padStart(2, "0")).join("");
@@ -2322,6 +2330,8 @@ class Component extends DCLogic {
   }, IS_NATIVE ? modeState(true) : {}, { native: IS_NATIVE, wants: [], extras: [], extraCounts: {}, scanned: [], scan: null, scanOpen: false, deleteOpen: false, deleteText: "", policyOpen: false });
 
   componentDidMount() {
+    this._onResize = () => { const w = window.innerWidth; if (w !== this.state.vw) this.setState({ vw: w }); };
+    window.addEventListener("resize", this._onResize); window.addEventListener("orientationchange", this._onResize); this._onResize();
     this._onScroll = () => {
       const el = document.getElementById("appscroll");
       if (!el) return;
@@ -3030,7 +3040,11 @@ class Component extends DCLogic {
 
   appVals() {
     const s = this.state;
-    const cols = Math.min(5, Math.max(3, Number(s.gridPref || this.props.gridColumns || 3) || 3));
+    const vw = s.vw || window.innerWidth || 390;
+    const grid = gridFor(s.gridPref || this.props.gridColumns || 3, vw);
+    const cols = grid.cols;
+    const tileW = (vw - 40 - (cols - 1) * 10) / cols;
+    const size = tileW >= 100 ? 3 : tileW >= 78 ? 4 : 5; // styling tier by actual tile width
     const me = this.me();
     const rows = this.board("Overall");
     const mine = rows.find(r => r.person.isMe);
@@ -3042,14 +3056,14 @@ class Component extends DCLogic {
     const tint = id => s.owned.has(id) ? "none" : this.missingFilter();
     return {
       gridCols: "repeat(" + cols + ",1fr)",
-      gridGap: cols >= 5 ? "8px" : cols === 4 ? "10px" : "12px",
-      tileRadius: cols >= 5 ? "12px" : cols === 4 ? "15px" : "18px",
-      badgeInset: cols >= 5 ? "3px" : cols === 4 ? "4px" : "6px",
-      checkSize: cols >= 5 ? "16px" : cols === 4 ? "20px" : "24px", checkFont: cols >= 5 ? "10px" : cols === 4 ? "11.5px" : "13px",
-      secretLabel: cols >= 5 ? "S" : "Secret", secretPad: cols >= 5 ? "1px 5px" : "2px 7px", secretSize: cols >= 5 ? "8.5px" : "9px",
-      nameSize: cols >= 5 ? "9.5px" : cols === 4 ? "10.5px" : "11.5px", soonSize: cols >= 5 ? "8px" : "10.5px",
-      showRarity: cols < 5,
-      gridQuick: [3, 4, 5].map(n => ({ label: String(n), aria: n + " pins per row", bg: cols === n ? "var(--card)" : "transparent", fg: cols === n ? "var(--ink)" : "var(--ink3)", pick: () => this.setState({ gridPref: n }, () => this.persist()) })),
+      gridGap: size >= 5 ? "8px" : size === 4 ? "10px" : "12px",
+      tileRadius: size >= 5 ? "12px" : size === 4 ? "15px" : "18px",
+      badgeInset: size >= 5 ? "3px" : size === 4 ? "4px" : "6px",
+      checkSize: size >= 5 ? "16px" : size === 4 ? "20px" : "24px", checkFont: size >= 5 ? "10px" : size === 4 ? "11.5px" : "13px",
+      secretLabel: size >= 5 ? "S" : "Secret", secretPad: size >= 5 ? "1px 5px" : "2px 7px", secretSize: size >= 5 ? "8.5px" : "9px",
+      nameSize: size >= 5 ? "9.5px" : size === 4 ? "10.5px" : "11.5px", soonSize: size >= 5 ? "8px" : "10.5px",
+      showRarity: size < 5,
+      gridQuick: [3, 4, 5].map((n, k) => ({ label: String(grid.opts[k]), aria: grid.opts[k] + " pins per row", bg: cols === grid.opts[k] ? "var(--card)" : "transparent", fg: cols === grid.opts[k] ? "var(--ink)" : "var(--ink3)", pick: () => this.setState({ gridPref: n }, () => this.persist()) })),
       hasAccount: s.hasAccount, noAccount: !s.hasAccount,
       startSignUp: () => this.setState({ stage: "email", email: "", code: "", emailError: "", codeError: "" }),
       onHome: !s.viewId && s.tab === "home",
@@ -3909,7 +3923,7 @@ class Component extends DCLogic {
       sec_notifs: sec("notifs"), sec_look: sec("look"), sec_blocked: sec("blocked"),
       sec_help: sec("help"), sec_officer: sec("officer"), sec_group: sec("group"), sec_acct: sec("acct"), sec_about: sec("about"),
       themeOpts: seg([["system", "System"], ["light", "Light"], ["dark", "Dark"]], theme, "themePref"),
-      gridOpts: seg([[3, "3 across"], [4, "4 across"], [5, "5 across"]], s.gridPref || this.props.gridColumns || 3, "gridPref"),
+      gridOpts: seg((() => { const g = gridFor(3, s.vw || window.innerWidth || 390); return [[3, g.opts[0] + " across"], [4, g.opts[1] + " across"], [5, g.opts[2] + " across"]]; })(), s.gridPref || this.props.gridColumns || 3, "gridPref"),
       missOpts: seg([["Grayscale", "Grayscale"], ["Grayscale + dimmed", "Dimmed"]], s.missLook || this.props.missingPinTreatment || "Grayscale", "missLook"),
       noBlocked: nb === 0,
       blockedSub: nb === 0 ? "No one blocked" : nb + " blocked",

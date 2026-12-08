@@ -386,11 +386,6 @@ function IOSDevice({
         left: 0,
         right: 0,
         bottom: 0,
-        width: '100%',
-        maxWidth: 680,
-        marginLeft: 'auto',
-        marginRight: 'auto',
-        boxShadow: '0 0 0 1px rgba(22,24,28,.06), 0 12px 48px rgba(22,24,28,.14)',
         top: window.__VP_WEB ? -34 : 0,
         zIndex: 1000,
         overflow: 'hidden'
