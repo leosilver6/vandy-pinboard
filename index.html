@@ -1542,6 +1542,13 @@ Only you see this
 <button onClick="{{ t.pick }}" style="flex:1;height:38px;border:none;border-radius:999px;background:{{ t.bg }};color:{{ t.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:700;cursor:pointer">{{ t.label }}</button>
 </sc-for>
 </div>
+<sc-if value="{{ ccHasServer }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin:-10px 0 18px">
+<sc-for list="{{ ccTabs2 }}" as="t" hint-placeholder-count="3">
+<button onClick="{{ t.pick }}" style="flex:1;height:38px;border:none;border-radius:999px;background:{{ t.bg }};color:{{ t.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:700;cursor:pointer">{{ t.label }}</button>
+</sc-for>
+</div>
+</sc-if>
 <sc-if value="{{ ccLoading }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Loading the latest club content…</div></sc-if>
 <sc-if value="{{ ccHasError }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:14px;color:var(--gold-2);font-weight:600">{{ ccError }}</div></sc-if>
 
@@ -1722,6 +1729,92 @@ Only you see this
 </div>
 </sc-if>
 
+<sc-if value="{{ ccOnMembers }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px">
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Collectors · {{ admMemberCount }}</div>
+<button onClick="{{ admExport }}" style="border:none;background:none;padding:0;font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;color:var(--gold-deep);cursor:pointer">Export emails (.csv)</button>
+</div>
+<div style="font-size:12.5px;line-height:1.45;color:var(--ink3);margin-bottom:12px">Everyone with an account. Emails are for club business only. <strong style="color:var(--ink2)">Reset code</strong> gives a member who forgot their password a code to set a new one (Sign in → Forgot your password?).</div>
+<input value="{{ admQuery }}" onInput="{{ onAdmQuery }}" placeholder="Search name, handle or email" autocapitalize="off" style="width:100%;height:50px;box-sizing:border-box;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px">
+<sc-if value="{{ admLoading }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Loading…</div></sc-if>
+<sc-if value="{{ admNoMembers }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">No accounts yet.</div></sc-if>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ admMemberRows }}" as="r" hint-placeholder-count="3">
+<div style="padding:12px 12px 12px 14px;border-radius:20px;background:var(--card)">
+<div style="display:flex;align-items:center;gap:10px">
+<div style="flex:1;min-width:0">
+<div style="font-size:14px;font-weight:700;line-height:1.3">{{ r.title }}</div>
+<div style="font-size:12px;line-height:1.4;color:var(--ink2);margin-top:2px;overflow-wrap:anywhere">{{ r.sub }}</div>
+</div>
+</div>
+<sc-if value="{{ r.hasNote }}" hint-placeholder-val="{{ false }}"><div style="margin-top:8px;padding:9px 12px;border-radius:14px;background:var(--surface);font-size:12.5px;line-height:1.45;color:var(--ink);white-space:pre-wrap">{{ r.note }}</div></sc-if>
+<div style="display:flex;gap:7px;justify-content:flex-end;margin-top:10px">
+<sc-if value="{{ r.canEdit }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.edit }}" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.editLabel }}</button></sc-if>
+<sc-if value="{{ r.canRemove }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.remove }}" style="flex:none;height:32px;padding:0 12px;border:none;border-radius:999px;background:{{ r.rmBg }};color:{{ r.rmFg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.rmLabel }}</button></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ ccOnReports }}" hint-placeholder-val="{{ false }}">
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:6px">Reports</div>
+<div style="font-size:12.5px;line-height:1.45;color:var(--ink3);margin-bottom:12px">From reported conversations. The person reported is never told who filed it.</div>
+<sc-if value="{{ admLoading }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Loading…</div></sc-if>
+<sc-if value="{{ admNoReports }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Nothing here.</div></sc-if>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ admReportRows }}" as="r" hint-placeholder-count="3">
+<div style="padding:12px 12px 12px 14px;border-radius:20px;background:var(--card)">
+<div style="display:flex;align-items:center;gap:10px">
+<div style="flex:1;min-width:0">
+<div style="font-size:14px;font-weight:700;line-height:1.3">{{ r.title }}</div>
+<div style="font-size:12px;line-height:1.4;color:var(--ink2);margin-top:2px;overflow-wrap:anywhere">{{ r.sub }}</div>
+</div>
+</div>
+<sc-if value="{{ r.hasNote }}" hint-placeholder-val="{{ false }}"><div style="margin-top:8px;padding:9px 12px;border-radius:14px;background:var(--surface);font-size:12.5px;line-height:1.45;color:var(--ink);white-space:pre-wrap">{{ r.note }}</div></sc-if>
+<div style="display:flex;gap:7px;justify-content:flex-end;margin-top:10px">
+<sc-if value="{{ r.canEdit }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.edit }}" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.editLabel }}</button></sc-if>
+<sc-if value="{{ r.canRemove }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.remove }}" style="flex:none;height:32px;padding:0 12px;border:none;border-radius:999px;background:{{ r.rmBg }};color:{{ r.rmFg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.rmLabel }}</button></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ ccOnHelp }}" hint-placeholder-val="{{ false }}">
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:6px">Help inbox</div>
+<div style="font-size:12.5px;line-height:1.45;color:var(--ink3);margin-bottom:12px">Questions, suggestions and problems sent from Profile → Settings. Replies arrive in the member's notifications.</div>
+<sc-if value="{{ admReplying }}" hint-placeholder-val="{{ false }}">
+<div style="padding:14px;border-radius:22px;background:var(--card);margin-bottom:14px">
+<div style="font-size:13px;line-height:1.45;color:var(--ink2);margin-bottom:10px">Replying to <strong style="color:var(--ink)">{{ admReplyTo }}</strong>: “{{ admReplyQuote }}”</div>
+<textarea value="{{ admReplyText }}" onInput="{{ onAdmReplyText }}" rows="3" placeholder="Write your reply" style="width:100%;box-sizing:border-box;padding:12px 16px;font:inherit;font-size:16px;line-height:1.4;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:22px;outline:none;resize:none;margin-bottom:10px"></textarea>
+<div style="display:flex;gap:8px">
+<button onClick="{{ admCancelReply }}" style="flex:1;height:44px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">Cancel</button>
+<button onClick="{{ admSendReply }}" style="flex:1;height:44px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">{{ admReplyLabel }}</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ admLoading }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Loading…</div></sc-if>
+<sc-if value="{{ admNoHelp }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Nothing here.</div></sc-if>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ admHelpRows }}" as="r" hint-placeholder-count="3">
+<div style="padding:12px 12px 12px 14px;border-radius:20px;background:var(--card)">
+<div style="display:flex;align-items:center;gap:10px">
+<div style="flex:1;min-width:0">
+<div style="font-size:14px;font-weight:700;line-height:1.3">{{ r.title }}</div>
+<div style="font-size:12px;line-height:1.4;color:var(--ink2);margin-top:2px;overflow-wrap:anywhere">{{ r.sub }}</div>
+</div>
+</div>
+<sc-if value="{{ r.hasNote }}" hint-placeholder-val="{{ false }}"><div style="margin-top:8px;padding:9px 12px;border-radius:14px;background:var(--surface);font-size:12.5px;line-height:1.45;color:var(--ink);white-space:pre-wrap">{{ r.note }}</div></sc-if>
+<div style="display:flex;gap:7px;justify-content:flex-end;margin-top:10px">
+<sc-if value="{{ r.canEdit }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.edit }}" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.editLabel }}</button></sc-if>
+<sc-if value="{{ r.canRemove }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.remove }}" style="flex:none;height:32px;padding:0 12px;border:none;border-radius:999px;background:{{ r.rmBg }};color:{{ r.rmFg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.rmLabel }}</button></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
 <sc-if value="{{ ccOnTeam }}" hint-placeholder-val="{{ false }}">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:6px">Officers</div>
 <div style="font-size:12.5px;line-height:1.45;color:var(--ink3);margin-bottom:12px">Officers can open this Control Center. {{ teamNote }}</div>
@@ -1763,7 +1856,7 @@ Only you see this
 <div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-top:22px"><strong style="color:var(--ink)">Handing over each year:</strong> add next year's officers here, then remove graduating ones. Keep the club's GitHub owner account (or club Gmail) with the president.</div>
 </sc-if>
 
-<div style="font-size:11.5px;line-height:1.45;color:var(--ink4);margin-top:22px">Reports, the help inbox, the collector list and push alerts arrive with the club's cloud backend.</div>
+<sc-if value="{{ ccNoServerNote }}" hint-placeholder-val="{{ false }}"><div style="font-size:11.5px;line-height:1.45;color:var(--ink4);margin-top:22px">Reports, the help inbox and the collector list need the members server (the push address in club.json).</div></sc-if>
 </div>
 </sc-if>
 
@@ -3932,6 +4025,17 @@ class Component extends DCLogic {
     ]).then(([c, i]) => this.setState({ teamCollabs: Array.isArray(c) ? c : [], teamInvites: Array.isArray(i) ? i : [], teamLoading: false }))
       .catch(() => this.setState({ teamLoading: false, ccError: "Couldn't load officers. Check your connection." }));
   }
+  admLoad(kind) {
+    if (!API) return;
+    const tok = this.ccToken(); if (!tok) return;
+    const path = { members: "/admin/members", reports: "/admin/reports", help: "/admin/help" }[kind];
+    this.setState({ admLoading: true, ccError: "" });
+    apiCall("GET", path, undefined, { "X-GitHub-Token": tok }).then(r => {
+      if (!r.ok) return this.setState({ admLoading: false, ccError: r.status === 403 ? "Your officer key isn't allowed. Sign out of officer tools and sign in again." : (r.data.error || "Couldn't load. Check your connection.") });
+      this.setState({ admLoading: false, ["adm_" + kind]: r.data[kind] });
+    });
+  }
+  admCall(method, path, body) { return apiCall(method, path, body, { "X-GitHub-Token": this.ccToken() }); }
   ccVals() {
     const s = this.state;
     const token = this.ccToken();
@@ -3991,6 +4095,59 @@ class Component extends DCLogic {
       ccOpen: !!s.ccOpen, ccLoading: !!s.ccLoading, ccError: s.ccError || "", ccHasError: !!s.ccError,
       ccTabs: [["news", "News"], ["drops", "Drops"], ["pins", "Pins"], ["more", "More"], ["team", "Team"]].map(([k, l]) => ({ label: l, bg: tab === k ? "var(--bg)" : "transparent", fg: tab === k ? "var(--ink)" : "var(--ink3)", pick: () => { this.setState({ ccTab: k, ccError: "", ccConfirm: null }); if (k === "team") this.ccLoadTeam(); } })),
       ccOnNews: tab === "news", ccOnDrops: tab === "drops", ccOnPins: tab === "pins", ccOnMore: tab === "more", ccOnTeam: tab === "team",
+      ccHasServer: !!API, ccNoServerNote: !API,
+      ccTabs2: [["members", "Members"], ["reports", "Reports"], ["help", "Help"]].map(([k, l]) => ({ label: l, bg: tab === k ? "var(--bg)" : "transparent", fg: tab === k ? "var(--ink)" : "var(--ink3)", pick: () => { this.setState({ ccTab: k, ccError: "", ccConfirm: null, admReply: null }); this.admLoad(k); } })),
+      ccOnMembers: tab === "members", ccOnReports: tab === "reports", ccOnHelp: tab === "help",
+      admLoading: !!s.admLoading,
+      admMemberCount: (s.adm_members || []).length,
+      admQuery: s.admQuery || "", onAdmQuery: e => this.setState({ admQuery: e.target.value }),
+      admNoMembers: !s.admLoading && (s.adm_members || []).length === 0,
+      admMemberRows: (s.adm_members || []).filter(m => { const q = (s.admQuery || "").trim().toLowerCase(); return !q || [m.name, m.handle, m.email].some(x => String(x || "").toLowerCase().indexOf(q) > -1); }).map(m => Object.assign({
+        title: (m.name || "Collector") + " " + (m.handle || ""),
+        sub: m.email + " · " + (m.classYear ? "Class of " + m.classYear + " · " : "") + m.pins + " pins · joined " + new Date(m.created).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
+        hasNote: !!(s.admCodes || {})[m.id], note: (s.admCodes || {})[m.id] ? "Reset code: " + s.admCodes[m.id] + "  ·  works for 48 hours. Send it to " + (m.name || "them") + " privately." : "",
+        canEdit: true, editLabel: "Reset code", canRemove: true,
+        edit: () => this.admCall("POST", "/admin/members/" + m.id + "/reset", {}).then(r => r.ok ? this.setState({ admCodes: Object.assign({}, this.state.admCodes || {}, { [m.id]: r.data.code }) }) : this.setState({ ccError: r.data.error || "Couldn't make a code." })),
+        remove: confirm("m" + m.id, () => this.admCall("DELETE", "/admin/members/" + m.id, {}).then(r => { this.setState({ ccConfirm: null, toast: r.ok ? (m.name || "Member") + " removed" : (r.data.error || "Couldn't remove") }); this.admLoad("members"); }))
+      }, rm("m" + m.id))),
+      admExport: () => {
+        const list = s.adm_members || []; if (!list.length) return;
+        const q = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+        const csv = ["name,handle,email,class_year,pins,joined"].concat(list.map(m => [m.name, m.handle, m.email, m.classYear, m.pins, new Date(m.created).toISOString().slice(0, 10)].map(q).join(","))).join("\n");
+        const file = new File([csv], "pinboard-members.csv", { type: "text/csv" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], title: "Pinboard members" }).catch(() => {});
+        else { const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = "pinboard-members.csv"; document.body.appendChild(a); a.click(); a.remove(); }
+      },
+      admNoReports: !s.admLoading && (s.adm_reports || []).length === 0,
+      admReportRows: (s.adm_reports || []).map(r => Object.assign({
+        title: r.aboutName + " — " + r.reason,
+        sub: "Reported by " + r.byName + " · " + new Date(r.created).toLocaleDateString("en-US", { month: "short", day: "numeric" }) + (r.note ? " · “" + r.note + "”" : ""),
+        hasNote: !!r.context, note: r.context || "",
+        canEdit: true, editLabel: "Dismiss", canRemove: !!r.about_id && r.aboutName !== "Removed member",
+        edit: () => this.admCall("POST", "/admin/reports/" + r.id, { status: "dismissed" }).then(() => this.admLoad("reports")),
+        remove: confirm("r" + r.id, () => this.admCall("DELETE", "/admin/members/" + r.about_id, {}).then(() => this.admCall("POST", "/admin/reports/" + r.id, { status: "removed" })).then(() => { this.setState({ ccConfirm: null, toast: "Member removed" }); this.admLoad("reports"); }))
+      }, rm("r" + r.id), { rmLabel: s.ccConfirm === "r" + r.id ? "Confirm" : "Remove member" })),
+      admNoHelp: !s.admLoading && (s.adm_help || []).length === 0,
+      admReplying: !!s.admReply,
+      admReplyTo: s.admReply ? (s.admReply.name || "a member") : "", admReplyQuote: s.admReply ? String(s.admReply.body || "").slice(0, 140) : "",
+      admReplyText: s.admReplyText || "", onAdmReplyText: e => this.setState({ admReplyText: e.target.value }),
+      admReplyLabel: s.admSending ? "Sending…" : "Send reply",
+      admCancelReply: () => this.setState({ admReply: null, admReplyText: "" }),
+      admSendReply: () => {
+        const text = (s.admReplyText || "").trim(); if (!text || s.admSending) return;
+        this.setState({ admSending: true });
+        this.admCall("POST", "/admin/help/" + s.admReply.id, { reply: text }).then(r => {
+          this.setState({ admSending: false, admReply: r.ok ? null : s.admReply, admReplyText: r.ok ? "" : text, toast: r.ok ? "Reply sent" : (r.data.error || "Not sent") });
+          if (r.ok) this.admLoad("help");
+        });
+      },
+      admHelpRows: (s.adm_help || []).map(h => ({
+        title: (h.name || "Removed member") + " " + (h.handle || "") + " · " + (h.kind || "Question"),
+        sub: new Date(h.created).toLocaleDateString("en-US", { month: "short", day: "numeric" }) + (h.reply ? " · replied" : " · waiting for a reply"),
+        hasNote: true, note: h.body + (h.reply ? "\n\nYou replied: " + h.reply : ""),
+        canEdit: !!h.name, editLabel: h.reply ? "Reply again" : "Reply", canRemove: false,
+        edit: () => this.setState({ admReply: h, admReplyText: "" })
+      })),
       // team
       teamIsOwner: admin, teamLoading: !!s.teamLoading,
       teamNote: admin ? "You're an owner, so you can add and remove officers." : "Only the club's owner account can add or remove officers.",
