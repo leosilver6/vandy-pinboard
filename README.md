@@ -12,8 +12,8 @@ For testing on a computer, add `?app=1` to the link to open the app in the brows
 index.html            the app
 privacy.html          privacy policy + community rules
 manifest.webmanifest  Home Screen name and icon
-app/                  runtime, styles, phone-frame helper
-app/vendor/           React and Babel, served locally (no CDN needed)
+app/                  runtime, styles, phone-frame helper (ios-frame.js is compiled from JSX)
+app/vendor/           React, served locally (no CDN needed)
 icons/                app icons
 pins/                 pin artwork (one .webp per pin)
 ```
