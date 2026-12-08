@@ -10,6 +10,7 @@ For testing on a computer, add `?app=1` to the link to open the app in the brows
 ## What's in here
 ```
 index.html            the app
+club.json             club content: seasons, pins, awards, drops, announcements (officers edit this)
 privacy.html          privacy policy + community rules
 manifest.webmanifest  Home Screen name and icon
 app/                  runtime, styles, phone-frame helper (ios-frame.js is compiled from JSX)
@@ -22,6 +23,56 @@ pins/                 pin artwork (one .webp per pin)
 ## Notes
 - Collections and profiles save on the phone only. There is no cloud backend yet, so other members, rankings, messaging and officer tools are not live.
 - Sign-in is required, but the email is not verified yet (that needs the backend).
-- Drops are announced in the club GroupMe for now. Notification settings and the in-app help form are hidden until the backend is connected (`backendLive` in index.html).
+- Drops and announcements come from club.json (see below). Notification settings and the in-app help form are hidden until the backend is connected (`backendLive` in index.html).
 - To update the app, upload the changed file over the old one. Code and pages update on next open.
 - If you replace a pin image with the same filename, bump `CACHE` in sw.js (e.g. pinboard-v2) so phones fetch the new art.
+
+## Updating club content (for officers)
+
+Everything that changes over the years lives in **`club.json`**. Edit it on github.com and every member's app picks it up the next time they open it. No code changes needed.
+
+**How to edit:** open the repo on github.com → click `club.json` → pencil icon (Edit) → make your change → **Commit changes**. Copy an existing line and change it; keep the commas and quotes exactly like the lines around it. GitHub shows a red mark if the file is broken; if the app ever looks empty after an edit, undo the last change (History → revert).
+
+### Add a new pin
+1. Get the pin photo, square if possible, saved as `.webp` (any free converter works; keep it under ~150 KB).
+2. Name the file with lowercase words and dashes, e.g. `spring-fling.webp`, and upload it to the `pins/` folder (open `pins/` → **Add file → Upload files**).
+3. In `club.json`, add a line to `"pins"` (newest at the bottom):
+   ```
+   {"id": "spring-fling", "name": "Spring Fling", "season": "2026-27", "secret": false, "rarity": 1.5},
+   ```
+   - `id` must match the image filename (without `.webp`).
+   - `rarity`: 1 = common, 1.5 = rare, 2 = very rare. Use `null` if not decided yet.
+   - No photo yet? Add `"image": null` and the app shows "Image coming soon".
+
+### Start a new season
+Add it to the front of `"seasons"`, e.g. `"seasons": ["2027-28", "2026-27", "2025-26"]`. New pins use that season name.
+
+### Post a pin drop
+Add to `"drops"` (date is YEAR-MONTH-DAY, times are 24-hour):
+```
+{"pin": "spring-fling", "date": "2026-09-11", "start": "16:00", "end": "18:00", "place": "Alumni Lawn", "note": "First 200 people"},
+```
+The app shows it as Upcoming, then **Happening now** during those hours, and hides it two weeks after. It also appears in everyone's notifications.
+
+### Send an announcement
+Add to `"announcements"` (newest at the bottom):
+```
+{"id": "fall-meeting", "date": "2026-09-01", "title": "General meeting Thursday", "body": "7 PM in Sarratt 189. New pin reveal!"},
+```
+Give each announcement a different `id`; members see it once as unread.
+
+### Add an award
+Add to `"awards"`. `mark` is the 1–3 characters on the badge. Pick one rule:
+- `{"type": "percent", "value": 50}`: owns 50% of official pins
+- `{"type": "count", "value": 10}`: owns 10 official pins
+- `{"type": "secrets", "value": 3}`: found 3 secret pins
+- `{"type": "season", "season": "2026-27"}`: completed that season's official pins
+- `{"type": "pins", "pins": ["rand-cookie", "randwich"]}`: owns every pin listed
+- `{"type": "swaps", "value": 3}`: completed 3 swaps (counts once the backend is live)
+```
+{"id": "a11", "mark": "10", "name": "Double Digits", "description": "Own 10 official pins", "rule": {"type": "count", "value": 10}},
+```
+To retire an award, delete its line.
+
+### Who can edit
+The repo owner adds officers under **Settings → Collaborators** (each officer needs a free GitHub account). Remove them there when they graduate.

@@ -22,7 +22,19 @@
   window.__VP_GATE = !installed;
   if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
   if (!installed) document.documentElement.className += " vp-gate";
-  else document.write('<script src="app/support.js"><\/script>');
+  else {
+    // Club content (pins, seasons, awards, drops, announcements) lives in club.json.
+    var saved = null; try { saved = JSON.parse(localStorage.getItem("vp-club") || "null"); } catch (e) {}
+    var start = function (club) {
+      if (window.__VP_STARTED) return; window.__VP_STARTED = true;
+      window.__CLUB = club || saved;
+      var el = document.createElement("script"); el.src = "app/support.js"; document.head.appendChild(el);
+    };
+    var timer = setTimeout(function () { if (saved) start(saved); }, 4000);
+    fetch("club.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : Promise.reject(); })
+      .then(function (t) { var d = JSON.parse(t); try { localStorage.setItem("vp-club", t); } catch (e) {} clearTimeout(timer); start(d); })
+      .catch(function () { clearTimeout(timer); start(saved); });
+  }
 })();
 </script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -205,7 +217,7 @@ button:active,a:active{transform:scale(.965)}
 <div style="width:27px;height:27px;flex:none;border-radius:999px;background:var(--surface);color:var(--ink3);display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:13px">2</div>
 <div style="flex:1;min-width:0;padding-top:3px">
 <div style="font-size:14px;font-weight:800;line-height:1.25">Catch the next drop</div>
-<div style="font-size:12.5px;line-height:1.4;color:var(--ink2);margin-top:2px">Drops are announced on short notice in the club GroupMe.</div>
+<div style="font-size:12.5px;line-height:1.4;color:var(--ink2);margin-top:2px">Drops show up here and in the club GroupMe, often on short notice.</div>
 </div>
 </div>
 <div style="display:flex;gap:13px;align-items:flex-start">
@@ -1637,54 +1649,12 @@ Only you see this
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:480,&quot;height&quot;:960},&quot;requireSignIn&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behavior&quot;,&quot;label&quot;:&quot;Force sign-in before the app&quot;},&quot;showDropBanner&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behavior&quot;},&quot;missingPinTreatment&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Grayscale&quot;,&quot;Grayscale + dimmed&quot;,&quot;Full color&quot;],&quot;default&quot;:&quot;Grayscale&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Pins&quot;},&quot;gridColumns&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:3,&quot;min&quot;:2,&quot;max&quot;:4,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Pins&quot;},&quot;showSecretBadges&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Pins&quot;}}">
-const RAW = [
-["home-sweet-home","Home Sweet Home","2025-26",0,1,1],
-["first-day-of-class","First Day of Class","2025-26",0,1,1],
-["vandy-cares","Vandy Cares","2025-26",0,1,1],
-["v150-ceremony-celebration","V150 Ceremony Celebration","2025-26",0,1.5,1],
-["southern-festival-books-2025","Southern Festival of Books (2025)","2025-26",0,1.5,1],
-["immersion-vanderbilt","Immersion Vanderbilt","2025-26",0,1,1],
-["randwich","Randwich","2025-26",0,1,1],
-["vu-4-life","VU 4 Life","2025-26",0,1.5,1],
-["homecoming-2025","Homecoming","2025-26",1,2,1],
-["institute-national-security","Institute of National Security","2025-26",0,1,1],
-["parking-services","Parking Services","2025-26",0,1,1],
-["holiday-gift-guide","Holiday Gift Guide","2025-26",0,1,1],
-["nyc-launch-party","NYC Launch Party","2025-26",0,1.5,1],
-["turkey-toss","Turkey Toss","2025-26",0,1.5,1],
-["mlk-legacy","MLK Legacy","2025-26",0,1.5,1],
-["commons-ball","Commons Ball","2025-26",0,1.5,1],
-["housing","Housing","2025-26",0,1.5,1],
-["study-abroad","Study Abroad","2025-26",0,1,1],
-["divinity-school","Divinity School","2025-26",0,1,1],
-["writing-studio","Writing Studio","2025-26",0,1.5,1],
-["live-learn-lead","Live Learn Lead Symposium","2025-26",0,1,1],
-["celebrate-you-journey","Celebrate You and Your Journey","2025-26",0,1.5,1],
-["vanderbilt-athletics-baseball","Vanderbilt Athletics (Baseball)","2025-26",0,1,1],
-["mr-c","Mr. C","2025-26",0,1.5,1],
-["officer-jack","Officer Jack","2025-26",0,1.5,1],
-["quantum-potential","Quantum Potential","2025-26",0,1,1],
-["salute-to-service","Salute to Service","2025-26",0,1.5,1],
-["dare-to-espresso","Dare to Espresso","2025-26",0,1,1],
-["class-2030-anchor-day","Class of 2030 (Anchor Day)","2025-26",1,2,1],
-["giving-day-10","Giving Day 10","2025-26",0,1,1],
-["rand-cookie","Rand Cookie","2025-26",0,1,1],
-["computing-for-all","Computing for All","2025-26",0,1,1],
-["graduate","Graduate","2025-26",1,2,0],
-["arbor-day","Arbor Day","2025-26",0,1.5,1],
-["2026-graduation","2026 Graduation","2025-26",1,1,0],
-["welcome-to-vanderbilt","Welcome to Vanderbilt","2026-27",0,null,1],
-["move-crew","Move Crew","2026-27",1,null,1],
-["class-of-2030","Class of 2030","2026-27",1,null,1],
-["dare-to-grow","Dare to Grow","2026-27",0,null,1],
-["new-york-grand-opening-nasdaq","New York Grand Opening – NASDAQ","2026-27",0,null,1],
-["get-connected","Get Connected","2026-27",0,null,1],
-["analog-party","Analog Party","2026-27",0,null,1],
-["southern-festival-books-2026","Southern Festival of Books 2026","2026-27",0,null,1],
-["career-center","Career Center","2026-27",0,null,1],
-["soccer","Soccer","2026-27",0,null,1]
-];
-const PINS = RAW.map(r => ({ id:r[0], name:r[1], year:r[2], secret:!!r[3], rarity:r[4], img:r[5] ? "pins/"+r[0]+".webp" : null }));
+const CLUB = (window.__CLUB && Array.isArray(window.__CLUB.pins)) ? window.__CLUB : { seasons: [], pins: [], awards: [], drops: [], announcements: [] };
+const PINS = CLUB.pins.filter(p => p && p.id && p.name).map(p => ({
+  id: String(p.id), name: String(p.name), year: String(p.season || ""), secret: !!p.secret,
+  rarity: (typeof p.rarity === "number") ? p.rarity : null,
+  img: p.image === null ? null : (p.image || "pins/" + p.id + ".webp")
+}));
 const BY_ID = {}; PINS.forEach(p => { BY_ID[p.id] = p; });
 const OFFICIAL = PINS.filter(p => !p.secret);
 const SECRET = PINS.filter(p => p.secret);
@@ -1774,7 +1744,8 @@ const OTHERS = []; // real collectors come from the cloud backend once it is con
 OTHERS.forEach(c => { c.owned = c.owned instanceof Set ? c.owned : buildOwned(c); c.wants = c.wants || []; c.extras = c.extras || []; });
 const ME_START = buildOwned({ o25:24, o26:6, s25:1, s26:1, seed:4242 });
 
-const YEARS = ["Overall", "2026-27", "2025-26"];
+const SEASONS = (CLUB.seasons && CLUB.seasons.length) ? CLUB.seasons.map(String) : Array.from(new Set(PINS.map(p => p.year))).sort().reverse();
+const YEARS = ["Overall"].concat(SEASONS);
 const RANKS = [[0.95,"Grand Master"],[0.85,"Master"],[0.70,"Diamond"],[0.50,"Gold"],[0.20,"Silver"],[0,"Bronze"]];
 const RANK_COLOR = { "Bronze":"var(--gold-deep)", "Silver":"var(--ink2)", "Gold":"var(--gold-2)", "Diamond":"var(--navy-fg)", "Master":"var(--gold-3)", "Grand Master":"var(--navy-deep)" };
 const RANK_BG = { "Bronze":"var(--gold-tint2)", "Silver":"var(--line2)", "Gold":"var(--gold-tint)", "Diamond":"var(--blue-tint)", "Master":"var(--gold-soft)", "Grand Master":"var(--blue-l)" };
@@ -1785,12 +1756,23 @@ const INBOX = [
   { id:"r3", from:"c9", pin:"arbor-day", note:"Last one I need from spring. Happy to meet at Alumni Lawn." }
 ];
 
-const DROPS = []; // drops are announced on short notice; officers will post them once the backend is connected
-const SETS = {
-  athletics: { name:"Full-Court Press", pins:["vanderbilt-athletics-baseball","soccer","homecoming-2025"], req:"Own the baseball, soccer and homecoming pins" },
-  dining: { name:"Rand Regular", pins:["rand-cookie","randwich","dare-to-espresso"], req:"Own the Rand Cookie, Randwich and Dare to Espresso pins" },
-  libraries: { name:"Stacks Pass", pins:["writing-studio","southern-festival-books-2025","southern-festival-books-2026"], req:"Own both Southern Festival pins and the Writing Studio pin" }
-};
+// Drops come from club.json: {"pin","date":"YYYY-MM-DD","start":"HH:MM","end":"HH:MM","place","note"}
+function fmtTime(hm) { const m = /^(\d{1,2}):(\d{2})$/.exec(String(hm || "")); if (!m) return ""; let h = +m[1]; const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + ":" + m[2] + " " + ap; }
+const DROPS = (CLUB.drops || []).map((d, i) => {
+  if (!d || !BY_ID[d.pin] || !/^\d{4}-\d{2}-\d{2}$/.test(d.date || "")) return null;
+  const at = (t, fb) => new Date(d.date + "T" + (/^\d{1,2}:\d{2}$/.test(t || "") ? String(t).padStart(5, "0") : fb));
+  const a = at(d.start, "00:00"), b = at(d.end, "23:59"), now = new Date();
+  const status = now < a ? "upcoming" : now <= b ? "live" : "past";
+  const t1 = fmtTime(d.start), t2 = fmtTime(d.end);
+  return { id: "d" + i, pin: d.pin, status, when: a.getTime(),
+    date: a.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }),
+    time: t1 && t2 ? t1 + " – " + t2 : (t1 || "All day"), place: String(d.place || ""), note: String(d.note || "") };
+}).filter(d => d && (d.status !== "past" || Date.now() - d.when < 14 * 864e5))
+  .sort((x, y) => ({ live: 0, upcoming: 1, past: 2 }[x.status] - { live: 0, upcoming: 1, past: 2 }[y.status]) || (x.status === "past" ? y.when - x.when : x.when - y.when));
+const NEWS = (CLUB.announcements || []).filter(n => n && (n.title || n.body)).map((n, i) => ({
+  id: "news-" + (n.id || n.date || i) + "-" + String(n.title || "").slice(0, 20), kind: "news", title: String(n.title || "Club news"), body: String(n.body || ""),
+  when: /^\d{4}-\d{2}-\d{2}$/.test(n.date || "") ? new Date(n.date + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "", go: null
+})).reverse();
 const BLOCKED = ["fuck","fucking","fucker","shit","bullshit","bitch","ass","asshole","bastard","dick","piss","cunt","whore","slut","damn","crap","hell","retard","retarded","stupid","idiot","idiotic","dumb","ugly","loser","trash","freak","jerk","moron","moronic","pathetic","worthless","scum","nasty","gross","suck","sucks","shut up","kill yourself","kys","hate you","i hate you","screw you","go away","nobody likes you"];
 const RESERVED = ["admin","administrator","moderator","mod","vpcc","vpccofficial","vanderbilt","vanderbiltpinclub","official","support","staff","officer","help"];
 function normId(s) {
@@ -1908,7 +1890,7 @@ class Component extends DCLogic {
           patch.owned = new Set(d.owned.filter(id => BY_ID[id]));
           ["displayName", "handle", "classYear", "instagram", "favoritePin"].forEach(k => { if (d[k] !== undefined && d[k] !== null && d[k] !== "") patch[k] = d[k]; });
         }
-        ["themePref", "gridPref", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "wants", "extras", "extraCounts", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
+        ["themePref", "gridPref", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "bannerOff", "seenNews", "wants", "extras", "extraCounts", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
         if (d.hasAccount && d.pwHash) Object.assign(patch, { hasAccount: true, email: d.email || "", stage: "app" });
         
         this._lastSnap = raw;
@@ -1918,7 +1900,7 @@ class Component extends DCLogic {
   }
   snapshot(owned) {
     const s = this.state;
-    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {}, acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
+    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, bannerOff: s.bannerOff || "", seenNews: s.seenNews || [], wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {}, acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
   }
   persist(owned) {
     if (this.state.blank && !this.state.native) return;
@@ -2407,19 +2389,17 @@ class Component extends DCLogic {
   awards() {
     const s = this.state;
     const st = this.statsFor(this.me(), "Overall");
-    const y1 = this.statsFor(this.me(), "2025-26");
     const swapsDone = (s.history || []).length;
-    const setEarned = k => SETS[k].pins.every(id => s.owned.has(id));
-    const list = [
-      { id:"a1", mark:"25", name:"Quarter Board", req:"Collect 25% of the official catalog", earned: st.pct >= 25 },
-      { id:"a2", mark:"50", name:"Halfway There", req:"Collect 50% of the official catalog", earned: st.pct >= 50 },
-      { id:"a3", mark:"100", name:"The Full Set", req:"Collect every official pin", earned: st.pct >= 100 },
-      { id:"a4", mark:"S", name:"Secret Keeper", req:"Find 3 secret pins", earned: st.secretOwned >= 3 },
-      { id:"a5", mark:"’26", name:"Year One, Done", req:"Complete the 2025–26 official set", earned: y1.perfect },
-      { id:"a7", mark:"↔", name:"Dealmaker", req:"Complete 3 swaps", earned: swapsDone >= 3 },
-      { id:"a9", mark:"R", name:SETS.dining.name, req:SETS.dining.req, earned: setEarned("dining") },
-      { id:"a10", mark:"L", name:SETS.libraries.name, req:SETS.libraries.req, earned: setEarned("libraries") }
-    ];
+    const list = (CLUB.awards || []).filter(a => a && a.name && a.rule).map(a => {
+      const r = a.rule; let earned = false;
+      if (r.type === "percent") earned = st.pct >= Number(r.value || 100);
+      else if (r.type === "secrets") earned = st.secretOwned >= Number(r.value || 1);
+      else if (r.type === "season") earned = this.statsFor(this.me(), String(r.season)).perfect;
+      else if (r.type === "swaps") earned = swapsDone >= Number(r.value || 1);
+      else if (r.type === "pins") earned = (r.pins || []).length > 0 && (r.pins || []).every(id => s.owned.has(id));
+      else if (r.type === "count") earned = PINS.filter(p => s.owned.has(p.id) && !p.secret).length >= Number(r.value || 1);
+      return { id: String(a.id || a.name), mark: String(a.mark || a.name.charAt(0)), name: String(a.name), req: String(a.description || ""), earned };
+    });
     return list.map(a => ({
       id: a.id, mark: a.mark, name: a.name, req: a.req, earned: a.earned,
       cardBg: a.earned ? "var(--card)" : "var(--surface3)",
@@ -2557,7 +2537,8 @@ class Component extends DCLogic {
     const mine = rows.find(r => r.person.isMe);
     const ahead = rows[mine.place - 2];
     const st = mine.s;
-    const newest = PINS[PINS.length - 1];
+    const nextDrop = DROPS.find(d => d.status !== "past");
+    const newest = nextDrop ? BY_ID[nextDrop.pin] : (PINS[PINS.length - 1] || { name: "", img: null });
     const inbox = s.blank ? [] : INBOX.filter(r => !s.resolved[r.id]);
     const tint = id => s.owned.has(id) ? "none" : this.missingFilter();
     return {
@@ -2573,8 +2554,8 @@ class Component extends DCLogic {
       greeting: "Anchor down",
       firstName: (s.displayName || "You").split(" ")[0],
       myInitial: (s.displayName || "Y").trim().charAt(0).toUpperCase(),
-      bannerOn: DROPS.length > 0 && s.banner && (this.props.showDropBanner ?? true),
-      dismissBanner: () => this.setState({ banner: false }),
+      bannerOn: !!nextDrop && s.bannerOff !== nextDrop.id + nextDrop.when && (this.props.showDropBanner ?? true),
+      dismissBanner: () => this.setState({ bannerOff: nextDrop ? nextDrop.id + nextDrop.when : "" }, () => this.persist()),
       newestImg: newest.img, newestHasImg: !!newest.img, newestName: newest.name,
       pctDeg: st.pct.toFixed(1) + "%",
       myOwned: st.owned, myTotal: st.total, myPct: st.pct.toFixed(0),
@@ -2587,7 +2568,7 @@ class Component extends DCLogic {
       aheadInitial: ahead ? ahead.person.name.charAt(0) : "",
       aheadPlace: ahead ? ahead.place : "",
       aheadGap: ahead ? (ahead.s.owned - st.owned) + " pin" + (ahead.s.owned - st.owned === 1 ? "" : "s") + " ahead of you" : "",
-      latest: PINS.filter(p => p.year === "2026-27").slice().reverse().slice(0, 6).map(p => ({
+      latest: PINS.filter(p => p.year === SEASONS[0]).slice().reverse().slice(0, 6).map(p => ({
         img: p.img, name: p.name, hasImg: !!p.img, filter: tint(p.id),
         status: s.owned.has(p.id) ? "In your board" : (p.secret ? "Secret · missing" : "Missing"),
         open: () => this.toggle(p.id)
@@ -2666,7 +2647,14 @@ class Component extends DCLogic {
 
   notifVals() {
     const s = this.state;
-    const list = s.notifs || [];
+    const seen = s.seenNews || [];
+    const clubNotes = NEWS.concat(DROPS.filter(d => d.status !== "past").map(d => ({
+      id: "drop-" + d.pin + "-" + d.when, kind: "drop", go: "drops",
+      title: d.status === "live" ? "Drop is live" : "Upcoming drop",
+      body: BY_ID[d.pin].name + " · " + d.date + ", " + d.time + (d.place ? " · " + d.place : ""), when: d.status === "live" ? "Now" : d.date
+    }))).map(n => Object.assign({}, n, { unread: seen.indexOf(n.id) === -1, club: true }));
+    const list = clubNotes.concat(s.notifs || []);
+    const markSeen = ids => this.setState({ seenNews: Array.from(new Set(seen.concat(ids))).slice(-200) }, () => this.persist());
     const prefs = s.notifPrefs || {};
     const kindPref = { drop: "drops", swap: "swaps", msg: "messages", news: "news" };
     const shown = list.filter(n => prefs[kindPref[n.kind]] !== false);
@@ -2682,7 +2670,7 @@ class Component extends DCLogic {
       notifOpen: !!s.notifOpen,
       openNotifs: () => this.setState({ notifOpen: true }),
       closeNotifs: () => this.setState({ notifOpen: false }),
-      markAllRead: () => this.setState({ notifs: list.map(n => Object.assign({}, n, { unread: false })) }),
+      markAllRead: () => { markSeen(clubNotes.map(n => n.id)); this.setState({ notifs: (s.notifs || []).map(n => Object.assign({}, n, { unread: false })) }); },
       notifEmpty: shown.length === 0,
       notifList: shown.map(n => {
         const l = look[n.kind];
@@ -2691,7 +2679,8 @@ class Component extends DCLogic {
           iconBg: l.bg, iconFg: l.fg,
           bg: n.unread ? "var(--card)" : "transparent",
           open: () => {
-            const next = { notifs: list.map(x => x.id === n.id ? Object.assign({}, x, { unread: false }) : x) };
+            if (n.club) markSeen([n.id]);
+            const next = { notifs: (s.notifs || []).map(x => x.id === n.id ? Object.assign({}, x, { unread: false }) : x) };
             if (n.go === "drops") Object.assign(next, { notifOpen: false, dropsOpen: true });
             if (n.go === "requests") Object.assign(next, { notifOpen: false, tab: "trade", tradeTab: "requests" });
             if (n.go === "messages") Object.assign(next, { notifOpen: false, tab: "trade", tradeTab: "messages" });
