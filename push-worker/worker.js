@@ -347,7 +347,7 @@ export class Club {
 
       // ---------- accounts ----------
       if (path === "/signup" && m === "POST") {
-        this.limit("signup:" + ip, 8, HOUR);
+        this.limit("signup:" + ip, 120, HOUR); // campus Wi-Fi shares addresses
         const email = this.checkEmail(body.email); const pwKey = this.checkPwKey(body.pwKey);
         const p = this.checkProfile(body);
         if (this.row("SELECT id FROM users WHERE email = ?", email)) fail(409, "There's already an account for " + email + ". Sign in instead.", { field: "email" });
@@ -359,7 +359,7 @@ export class Club {
       }
       if (path === "/login" && m === "POST") {
         const email = this.checkEmail(body.email); const pwKey = this.checkPwKey(body.pwKey);
-        this.limit("login-ip:" + ip, 30, 15 * 60e3); this.limit("login:" + email, 10, 15 * 60e3);
+        this.limit("login-ip:" + ip, 300, 15 * 60e3); this.limit("login:" + email, 10, 15 * 60e3);
         const u = this.row("SELECT * FROM users WHERE email = ? AND deleted = 0", email);
         if (!u) fail(404, "There's no account for " + email + " yet.", { field: "email" });
         if (await this.hashPw(pwKey, u.salt) !== u.pw) fail(401, "That password isn't right.", { field: "password" });
@@ -367,7 +367,7 @@ export class Club {
       }
       if (path === "/reset" && m === "POST") {
         const email = this.checkEmail(body.email); const pwKey = this.checkPwKey(body.pwKey);
-        this.limit("reset:" + ip, 10, HOUR);
+        this.limit("reset:" + ip, 60, HOUR); this.limit("reset:" + email, 8, HOUR);
         const u = this.row("SELECT * FROM users WHERE email = ? AND deleted = 0", email);
         const r = u && this.row("SELECT * FROM resets WHERE uid = ?", u.id);
         if (!u || !r || r.expires < Date.now() || r.code !== await sha256(str(body.code, 12).toUpperCase())) fail(400, "That reset code isn't right or has expired. Ask an officer for a new one.");

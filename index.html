@@ -511,11 +511,11 @@ button:active,a:active{transform:scale(.965)}
 <div style="display:flex;align-items:center;gap:11px;margin-bottom:11px">
 <div style="width:34px;height:34px;flex:none;border-radius:999px;background:var(--gold-tint);color:var(--gold-3);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">{{ sw.initial }}</div>
 <div style="flex:1;min-width:0;font-size:14px;font-weight:700">{{ sw.name }}</div>
-<div style="padding:3px 10px;border-radius:999px;background:var(--surface);color:var(--ink3);font-size:10.5px;font-weight:800">Pending</div>
+<div style="padding:3px 10px;border-radius:999px;background:var(--surface);color:var(--ink3);font-size:10.5px;font-weight:800">{{ sw.statusLabel }}</div>
 </div>
 <div style="font-size:12px;line-height:1.5;color:var(--ink2)"><strong style="color:var(--ink)">You bring:</strong> {{ sw.giveLine }}</div>
 <div style="font-size:12px;line-height:1.5;color:var(--ink2)"><strong style="color:var(--ink)">You want:</strong> {{ sw.getLine }}</div>
-<button onClick="{{ sw.complete }}" style="width:100%;height:40px;margin-top:12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:800;cursor:pointer">We met and swapped</button>
+<button onClick="{{ sw.complete }}" style="width:100%;height:40px;margin-top:12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:800;cursor:pointer">{{ sw.btnLabel }}</button>
 </div>
 </sc-for>
 </div>
@@ -839,7 +839,7 @@ Only you see this
 </button>
 <sc-if value="{{ settingsOpen }}" hint-placeholder-val="{{ false }}">
 <div style="animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
-<sc-if value="{{ backendLive }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ notifPrefsLive }}" hint-placeholder-val="{{ false }}">
 <button onClick="{{ sec_notifs.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:none;border-top:1px solid var(--line2);background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
 <div style="flex:1;min-width:0">
 <div style="font-size:14.5px;font-weight:700">Notifications</div>
@@ -1940,6 +1940,51 @@ Only you see this
 </div>
 </sc-if>
 
+<sc-if value="{{ showMigrate }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:0;overflow-y:auto">
+<div style="min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:74px 26px 34px">
+<div style="font-family:'Caprasimo',serif;font-size:30px;line-height:1.08;margin-bottom:10px">Pinboard is going online</div>
+<p style="margin:0 0 24px;font-size:15px;line-height:1.5;color:var(--ink2)">Collectors can now see each other, trade and message. Enter your password once to put <strong style="color:var(--ink)">{{ migrateWho }}</strong>'s board online. Your pins stay exactly as they are.</p>
+<label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Password</label>
+<input type="password" value="{{ pw }}" onInput="{{ onPw }}" placeholder="Your password" autocomplete="current-password" style="width:100%;height:52px;padding:0 18px;font:inherit;font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
+<sc-if value="{{ migrateNeedsHandle }}" hint-placeholder-val="{{ false }}">
+<div style="height:14px"></div>
+<label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">New handle</label>
+<input value="{{ handle }}" onInput="{{ onHandle }}" placeholder="@yourname" autocapitalize="off" style="width:100%;height:52px;padding:0 18px;font:inherit;font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
+</sc-if>
+<div style="min-height:22px;padding:7px 4px 0;font-size:13px;line-height:1.4;font-weight:600;color:var(--gold-2)">{{ migrateError }}</div>
+<button onClick="{{ doMigrate }}" style="width:100%;height:54px;margin-top:8px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Caprasimo',serif;font-size:17px;cursor:pointer" style-active="transform:scale(.98)">{{ migrateLabel }}</button>
+<button onClick="{{ migrateLater }}" style="width:100%;height:46px;margin-top:10px;border:none;background:none;font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;color:var(--gold-deep);cursor:pointer">Not now</button>
+<div style="flex:1"></div>
+<p style="margin:0;font-size:12px;line-height:1.5;color:var(--ink4);text-align:center">Other members see your name, handle, class year and board. Your email and password stay private.</p>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showReset }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:0;overflow-y:auto">
+<div style="min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:74px 26px 34px">
+<button onClick="{{ openSignIn }}" style="align-self:flex-start;border:none;background:none;padding:0 0 20px;font-size:15px;font-weight:600;color:var(--gold-deep);cursor:pointer">← Back</button>
+<div style="font-family:'Caprasimo',serif;font-size:30px;line-height:1.08;margin-bottom:10px">Reset your password</div>
+<p style="margin:0 0 24px;font-size:15px;line-height:1.5;color:var(--ink2)">Message an officer in the club GroupMe for a reset code. It works for 48 hours.</p>
+<label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Vanderbilt email</label>
+<input type="email" value="{{ siEmail }}" onInput="{{ onSiEmail }}" placeholder="you@vanderbilt.edu" autocomplete="username" autocapitalize="off" style="width:100%;height:52px;padding:0 18px;font:inherit;font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
+<div style="height:14px"></div>
+<label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Reset code</label>
+<input value="{{ resetCode }}" onInput="{{ onResetCode }}" placeholder="6 letters and numbers" autocapitalize="characters" autocomplete="off" spellcheck="false" style="width:100%;height:52px;padding:0 18px;font:inherit;font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
+<div style="height:14px"></div>
+<label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">New password</label>
+<input type="password" value="{{ pw }}" onInput="{{ onPw }}" placeholder="At least 8 characters" autocomplete="new-password" style="width:100%;height:52px;padding:0 18px;font:inherit;font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
+<div style="height:14px"></div>
+<label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Confirm new password</label>
+<input type="password" value="{{ pw2 }}" onInput="{{ onPw2 }}" placeholder="Type it again" autocomplete="new-password" style="width:100%;height:52px;padding:0 18px;font:inherit;font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
+<div style="min-height:22px;padding:7px 4px 0;font-size:13px;line-height:1.4;font-weight:600;color:var(--gold-2)">{{ resetError }}</div>
+<button onClick="{{ doReset }}" style="width:100%;height:54px;margin-top:8px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Caprasimo',serif;font-size:17px;cursor:pointer" style-active="transform:scale(.98)">{{ resetLabel }}</button>
+<div style="flex:1"></div>
+</div>
+</div>
+</sc-if>
+
 <sc-if value="{{ showSignIn }}" hint-placeholder-val="{{ false }}">
 <div style="flex:1;min-height:0;overflow-y:auto">
 <div style="min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:74px 26px 34px">
@@ -1954,9 +1999,10 @@ Only you see this
 <div style="min-height:22px;padding:7px 4px 0;font-size:13px;line-height:1.4;font-weight:600;color:var(--gold-2)">{{ signInError }}</div>
 <button onClick="{{ doSignIn }}" style="width:100%;height:54px;margin-top:8px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Caprasimo',serif;font-size:17px;cursor:pointer" style-active="transform:scale(.98)">{{ signInLabel }}</button>
 <sc-if value="{{ signInOffersRestore }}" hint-placeholder-val="{{ false }}">
-<div style="margin-top:18px;padding:14px 16px;border-radius:20px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)"><strong style="color:var(--ink)">On a new phone?</strong> For now your account lives on the phone where you made it. If you saved a backup code, you can bring your board here.</div>
+<div style="margin-top:18px;padding:14px 16px;border-radius:20px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">{{ signInMissingHelp }}</div>
 <button onClick="{{ openSignInRestore }}" style="width:100%;height:46px;margin-top:10px;border:none;background:none;font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;color:var(--gold-deep);cursor:pointer">Restore from a backup code</button>
 </sc-if>
+<sc-if value="{{ canResetPw }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openReset }}" style="width:100%;height:40px;margin-top:4px;border:none;background:none;font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;color:var(--gold-deep);cursor:pointer">Forgot your password?</button></sc-if>
 <div style="flex:1;min-height:20px"></div>
 <button onClick="{{ backToEmail }}" style="border:none;background:none;font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;color:var(--ink3);cursor:pointer">New here? Create an account</button>
 </div>
@@ -2026,7 +2072,8 @@ Only you see this
 </sc-for>
 </div>
 <div style="flex:1;min-height:24px"></div>
-<button onClick="{{ finishSetup }}" style="width:100%;height:54px;border:none;border-radius:999px;background:{{ setupBtnBg }};color:{{ setupBtnFg }};font-family:'Caprasimo',serif;font-size:17px;cursor:pointer" style-active="transform:scale(.98)">Start collecting</button>
+<button onClick="{{ finishSetup }}" style="width:100%;height:54px;border:none;border-radius:999px;background:{{ setupBtnBg }};color:{{ setupBtnFg }};font-family:'Caprasimo',serif;font-size:17px;cursor:pointer" style-active="transform:scale(.98)">{{ setupBtnLabel }}</button>
+<div style="min-height:18px;padding:8px 4px 0;font-size:13px;line-height:1.4;font-weight:600;color:var(--gold-2);text-align:center">{{ setupError }}</div>
 </div>
 </div>
 </sc-if>
@@ -2204,6 +2251,7 @@ function freshUser() {
     threads: [], threadId: null, notifs: [], notifPrefs: { drops: true, reminders: true, swaps: true, messages: true, news: true },
     helpText: "", draft: "", instagram: "", favoritePin: null, rateFor: null,
     backupCode: "", backupDone: false, restoreOpen: false, restoreText: "", restoreArmed: false,
+    uid: null, netMsgs: {}, netSwaps: {}, netHelp: {}, appliedSwaps: [], migrateNeedsHandle: false,
     ccOpen: false, ccClub: null, ccTokenInput: "", ccMsg: "", ccDirty: false, cmpOpen: false, cmpOther: null, cmpQr: "", picker: null, pinId: null, viewId: null, swapWith: null
   };
 }
@@ -2216,6 +2264,28 @@ function gridFor(pref, vw) {
   return { cols: opts[idx], opts };
 }
 const PUSH_BASE = CLUB.push ? String(CLUB.push).replace(/\/+$/, "") : "";
+const API = PUSH_BASE ? PUSH_BASE + "/api" : "";
+function getTok() { try { return localStorage.getItem("vp-session") || ""; } catch (e) { return ""; } }
+function setTok(t) { try { if (t) localStorage.setItem("vp-session", t); else localStorage.removeItem("vp-session"); } catch (e) {} }
+function apiCall(method, path, body, headers) {
+  const t = getTok();
+  return fetch(API + path, { method, cache: "no-store",
+    headers: Object.assign({ "Content-Type": "application/json" }, t ? { Authorization: "Bearer " + t } : {}, headers || {}),
+    body: body === undefined ? undefined : JSON.stringify(body) })
+    .then(r => r.json().catch(() => ({})).then(data => ({ status: r.status, ok: r.ok, data })))
+    .catch(() => ({ status: 0, ok: false, data: { error: "You're offline. Try again when you have signal." } }));
+}
+// Password is stretched on the phone; the server only ever sees this key, never the password.
+function deriveKey(email, pw) {
+  const e = new TextEncoder();
+  return crypto.subtle.importKey("raw", e.encode(pw), "PBKDF2", false, ["deriveBits"])
+    .then(k => crypto.subtle.deriveBits({ name: "PBKDF2", salt: e.encode("vandy-pinboard:" + String(email).trim().toLowerCase()), iterations: 150000, hash: "SHA-256" }, k, 256))
+    .then(b => { let s = ""; new Uint8Array(b).forEach(x => { s += String.fromCharCode(x); }); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); });
+}
+function memberFrom(u) {
+  return { id: u.id, name: u.name || "Collector", handle: u.handle || "", classYear: u.classYear || "", instagram: u.instagram || "", favoritePin: u.favoritePin || null,
+    owned: new Set(u.owned || []), wants: u.wants || [], extras: u.extras || [], extraCounts: u.extraCounts || {} };
+}
 function pushSupported() { return !!(PUSH_BASE && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window); }
 function b64uToBytes(s) { s = String(s).replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
 function newSalt() {
@@ -2401,17 +2471,18 @@ class Component extends DCLogic {
           patch.owned = new Set(d.owned.map(String)); // keep ids not in today's list so a missing/old club.json never erases boards
           ["displayName", "handle", "classYear", "instagram", "favoritePin"].forEach(k => { if (d[k] !== undefined && d[k] !== null && d[k] !== "") patch[k] = d[k]; });
         }
-        ["themePref", "gridPref", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "bannerOff", "holdHintSeen", "pushOnDevice", "pushInviteOff", "seenNews", "wants", "extras", "extraCounts", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
+        ["themePref", "gridPref", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "uid", "appliedSwaps", "bannerOff", "holdHintSeen", "pushOnDevice", "pushInviteOff", "seenNews", "wants", "extras", "extraCounts", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
         if (d.hasAccount && d.pwHash) Object.assign(patch, { hasAccount: true, email: d.email || "", stage: "app" });
         
         this._lastSnap = raw;
         this.setState(patch);
       }
     } catch (e) {}
+    setTimeout(() => this.netBoot(), 0);
   }
   snapshot(owned) {
     const s = this.state;
-    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, bannerOff: s.bannerOff || "", holdHintSeen: !!s.holdHintSeen, pushOnDevice: !!s.pushOnDevice, pushInviteOff: !!s.pushInviteOff, seenNews: s.seenNews || [], wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {}, acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
+    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, uid: s.uid || null, appliedSwaps: s.appliedSwaps || [], bannerOff: s.bannerOff || "", holdHintSeen: !!s.holdHintSeen, pushOnDevice: !!s.pushOnDevice, pushInviteOff: !!s.pushInviteOff, seenNews: s.seenNews || [], wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {}, acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
   }
   persist(owned) {
     if (this.state.blank && !this.state.native) return;
@@ -2419,6 +2490,7 @@ class Component extends DCLogic {
     try {
       const snap = this.snapshot(owned);
       if (snap !== this._lastSnap) { window.localStorage.setItem(SAVE_KEY, snap); this._lastSnap = snap; }
+      this.scheduleBoardPush();
     } catch (e) {}
   }
   handleScan(raw) {
@@ -2513,6 +2585,27 @@ class Component extends DCLogic {
       signInOffersRestore: !!s.signInMissing,
       doSignIn: () => {
         const v = (s.siEmail || "").trim().toLowerCase();
+        if (API) {
+          if (!/^[^@\s]+@vanderbilt\.edu$/.test(v)) return this.setState({ signInError: v ? "Use your @vanderbilt.edu address." : "Enter your Vanderbilt email." });
+          if (!s.pw) return this.setState({ signInError: "Enter your password." });
+          if (s.signingIn) return;
+          this.setState({ signingIn: true, signInError: "" });
+          const pw = s.pw;
+          deriveKey(v, pw).then(k => apiCall("POST", "/login", { email: v, pwKey: k }).then(r => {
+            if (r.ok) {
+              setTok(r.data.token);
+              const other = s.acctEmail && s.acctEmail !== v;
+              if (other) OTHERS.length = 0;
+              return this.setState(Object.assign(other ? freshUser() : {}, { signingIn: false }), () => this.applyUser(r.data.user, { pw: "", tab: "home", toast: "Signed in" }));
+            }
+            if (r.status === 404 && s.pwHash && s.acctEmail === v) {
+              // an account made on this phone before Pinboard went online: move it up now
+              return hashPw(pw, s.pwSalt).then(h => h === s.pwHash ? this.migrateUp(v, k) : this.setState({ signingIn: false, signInError: "That password isn't right." }));
+            }
+            this.setState({ signingIn: false, signInMissing: r.status === 404, signInError: r.data.error || "Couldn't sign in. Try again." });
+          }));
+          return;
+        }
         if (!/^[^@\s]+@vanderbilt\.edu$/.test(v)) return this.setState({ signInError: v ? "Use your @vanderbilt.edu address." : "Enter your Vanderbilt email." });
         if (!s.pw) return this.setState({ signInError: "Enter your password." });
         if (!s.pwHash || s.acctEmail !== v) return this.setState({ signInMissing: true, signInError: s.acctEmail ? "This phone has a different account (" + s.acctEmail + ")." : "There's no account for " + v + " on this phone yet." });
@@ -2558,7 +2651,7 @@ class Component extends DCLogic {
       sendCode: () => {
         const v = s.email.trim().toLowerCase();
         if (!/^[^@\s]+@vanderbilt\.edu$/.test(v)) return this.setState({ emailError: v ? "Use your @vanderbilt.edu address." : "Enter your Vanderbilt email." });
-        if (s.pwHash && v === s.acctEmail) return this.setState({ stage: "login", email: v, pw: "", loginError: "" });
+        if (!API && s.pwHash && v === s.acctEmail) return this.setState({ stage: "login", email: v, pw: "", loginError: "" });
         this.setState({ stage: "setup", email: v, code: "", codeError: "", pw: "", pw2: "", displayName: s.acctEmail ? "" : s.displayName, handle: s.acctEmail ? "" : s.handle });
       },
       backToEmail: () => this.setState({ stage: "email", code: "", codeError: "", pw: "", pw2: "", loginError: "", signInError: "", pendingRestore: null }),
@@ -2586,7 +2679,9 @@ class Component extends DCLogic {
         border: s.classYear === y ? "var(--gold)" : "var(--line)",
         pick: () => this.setState({ classYear: y })
       })),
+      setupError: s.setupError || "", setupBtnLabel: s.authBusy ? "Creating your account…" : "Start collecting",
       finishSetup: () => {
+        if (s.authBusy) return;
         if (!nameChk.ok || !handleChk.ok || !pwChk.ok) return;
         const email = s.email.trim().toLowerCase();
         const fresh = !!(s.acctEmail && s.acctEmail !== email);
@@ -2603,6 +2698,19 @@ class Component extends DCLogic {
               toast: "Board restored · you're signed in" });
           }
           patch.pendingRestore = null;
+          if (API) {
+            const restored = !!pr;
+            const pwVal = s.pw;
+            this.setState(Object.assign({}, patch, { stage: "setup", hasAccount: false, toast: "", authBusy: true, setupError: "", pendingRestore: pr || null, pw: pwVal, pw2: s.pw2 }), () => {
+              deriveKey(email, pwVal).then(k => apiCall("POST", "/signup", Object.assign({ email, pwKey: k }, this.boardBody()))).then(r => {
+                if (!r.ok) return this.setState({ authBusy: false, setupError: r.data.error || "Couldn't create your account. Try again." });
+                setTok(r.data.token);
+                this.applyUser(r.data.user, { tab: "home", pw: "", pw2: "", pendingRestore: null, toast: restored ? "Board restored · you're signed in" : "Account created · you'll stay signed in" });
+                nativePost("vpPush", { action: "register" });
+              });
+            });
+            return;
+          }
           this.setState(patch, () => { this.persist(); nativePost("vpPush", { action: "register" }); });
         });
       },
@@ -2758,6 +2866,13 @@ class Component extends DCLogic {
       closeSwap: () => this.setState({ swapWith: null, swapGive: [], swapGet: [] }),
       sendSwap: () => {
         if (!s.swapGive.length && !s.swapGet.length) return;
+        if (this.online()) {
+          apiCall("POST", "/swaps", { to: other.id, give: s.swapGive, get: s.swapGet }).then(r => {
+            if (!r.ok) return this.setState({ toast: r.data.error || "Not sent. Try again." });
+            this.setState({ swapWith: null, swapGive: [], swapGet: [], toast: "Swap request sent to " + other.name }, () => this.syncAll());
+          });
+          return;
+        }
         this.setState({
           swaps: s.swaps.concat({ id: "s" + Date.now(), with: other.id, give: s.swapGive, get: s.swapGet }),
           requested: s.requested.indexOf(other.id) > -1 ? s.requested : s.requested.concat(other.id),
@@ -2770,7 +2885,9 @@ class Component extends DCLogic {
 
   dmVals() {
     const s = this.state;
-    const thread = s.threadId ? s.threads.find(t => t.id === s.threadId) : null;
+    const net = this.online();
+    const threads = net ? this.threadsFromNet() : s.threads;
+    const thread = s.threadId ? threads.find(t => t.id === s.threadId) : null;
     const nameOf = id => (OTHERS.find(c => c.id === id) || { name: "Collector" }).name;
     const blocked = s.blocked || [];
     const step = s.safety;
@@ -2802,10 +2919,12 @@ class Component extends DCLogic {
       reportBtnFg: s.reportReason ? "var(--on-gold)" : "var(--ink4)",
       submitReport: () => {
         if (!s.reportReason) return;
+        if (net && thread) apiCall("POST", "/report", { about: thread.with, reason: s.reportReason, note: s.reportNote || "", context: thread.msgs.slice(-8).map(m => (m.me ? "Me: " : "Them: ") + m.text).join("\n") });
         this.setState({ safety: null, reportReason: "", reportNote: "", threadId: null, toast: "Report sent to a moderator" });
       },
       confirmBlock: () => {
         if (!thread) return;
+        if (net) apiCall("POST", "/block", { id: thread.with, on: true });
         this.setState({
           blocked: blocked.concat(thread.with),
           safety: null, threadId: null, draft: "", draftError: "",
@@ -2814,10 +2933,10 @@ class Component extends DCLogic {
       },
       blockedList: blocked.map(id => ({
         id, name: nameOf(id), initial: nameOf(id).charAt(0),
-        unblock: () => this.setState({ blocked: (this.state.blocked || []).filter(b => b !== id), toast: nameOf(id) + " unblocked" })
+        unblock: () => { if (net) apiCall("POST", "/block", { id, on: false }); this.setState({ blocked: (this.state.blocked || []).filter(b => b !== id), toast: nameOf(id) + " unblocked" }); }
       })),
       hasBlocked: blocked.length > 0,
-      threadList: s.threads.filter(t => blocked.indexOf(t.with) === -1).map(t => {
+      threadList: threads.filter(t => blocked.indexOf(t.with) === -1 && t.msgs.length).map(t => {
         const last = t.msgs[t.msgs.length - 1];
         return {
           id: t.id, name: nameOf(t.with), initial: nameOf(t.with).charAt(0),
@@ -2844,6 +2963,15 @@ class Component extends DCLogic {
         if (!text) return;
         const hit = flagged(text);
         if (hit) return this.setState({ draftError: "Not sent — “" + hit + "” isn’t allowed here. Rewrite the message kindly and it will go through." });
+        if (net && thread) {
+          this.setState({ draft: "", draftError: "" });
+          apiCall("POST", "/messages", { to: thread.with, pin: thread.subject, text }).then(r => {
+            if (!r.ok) return this.setState({ draft: text, draftError: r.data.error || "Not sent. Try again." });
+            const m = r.data.message;
+            this.setState({ netMsgs: Object.assign({}, this.state.netMsgs || {}, { [m.id]: m }), threads: (this.state.threads || []).filter(t => t.with !== thread.with) });
+          });
+          return;
+        }
         this.setState({
           threads: s.threads.map(t => t.id === s.threadId ? Object.assign({}, t, { msgs: t.msgs.concat({ me: true, text }) }) : t),
           draft: "", draftError: ""
@@ -2851,11 +2979,12 @@ class Component extends DCLogic {
       },
       startThread: id => {
         const other = OTHERS.find(c => c.id === id);
-        const existing = s.threads.find(t => t.with === id);
-        if (existing) return this.setState({ tab: "trade", tradeTab: "messages", viewId: null, threadId: existing.id });
-        const subjectPin = PINS.find(p => other.owned.has(p.id) && !s.owned.has(p.id)) || PINS.find(p => other.owned.has(p.id));
-        const t = { id: "t" + Date.now(), with: id, subject: subjectPin.id, msgs: [] };
-        this.setState({ threads: s.threads.concat(t), tab: "trade", tradeTab: "messages", viewId: null, threadId: t.id, toast: "Started a message about " + subjectPin.name });
+        const existing = threads.find(t => t.with === id);
+        if (existing) return this.setState({ tab: "trade", tradeTab: "messages", viewId: null, pinId: null, threadId: existing.id });
+        if (!other) return;
+        const subjectPin = PINS.find(p => (other.extras || []).indexOf(p.id) > -1 && !s.owned.has(p.id)) || PINS.find(p => other.owned.has(p.id) && !s.owned.has(p.id)) || PINS.find(p => other.owned.has(p.id)) || null;
+        const t = { id: net ? "t-" + id : "t" + Date.now(), with: id, subject: subjectPin ? subjectPin.id : null, msgs: [] };
+        this.setState({ threads: (s.threads || []).filter(x => x.with !== id).concat(t), tab: "trade", tradeTab: "messages", viewId: null, pinId: null, threadId: t.id, toast: subjectPin ? "Started a message about " + subjectPin.name : "Started a message" });
       }
     };
   }
@@ -2879,12 +3008,13 @@ class Component extends DCLogic {
       pickMessages: () => this.setState({ tradeTab: "messages", threadId: null }),
       pickInbox: () => this.setState({ tradeTab: "inbox" }),
       pickMatches: () => this.setState({ tradeTab: "matches" }),
-      outgoing: s.swaps.map(sw => {
+      outgoing: this.online() ? this.netOutgoing() : s.swaps.map(sw => {
         const other = OTHERS.find(c => c.id === sw.with);
         return {
           id: sw.id, name: other.name, initial: other.name.charAt(0),
           giveLine: sw.give.length ? sw.give.map(id => BY_ID[id].name).join(", ") : "Nothing yet",
           getLine: sw.get.length ? sw.get.map(id => BY_ID[id].name).join(", ") : "Nothing yet",
+          statusLabel: "Pending", btnLabel: "We met and swapped",
           complete: () => {
             const owned = new Set(s.owned);
             sw.get.forEach(id => owned.add(id));
@@ -2895,9 +3025,9 @@ class Component extends DCLogic {
           }
         };
       }),
-      hasOutgoing: s.swaps.length > 0,
-      requestsEmpty: s.swaps.length === 0 && (s.blank ? true : INBOX.length === 0),
-      inboxRows: (s.blank ? [] : INBOX).map(r => {
+      hasOutgoing: this.online() ? this.netOutgoing().length > 0 : s.swaps.length > 0,
+      requestsEmpty: this.online() ? !this.netOutgoing().length && !this.netIncoming().length : s.swaps.length === 0 && (s.blank ? true : INBOX.length === 0),
+      inboxRows: this.online() ? this.netIncoming() : (s.blank ? [] : INBOX).map(r => {
         const from = OTHERS.find(c => c.id === r.from);
         const pin = BY_ID[r.pin];
         const status = s.resolved[r.id];
@@ -3009,6 +3139,9 @@ class Component extends DCLogic {
         if (!text) return;
         const hit = flagged(text);
         if (hit) return this.setState({ toast: "Not sent — reword “" + hit + "”" });
+        if (this.online()) {
+          return apiCall("POST", "/help", { kind: s.helpKind || "Question", text }).then(r => this.setState(r.ok ? { helpText: "", toast: (s.helpKind || "Question") + " sent to officers · replies show in your notifications" } : { toast: r.data.error || "Not sent. Try again." }));
+        }
         this.setState({ helpText: "", toast: (s.helpKind || "Question") + " sent to officers" });
       },
       editing: s.editing, notEditing: !s.editing,
@@ -3019,7 +3152,7 @@ class Component extends DCLogic {
       onInstagram: e => this.setState({ instagram: e.target.value }),
       openFavPicker: () => this.setState({ picker: "favorite" }),
       resetDemo: () => { const b = this.state.blank; const base = b ? new Set() : new Set(ME_START); this.persist(base); this.setState({ owned: base, requested: [], resolved: {}, swaps: [], wants: [], extras: [], extraCounts: {}, scanned: [], toast: b ? "Board cleared" : "Demo board reset" }); },
-      signOut: () => { try { ["vp-gh-token", "vp-gh-user", "vp-gh-admin"].forEach(k => localStorage.removeItem(k)); } catch (e) {} this.stopCamera(); this.setState({ ccOpen: false, ccClub: null, cmpOpen: false, stage: "email", hasAccount: false, email: "", code: "", pw: "", pw2: "", settingsOpen: false, settingsSec: null }, () => this.persist()) },
+      signOut: () => { try { ["vp-gh-token", "vp-gh-user", "vp-gh-admin"].forEach(k => localStorage.removeItem(k)); } catch (e) {} this.stopCamera(); if (API && getTok()) { this.netSignOut(); return; } this.setState({ ccOpen: false, ccClub: null, cmpOpen: false, stage: "email", hasAccount: false, email: "", code: "", pw: "", pw2: "", settingsOpen: false, settingsSec: null }, () => this.persist()) },
       pickerOpen: s.picker === "favorite",
       pickerTiles: PINS.filter(p => s.owned.has(p.id) && p.img).map(p => ({
         id: p.id, name: p.name, img: p.img,
@@ -3224,6 +3357,21 @@ class Component extends DCLogic {
       title: d.status === "live" ? "Drop is live" : "Upcoming drop",
       body: BY_ID[d.pin].name + " · " + d.date + ", " + d.time + (d.place ? " · " + d.place : ""), when: d.status === "live" ? "Now" : d.date
     }))).map(n => Object.assign({}, n, { unread: seen.indexOf(n.id) === -1, club: true }));
+    const memberNotes = [];
+    if (this.online()) {
+      const me = s.uid, blocked = s.blocked || [], nm = id => (OTHERS.find(c => c.id === id) || { name: "A collector" }).name;
+      const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "now" : m < 60 ? m + "m" : m < 1440 ? Math.round(m / 60) + "h" : Math.round(m / 1440) + "d"; };
+      const lastFrom = {};
+      Object.values(s.netMsgs || {}).forEach(m => { if (m.to === me && blocked.indexOf(m.from) === -1 && Date.now() - m.at < 14 * 864e5 && (!lastFrom[m.from] || lastFrom[m.from].id < m.id)) lastFrom[m.from] = m; });
+      Object.values(lastFrom).forEach(m => memberNotes.push({ id: "m-" + m.id, kind: "msg", title: "Message from " + nm(m.from), body: m.text, when: ago(m.at), go: "messages", thread: "t-" + m.from, t: m.at }));
+      Object.values(s.netSwaps || {}).forEach(w => {
+        if (w.to === me && w.status === "pending" && blocked.indexOf(w.from) === -1) memberNotes.push({ id: "s-" + w.id + "-p", kind: "swap", title: "Swap request from " + nm(w.from), body: "Tap to accept or decline.", when: ago(w.updated), go: "requests", t: w.updated });
+        if (w.from === me && w.status === "accepted") memberNotes.push({ id: "s-" + w.id + "-a", kind: "swap", title: nm(w.to) + " accepted your swap", body: "Message them to pick a time.", when: ago(w.updated), go: "messages", thread: "t-" + w.to, t: w.updated });
+      });
+      Object.values(s.netHelp || {}).forEach(h => { if (h.reply) memberNotes.push({ id: "h-" + h.id, kind: "news", title: "An officer replied", body: h.reply, when: ago(h.replied), go: null, t: h.replied }); });
+      memberNotes.sort((a, b) => b.t - a.t);
+    }
+    clubNotes.unshift(...memberNotes.map(n => Object.assign(n, { unread: seen.indexOf(n.id) === -1, club: true })));
     const list = clubNotes.concat(s.notifs || []);
     const markSeen = ids => this.setState({ seenNews: Array.from(new Set(seen.concat(ids))).slice(-200) }, () => this.persist());
     const prefs = s.notifPrefs || {};
@@ -3254,7 +3402,7 @@ class Component extends DCLogic {
             const next = { notifs: (s.notifs || []).map(x => x.id === n.id ? Object.assign({}, x, { unread: false }) : x) };
             if (n.go === "drops") Object.assign(next, { notifOpen: false, dropsOpen: true });
             if (n.go === "requests") Object.assign(next, { notifOpen: false, tab: "trade", tradeTab: "requests" });
-            if (n.go === "messages") Object.assign(next, { notifOpen: false, tab: "trade", tradeTab: "messages" });
+            if (n.go === "messages") Object.assign(next, { notifOpen: false, tab: "trade", tradeTab: "messages", threadId: n.thread || null });
             this.setState(next);
           }
         };
@@ -3403,6 +3551,245 @@ class Component extends DCLogic {
       const d = JSON.parse(b64dec(b));
       return d && d.v === 1 && Array.isArray(d.owned) ? d : null;
     } catch (e) { return null; }
+  }
+  migrateUp(email, key) {
+    // Put a phone-only account online with its current board.
+    return apiCall("POST", "/signup", Object.assign({ email, pwKey: key }, this.boardBody())).then(r => {
+      if (r.ok) { setTok(r.data.token); this.setState({ signingIn: false, migrating: false }); return this.applyUser(r.data.user, { pw: "", tab: "home", toast: "Your board is online · other collectors can find you" }); }
+      if (r.status === 409 && r.data.field === "handle") return this.setState({ stage: "migrate", signingIn: false, migrating: false, migrateNeedsHandle: true, migrateError: "Someone already took " + this.state.handle + ". Pick a new handle." });
+      this.setState({ signingIn: false, migrating: false, migrateError: r.data.error || "Couldn't go online. Try again.", signInError: r.data.error || "" });
+    });
+  }
+  netSignOut() {
+    const done = () => {
+      setTok(""); OTHERS.length = 0;
+      try { ["vp-members", "vp-inbox", "vp-dirty"].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+      this._membersSince = 0; this._inboxSince = 0; this._memberRaw = []; this._boardSig = null;
+      this.setState(Object.assign(freshUser(), { stage: "email", hasAccount: false, email: "", acctEmail: "", pwHash: "", pwSalt: "", pw: "", pw2: "", uid: null,
+        netMsgs: {}, netSwaps: {}, netHelp: {}, appliedSwaps: [], settingsOpen: false, settingsSec: null, displayName: "", handle: "", toast: "Signed out" }), () => this.persist());
+    };
+    const go = ep => apiCall("POST", "/logout", ep ? { endpoint: ep } : {}).then(done, done);
+    const swSub = "serviceWorker" in navigator ? navigator.serviceWorker.ready.then(r => r.pushManager && r.pushManager.getSubscription()) : Promise.resolve(null);
+    Promise.race([swSub, new Promise(res => setTimeout(() => res(null), 1500))]).then(sub => go(sub && sub.endpoint), () => go());
+  }
+  netBoot() {
+    if (!API) return;
+    this.loadNetCache();
+    if (getTok()) {
+      apiCall("GET", "/me").then(r => {
+        if (r.status === 401) return this.sessionEnded();
+        if (!r.ok) return;
+        let dirty = false; try { dirty = !!localStorage.getItem("vp-dirty"); } catch (e) {}
+        if (dirty) { this._boardSig = null; this.setState({ uid: r.data.user.id, stage: "app", hasAccount: true }, () => { this.scheduleBoardPush(); this.syncAll(); }); }
+        else this.applyUser(r.data.user, { stage: this.state.stage === "app" ? "app" : "app" });
+      });
+    } else if (this.state.hasAccount && this.state.pwHash) {
+      this.setState({ stage: "migrate", pw: "", migrateError: "" });
+    }
+    this._poll = setInterval(() => { if (document.visibilityState === "visible") this.syncAll(); }, 60000);
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") this.syncAll(); });
+    window.addEventListener("online", () => { this.scheduleBoardPush(); this.syncAll(); });
+  }
+  netVals() {
+    const s = this.state;
+    const pwOk = (s.pw || "").length >= 8 && s.pw === s.pw2;
+    return {
+      showMigrate: s.stage === "migrate", migrateWho: s.displayName || s.acctEmail || "your",
+      migrateNeedsHandle: !!s.migrateNeedsHandle, migrateError: s.migrateError || "",
+      migrateLabel: s.migrating ? "Going online…" : "Put my board online",
+      migrateLater: () => this.setState({ stage: "app", migrateError: "", pw: "" }),
+      doMigrate: () => {
+        if (s.migrating) return;
+        const email = s.acctEmail || s.email, pw = s.pw || "";
+        if (!pw) return this.setState({ migrateError: "Enter your password." });
+        this.setState({ migrating: true, migrateError: "" });
+        hashPw(pw, s.pwSalt).then(h => {
+          if (h !== s.pwHash) return this.setState({ migrating: false, migrateError: "That password isn't right." });
+          return deriveKey(email, pw).then(k => apiCall("POST", "/login", { email, pwKey: k }).then(r => {
+            if (r.ok) {
+              // already online (made on another phone): keep everything from both
+              setTok(r.data.token);
+              const u = r.data.user, mine = this.boardBody();
+              u.owned = Array.from(new Set((u.owned || []).concat(mine.owned)));
+              u.wants = Array.from(new Set((u.wants || []).concat(mine.wants))).filter(id => u.owned.indexOf(id) === -1);
+              u.extras = Array.from(new Set((u.extras || []).concat(mine.extras)));
+              u.extraCounts = Object.assign({}, mine.extraCounts, u.extraCounts || {});
+              this.setState({ migrating: false });
+              this.applyUser(u, { pw: "", tab: "home", toast: "Your board is online" });
+              this._boardSig = null; setTimeout(() => this.scheduleBoardPush(), 50);
+              return;
+            }
+            if (r.status === 404) return this.migrateUp(email, k);
+            if (r.status === 401) return this.setState({ migrating: false, migrateError: "There's already an online account for " + email + " with a different password. Use that password, or tap Not now and Sign in." });
+            this.setState({ migrating: false, migrateError: r.data.error || "Couldn't go online. Try again." });
+          }));
+        });
+      },
+      canResetPw: !!API, openReset: () => this.setState({ stage: "reset", resetError: "", pw: "", pw2: "", resetCode: "" }),
+      showReset: s.stage === "reset", resetCode: s.resetCode || "",
+      onResetCode: e => this.setState({ resetCode: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6), resetError: "" }),
+      resetError: s.resetError || "", resetLabel: s.resetting ? "Resetting…" : "Reset password",
+      doReset: () => {
+        const v = (s.siEmail || "").trim().toLowerCase();
+        if (s.resetting) return;
+        if (!/^[^@\s]+@vanderbilt\.edu$/.test(v)) return this.setState({ resetError: "Enter your @vanderbilt.edu email." });
+        if ((s.resetCode || "").length !== 6) return this.setState({ resetError: "Enter the 6-character code from an officer." });
+        if (!pwOk) return this.setState({ resetError: (s.pw || "").length < 8 ? "Use at least 8 characters." : "Passwords don't match." });
+        this.setState({ resetting: true, resetError: "" });
+        deriveKey(v, s.pw).then(k => apiCall("POST", "/reset", { email: v, code: s.resetCode, pwKey: k })).then(r => {
+          if (!r.ok) return this.setState({ resetting: false, resetError: r.data.error || "Couldn't reset. Try again." });
+          setTok(r.data.token); OTHERS.length = 0;
+          this.setState(Object.assign(freshUser(), { resetting: false, netMsgs: {}, netSwaps: {}, netHelp: {}, appliedSwaps: [] }),
+            () => this.applyUser(r.data.user, { pw: "", pw2: "", resetCode: "", tab: "home", toast: "Password changed · you're signed in" }));
+        });
+      },
+      signInMissingHelp: API ? "No account yet? Tap New here? Create an account below. If you saved a backup code from before Pinboard went online, you can restore it." : "On a new phone? For now your account lives on the phone where you made it. If you saved a backup code, you can bring your board here."
+    };
+  }
+  // ---------- members server ----------
+  online() { return !!(API && getTok()); }
+  boardBody() {
+    const s = this.state;
+    return { owned: [...s.owned], wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {}, history: s.history || [],
+      instagram: s.instagram || "", favoritePin: s.favoritePin || null, name: s.displayName, handle: s.handle, classYear: s.classYear };
+  }
+  applyUser(u, extra) {
+    const patch = Object.assign({ uid: u.id, displayName: u.name, handle: u.handle, classYear: u.classYear || this.state.classYear, instagram: u.instagram || "",
+      favoritePin: u.favoritePin || null, owned: new Set(u.owned || []), wants: u.wants || [], extras: u.extras || [], extraCounts: u.extraCounts || {},
+      history: Array.isArray(u.history) ? u.history : [], email: u.email, acctEmail: u.email, hasAccount: true, stage: "app", authBusy: false, authError: "" }, extra || {});
+    this._boardSig = JSON.stringify({ owned: u.owned, wants: u.wants, extras: u.extras, extraCounts: u.extraCounts, history: u.history, instagram: u.instagram || "", favoritePin: u.favoritePin || null, name: u.name, handle: u.handle, classYear: u.classYear });
+    try { localStorage.removeItem("vp-dirty"); } catch (e) {}
+    this.setState(patch, () => { this.persist(); this.linkPush(); this.syncAll(true); });
+  }
+  scheduleBoardPush() {
+    if (!this.online() || this.state.stage !== "app") return;
+    const b = this.boardBody();
+    const sig = JSON.stringify(b);
+    if (sig === this._boardSig) return;
+    try { localStorage.setItem("vp-dirty", "1"); } catch (e) {}
+    clearTimeout(this._boardTimer);
+    this._boardTimer = setTimeout(() => {
+      const body = this.boardBody(), sig2 = JSON.stringify(body);
+      apiCall("PUT", "/me", body).then(r => {
+        if (r.ok) { this._boardSig = sig2; try { localStorage.removeItem("vp-dirty"); } catch (e) {} }
+        else if (r.status === 409) { this._boardSig = sig2; this.setState({ toast: r.data.error || "That handle is taken." }); apiCall("GET", "/me").then(m => { if (m.ok) this.setState({ handle: m.data.user.handle }); }); }
+        else if (r.status === 401) this.sessionEnded();
+      });
+    }, 1200);
+  }
+  sessionEnded() {
+    setTok("");
+    this.setState(Object.assign(freshUser(), { stage: "signin", hasAccount: false, acctEmail: "", pwHash: "", pwSalt: "", siEmail: this.state.email || "", toast: "Please sign in again" }), () => this.persist());
+  }
+  linkPush() {
+    if (!this.online() || !("serviceWorker" in navigator)) return;
+    navigator.serviceWorker.ready.then(reg => reg.pushManager && reg.pushManager.getSubscription()).then(sub => { if (sub) apiCall("POST", "/push/link", { endpoint: sub.endpoint }); }).catch(() => {});
+  }
+  loadNetCache() {
+    try {
+      const m = JSON.parse(localStorage.getItem("vp-members") || "null");
+      if (m && Array.isArray(m.list)) { OTHERS.length = 0; m.list.forEach(u => { if (!u.deleted) OTHERS.push(memberFrom(u)); }); this._membersSince = m.since || 0; this._memberRaw = m.list; }
+      const ib = JSON.parse(localStorage.getItem("vp-inbox") || "null");
+      if (ib) { this._inboxSince = ib.since || 0; this.setState({ netMsgs: ib.messages || {}, netSwaps: ib.swaps || {}, netHelp: ib.help || {} }); }
+    } catch (e) {}
+  }
+  syncAll(full) {
+    if (!this.online() || this._syncing) return;
+    this._syncing = true;
+    const since = full ? 0 : (this._membersSince || 0), isince = full ? 0 : (this._inboxSince || 0);
+    Promise.all([apiCall("GET", "/members?since=" + since), apiCall("GET", "/inbox?since=" + isince)]).then(([mr, ir]) => {
+      this._syncing = false;
+      if (mr.status === 401 || ir.status === 401) return this.sessionEnded();
+      const patch = {};
+      if (mr.ok) {
+        const byId = {}; (since ? (this._memberRaw || []) : []).forEach(u => { byId[u.id] = u; });
+        mr.data.members.forEach(u => { byId[u.id] = u; });
+        const list = Object.values(byId).filter(u => !u.deleted);
+        this._memberRaw = list; this._membersSince = Math.max(0, (mr.data.now || Date.now()) - 120000);
+        OTHERS.length = 0; list.forEach(u => OTHERS.push(memberFrom(u)));
+        try { localStorage.setItem("vp-members", JSON.stringify({ since: this._membersSince, list })); } catch (e) {}
+        const srvBlocked = mr.data.blocked || [];
+        patch.blocked = Array.from(new Set((this.state.blocked || []).concat(srvBlocked)));
+        patch.netTick = Date.now();
+      }
+      if (ir.ok) {
+        const msgs = Object.assign({}, isince ? this.state.netMsgs || {} : {}), swaps = Object.assign({}, isince ? this.state.netSwaps || {} : {}), help = Object.assign({}, isince ? this.state.netHelp || {} : {});
+        ir.data.messages.forEach(m => { msgs[m.id] = m; });
+        ir.data.swaps.forEach(w => { swaps[w.id] = w; });
+        ir.data.help.forEach(h => { help[h.id] = h; });
+        this._inboxSince = Math.max(0, (ir.data.now || Date.now()) - 120000);
+        Object.assign(patch, { netMsgs: msgs, netSwaps: swaps, netHelp: help });
+        try { localStorage.setItem("vp-inbox", JSON.stringify({ since: this._inboxSince, messages: msgs, swaps, help })); } catch (e) {}
+      }
+      this.setState(patch, () => this.applyCompletedSwaps());
+    }).catch(() => { this._syncing = false; });
+  }
+  applyCompletedSwaps() {
+    const s = this.state, me = s.uid, done = s.appliedSwaps || [];
+    const fresh = Object.values(s.netSwaps || {}).filter(w => w.status === "completed" && done.indexOf(w.id) === -1 && (w.from === me || w.to === me));
+    if (!fresh.length) return;
+    const owned = new Set(s.owned); let wants = (s.wants || []).slice(), extras = (s.extras || []).slice(); const counts = Object.assign({}, s.extraCounts || {});
+    const hist = (s.history || []).slice();
+    fresh.forEach(w => {
+      const iGive = w.from === me ? w.give : w.get, iGet = w.from === me ? w.get : w.give;
+      iGet.forEach(id => { owned.add(id); wants = wants.filter(x => x !== id); });
+      iGive.forEach(id => { const n = (counts[id] || 1) - 1; if (n >= 1) counts[id] = n; else { delete counts[id]; extras = extras.filter(x => x !== id); } });
+      const other = w.from === me ? w.to : w.from;
+      hist.unshift({ id: "h" + w.id, with: other, date: new Date(w.updated || Date.now()).toLocaleDateString("en-US", { month: "short", day: "numeric" }), gave: iGive.map(id => (BY_ID[id] || { name: id }).name), got: iGet.map(id => (BY_ID[id] || { name: id }).name), rating: null });
+    });
+    this.setState({ owned, wants, extras, extraCounts: counts, history: hist, appliedSwaps: done.concat(fresh.map(w => w.id)).slice(-500), toast: "Swap complete · your board was updated" }, () => this.persist(owned));
+  }
+  swapAction(id, action, okToast) {
+    return apiCall("POST", "/swaps/" + id, { action }).then(r => {
+      if (!r.ok) { this.setState({ toast: r.data.error || "Couldn't update the swap." }); this.syncAll(); return false; }
+      const w = Object.assign({}, (this.state.netSwaps || {})[id], { status: r.data.status, updated: Date.now() });
+      this.setState({ netSwaps: Object.assign({}, this.state.netSwaps || {}, { [id]: w }), toast: okToast }, () => this.applyCompletedSwaps());
+      return true;
+    });
+  }
+  netOutgoing() {
+    const s = this.state, me = s.uid;
+    const nm = id => (OTHERS.find(c => c.id === id) || { name: "A collector" }).name;
+    const names = ids => ids.length ? ids.map(id => (BY_ID[id] || { name: id }).name).join(", ") : "Nothing";
+    return Object.values(s.netSwaps || {}).filter(w => w.from === me && (w.status === "pending" || w.status === "accepted")).sort((a, b) => b.updated - a.updated).map(w => ({
+      id: w.id, name: nm(w.to), initial: nm(w.to).charAt(0), giveLine: names(w.give), getLine: names(w.get),
+      statusLabel: w.status === "accepted" ? "Accepted" : "Pending",
+      btnLabel: w.status === "accepted" ? "We met and swapped" : "Cancel request",
+      complete: () => w.status === "accepted" ? this.swapAction(w.id, "complete", "Swap logged · your board was updated") : this.swapAction(w.id, "cancel", "Request cancelled")
+    }));
+  }
+  netIncoming() {
+    const s = this.state, me = s.uid, blocked = s.blocked || [];
+    return Object.values(s.netSwaps || {}).filter(w => w.to === me && blocked.indexOf(w.from) === -1 && (w.status === "pending" || w.status === "accepted" || (w.status !== "cancelled" && Date.now() - w.updated < 3 * 864e5)))
+      .sort((a, b) => b.updated - a.updated).map(w => {
+        const from = OTHERS.find(c => c.id === w.from) || { id: w.from, name: "A collector", handle: "" };
+        const shown = BY_ID[w.get[0]] || BY_ID[w.give[0]] || { name: "a pin", img: null };
+        const names = ids => ids.map(id => (BY_ID[id] || { name: id }).name).join(", ");
+        const note = (w.give.length ? "Offers " + names(w.give) : "") + (w.give.length && w.get.length ? " · " : "") + (w.get.length ? "Wants your " + names(w.get) : "") + (w.note ? " · “" + w.note + "”" : "");
+        const status = w.status === "pending" ? null : w.status;
+        return {
+          id: w.id, name: from.name, handle: from.handle, initial: from.name.charAt(0),
+          pinName: shown.name, pinImg: shown.img || "", hasImg: !!shown.img, note,
+          open: !status, done: !!status, canComplete: status === "accepted",
+          complete: () => this.swapAction(w.id, "complete", "Swap logged · your board was updated"),
+          statusText: status === "accepted" ? "Accepted — sort out a time in Messages" : status === "completed" ? "Swap logged in your history" : "Declined",
+          statusBg: status === "accepted" || status === "completed" ? "var(--blue-tint2)" : "var(--line2)",
+          statusFg: status === "accepted" || status === "completed" ? "var(--navy)" : "var(--ink2)",
+          accept: () => this.swapAction(w.id, "accept", "Swap accepted · pick a time with " + from.name).then(ok => { if (ok) this.dmVals().startThread(from.id); }),
+          decline: () => this.swapAction(w.id, "decline", "Swap declined")
+        };
+      });
+  }
+  threadsFromNet() {
+    const s = this.state, me = s.uid, by = {};
+    Object.values(s.netMsgs || {}).sort((a, b) => a.id - b.id).forEach(m => {
+      const other = m.from === me ? m.to : m.from;
+      const t = by[other] || (by[other] = { id: "t-" + other, with: other, subject: m.pin || null, msgs: [], last: 0 });
+      if (m.pin) t.subject = m.pin;
+      t.msgs.push({ me: m.from === me, text: m.text, at: m.at }); t.last = m.at;
+    });
+    (s.threads || []).forEach(t => { if (!by[t.with]) by[t.with] = Object.assign({}, t, { id: "t-" + t.with, msgs: t.msgs || [], last: Date.now() }); });
+    return Object.values(by).sort((a, b) => b.last - a.last);
   }
   pushVals() {
     const s = this.state;
@@ -4010,7 +4397,7 @@ class Component extends DCLogic {
       label: o[1], bg: cur === o[0] ? "var(--card)" : "transparent", fg: cur === o[0] ? "var(--ink)" : "var(--ink3)",
       pick: () => this.setState({ [key]: o[0] })
     }));
-    const backendLive = false; // flip to true once Firebase is connected
+    const backendLive = this.online(); // help form goes to officers through the members server
     const sec = k => ({ open: s.settingsSec === k, rot: s.settingsSec === k ? 90 : 0, toggle: () => this.setState({ settingsSec: s.settingsSec === k ? null : k }) });
     const nb = (s.blocked || []).length;
     const theme = s.themePref || "system";
@@ -4025,7 +4412,7 @@ class Component extends DCLogic {
       missOpts: seg([["Grayscale", "Grayscale"], ["Grayscale + dimmed", "Dimmed"]], s.missLook || this.props.missingPinTreatment || "Grayscale", "missLook"),
       noBlocked: nb === 0,
       blockedSub: nb === 0 ? "No one blocked" : nb + " blocked",
-      backendLive,
+      backendLive, notifPrefsLive: false,
       acctSub: s.hasAccount ? (s.email || s.handle || "Signed in") : "Not signed in"
     };
   }
@@ -4084,6 +4471,15 @@ class Component extends DCLogic {
       deleteBtnFg: deleteReady ? "var(--bg)" : "var(--ink5)",
       confirmDelete: () => {
         if (!deleteReady) return;
+        if (API && getTok()) {
+          return apiCall("DELETE", "/me", {}).then(r => {
+            if (!r.ok) return this.setState({ toast: r.data.error || "Couldn't delete your account. Try again with signal." });
+            setTok(""); OTHERS.length = 0;
+            try { ["vp-members", "vp-inbox", "vp-dirty", SAVE_KEY].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+            this._lastSnap = undefined;
+            this.setState(Object.assign(modeState(true), freshUser(), { native: s.native, stage: "email", acctEmail: "", pwSalt: "", pwHash: "", pw: "", pw2: "", tab: "home", deleteOpen: false, deleteText: "", settingsOpen: false, settingsSec: null, uid: null, toast: "Your account and data were deleted" }));
+          });
+        }
         nativePost("vpAccount", { action: "delete", email: s.email });
         try { window.localStorage.removeItem(SAVE_KEY); } catch (e) {}
         this._lastSnap = undefined;
@@ -4101,7 +4497,7 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    return Object.assign({}, this.modeVals(), this.extraVals(), this.settingsVals(), this.pinVals(), this.notifVals(), this.historyVals(), this.authVals(), this.appVals(), this.collVals(), this.leadVals(), this.tradeVals(), this.profileVals(), this.detailVals(), this.dropsVals(), this.swapVals(), this.dmVals(), this.wantVals(), this.compareVals(), this.shareVals(), this.ccVals(), this.backupVals(), this.pushVals());
+    return Object.assign({}, this.modeVals(), this.extraVals(), this.settingsVals(), this.pinVals(), this.notifVals(), this.historyVals(), this.authVals(), this.appVals(), this.collVals(), this.leadVals(), this.tradeVals(), this.profileVals(), this.detailVals(), this.dropsVals(), this.swapVals(), this.dmVals(), this.wantVals(), this.compareVals(), this.shareVals(), this.ccVals(), this.backupVals(), this.pushVals(), this.netVals());
   }
 }
 </script>
