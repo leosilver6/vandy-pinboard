@@ -3,7 +3,9 @@
 The Vanderbilt Pin Collecting Club app, as a web app you can add to your iPhone Home Screen.
 
 **Open it:** https://leosilver6.github.io/vandy-pinboard/
-On iPhone: open the link in Safari → Share → **Add to Home Screen**.
+On iPhone: open the link in Safari → Share → **Add to Home Screen**, then open **Pinboard** from the Home Screen.
+In a normal browser tab the link shows install instructions; the app itself only runs from the Home Screen.
+For testing on a computer, add `?app=1` to the link to open the app in the browser.
 
 ## What's in here
 ```
@@ -16,5 +18,6 @@ pins/                 pin artwork (one .webp per pin)
 ```
 
 ## Notes
-- Collections save on the phone only. Accounts, rankings and messaging need the backend (see the handoff folder).
+- Collections and profiles save on the phone only. There is no cloud backend yet, so other members, rankings, messaging and officer tools are not live.
+- Sign-in is required, but the email is not verified yet (that needs the backend).
 - To update the app, upload the changed file over the old one.

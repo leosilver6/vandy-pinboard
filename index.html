@@ -13,10 +13,43 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<script>window.__VP_NATIVE = true; window.__VP_WEB = true;</script>
-<script src="app/support.js"></script>
+<script>window.__VP_NATIVE = true; window.__VP_WEB = true;
+(function () {
+  var installed = window.navigator.standalone === true ||
+    (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+    !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.vpTheme) ||
+    /[?&]app=1\b/.test(window.location.search);
+  window.__VP_GATE = !installed;
+  if (!installed) document.documentElement.className += " vp-gate";
+  else document.write('<script src="app/support.js"><\/script>');
+})();
+</script>
+<style>
+#vp-install{display:none}
+html.vp-gate,html.vp-gate body{margin:0;min-height:100%;background:#16181c}
+html.vp-gate x-dc{display:none !important}
+html.vp-gate #vp-install{display:flex;min-height:100vh;box-sizing:border-box;flex-direction:column;align-items:center;justify-content:center;padding:48px 22px;font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:#f7f4ec;text-align:center}
+#vp-install img{width:104px;height:104px;border-radius:24px;box-shadow:0 14px 34px rgba(210,171,72,.28)}
+#vp-install h1{margin:26px 0 10px;font-size:34px;line-height:1.08;letter-spacing:-.02em;color:#d2ab48}
+#vp-install .sub{margin:0 0 26px;font-size:16px;color:#a99f8a}
+#vp-install ol{margin:0;padding:22px 22px 22px 44px;max-width:420px;text-align:left;background:#1f2228;border:1px solid #2d3038;border-radius:22px;font-size:16.5px;line-height:1.45;font-weight:600}
+#vp-install li{margin:6px 0}
+#vp-install li span{color:#a99f8a;font-weight:500}
+#vp-install .foot{margin:22px 0 0;font-size:13.5px;color:#7f7869}
+</style>
 </head>
 <body>
+<div id="vp-install">
+<img src="icons/icon-192.png" alt="Vandy Pinboard">
+<h1>Get the Vandy Pinboard app</h1>
+<p class="sub">Vandy Pinboard only opens from your Home Screen. It takes 10 seconds:</p>
+<ol>
+<li>Tap the <b>Share</b> button <span>(the square with an arrow, at the bottom of Safari or top right in Chrome)</span>.</li>
+<li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+<li>Close this page and open <b>Pinboard</b> from your Home Screen.</li>
+</ol>
+<p class="foot">Already added it? Open <b>Pinboard</b> from your Home Screen instead of this page.</p>
+</div>
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="app/styles.css">
@@ -89,10 +122,6 @@ button:active,a:active{transform:scale(.965)}
 </style>
 </helmet>
 <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:28px 16px 36px;background:radial-gradient(120% 90% at 50% 0%, var(--surface2) 0%, var(--page2) 100%)">
-<div style="display:flex;align-items:center;gap:6px;padding:5px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 10px rgba(22,24,28,.07)">
-<button onClick="{{ useDemoData }}" style="height:34px;padding:0 16px;border:none;border-radius:999px;background:{{ demoBtnBg }};color:{{ demoBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.03em;cursor:pointer">Demo data</button>
-<button onClick="{{ useBlankApp }}" style="height:34px;padding:0 16px;border:none;border-radius:999px;background:{{ blankBtnBg }};color:{{ blankBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.03em;cursor:pointer">Blank app</button>
-</div>
 <x-import component-from-global-scope="IOSDevice" from="app/ios-frame.jsx" hint-size="402px,874px">
 <div data-vp-theme="{{ themeAttr }}" style="height:100%;display:flex;flex-direction:column;background:var(--bg);font-family:'Figtree',system-ui,sans-serif;color:var(--ink);position:relative;overflow:hidden">
 
@@ -110,18 +139,6 @@ button:active,a:active{transform:scale(.965)}
 <div style="padding:0 20px;animation:vpFade .26s cubic-bezier(.2,.8,.3,1) both">
 <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px">
 <div style="display:flex;align-items:center;gap:12px">
-<div style="width:44px;height:44px;flex:none;border-radius:14px;overflow:hidden;box-shadow:0 3px 10px rgba(22,24,28,.18)">
-<svg viewBox="0 0 64 64" role="img" aria-label="Vandy Pinboard" style="width:100%;height:100%;display:block">
-<rect width="64" height="64" rx="19" fill="#16181c"></rect>
-<circle cx="24" cy="26" r="12" fill="#d2ab48"></circle>
-<circle cx="24" cy="26" r="6.8" fill="none" stroke="#ffffff" stroke-width="2.6"></circle>
-<circle cx="45" cy="22" r="8.5" fill="#7fa3bf"></circle>
-<circle cx="45" cy="22" r="4.4" fill="none" stroke="#eef6fb" stroke-width="2.1"></circle>
-<circle cx="39" cy="45" r="10" fill="#f4e8cd"></circle>
-<circle cx="39" cy="45" r="5.4" fill="none" stroke="#c19a2e" stroke-width="2.3"></circle>
-<circle cx="17" cy="47" r="6" fill="none" stroke="#57534a" stroke-width="2.3"></circle>
-</svg>
-</div>
 <div>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:3px">{{ greeting }}</div>
 <div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1.05">{{ firstName }}</div>
@@ -1227,10 +1244,9 @@ Only you see this
 <label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Vanderbilt email</label>
 <input type="email" value="{{ email }}" onInput="{{ onEmail }}" placeholder="you@vanderbilt.edu" autocomplete="off" style="width:100%;height:54px;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
 <div style="min-height:22px;padding:7px 4px 0;font-size:13px;font-weight:600;color:var(--gold-2)">{{ emailError }}</div>
-<button onClick="{{ sendCode }}" style="width:100%;height:54px;margin-top:8px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Caprasimo',serif;font-size:17px;cursor:pointer" style-active="transform:scale(.98)">Send my code</button>
-<button onClick="{{ skipSignIn }}" style="width:100%;height:46px;margin-top:10px;border:none;background:none;font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;color:var(--gold-deep);cursor:pointer">Skip — I'll do this later</button>
+<button onClick="{{ sendCode }}" style="width:100%;height:54px;margin-top:8px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Caprasimo',serif;font-size:17px;cursor:pointer" style-active="transform:scale(.98)">Continue</button>
 <div style="flex:1"></div>
-<p style="margin:0;font-size:12px;line-height:1.5;color:var(--ink4);text-align:center">Prototype · @vanderbilt.edu addresses only<br>Real pin catalog, demo collector data</p>
+<p style="margin:0;font-size:12px;line-height:1.5;color:var(--ink4);text-align:center">For Vanderbilt students · @vanderbilt.edu addresses only</p>
 </div>
 </sc-if>
 
@@ -1373,18 +1389,7 @@ function buildOwned(c) {
   ));
 }
 
-const OTHERS = [
-  { id:"c1", name:"Alex R.", handle:"@alexpins", classYear:2028, o25:30, o26:8, s25:3, s26:1, seed:101 },
-  { id:"c2", name:"Spencer L.", handle:"@spencerl", classYear:2028, o25:30, o26:7, s25:2, s26:1, seed:202 },
-  { id:"c3", name:"Maya T.", handle:"@mayat", classYear:2027, o25:28, o26:8, s25:4, s26:1, seed:303 },
-  { id:"c4", name:"Ben K.", handle:"@benk", classYear:2029, o25:28, o26:7, s25:1, s26:1, seed:404 },
-  { id:"c5", name:"Sophie T.", handle:"@sophiet", classYear:2028, o25:26, o26:7, s25:2, s26:1, seed:505 },
-  { id:"c6", name:"Ethan P.", handle:"@ethanp", classYear:2027, o25:25, o26:6, s25:3, s26:1, seed:606 },
-  { id:"c7", name:"Nora J.", handle:"@noraj", classYear:2029, o25:22, o26:6, s25:1, s26:0, seed:707 },
-  { id:"c8", name:"Liam S.", handle:"@liams", classYear:2028, o25:20, o26:5, s25:2, s26:0, seed:808 },
-  { id:"c9", name:"Ava C.", handle:"@avac", classYear:2030, o25:17, o26:5, s25:0, s26:1, seed:909 },
-  { id:"c10", name:"Noah W.", handle:"@noahw", classYear:2029, o25:15, o26:5, s25:0, s26:0, seed:111 }
-];
+const OTHERS = []; // real collectors come from the cloud backend once it is connected
 OTHERS.forEach(c => { c.owned = buildOwned(c); });
 const ME_START = buildOwned({ o25:24, o26:6, s25:1, s26:1, seed:4242 });
 
@@ -1531,7 +1536,7 @@ class Component extends DCLogic {
         }
         ["themePref", "gridPref", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
         if (d.hasAccount) Object.assign(patch, { hasAccount: true, email: d.email || "", stage: "app" });
-        else if (this.state.native && d.skipped) patch.stage = "app";
+        
         this._lastSnap = raw;
         this.setState(patch);
       }
@@ -1631,7 +1636,7 @@ class Component extends DCLogic {
       sendCode: () => {
         const v = s.email.trim().toLowerCase();
         if (!/^[^@\s]+@vanderbilt\.edu$/.test(v)) return this.setState({ emailError: v ? "Use your @vanderbilt.edu address." : "Enter your Vanderbilt email." });
-        this.setState({ stage: "code", code: "", codeError: "" });
+        this.setState({ stage: "setup", code: "", codeError: "" });
       },
       backToEmail: () => this.setState({ stage: "email", code: "", codeError: "" }),
       codeBoxes: [0,1,2,3,4,5].map(i => ({
@@ -1662,7 +1667,6 @@ class Component extends DCLogic {
         if (!nameChk.ok || !handleChk.ok) return;
         this.setState({ stage: "app", hasAccount: true, tab: "profile", toast: "Account created · you'll stay signed in" }, () => { this.persist(); nativePost("vpPush", { action: "register" }); });
       },
-      skipSignIn: () => this.setState({ stage: "app" })
     };
   }
 
@@ -2469,7 +2473,7 @@ class Component extends DCLogic {
         try { window.localStorage.removeItem(SAVE_KEY); } catch (e) {}
         this._lastSnap = undefined;
         this.setState(Object.assign(modeState(true), {
-          native: s.native, stage: "app", tab: "home", deleteOpen: false, deleteText: "",
+          native: s.native, stage: "email", tab: "home", deleteOpen: false, deleteText: "",
           settingsOpen: false, settingsSec: null, themePref: undefined, gridPref: undefined, missLook: undefined,
           pushToken: "", scan: null, scanOpen: false, toast: "Your account and data were deleted"
         }));
