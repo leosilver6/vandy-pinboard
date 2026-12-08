@@ -709,6 +709,7 @@ button:active,a:active{transform:scale(.965)}
 </sc-for>
 </div>
 
+<button onClick="{{ shareBoard }}" style="width:100%;height:46px;margin-top:22px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">{{ shareLabel }}</button>
 <div style="display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 10px">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Looking for</div>
 <button onClick="{{ editWants }}" style="border:none;background:none;padding:0;font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;color:var(--gold-deep);cursor:pointer">{{ wantEditLabel }}</button>
@@ -2759,6 +2760,81 @@ class Component extends DCLogic {
     if (this._onScroll) document.removeEventListener("scroll", this._onScroll, true);
   }
 
+  shareVals() {
+    return {
+      shareLabel: this.state.sharing ? "Making your image…" : "Share my board",
+      shareBoard: () => { if (!this.state.sharing) this.makeShareImage(); }
+    };
+  }
+  makeShareImage() {
+    const s = this.state;
+    const st = this.statsFor(this.me(), "Overall");
+    const W = 1080, H = 1350;
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const c = cv.getContext("2d");
+    const rr = (x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
+    const owned = PINS.filter(p => s.owned.has(p.id) && p.img);
+    const pics = owned.slice().sort((a, b) => (b.rarity || 0) - (a.rarity || 0)).slice(0, 8);
+    const load = p => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = p.img; });
+    this.setState({ sharing: true });
+    const fonts = document.fonts ? Promise.all([document.fonts.load("80px Caprasimo"), document.fonts.load("700 36px Figtree"), document.fonts.load("800 36px Figtree")]).catch(() => {}) : Promise.resolve();
+    Promise.all([fonts, Promise.all(pics.map(load))]).then(([, imgs]) => {
+      c.fillStyle = "#ffffff"; c.fillRect(0, 0, W, H);
+      rr(48, 48, W - 96, H - 96, 64); c.fillStyle = "#faf1de"; c.fill();
+      // app mark
+      c.save(); c.translate(104, 104); c.scale(1.6, 1.6);
+      rr(0, 0, 64, 64, 19); c.fillStyle = "#16181c"; c.fill();
+      const ring = (x, y, r, fill, r2, stroke, lw) => { if (fill) { c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = fill; c.fill(); } c.beginPath(); c.arc(x, y, r2, 0, 7); c.strokeStyle = stroke; c.lineWidth = lw; c.stroke(); };
+      ring(24, 26, 12, "#d2ab48", 6.8, "#ffffff", 2.6); ring(45, 22, 8.5, "#7fa3bf", 4.4, "#eef6fb", 2.1);
+      ring(39, 45, 10, "#f4e8cd", 5.4, "#c19a2e", 2.3); ring(17, 47, 0, null, 6, "#57534a", 2.3);
+      c.restore();
+      c.fillStyle = "#16181c"; c.font = "76px Caprasimo, Georgia, serif"; c.textBaseline = "alphabetic";
+      c.fillText(s.displayName || "Collector", 104, 316);
+      c.fillStyle = "#57534a"; c.font = "600 34px Figtree, system-ui, sans-serif";
+      c.fillText((s.handle || "") + " · Class of " + s.classYear, 104, 368);
+      c.fillStyle = "#16181c"; c.font = "150px Caprasimo, Georgia, serif";
+      const big = st.owned + "/" + st.total; c.fillText(big, 104, 540);
+      const bw = c.measureText(big).width;
+      c.fillStyle = "#57534a"; c.font = "700 34px Figtree, system-ui, sans-serif"; c.fillText("official pins", 104 + bw + 26, 488);
+      const rank = st.rank; c.font = "800 30px Figtree, system-ui, sans-serif"; const rw = c.measureText(rank).width + 44;
+      rr(104 + bw + 26, 506, rw, 46, 23); c.fillStyle = "#f3dc97"; c.fill(); c.fillStyle = "#7a6110"; c.fillText(rank, 104 + bw + 48, 540);
+      rr(104, 582, W - 208, 22, 11); c.fillStyle = "#f2e6c8"; c.fill();
+      if (st.pct > 0) { rr(104, 582, Math.max(22, (W - 208) * st.pct / 100), 22, 11); c.fillStyle = "#c19a2e"; c.fill(); }
+      const cols = 4, gap = 22, size = (W - 208 - gap * (cols - 1)) / cols, top = 650;
+      if (!imgs.length) { c.fillStyle = "#7c7568"; c.font = "600 34px Figtree, system-ui, sans-serif"; c.fillText("Just getting started.", 104, top + 60); }
+      imgs.forEach((im, i) => {
+        const x = 104 + (i % cols) * (size + gap), y = top + Math.floor(i / cols) * (size + gap);
+        c.save(); rr(x, y, size, size, 30); c.clip();
+        if (im) { const k = Math.max(size / im.width, size / im.height); c.drawImage(im, x + (size - im.width * k) / 2, y + (size - im.height * k) / 2, im.width * k, im.height * k); }
+        else { c.fillStyle = "#f2e6c8"; c.fillRect(x, y, size, size); }
+        if (i === 7 && owned.length > 8) {
+          c.fillStyle = "rgba(22,24,28,.62)"; c.fillRect(x, y, size, size);
+          c.fillStyle = "#ffffff"; c.font = "64px Caprasimo, Georgia, serif"; c.textAlign = "center";
+          c.fillText("+" + (owned.length - 7), x + size / 2, y + size / 2 + 22); c.textAlign = "left";
+        }
+        c.restore();
+      });
+      const nw = (s.wants || []).filter(id => BY_ID[id] && !s.owned.has(id)).length;
+      const ne = (s.extras || []).filter(id => BY_ID[id] && s.owned.has(id)).reduce((n, id) => n + ((s.extraCounts || {})[id] || 1), 0);
+      c.fillStyle = "#57534a"; c.font = "700 32px Figtree, system-ui, sans-serif";
+      c.fillText((nw || ne) ? "Looking for " + nw + " · " + ne + " extra" + (ne === 1 ? "" : "s") + " to trade" : st.secretOwned + " secret pin" + (st.secretOwned === 1 ? "" : "s") + " found", 104, H - 148);
+      c.fillStyle = "#16181c"; c.font = "44px Caprasimo, Georgia, serif"; c.fillText("Vandy Pinboard", 104, H - 92);
+      c.fillStyle = "#7f7869"; c.font = "600 26px Figtree, system-ui, sans-serif";
+      const link = (location.host + location.pathname).replace(/index\.html$/, "").replace(/\/$/, "");
+      c.textAlign = "right"; c.fillText(link, W - 104, H - 96); c.textAlign = "left";
+      cv.toBlob(blob => {
+        const file = new File([blob], "my-pinboard.png", { type: "image/png" });
+        const done = () => this.setState({ sharing: false });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], title: "My Vandy Pinboard" }).catch(() => {}).then(done);
+        } else {
+          const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "my-pinboard.png";
+          document.body.appendChild(a); a.click(); a.remove(); done();
+          this.setState({ toast: "Saved my-pinboard.png" });
+        }
+      }, "image/png");
+    }).catch(() => this.setState({ sharing: false, toast: "Couldn't make the image. Try again." }));
+  }
   stopCamera() {
     clearInterval(this._scanLoop); this._scanLoop = null;
     if (this._stream) { this._stream.getTracks().forEach(t => t.stop()); this._stream = null; }
@@ -3075,7 +3151,7 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    return Object.assign({}, this.modeVals(), this.extraVals(), this.settingsVals(), this.pinVals(), this.notifVals(), this.historyVals(), this.authVals(), this.appVals(), this.collVals(), this.leadVals(), this.tradeVals(), this.profileVals(), this.detailVals(), this.dropsVals(), this.swapVals(), this.dmVals(), this.wantVals(), this.compareVals());
+    return Object.assign({}, this.modeVals(), this.extraVals(), this.settingsVals(), this.pinVals(), this.notifVals(), this.historyVals(), this.authVals(), this.appVals(), this.collVals(), this.leadVals(), this.tradeVals(), this.profileVals(), this.detailVals(), this.dropsVals(), this.swapVals(), this.dmVals(), this.wantVals(), this.compareVals(), this.shareVals());
   }
 }
 </script>
