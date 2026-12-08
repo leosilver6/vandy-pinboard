@@ -30,7 +30,11 @@
       window.__CLUB = club || saved;
       var el = document.createElement("script"); el.src = "app/support.js"; document.head.appendChild(el);
     };
-    var timer = setTimeout(function () { if (saved) start(saved); }, 4000);
+    var fail = function () {
+      if (window.__VP_STARTED) return; window.__VP_STARTED = true;
+      document.documentElement.className += " vp-gate vp-loaderr";
+    };
+    var timer = setTimeout(function () { if (saved) start(saved); else fail(); }, 6000);
     fetch("club.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : Promise.reject(); })
       .then(function (t) {
         var d = JSON.parse(t); clearTimeout(timer);
@@ -38,7 +42,7 @@
         if (fresh) return start(saved);
         try { localStorage.setItem("vp-club", t); } catch (e) {} start(d);
       })
-      .catch(function () { clearTimeout(timer); start(saved); });
+      .catch(function () { clearTimeout(timer); if (saved) start(saved); else fail(); });
   }
 })();
 </script>
@@ -46,6 +50,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 #vp-install{display:none}
+#vp-loaderr{display:none}
+html.vp-loaderr #vp-install{display:none !important}
+html.vp-loaderr #vp-loaderr{display:flex;flex-direction:column;justify-content:center;min-height:100vh;box-sizing:border-box;max-width:460px;margin:0 auto;padding:40px 26px;font-family:'Figtree',system-ui,sans-serif;color:#16181c}
+#vp-loaderr h1{margin:0 0 10px;font-family:'Caprasimo',serif;font-weight:400;font-size:30px;line-height:1.08}
+#vp-loaderr p{margin:0 0 22px;font-size:15px;line-height:1.5;color:#57534a}
+#vp-loaderr button{height:54px;border:none;border-radius:999px;background:#c19a2e;color:#16181c;font-family:'Figtree',system-ui,sans-serif;font-size:16px;font-weight:800}
+@media (prefers-color-scheme: dark){html.vp-loaderr #vp-loaderr{color:#f2efe6} #vp-loaderr p{color:#bdb7a8}}
 html.vp-gate,html.vp-gate body{margin:0;min-height:100%;background:#ffffff}
 html.vp-gate x-dc{display:none !important}
 html.vp-gate #vp-install{display:flex;flex-direction:column;min-height:100vh;box-sizing:border-box;max-width:460px;margin:0 auto;padding:78px 26px 34px;font-family:'Figtree',system-ui,sans-serif;color:#16181c}
@@ -69,6 +80,7 @@ html.vp-gate #vp-install{color:#f2efe6}
 </style>
 </head>
 <body>
+<div id="vp-loaderr"><h1>Can't reach Pinboard</h1><p>The pin list didn't load. Check your Wi-Fi or signal and try again. After the first load, Pinboard works offline.</p><button onclick="location.reload()">Try again</button></div>
 <div id="vp-install">
 <div class="icon"><svg viewBox="0 0 64 64" role="img" aria-label="Vandy Pinboard">
 <rect width="64" height="64" rx="19" fill="#16181c"></rect>
@@ -350,6 +362,11 @@ button:active,a:active{transform:scale(.965)}
 <button onClick="{{ clearQuery }}" style="position:absolute;right:8px;top:7px;width:30px;height:30px;border:none;border-radius:999px;background:var(--surface);color:var(--ink3);font-size:14px;cursor:pointer">✕</button>
 </sc-if>
 </div>
+<div role="group" aria-label="Pins per row" style="flex:none;display:flex;gap:3px;padding:4px;border-radius:999px;background:var(--surface)">
+<sc-for list="{{ gridQuick }}" as="g" hint-placeholder-count="3">
+<button onClick="{{ g.pick }}" aria-label="{{ g.aria }}" style="width:36px;height:36px;border:none;border-radius:999px;background:{{ g.bg }};color:{{ g.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:800;cursor:pointer">{{ g.label }}</button>
+</sc-for>
+</div>
 </div>
 
 <div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:16px">
@@ -374,23 +391,23 @@ button:active,a:active{transform:scale(.965)}
 </div>
 </div>
 
-<div style="display:grid;grid-template-columns:{{ gridCols }};gap:12px">
+<div style="display:grid;grid-template-columns:{{ gridCols }};gap:{{ gridGap }}">
 <sc-for list="{{ collPins }}" as="pin" hint-placeholder-count="12">
 <div onPointerDown="{{ pin.down }}" onPointerUp="{{ pin.up }}" onPointerLeave="{{ pin.up }}" onPointerCancel="{{ pin.up }}" onContextMenu="{{ pin.ctx }}" onClick="{{ pin.click }}" style="min-width:0;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation">
-<div style="position:relative;width:100%;aspect-ratio:1;border-radius:18px;overflow:hidden;background:var(--surface);border:2px solid {{ pin.ring }};box-shadow:0 2px 8px rgba(22,24,28,.07);transform:scale({{ pin.scale }});transition:transform .18s ease">
+<div style="position:relative;width:100%;aspect-ratio:1;border-radius:{{ tileRadius }};overflow:hidden;background:var(--surface);border:2px solid {{ pin.ring }};box-shadow:0 2px 8px rgba(22,24,28,.07);transform:scale({{ pin.scale }});transition:transform .18s ease">
 <sc-if value="{{ pin.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ pin.img }}" alt="{{ pin.name }}" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;filter:{{ pin.filter }};pointer-events:none"></sc-if>
 <sc-if value="{{ pin.noImg }}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px;text-align:center;background:var(--surface);font-size:10.5px;font-weight:700;color:var(--ink3);filter:{{ pin.filter }}">Image coming soon</div>
+<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4px;text-align:center;background:var(--surface);font-size:{{ soonSize }};line-height:1.2;font-weight:700;color:var(--ink3);filter:{{ pin.filter }}">Image coming soon</div>
 </sc-if>
 <sc-if value="{{ pin.secret }}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;top:6px;left:6px;padding:2px 7px;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;pointer-events:none">Secret</div>
+<div style="position:absolute;top:{{ badgeInset }};left:{{ badgeInset }};padding:{{ secretPad }};border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-size:{{ secretSize }};font-weight:800;letter-spacing:.06em;text-transform:uppercase;pointer-events:none">{{ secretLabel }}</div>
 </sc-if>
 <sc-if value="{{ pin.have }}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;right:6px;bottom:6px;width:24px;height:24px;border-radius:999px;background:var(--gold);color:var(--on-gold);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;pointer-events:none">✓</div>
+<div style="position:absolute;right:{{ badgeInset }};bottom:{{ badgeInset }};width:{{ checkSize }};height:{{ checkSize }};border-radius:999px;background:var(--gold);color:var(--on-gold);display:flex;align-items:center;justify-content:center;font-size:{{ checkFont }};font-weight:800;pointer-events:none">✓</div>
 </sc-if>
 </div>
-<div style="font-size:11.5px;font-weight:700;line-height:1.25;margin-top:7px;color:{{ pin.nameColor }}">{{ pin.name }}</div>
-<div style="font-size:10.5px;color:var(--ink4);margin-top:1px">✪ {{ pin.rarity }}</div>
+<div style="font-size:{{ nameSize }};font-weight:700;line-height:1.2;margin-top:6px;color:{{ pin.nameColor }};display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere">{{ pin.name }}</div>
+<sc-if value="{{ showRarity }}" hint-placeholder-val="{{ true }}"><div style="font-size:10.5px;color:var(--ink4);margin-top:1px">✪ {{ pin.rarity }}</div></sc-if>
 </div>
 </sc-for>
 </div>
@@ -1802,7 +1819,7 @@ Only you see this
 </sc-if>
 
 <sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;left:20px;right:20px;bottom:104px;padding:12px 16px;border-radius:18px;background:var(--panel);color:var(--panel-fg);font-size:13.5px;font-weight:600;text-align:center">{{ toast }}</div>
+<div style="position:absolute;left:20px;right:20px;top:{{ toastTop }};bottom:{{ toastBottom }};height:fit-content;z-index:40;padding:12px 16px;border-radius:18px;background:var(--panel);color:var(--panel-fg);font-size:13.5px;font-weight:600;text-align:center">{{ toast }}</div>
 </sc-if>
 
 </div>
@@ -1959,7 +1976,14 @@ function formatClub(d) {
 }
 function slugify(t) { return String(t || "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48) || "pin"; }
 function todayISO() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function validDate(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "")); if (!m) return false;
+  const t = new Date(+m[1], +m[2] - 1, +m[3]); return t.getFullYear() === +m[1] && t.getMonth() === +m[2] - 1 && t.getDate() === +m[3];
+}
 function dropInfo(d) {
+  if (!validDate(d.date)) return { status: "past", when: 0, date: "Invalid date", time: "", bad: true };
+  const okT = t => /^\d{1,2}:\d{2}$/.test(t || "") && fmtTime(t) !== "";
+  d = Object.assign({}, d, { start: okT(d.start) ? d.start : "", end: okT(d.end) ? d.end : "" });
   const at = (t, fb) => new Date(d.date + "T" + (/^\d{1,2}:\d{2}$/.test(t || "") ? String(t).padStart(5, "0") : fb));
   const a = at(d.start, "00:00"), b = at(d.end, "23:59"), now = new Date();
   const t1 = fmtTime(d.start), t2 = fmtTime(d.end);
@@ -1993,6 +2017,7 @@ function loadScript(src) {
   return _scripts[src];
 }
 // In-person compare code: pin sets as bitmasks over the catalog order
+function catalogTag() { let h = 2166136261; const t = PINS.map(p => p.id).join(","); for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); }
 function pinBits(ids) { let n = 0n; PINS.forEach((p, i) => { if (ids.has(p.id)) n |= 1n << BigInt(i); }); return n.toString(36); }
 function bitPins(str) {
   let n = 0n;
@@ -2000,17 +2025,28 @@ function bitPins(str) {
   const out = new Set(); PINS.forEach((p, i) => { if ((n >> BigInt(i)) & 1n) out.add(p.id); }); return out;
 }
 function encodeCompare(name, owned, wants, extras) {
-  return ["VPB1", PINS.length, pinBits(owned), pinBits(new Set(wants)), pinBits(new Set(extras)), encodeURIComponent(String(name || "Collector").slice(0, 40))].join(".");
+  return ["VPB1", catalogTag(), pinBits(owned), pinBits(new Set(wants)), pinBits(new Set(extras)), encodeURIComponent(String(name || "Collector").slice(0, 40))].join(".");
 }
 function decodeCompare(text) {
   const all = String(text || "").trim().split(".");
   const parts = all.slice(0, 5).concat(all.slice(5).join("."));
   if (all.length < 6 || parts[0] !== "VPB1") return { error: "That's not a Pinboard code." };
-  if (Number(parts[1]) !== PINS.length) return { error: "One of you has an older pin list. Close and reopen Pinboard on both phones, then try again." };
+  if (parts[1] !== catalogTag()) return { error: "One of you has an older pin list. Close and reopen Pinboard on both phones, then try again." };
   const owned = bitPins(parts[2]), wants = bitPins(parts[3]), extras = bitPins(parts[4]);
   if (!owned || !wants || !extras) return { error: "That code didn't read cleanly. Try again." };
   let name = "Collector"; try { name = decodeURIComponent(parts[5]) || name; } catch (e) {}
   return { name, owned, wants, extras };
+}
+// Everything that belongs to one person. Used whenever a different person takes over this phone.
+function freshUser() {
+  try { ["vp-gh-token", "vp-gh-user", "vp-gh-admin"].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  return {
+    owned: new Set(), wants: [], extras: [], extraCounts: {}, seenNews: [], bannerOff: "", banner: true,
+    history: [], reminders: [], scanned: [], blocked: [], attended: [], swaps: [], requested: [], resolved: {},
+    threads: [], threadId: null, notifs: [], notifPrefs: { drops: true, reminders: true, swaps: true, messages: true, news: true },
+    helpText: "", draft: "", instagram: "", favoritePin: null, rateFor: null,
+    ccOpen: false, ccClub: null, ccTokenInput: "", ccMsg: "", ccDirty: false, cmpOpen: false, cmpOther: null, cmpQr: "", picker: null, pinId: null, viewId: null, swapWith: null
+  };
 }
 function newSalt() {
   const a = new Uint8Array(16); crypto.getRandomValues(a);
@@ -2064,15 +2100,15 @@ const INBOX = [
 ];
 
 // Drops come from club.json: {"pin","date":"YYYY-MM-DD","start":"HH:MM","end":"HH:MM","place","note"}
-function fmtTime(hm) { const m = /^(\d{1,2}):(\d{2})$/.exec(String(hm || "")); if (!m) return ""; let h = +m[1]; const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + ":" + m[2] + " " + ap; }
+function fmtTime(hm) { const m = /^(\d{1,2}):(\d{2})$/.exec(String(hm || "")); if (!m || +m[1] > 23 || +m[2] > 59) return ""; let h = +m[1]; const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + ":" + m[2] + " " + ap; }
 const DROPS = (CLUB.drops || []).map((d, i) => {
-  if (!d || !BY_ID[d.pin] || !/^\d{4}-\d{2}-\d{2}$/.test(d.date || "")) return null;
+  if (!d || !BY_ID[d.pin] || !validDate(d.date)) return null;
   const info = dropInfo(d);
-  return { id: "d" + i, pin: d.pin, status: info.status, when: info.when, date: info.date, time: info.time, place: String(d.place || ""), note: String(d.note || "") };
+  return { id: "d-" + d.pin + "-" + d.date + "-" + (d.start || ""), pin: d.pin, status: info.status, when: info.when, date: info.date, time: info.time, place: String(d.place || ""), note: String(d.note || "") };
 }).filter(d => d && (d.status !== "past" || Date.now() - d.when < 14 * 864e5))
   .sort((x, y) => ({ live: 0, upcoming: 1, past: 2 }[x.status] - { live: 0, upcoming: 1, past: 2 }[y.status]) || (x.status === "past" ? y.when - x.when : x.when - y.when));
 const NEWS = (CLUB.announcements || []).filter(n => n && (n.title || n.body)).map((n, i) => ({
-  id: "news-" + (n.id || n.date || i) + "-" + String(n.title || "").slice(0, 20), kind: "news", title: String(n.title || "Club news"), body: String(n.body || ""),
+  id: "news-" + (n.id ? n.id : (n.date || i) + "-" + String(n.title || "").slice(0, 20)), kind: "news", title: String(n.title || "Club news"), body: String(n.body || ""),
   when: /^\d{4}-\d{2}-\d{2}$/.test(n.date || "") ? new Date(n.date + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "", go: null
 })).reverse();
 const BLOCKED = ["fuck","fucking","fucker","shit","bullshit","bitch","ass","asshole","bastard","dick","piss","cunt","whore","slut","damn","crap","hell","retard","retarded","stupid","idiot","idiotic","dumb","ugly","loser","trash","freak","jerk","moron","moronic","pathetic","worthless","scum","nasty","gross","suck","sucks","shut up","kill yourself","kys","hate you","i hate you","screw you","go away","nobody likes you"];
@@ -2189,7 +2225,7 @@ class Component extends DCLogic {
         const d = JSON.parse(raw) || {};
         const patch = {};
         if (Array.isArray(d.owned) && (this.state.native || (d.owned.length > 0 && d.owned.length < PINS.length))) {
-          patch.owned = new Set(d.owned.filter(id => BY_ID[id]));
+          patch.owned = new Set(d.owned.map(String)); // keep ids not in today's list so a missing/old club.json never erases boards
           ["displayName", "handle", "classYear", "instagram", "favoritePin"].forEach(k => { if (d[k] !== undefined && d[k] !== null && d[k] !== "") patch[k] = d[k]; });
         }
         ["themePref", "gridPref", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "bannerOff", "seenNews", "wants", "extras", "extraCounts", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
@@ -2206,6 +2242,7 @@ class Component extends DCLogic {
   }
   persist(owned) {
     if (this.state.blank && !this.state.native) return;
+    if (!PINS.length) return; // no pin list loaded: never overwrite the saved board
     try {
       const snap = this.snapshot(owned);
       if (snap !== this._lastSnap) { window.localStorage.setItem(SAVE_KEY, snap); this._lastSnap = snap; }
@@ -2311,7 +2348,7 @@ class Component extends DCLogic {
       forgotPw: () => {
         try { window.localStorage.removeItem(SAVE_KEY); } catch (e) {}
         this._lastSnap = null;
-        this.setState(Object.assign(modeState(true), { native: s.native, stage: "setup", email: s.email, wants: [], extras: [], extraCounts: {}, acctEmail: "", pwSalt: "", pwHash: "", pw: "", pw2: "", loginError: "", toast: "Saved board erased · create a new password" }));
+        this.setState(Object.assign(modeState(true), freshUser(), { native: s.native, stage: "setup", email: s.email, acctEmail: "", pwSalt: "", pwHash: "", pw: "", pw2: "", loginError: "", toast: "Saved board erased · create a new password" }));
       },
       email: s.email, emailError: s.emailError, codeError: s.codeError,
       displayName: s.displayName, handle: s.handle,
@@ -2356,7 +2393,7 @@ class Component extends DCLogic {
         const salt = newSalt();
         hashPw(s.pw, salt).then(h => {
           const patch = { stage: "app", hasAccount: true, email, acctEmail: email, pwSalt: salt, pwHash: h, pw: "", pw2: "", tab: "home", toast: "Account created · you'll stay signed in" };
-          if (fresh) Object.assign(patch, { owned: new Set(), wants: [], extras: [], extraCounts: {}, history: [], reminders: [], scanned: [], blocked: [], instagram: "", favoritePin: null });
+          if (fresh) Object.assign(patch, freshUser());
           this.setState(patch, () => { this.persist(); nativePost("vpPush", { action: "register" }); });
         });
       },
@@ -2764,8 +2801,8 @@ class Component extends DCLogic {
       },
       onInstagram: e => this.setState({ instagram: e.target.value }),
       openFavPicker: () => this.setState({ picker: "favorite" }),
-      resetDemo: () => { const b = this.state.blank; const base = b ? new Set() : new Set(ME_START); this.persist(base); this.setState({ owned: base, requested: [], resolved: {}, swaps: [], toast: b ? "Board cleared" : "Demo board reset" }); },
-      signOut: () => this.setState({ stage: "email", hasAccount: false, email: "", code: "", pw: "", pw2: "", settingsOpen: false, settingsSec: null }, () => this.persist()),
+      resetDemo: () => { const b = this.state.blank; const base = b ? new Set() : new Set(ME_START); this.persist(base); this.setState({ owned: base, requested: [], resolved: {}, swaps: [], wants: [], extras: [], extraCounts: {}, scanned: [], toast: b ? "Board cleared" : "Demo board reset" }); },
+      signOut: () => { try { ["vp-gh-token", "vp-gh-user", "vp-gh-admin"].forEach(k => localStorage.removeItem(k)); } catch (e) {} this.stopCamera(); this.setState({ ccOpen: false, ccClub: null, cmpOpen: false, stage: "email", hasAccount: false, email: "", code: "", pw: "", pw2: "", settingsOpen: false, settingsSec: null }, () => this.persist()) },
       pickerOpen: s.picker === "favorite",
       pickerTiles: PINS.filter(p => s.owned.has(p.id) && p.img).map(p => ({
         id: p.id, name: p.name, img: p.img,
@@ -2834,6 +2871,7 @@ class Component extends DCLogic {
 
   appVals() {
     const s = this.state;
+    const cols = Math.min(5, Math.max(3, Number(s.gridPref || this.props.gridColumns || 3) || 3));
     const me = this.me();
     const rows = this.board("Overall");
     const mine = rows.find(r => r.person.isMe);
@@ -2844,7 +2882,15 @@ class Component extends DCLogic {
     const inbox = s.blank ? [] : INBOX.filter(r => !s.resolved[r.id]);
     const tint = id => s.owned.has(id) ? "none" : this.missingFilter();
     return {
-      gridCols: "repeat(" + (s.gridPref || this.props.gridColumns || 3) + ",1fr)",
+      gridCols: "repeat(" + cols + ",1fr)",
+      gridGap: cols >= 5 ? "8px" : cols === 4 ? "10px" : "12px",
+      tileRadius: cols >= 5 ? "12px" : cols === 4 ? "15px" : "18px",
+      badgeInset: cols >= 5 ? "3px" : cols === 4 ? "4px" : "6px",
+      checkSize: cols >= 5 ? "16px" : cols === 4 ? "20px" : "24px", checkFont: cols >= 5 ? "10px" : cols === 4 ? "11.5px" : "13px",
+      secretLabel: cols >= 5 ? "S" : "Secret", secretPad: cols >= 5 ? "1px 5px" : "2px 7px", secretSize: cols >= 5 ? "8.5px" : "9px",
+      nameSize: cols >= 5 ? "9.5px" : cols === 4 ? "10.5px" : "11.5px", soonSize: cols >= 5 ? "8px" : "10.5px",
+      showRarity: cols < 5,
+      gridQuick: [3, 4, 5].map(n => ({ label: String(n), aria: n + " pins per row", bg: cols === n ? "var(--card)" : "transparent", fg: cols === n ? "var(--ink)" : "var(--ink3)", pick: () => this.setState({ gridPref: n }, () => this.persist()) })),
       hasAccount: s.hasAccount, noAccount: !s.hasAccount,
       startSignUp: () => this.setState({ stage: "email", email: "", code: "", emailError: "", codeError: "" }),
       onHome: !s.viewId && s.tab === "home",
@@ -2875,7 +2921,7 @@ class Component extends DCLogic {
         status: s.owned.has(p.id) ? "In your board" : (p.secret ? "Secret · missing" : "Missing"),
         open: () => this.toggle(p.id)
       })),
-      goHome: () => this.setState({ scanOpen: false, scan: null, deleteOpen: false, policyOpen: false, tab: "home", viewId: null, dropsOpen: false, notifOpen: false, threadId: null, swapWith: null, pinId: null, picker: null, safety: null, editing: false, settingsSec: null }),
+      goHome: () => this.stopCamera() || this.setState({ cmpOpen: false, scanOpen: false, scan: null, deleteOpen: false, policyOpen: false, tab: "home", viewId: null, dropsOpen: false, notifOpen: false, threadId: null, swapWith: null, pinId: null, picker: null, safety: null, editing: false, settingsSec: null }),
       goCollection: () => this.setState({ tab: "collection", viewId: null }),
       goLeaderboard: () => this.setState({ tab: "leaderboard", viewId: null }),
       goTrade: () => this.setState({ tab: "trade", viewId: null }),
@@ -2886,6 +2932,8 @@ class Component extends DCLogic {
       cTrade: !s.viewId && s.tab === "trade" ? "var(--gold-deep)" : "var(--ink3)",
       cProf: !s.viewId && s.tab === "profile" ? "var(--gold-deep)" : "var(--ink3)",
       hasBadge: inbox.length > 0, badgeCount: inbox.length,
+      toastTop: (s.pinId || s.picker || s.swapWith || s.cmpOpen || s.ccOpen) ? "58px" : "auto",
+      toastBottom: (s.pinId || s.picker || s.swapWith || s.cmpOpen || s.ccOpen) ? "auto" : "104px",
       toastOn: !!s.toast, toast: s.toast
     };
   }
@@ -3306,10 +3354,10 @@ class Component extends DCLogic {
         if (busy) return;
         const entry = { pin: dPin, date: s.dDate || todayISO(), start: s.dStart || "16:00", end: s.dEnd || "18:00", place: (s.dPlace || "").trim(), note: (s.dNote || "").trim() };
         if (!entry.pin) return fail("Pick a pin.");
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(entry.date)) return fail("Pick a date.");
+        if (!validDate(entry.date)) return fail("Pick a date.");
         if (entry.end <= entry.start) return fail("The drop has to end after it starts.");
         if (!entry.place) return fail("Add where the drop is.");
-        const idx = s.dEdit, old = dEditing ? (club.drops || [])[idx] : null;
+        const old = dEditing ? s.dEditKey : null;
         this.ccSave(d => {
           d.drops = d.drops || [];
           const j = old ? d.drops.findIndex(x => x.pin === old.pin && x.date === old.date && x.start === old.start) : -1;
@@ -3325,7 +3373,7 @@ class Component extends DCLogic {
         return Object.assign({
           title: pinName(d.pin), sub: label + " · " + info.date + ", " + info.time + (d.place ? " · " + d.place : ""),
           img: p ? pinImg(p) : "", hasImg: !!(p && pinImg(p)), canEdit: true, editLabel: "Edit",
-          edit: () => this.setState({ dEdit: i, dPin: d.pin, dDate: d.date, dStart: d.start, dEnd: d.end, dPlace: d.place || "", dNote: d.note || "", ccError: "" }),
+          edit: () => this.setState({ dEdit: i, dEditKey: { pin: d.pin, date: d.date, start: d.start }, dPin: d.pin, dDate: d.date, dStart: d.start, dEnd: d.end, dPlace: d.place || "", dNote: d.note || "", ccError: "" }),
           remove: confirm("d" + i, () => this.ccSave(x => { x.drops = (x.drops || []).filter(y => !(y.pin === d.pin && y.date === d.date && y.start === d.start)); }, "Remove drop: " + pinName(d.pin)).catch(() => {}))
         }, rm("d" + i));
       }).reverse(),
@@ -3365,7 +3413,7 @@ class Component extends DCLogic {
         title: p.name, sub: p.season + " · " + (p.secret ? "Secret" : "Official") + " · ✪ " + (typeof p.rarity === "number" ? p.rarity : "TBD"),
         img: pinImg(p), hasImg: !!pinImg(p), canEdit: true, editLabel: "Edit",
         edit: () => this.setState({ pEdit: p.id, pName: p.name, pSeason: p.season, pSecret: !!p.secret, pRarity: typeof p.rarity === "number" ? p.rarity : null, pImg: null, ccError: "" }),
-        remove: confirm("p" + p.id, () => this.ccSave(d => { d.pins = (d.pins || []).filter(x => x.id !== p.id); d.drops = (d.drops || []).filter(x => x.pin !== p.id); }, "Remove pin: " + p.name).catch(() => {}))
+        remove: confirm("p" + p.id, () => this.ccSave(d => { d.pins = (d.pins || []).filter(x => x.id !== p.id); d.drops = (d.drops || []).filter(x => x.pin !== p.id); (d.awards || []).forEach(a => { if (a.rule && Array.isArray(a.rule.pins)) a.rule.pins = a.rule.pins.filter(x => x !== p.id); }); }, "Remove pin: " + p.name).catch(() => {}))
       }, rm("p" + p.id))),
       // seasons + awards
       ccSeasonList: seasons.length ? seasons.join(" · ") : "No seasons yet.",
@@ -3420,6 +3468,7 @@ class Component extends DCLogic {
     };
   }
   stopCamera() {
+    this._scanId = (this._scanId || 0) + 1;
     clearInterval(this._scanLoop); this._scanLoop = null;
     if (this._stream) { this._stream.getTracks().forEach(t => t.stop()); this._stream = null; }
   }
@@ -3440,12 +3489,13 @@ class Component extends DCLogic {
     const nGive = give.length, nGet = get.length;
     const begin = () => {
       this.stopCamera();
+      const myScan = this._scanId;
       this.setState({ cmpStage: "scan", cmpErr: "", cmpOther: null }, () => {
         const fail = msg => this.setState({ cmpErr: msg });
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return fail("This phone can't open the camera here. Have them scan your code instead.");
         Promise.all([loadScript("app/vendor/jsQR.js"), navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false })])
           .then(([, stream]) => {
-            if (!this.state.cmpOpen || this.state.cmpStage !== "scan") { stream.getTracks().forEach(t => t.stop()); return; }
+            if (myScan !== this._scanId || !this.state.cmpOpen || this.state.cmpStage !== "scan") { stream.getTracks().forEach(t => t.stop()); return; }
             this._stream = stream;
             const video = document.getElementById("vp-cmp-video");
             if (!video) return;
@@ -3540,7 +3590,7 @@ class Component extends DCLogic {
       tradePickerOpen: s.picker === "wants" || s.picker === "extras",
       tradePickerTitle: s.picker === "extras" ? "Your extras" : "Looking for",
       tradePickerSub: s.picker === "extras" ? "Tap each pin you have a duplicate of. Your own copy stays on your board." : "Tap each pin you're missing and want. Members with an extra will see it.",
-      tradePickerEmpty: s.picker === "extras" ? s.owned.size === 0 : PINS.every(p => s.owned.has(p.id)),
+      tradePickerEmpty: s.picker === "extras" ? !PINS.some(p => s.owned.has(p.id)) : PINS.every(p => s.owned.has(p.id)),
       tradePickerEmptyText: s.picker === "extras" ? "Mark the pins you own on your Collection first. Then you can list your duplicates here." : "You have every pin. Nothing left to look for!",
       tradePickerTiles: (s.picker === "wants" || s.picker === "extras") ? PINS.filter(p => s.picker === "extras" ? s.owned.has(p.id) : !s.owned.has(p.id)).map(p => {
         const key = s.picker, list = s[key] || [], on = list.indexOf(p.id) > -1;
@@ -3650,7 +3700,7 @@ class Component extends DCLogic {
       sec_notifs: sec("notifs"), sec_look: sec("look"), sec_blocked: sec("blocked"),
       sec_help: sec("help"), sec_officer: sec("officer"), sec_group: sec("group"), sec_acct: sec("acct"), sec_about: sec("about"),
       themeOpts: seg([["system", "System"], ["light", "Light"], ["dark", "Dark"]], theme, "themePref"),
-      gridOpts: seg([[3, "3 across"], [4, "4 across"]], s.gridPref || this.props.gridColumns || 3, "gridPref"),
+      gridOpts: seg([[3, "3 across"], [4, "4 across"], [5, "5 across"]], s.gridPref || this.props.gridColumns || 3, "gridPref"),
       missOpts: seg([["Grayscale", "Grayscale"], ["Grayscale + dimmed", "Dimmed"]], s.missLook || this.props.missingPinTreatment || "Grayscale", "missLook"),
       noBlocked: nb === 0,
       blockedSub: nb === 0 ? "No one blocked" : nb + " blocked",
@@ -3672,8 +3722,8 @@ class Component extends DCLogic {
         trade: "Trade",
         profile: "Profile"
       })[this.state.tab] || "Pinboard",
-      firstRun: this.state.owned.size === 0,
-      notFirstRun: this.state.owned.size > 0,
+      firstRun: !PINS.some(p => this.state.owned.has(p.id)),
+      notFirstRun: PINS.some(p => this.state.owned.has(p.id)),
       demoBtnBg: b ? "transparent" : "var(--panel)",
       demoBtnFg: b ? "var(--ink3)" : "var(--panel-fg)",
       blankBtnBg: b ? "var(--panel)" : "transparent",
@@ -3694,12 +3744,7 @@ class Component extends DCLogic {
       closeScan: () => this.setState({ scanOpen: false, scan: null, scanError: "", scanCode: "" }),
       scanBtnLabel: s.native ? "Open camera" : "Try a sample scan",
       scanWebNote: !s.native,
-      startScan: () => {
-        if (s.native && nativePost("vpScan", { action: "start" })) return;
-        const missing = PINS.filter(p => !s.owned.has(p.id));
-        const pick = missing.length ? missing[Math.floor(Math.random() * missing.length)] : PINS[0];
-        this.handleScan("VPCC:" + pinCode(pick.id));
-      },
+      startPinScan: () => { nativePost("vpScan", { action: "start" }); },
       scanCode: s.scanCode || "",
       onScanCode: e => this.setState({ scanCode: e.target.value.toUpperCase().slice(0, 12), scanError: "" }),
       submitScanCode: () => { if ((s.scanCode || "").trim()) this.handleScan(s.scanCode); else this.setState({ scanError: "Type the 6-letter code printed under the QR." }); },
@@ -3721,8 +3766,8 @@ class Component extends DCLogic {
         nativePost("vpAccount", { action: "delete", email: s.email });
         try { window.localStorage.removeItem(SAVE_KEY); } catch (e) {}
         this._lastSnap = undefined;
-        this.setState(Object.assign(modeState(true), {
-          native: s.native, stage: "email", wants: [], extras: [], extraCounts: {}, acctEmail: "", pwSalt: "", pwHash: "", pw: "", pw2: "", tab: "home", deleteOpen: false, deleteText: "",
+        this.setState(Object.assign(modeState(true), freshUser(), {
+          native: s.native, stage: "email", acctEmail: "", pwSalt: "", pwHash: "", pw: "", pw2: "", tab: "home", deleteOpen: false, deleteText: "",
           settingsOpen: false, settingsSec: null, themePref: undefined, gridPref: undefined, missLook: undefined,
           pushToken: "", scan: null, scanOpen: false, toast: "Your account and data were deleted"
         }));
