@@ -7,9 +7,12 @@ On iPhone: open the link in Safari → Share → **Add to Home Screen**, then op
 In a normal browser tab the link shows install instructions; the app itself only runs from the Home Screen.
 For testing on a computer, add `?app=1` to the link to open the app in the browser.
 
+**Officers:** start with [OFFICER_GUIDE.md](OFFICER_GUIDE.md): setup, the Control Center, yearly handover.
+
 ## What's in here
 ```
 index.html            the app
+OFFICER_GUIDE.md      handbook for club officers
 club.json             club content: seasons, pins, awards, drops, announcements (officers edit this)
 privacy.html          privacy policy + community rules
 manifest.webmanifest  Home Screen name and icon
