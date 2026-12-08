@@ -304,6 +304,20 @@ button:active,a:active{transform:scale(.965)}
 
 </sc-if>
 
+<sc-if value="{{ needVerify }}" hint-placeholder-val="{{ false }}">
+<div style="padding:16px;margin-top:14px;border-radius:24px;background:var(--card);box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div style="font-size:14.5px;font-weight:800;line-height:1.25">Verify your email</div>
+<div style="font-size:12.5px;line-height:1.4;color:var(--ink2);margin-top:3px">Other collectors can't see you, and you can't message or swap, until you confirm <strong style="color:var(--ink)">{{ acctEmailShown }}</strong>.</div>
+<sc-if value="{{ verifySent }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:8px;margin-top:12px">
+<input value="{{ verifyCode }}" onInput="{{ onVerifyCode }}" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" style="flex:1;min-width:0;height:44px;padding:0 16px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;outline:none">
+<button onClick="{{ confirmVerify }}" style="flex:none;height:44px;padding:0 18px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Confirm</button>
+</div>
+</sc-if>
+<div style="min-height:16px;padding:6px 4px 0;font-size:12.5px;font-weight:600;color:var(--gold-2)">{{ verifyError }}</div>
+<button onClick="{{ sendVerify }}" style="height:38px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:800;cursor:pointer">{{ verifyBtnLabel }}</button>
+</div>
+</sc-if>
 <sc-if value="{{ pushInvite }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;gap:13px;align-items:center;padding:15px 16px;margin-top:14px;border-radius:24px;background:var(--panel);color:var(--panel-fg)">
 <div style="flex:1;min-width:0">
@@ -2006,7 +2020,7 @@ Only you see this
 <label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Vanderbilt email</label>
 <input type="email" value="{{ email }}" onInput="{{ onEmail }}" placeholder="you@vanderbilt.edu" autocomplete="off" style="width:100%;height:54px;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
 <div style="min-height:22px;padding:7px 4px 0;font-size:13px;font-weight:600;color:var(--gold-2)">{{ emailError }}</div>
-<button onClick="{{ sendCode }}" style="width:100%;height:54px;margin-top:8px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Caprasimo',serif;font-size:17px;cursor:pointer" style-active="transform:scale(.98)">Create account</button>
+<button onClick="{{ sendCode }}" style="width:100%;height:54px;margin-top:8px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Caprasimo',serif;font-size:17px;cursor:pointer" style-active="transform:scale(.98)">{{ createLabel }}</button>
 <button onClick="{{ openSignIn }}" style="width:100%;height:46px;margin-top:10px;border:none;background:none;font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;color:var(--gold-deep);cursor:pointer">Already have an account? Sign in</button>
 <div style="flex:1"></div>
 <p style="margin:0;font-size:12px;line-height:1.5;color:var(--ink4);text-align:center">For Vanderbilt students · @vanderbilt.edu addresses only</p>
@@ -2024,6 +2038,8 @@ Only you see this
 </sc-for>
 </div>
 <div style="min-height:20px;font-size:13px;font-weight:600;color:var(--gold-2);text-align:center">{{ codeError }}</div>
+<sc-if value="{{ canResendCode }}" hint-placeholder-val="{{ false }}"><button onClick="{{ resendCode }}" style="width:100%;height:44px;margin-top:8px;border:none;background:none;font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;color:var(--gold-deep);cursor:pointer">{{ resendLabel }}</button></sc-if>
+<div style="font-size:12px;line-height:1.45;color:var(--ink4);text-align:center;margin-top:4px">Not there? Check Junk or Quarantine in your Vanderbilt email. It can take a minute.</div>
 <div style="flex:1"></div>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:11px">
 <sc-for list="{{ keypad }}" as="key" hint-placeholder-count="12">
@@ -2059,12 +2075,13 @@ Only you see this
 <div style="min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:74px 26px 34px">
 <button onClick="{{ openSignIn }}" style="align-self:flex-start;border:none;background:none;padding:0 0 20px;font-size:15px;font-weight:600;color:var(--gold-deep);cursor:pointer">← Back</button>
 <div style="font-family:'Caprasimo',serif;font-size:30px;line-height:1.08;margin-bottom:10px">Reset your password</div>
-<p style="margin:0 0 24px;font-size:15px;line-height:1.5;color:var(--ink2)">Message an officer in the club GroupMe for a reset code. It works for 48 hours.</p>
+<p style="margin:0 0 24px;font-size:15px;line-height:1.5;color:var(--ink2)">{{ resetIntro }}</p>
 <label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Vanderbilt email</label>
 <input type="email" value="{{ siEmail }}" onInput="{{ onSiEmail }}" placeholder="you@vanderbilt.edu" autocomplete="username" autocapitalize="off" style="width:100%;height:52px;padding:0 18px;font:inherit;font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
 <div style="height:14px"></div>
 <label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Reset code</label>
 <input value="{{ resetCode }}" onInput="{{ onResetCode }}" placeholder="6 letters and numbers" autocapitalize="characters" autocomplete="off" spellcheck="false" style="width:100%;height:52px;padding:0 18px;font:inherit;font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
+<sc-if value="{{ resetCanEmail }}" hint-placeholder-val="{{ false }}"><button onClick="{{ emailResetCode }}" style="align-self:flex-start;height:36px;margin:8px 0 0;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:800;cursor:pointer">{{ resetEmailLabel }}</button></sc-if>
 <div style="height:14px"></div>
 <label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">New password</label>
 <input type="password" value="{{ pw }}" onInput="{{ onPw }}" placeholder="At least 8 characters" autocomplete="new-password" style="width:100%;height:52px;padding:0 18px;font:inherit;font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
@@ -2344,7 +2361,7 @@ function freshUser() {
     threads: [], threadId: null, notifs: [], notifPrefs: { drops: true, reminders: true, swaps: true, messages: true, news: true },
     helpText: "", draft: "", instagram: "", favoritePin: null, rateFor: null,
     backupCode: "", backupDone: false, restoreOpen: false, restoreText: "", restoreArmed: false,
-    uid: null, netMsgs: {}, netSwaps: {}, netHelp: {}, appliedSwaps: [], migrateNeedsHandle: false,
+    uid: null, netMsgs: {}, netSwaps: {}, netHelp: {}, appliedSwaps: [], migrateNeedsHandle: false, verified: false, verifySent: false, verifyCode: "",
     ccOpen: false, ccClub: null, ccTokenInput: "", ccMsg: "", ccDirty: false, cmpOpen: false, cmpOther: null, cmpQr: "", picker: null, pinId: null, viewId: null, swapWith: null
   };
 }
@@ -2564,7 +2581,7 @@ class Component extends DCLogic {
           patch.owned = new Set(d.owned.map(String)); // keep ids not in today's list so a missing/old club.json never erases boards
           ["displayName", "handle", "classYear", "instagram", "favoritePin"].forEach(k => { if (d[k] !== undefined && d[k] !== null && d[k] !== "") patch[k] = d[k]; });
         }
-        ["themePref", "gridPref", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "uid", "appliedSwaps", "bannerOff", "holdHintSeen", "pushOnDevice", "pushInviteOff", "seenNews", "wants", "extras", "extraCounts", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
+        ["themePref", "gridPref", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "uid", "appliedSwaps", "verified", "emailOn", "bannerOff", "holdHintSeen", "pushOnDevice", "pushInviteOff", "seenNews", "wants", "extras", "extraCounts", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
         if (d.hasAccount && d.pwHash) Object.assign(patch, { hasAccount: true, email: d.email || "", stage: "app" });
         
         this._lastSnap = raw;
@@ -2575,7 +2592,7 @@ class Component extends DCLogic {
   }
   snapshot(owned) {
     const s = this.state;
-    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, uid: s.uid || null, appliedSwaps: s.appliedSwaps || [], bannerOff: s.bannerOff || "", holdHintSeen: !!s.holdHintSeen, pushOnDevice: !!s.pushOnDevice, pushInviteOff: !!s.pushInviteOff, seenNews: s.seenNews || [], wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {}, acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
+    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, uid: s.uid || null, verified: !!s.verified, emailOn: !!s.emailOn, appliedSwaps: s.appliedSwaps || [], bannerOff: s.bannerOff || "", holdHintSeen: !!s.holdHintSeen, pushOnDevice: !!s.pushOnDevice, pushInviteOff: !!s.pushInviteOff, seenNews: s.seenNews || [], wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {}, acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
   }
   persist(owned) {
     if (this.state.blank && !this.state.native) return;
@@ -2671,6 +2688,7 @@ class Component extends DCLogic {
       showCode: s.stage === "code",
       showSetup: s.stage === "setup",
       showLogin: s.stage === "login",
+      createLabel: s.codeSending ? "Sending your code…" : "Create account",
       showSignIn: s.stage === "signin", showSignInRestore: s.stage === "signinRestore",
       openSignIn: () => this.setState({ stage: "signin", siEmail: s.siEmail || s.email || "", pw: "", signInError: "", signInMissing: false }),
       siEmail: s.siEmail || "", onSiEmail: e => this.setState({ siEmail: e.target.value, signInError: "" }),
@@ -2715,7 +2733,9 @@ class Component extends DCLogic {
         const pv = this.parseBackup(s.restoreText);
         if (!/^[^@\s]+@vanderbilt\.edu$/.test(v)) return this.setState({ restoreText: s.restoreText || "", siEmail: s.siEmail || "" }, () => this.setState({ toast: "Enter your @vanderbilt.edu email" }));
         if (!pv) return this.setState({ toast: "Paste your backup code first" });
-        this.setState({ stage: "setup", email: v, pendingRestore: pv, displayName: pv.displayName || "", handle: pv.handle || "", classYear: pv.classYear || s.classYear, pw: "", pw2: "" });
+        const patch = { email: v, pendingRestore: pv, displayName: pv.displayName || "", handle: pv.handle || "", classYear: pv.classYear || s.classYear, pw: "", pw2: "" };
+        if (API && s.emailOn) return this.startSignupCode(v, patch);
+        this.setState(Object.assign({ stage: "setup" }, patch));
       },
       restoringBoard: !!s.pendingRestore && s.stage === "setup",
       restoringSummary: s.pendingRestore ? s.pendingRestore.owned.filter(id => BY_ID[id]).length + " pins" : "",
@@ -2744,9 +2764,12 @@ class Component extends DCLogic {
       sendCode: () => {
         const v = s.email.trim().toLowerCase();
         if (!/^[^@\s]+@vanderbilt\.edu$/.test(v)) return this.setState({ emailError: v ? "Use your @vanderbilt.edu address." : "Enter your Vanderbilt email." });
+        if (API && s.emailOn) return this.startSignupCode(v, { displayName: s.acctEmail ? "" : s.displayName, handle: s.acctEmail ? "" : s.handle });
         if (!API && s.pwHash && v === s.acctEmail) return this.setState({ stage: "login", email: v, pw: "", loginError: "" });
         this.setState({ stage: "setup", email: v, code: "", codeError: "", pw: "", pw2: "", displayName: s.acctEmail ? "" : s.displayName, handle: s.acctEmail ? "" : s.handle });
       },
+      canResendCode: !!(API && s.emailOn), resendLabel: s.codeSending ? "Sending…" : "Resend code",
+      resendCode: () => { if (!s.codeSending) this.startSignupCode(s.email, {}); },
       backToEmail: () => this.setState({ stage: "email", code: "", codeError: "", pw: "", pw2: "", loginError: "", signInError: "", pendingRestore: null }),
       codeBoxes: [0,1,2,3,4,5].map(i => ({
         char: chars[i] || "",
@@ -2762,7 +2785,14 @@ class Component extends DCLogic {
           if (s.code.length >= 6) return;
           const next = s.code + k;
           this.setState({ code: next, codeError: "" });
-          if (next.length === 6) setTimeout(() => this.setState({ stage: "setup" }), 320);
+          if (next.length === 6) {
+            if (API && s.emailOn) {
+              apiCall("POST", "/verify/check", { email: s.email, code: next, purpose: "signup" }).then(r => {
+                if (r.ok) this.setState({ stage: "setup", codeError: "" });
+                else this.setState({ code: "", codeError: r.data.error || "That code isn't right." });
+              });
+            } else setTimeout(() => this.setState({ stage: "setup" }), 320);
+          }
         }
       })),
       classYears: [2027,2028,2029,2030].map(y => ({
@@ -2795,7 +2825,8 @@ class Component extends DCLogic {
             const restored = !!pr;
             const pwVal = s.pw;
             this.setState(Object.assign({}, patch, { stage: "setup", hasAccount: false, toast: "", authBusy: true, setupError: "", pendingRestore: pr || null, pw: pwVal, pw2: s.pw2 }), () => {
-              deriveKey(email, pwVal).then(k => apiCall("POST", "/signup", Object.assign({ email, pwKey: k }, this.boardBody()))).then(r => {
+              deriveKey(email, pwVal).then(k => apiCall("POST", "/signup", Object.assign({ email, pwKey: k, code: this.state.code || "" }, this.boardBody()))).then(r => {
+                if (!r.ok && r.data.field === "code") return this.setState({ authBusy: false, stage: "code", code: "", codeError: r.data.error });
                 if (!r.ok) return this.setState({ authBusy: false, setupError: r.data.error || "Couldn't create your account. Try again." });
                 setTok(r.data.token);
                 this.applyUser(r.data.user, { tab: "home", pw: "", pw2: "", pendingRestore: null, toast: restored ? "Board restored · you're signed in" : "Account created · you'll stay signed in" });
@@ -3645,9 +3676,17 @@ class Component extends DCLogic {
       return d && d.v === 1 && Array.isArray(d.owned) ? d : null;
     } catch (e) { return null; }
   }
+  startSignupCode(email, extra) {
+    this.setState(Object.assign({ codeSending: true, emailError: "", codeError: "" }, extra || {}));
+    apiCall("POST", "/verify/start", { email, purpose: "signup" }).then(r => {
+      if (r.ok) return this.setState({ codeSending: false, stage: "code", email, code: "", codeError: "", pw: "", pw2: "", toast: "Code sent to " + email });
+      if (r.status === 409) return this.setState({ codeSending: false, stage: "email", emailError: r.data.error });
+      this.setState({ codeSending: false, emailError: r.data.error || "Couldn't send the code. Try again.", codeError: r.data.error || "" });
+    });
+  }
   migrateUp(email, key) {
     // Put a phone-only account online with its current board.
-    return apiCall("POST", "/signup", Object.assign({ email, pwKey: key }, this.boardBody())).then(r => {
+    return apiCall("POST", "/signup", Object.assign({ email, pwKey: key, migrating: true }, this.boardBody())).then(r => {
       if (r.ok) { setTok(r.data.token); this.setState({ signingIn: false, migrating: false }); return this.applyUser(r.data.user, { pw: "", tab: "home", toast: "Your board is online · other collectors can find you" }); }
       if (r.status === 409 && r.data.field === "handle") return this.setState({ stage: "migrate", signingIn: false, migrating: false, migrateNeedsHandle: true, migrateError: "Someone already took " + this.state.handle + ". Pick a new handle." });
       this.setState({ signingIn: false, migrating: false, migrateError: r.data.error || "Couldn't go online. Try again.", signInError: r.data.error || "" });
@@ -3667,6 +3706,7 @@ class Component extends DCLogic {
   }
   netBoot() {
     if (!API) return;
+    apiCall("GET", "/config").then(r => { if (r.ok) this.setState({ emailOn: !!r.data.email }); });
     this.loadNetCache();
     if (getTok()) {
       apiCall("GET", "/me").then(r => {
@@ -3718,7 +3758,16 @@ class Component extends DCLogic {
           }));
         });
       },
-      canResetPw: !!API, openReset: () => this.setState({ stage: "reset", resetError: "", pw: "", pw2: "", resetCode: "" }),
+      canResetPw: !!API, openReset: () => this.setState({ stage: "reset", resetError: "", pw: "", pw2: "", resetCode: "", resetSent: false }),
+      resetIntro: s.emailOn ? "Enter your email and tap Email me a code. An officer can also give you a code from the GroupMe." : "Message an officer in the club GroupMe for a reset code. It works for 48 hours.",
+      resetCanEmail: !!(API && s.emailOn), resetEmailLabel: s.resetSending ? "Sending…" : s.resetSent ? "Code sent · resend" : "Email me a code",
+      emailResetCode: () => {
+        const v = (s.siEmail || "").trim().toLowerCase();
+        if (!/^[^@\s]+@vanderbilt\.edu$/.test(v)) return this.setState({ resetError: "Enter your @vanderbilt.edu email first." });
+        if (s.resetSending) return;
+        this.setState({ resetSending: true, resetError: "" });
+        apiCall("POST", "/verify/start", { email: v, purpose: "reset" }).then(r => this.setState({ resetSending: false, resetSent: r.ok, resetError: r.ok ? "" : (r.data.error || "Couldn't send. Try again."), toast: r.ok ? "If " + v + " has an account, a code is on its way" : "" }));
+      },
       showReset: s.stage === "reset", resetCode: s.resetCode || "",
       onResetCode: e => this.setState({ resetCode: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6), resetError: "" }),
       resetError: s.resetError || "", resetLabel: s.resetting ? "Resetting…" : "Reset password",
@@ -3736,6 +3785,26 @@ class Component extends DCLogic {
             () => this.applyUser(r.data.user, { pw: "", pw2: "", resetCode: "", tab: "home", toast: "Password changed · you're signed in" }));
         });
       },
+      needVerify: !!(API && s.emailOn && getTok() && s.stage === "app" && s.hasAccount && !s.verified),
+      acctEmailShown: s.acctEmail || s.email || "your email",
+      verifySent: !!s.verifySent, verifyCode: s.verifyCode || "",
+      onVerifyCode: e => this.setState({ verifyCode: e.target.value.replace(/\D/g, "").slice(0, 6), verifyError: "" }),
+      verifyError: s.verifyError || "", verifyBtnLabel: s.verifySending ? "Sending…" : s.verifySent ? "Resend code" : "Email me a code",
+      sendVerify: () => {
+        if (s.verifySending) return;
+        this.setState({ verifySending: true, verifyError: "" });
+        apiCall("POST", "/verify/start", { email: s.acctEmail, purpose: "verify" }).then(r => {
+          if (r.ok && r.data.verified) return this.setState({ verifySending: false, verified: true }, () => this.persist());
+          this.setState({ verifySending: false, verifySent: r.ok || s.verifySent, verifyError: r.ok ? "" : (r.data.error || "Couldn't send. Try again."), toast: r.ok ? "Code sent to " + s.acctEmail : "" });
+        });
+      },
+      confirmVerify: () => {
+        if ((s.verifyCode || "").length !== 6) return this.setState({ verifyError: "Enter the 6-digit code from the email." });
+        apiCall("POST", "/verify/confirm", { code: s.verifyCode }).then(r => {
+          if (!r.ok) return this.setState({ verifyError: r.data.error || "That code isn't right.", verifyCode: "" });
+          this.setState({ verified: true, verifySent: false, verifyCode: "", toast: "Email verified · other collectors can see you now" }, () => { this.persist(); this.syncAll(); });
+        });
+      },
       signInMissingHelp: API ? "No account yet? Tap New here? Create an account below. If you saved a backup code from before Pinboard went online, you can restore it." : "On a new phone? For now your account lives on the phone where you made it. If you saved a backup code, you can bring your board here."
     };
   }
@@ -3749,7 +3818,7 @@ class Component extends DCLogic {
   applyUser(u, extra) {
     const patch = Object.assign({ uid: u.id, displayName: u.name, handle: u.handle, classYear: u.classYear || this.state.classYear, instagram: u.instagram || "",
       favoritePin: u.favoritePin || null, owned: new Set(u.owned || []), wants: u.wants || [], extras: u.extras || [], extraCounts: u.extraCounts || {},
-      history: Array.isArray(u.history) ? u.history : [], email: u.email, acctEmail: u.email, hasAccount: true, stage: "app", authBusy: false, authError: "" }, extra || {});
+      history: Array.isArray(u.history) ? u.history : [], email: u.email, acctEmail: u.email, verified: !!u.verified, hasAccount: true, stage: "app", authBusy: false, authError: "" }, extra || {});
     this._boardSig = JSON.stringify({ owned: u.owned, wants: u.wants, extras: u.extras, extraCounts: u.extraCounts, history: u.history, instagram: u.instagram || "", favoritePin: u.favoritePin || null, name: u.name, handle: u.handle, classYear: u.classYear });
     try { localStorage.removeItem("vp-dirty"); } catch (e) {}
     this.setState(patch, () => { this.persist(); this.linkPush(); this.syncAll(true); });
@@ -4104,7 +4173,7 @@ class Component extends DCLogic {
       admNoMembers: !s.admLoading && (s.adm_members || []).length === 0,
       admMemberRows: (s.adm_members || []).filter(m => { const q = (s.admQuery || "").trim().toLowerCase(); return !q || [m.name, m.handle, m.email].some(x => String(x || "").toLowerCase().indexOf(q) > -1); }).map(m => Object.assign({
         title: (m.name || "Collector") + " " + (m.handle || ""),
-        sub: m.email + " · " + (m.classYear ? "Class of " + m.classYear + " · " : "") + m.pins + " pins · joined " + new Date(m.created).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
+        sub: m.email + (m.verified ? " ✓ verified" : " · not verified") + " · " + (m.classYear ? "Class of " + m.classYear + " · " : "") + m.pins + " pins · joined " + new Date(m.created).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
         hasNote: !!(s.admCodes || {})[m.id], note: (s.admCodes || {})[m.id] ? "Reset code: " + s.admCodes[m.id] + "  ·  works for 48 hours. Send it to " + (m.name || "them") + " privately." : "",
         canEdit: true, editLabel: "Reset code", canRemove: true,
         edit: () => this.admCall("POST", "/admin/members/" + m.id + "/reset", {}).then(r => r.ok ? this.setState({ admCodes: Object.assign({}, this.state.admCodes || {}, { [m.id]: r.data.code }) }) : this.setState({ ccError: r.data.error || "Couldn't make a code." })),

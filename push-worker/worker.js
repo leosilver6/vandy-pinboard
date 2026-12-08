@@ -235,6 +235,8 @@ export class Club {
     q(`CREATE TABLE IF NOT EXISTS pushlinks (sub TEXT PRIMARY KEY, uid TEXT)`);
     q(`CREATE TABLE IF NOT EXISTS resets (uid TEXT PRIMARY KEY, code TEXT, expires INTEGER)`);
     q(`CREATE TABLE IF NOT EXISTS hits (k TEXT, t INTEGER)`);
+    q(`CREATE TABLE IF NOT EXISTS codes (email TEXT, purpose TEXT, code TEXT, expires INTEGER, tries INTEGER DEFAULT 0, PRIMARY KEY (email, purpose))`);
+    try { q(`ALTER TABLE users ADD COLUMN verified INTEGER DEFAULT 0`); } catch (e) {}
     q(`CREATE INDEX IF NOT EXISTS hits_k ON hits(k, t)`);
   }
   rows(query, ...args) { return this.sql.exec(query, ...args).toArray(); }
@@ -252,8 +254,9 @@ export class Club {
 
   publicUser(u) {
     if (u.deleted) return { id: u.id, deleted: true, updated: u.updated };
+    const verified = !!u.verified;
     return { id: u.id, name: u.name, handle: u.handle, classYear: u.class_year, instagram: u.instagram || "", favoritePin: u.fav || null,
-      owned: parse(u.owned, []), wants: parse(u.wants, []), extras: parse(u.extras, []), extraCounts: parse(u.counts, {}), updated: u.updated };
+      owned: parse(u.owned, []), wants: parse(u.wants, []), extras: parse(u.extras, []), extraCounts: parse(u.counts, {}), verified, updated: u.updated };
   }
   privateUser(u) { return Object.assign(this.publicUser(u), { email: u.email, history: parse(u.history, []) }); }
 
@@ -310,6 +313,29 @@ export class Club {
   checkPwKey(k) { if (typeof k !== "string" || !/^[A-Za-z0-9_-]{40,64}$/.test(k)) fail(400, "Bad password data. Update Pinboard and try again."); return k; }
   checkEmail(e) { const v = str(e, 80).toLowerCase(); if (!/^[^@\s]{1,64}@vanderbilt\.edu$/.test(v)) fail(400, "Use your @vanderbilt.edu address."); return v; }
 
+  emailOn() { return !!(this.env.EMAIL_URL && this.env.EMAIL_SECRET); }
+  async sendCode(email, purpose) {
+    const a = new Uint32Array(1); crypto.getRandomValues(a);
+    const code = String(a[0] % 1000000).padStart(6, "0");
+    this.run("INSERT OR REPLACE INTO codes (email, purpose, code, expires, tries) VALUES (?, ?, ?, ?, 0)", email, purpose, await sha256(purpose + ":" + code), Date.now() + 15 * 60e3);
+    let r;
+    try {
+      r = await fetch(this.env.EMAIL_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, redirect: "follow",
+        body: JSON.stringify({ secret: this.env.EMAIL_SECRET, to: email, code, purpose }) });
+    } catch (e) { fail(502, "Couldn't send the email. Try again in a minute."); }
+    const out = r.ok ? await r.json().catch(() => null) : null;
+    if (!out || !out.ok) fail(502, "Couldn't send the email. Try again in a minute.");
+  }
+  async checkCode(email, purpose, code, consume) {
+    const row = this.row("SELECT * FROM codes WHERE email = ? AND purpose = ?", email, purpose);
+    if (!row || row.expires < Date.now()) fail(400, "That code expired. Tap Resend code.", { field: "code" });
+    if (row.tries >= 6) fail(429, "Too many wrong codes. Tap Resend code.", { field: "code" });
+    if (row.code !== await sha256(purpose + ":" + str(code, 12).replace(/\D/g, ""))) {
+      this.run("UPDATE codes SET tries = tries + 1 WHERE email = ? AND purpose = ?", email, purpose);
+      fail(400, "That code isn't right. Check the email and try again.", { field: "code" });
+    }
+    if (consume) this.run("DELETE FROM codes WHERE email = ? AND purpose = ?", email, purpose);
+  }
   async pushTo(uid, msg) {
     const links = this.rows("SELECT sub FROM pushlinks WHERE uid = ?", uid);
     if (!links.length) return;
@@ -346,15 +372,42 @@ export class Club {
       let mm;
 
       // ---------- accounts ----------
+      if (path === "/config" && m === "GET") return json({ email: this.emailOn() });
+      if (path === "/verify/start" && m === "POST") {
+        if (!this.emailOn()) fail(503, "Email codes aren't set up yet.");
+        const email = this.checkEmail(body.email);
+        const purpose = ["signup", "reset", "verify"].includes(body.purpose) ? body.purpose : "signup";
+        this.limit("code-ip:" + ip, 120, HOUR); this.limit("code:" + email, 5, HOUR);
+        const u = this.row("SELECT id, verified FROM users WHERE email = ? AND deleted = 0", email);
+        if (purpose === "signup" && u) fail(409, "There's already an account for " + email + ". Sign in instead.", { field: "email" });
+        if (purpose === "reset" && !u) return json({ ok: true }); // don't reveal who has an account
+        if (purpose === "verify") { const me = await this.auth(req); if (me.email !== email) fail(403, "That isn't your email."); if (me.verified) return json({ ok: true, verified: true }); }
+        await this.sendCode(email, purpose);
+        return json({ ok: true });
+      }
+      if (path === "/verify/check" && m === "POST") {
+        const email = this.checkEmail(body.email);
+        await this.checkCode(email, body.purpose === "reset" ? "reset" : "signup", body.code, false);
+        return json({ ok: true });
+      }
+      if (path === "/verify/confirm" && m === "POST") {
+        const u = await this.auth(req);
+        await this.checkCode(u.email, "verify", body.code, true);
+        this.run("UPDATE users SET verified = 1, updated = ? WHERE id = ?", this.now(), u.id);
+        return json({ user: this.privateUser(this.row("SELECT * FROM users WHERE id = ?", u.id)) });
+      }
       if (path === "/signup" && m === "POST") {
         this.limit("signup:" + ip, 120, HOUR); // campus Wi-Fi shares addresses
         const email = this.checkEmail(body.email); const pwKey = this.checkPwKey(body.pwKey);
         const p = this.checkProfile(body);
         if (this.row("SELECT id FROM users WHERE email = ?", email)) fail(409, "There's already an account for " + email + ". Sign in instead.", { field: "email" });
+        const verified = this.emailOn() && !body.migrating ? 1 : 0;
+        if (verified) await this.checkCode(email, "signup", body.code, true);
         const id = rand(9), salt = rand(12), t = this.now(), bf = this.boardFields(body);
         this.run(`INSERT INTO users (id, email, pw, salt, name, handle, class_year, instagram, fav, owned, wants, extras, counts, history, created, updated, seen)
                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, id, email, await this.hashPw(pwKey, salt), salt, p.name, p.handle, p.classYear,
           bf.instagram, bf.fav, bf.owned, bf.wants, bf.extras, bf.counts, bf.history, t, t, t);
+        if (verified) this.run("UPDATE users SET verified = 1 WHERE id = ?", id);
         return json({ token: await this.newSession(id), user: this.privateUser(this.row("SELECT * FROM users WHERE id = ?", id)) });
       }
       if (path === "/login" && m === "POST") {
@@ -369,8 +422,15 @@ export class Club {
         const email = this.checkEmail(body.email); const pwKey = this.checkPwKey(body.pwKey);
         this.limit("reset:" + ip, 60, HOUR); this.limit("reset:" + email, 8, HOUR);
         const u = this.row("SELECT * FROM users WHERE email = ? AND deleted = 0", email);
-        const r = u && this.row("SELECT * FROM resets WHERE uid = ?", u.id);
-        if (!u || !r || r.expires < Date.now() || r.code !== await sha256(str(body.code, 12).toUpperCase())) fail(400, "That reset code isn't right or has expired. Ask an officer for a new one.");
+        if (!u) fail(400, "That code isn't right or has expired.");
+        const raw = str(body.code, 12).toUpperCase();
+        let okCode = false;
+        if (/^\d{6}$/.test(raw) && this.row("SELECT 1 AS x FROM codes WHERE email = ? AND purpose = 'reset'", email)) { await this.checkCode(email, "reset", raw, true); okCode = true; }
+        if (!okCode) {
+          const r = this.row("SELECT * FROM resets WHERE uid = ?", u.id);
+          if (!r || r.expires < Date.now() || r.code !== await sha256(raw)) fail(400, "That code isn't right or has expired.");
+        }
+        this.run("UPDATE users SET verified = 1 WHERE id = ? AND ? = 1", u.id, okCode ? 1 : 0);
         const salt = rand(12);
         this.run("UPDATE users SET pw = ?, salt = ? WHERE id = ?", await this.hashPw(pwKey, salt), salt, u.id);
         this.run("DELETE FROM resets WHERE uid = ?", u.id); this.run("DELETE FROM sessions WHERE uid = ?", u.id);
@@ -396,7 +456,11 @@ export class Club {
       if (path === "/members" && m === "GET") {
         const u = await this.auth(req);
         const since = Number(url.searchParams.get("since")) || 0;
-        const list = this.rows("SELECT * FROM users WHERE updated >= ? AND id != ? ORDER BY updated LIMIT 2000", since, u.id).filter(x => !x.deleted || since > 0);
+        const hideUnverified = this.emailOn();
+        const list = this.rows("SELECT * FROM users WHERE updated >= ? AND id != ? ORDER BY updated LIMIT 2000", since, u.id)
+          .filter(x => (!x.deleted || since > 0))
+          .map(x => (hideUnverified && !x.deleted && !x.verified) ? { id: x.id, deleted: 1, updated: x.updated } : x)  // unverified accounts stay invisible
+          .filter(x => !x.deleted || since > 0);
         const blocks = this.rows("SELECT bid FROM blocks WHERE uid = ?", u.id).map(b => b.bid);
         return json({ members: list.map(x => this.publicUser(x)), blocked: blocks, now: Date.now() });
       }
@@ -418,6 +482,7 @@ export class Club {
       }
       if (path === "/messages" && m === "POST") {
         const u = await this.auth(req);
+        if (this.emailOn() && !u.verified) fail(403, "Verify your email first (Home → Verify your email).");
         this.limit("msg:" + u.id, 60, HOUR);
         const to = this.row("SELECT * FROM users WHERE id = ? AND deleted = 0", str(body.to, 32));
         if (!to || to.id === u.id) fail(404, "That collector isn't on Pinboard anymore.");
@@ -431,6 +496,7 @@ export class Club {
       }
       if (path === "/swaps" && m === "POST") {
         const u = await this.auth(req);
+        if (this.emailOn() && !u.verified) fail(403, "Verify your email first (Home → Verify your email).");
         this.limit("swap:" + u.id, 30, HOUR);
         const to = this.row("SELECT * FROM users WHERE id = ? AND deleted = 0", str(body.to, 32));
         if (!to || to.id === u.id) fail(404, "That collector isn't on Pinboard anymore.");
@@ -489,8 +555,8 @@ export class Club {
       if (path.startsWith("/admin/")) {
         const off = await this.officer(req);
         if (path === "/admin/members" && m === "GET") {
-          const list = this.rows("SELECT id, email, name, handle, class_year, owned, created, seen FROM users WHERE deleted = 0 ORDER BY created DESC");
-          return json({ members: list.map(x => ({ id: x.id, email: x.email, name: x.name, handle: x.handle, classYear: x.class_year, pins: parse(x.owned, []).length, created: x.created, seen: x.seen })), admin: off.admin });
+          const list = this.rows("SELECT id, email, name, handle, class_year, owned, created, seen, verified FROM users WHERE deleted = 0 ORDER BY created DESC");
+          return json({ members: list.map(x => ({ id: x.id, email: x.email, name: x.name, handle: x.handle, classYear: x.class_year, pins: parse(x.owned, []).length, created: x.created, seen: x.seen, verified: !!x.verified })), admin: off.admin });
         }
         if ((mm = /^\/admin\/members\/([\w-]+)$/.exec(path)) && m === "DELETE") { this.removeUser(mm[1]); return json({ ok: true }); }
         if ((mm = /^\/admin\/members\/([\w-]+)\/reset$/.exec(path)) && m === "POST") {

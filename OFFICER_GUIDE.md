@@ -78,7 +78,8 @@ iPhones need iOS 16.4+ and Pinboard opened from the Home Screen.
 ## 7. The members server (Cloudflare, free)
 
 Accounts, boards, messages, swaps, reports and the help inbox run on the same free Cloudflare Worker as alerts (`push-worker/worker.js`, a SQLite "Durable Object"). Free limits (5 million reads and 100,000 writes a day) are far above a club's needs.
-- There is no email verification yet: anyone with an @vanderbilt.edu address can join. Remove fake accounts in **Control Center → Members**.
+- **Email codes:** new members confirm their @vanderbilt.edu email with a 6-digit code, and "Forgot your password?" can email a code. Codes are sent from a Gmail account through a free Google Apps Script (`push-worker/email-sender.gs`, up to 100 emails a day). Accounts that haven't verified are invisible to other members and can't message or swap. Officers can still give reset codes from **Control Center → Members**.
+- When handing over, the Apps Script lives in the sending Gmail's Google Drive. Moving to a new Gmail means pasting the script there, deploying it, and updating the worker's `EMAIL_URL`.
 - The Cloudflare account belongs to whoever created it. When handing over, add the next president to it (Cloudflare → Manage account → Members) or move it to the club Gmail.
 
 ## 8. If something goes wrong
