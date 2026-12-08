@@ -7,11 +7,10 @@ This is for whoever runs the Vanderbilt Pin Collecting Club's app. You don't nee
 ## 1. How the app works (one minute)
 
 - The app is a website that members add to their iPhone Home Screen. It lives in this GitHub repository and is served free by **GitHub Pages**.
-- **Each member's board, lists and password are saved on their own phone.** Nothing personal is sent anywhere. Members can save a **backup code** (Profile → Settings → Account) to move to a new phone.
-- **Club content is shared by everyone:** pins, seasons, awards, drops and announcements. It lives in one file, `club.json`. Officers change it from the **Control Center** inside the app.
-- Not live yet, because they need a free cloud database (Firebase, see section 6): a shared leaderboard with real members, messages, online swap requests, reports, the help inbox and push alerts. Members already trade in person with **Trade → Swap in person** (QR codes, works offline).
-
----
+- **Members have real accounts** (email + password) on the club's free **Cloudflare** server: the leaderboard, Find trades, profiles, messages and swap requests all work between members, and people can sign in on any phone.
+- **Club content** (pins, seasons, awards, drops, announcements) lives in `club.json`, changed from the **Control Center** in the app.
+- **Lock-screen alerts** come from the same Cloudflare server (section 6).
+- Everything is free. Nothing needs a credit card.
 
 ## 2. First-time setup (once, by the president)
 
@@ -45,6 +44,9 @@ Changes go live for everyone within a few minutes. Members see them the next tim
 | **Pins** | Add a pin: choose a photo (cropped and shrunk automatically), name, season, rarity (✪ 1 common, 1.5 rare, 2 very rare, or TBD), Official or Secret. Edit or replace photos later. Removing a pin also removes its drops and takes it out of awards. |
 | **More** | Start the next season (do this each fall before adding that year's pins). Add, edit or remove awards: own N pins, own N% of pins, find N secret pins, complete a season, own specific pins, or complete N swaps. |
 | **Team** | (Owner only) Invite officers, cancel invites, remove officers. |
+| **Members** | Every account: search, **Reset code** for a member who forgot their password (send it to them privately; it works 48 hours), **Remove** an account, **Export emails (.csv)**. |
+| **Reports** | Conversations members reported, with the last messages. **Dismiss**, or **Remove member**. |
+| **Help** | Questions sent from Profile → Settings → Questions & help. **Reply**: it shows in the member's notifications (and lock screen if alerts are on). |
 
 **Tips**
 - Secret pins never count toward completion or rank. They are a bonus tally.
@@ -73,19 +75,11 @@ Members can turn on alerts (Home card or **Settings → Lock-screen alerts**). T
 It runs on a free Cloudflare Worker (code in `push-worker/`). Nothing to do day to day. If alerts ever stop, check the worker's status page (its URL is the `push` value in `club.json`, plus `/status`).
 iPhones need iOS 16.4+ and Pinboard opened from the Home Screen.
 
-## 7. Later: turning on the shared features (Firebase, free)
+## 7. The members server (Cloudflare, free)
 
-When the club wants a real shared leaderboard, messaging, online swap requests, reports and a help inbox:
-
-1. Sign in to <https://console.firebase.google.com> with the **club Gmail** → **Add project** (skip Analytics). Stay on the free **Spark** plan and never add a card. Then it can never charge anything; at worst a feature pauses for the day.
-2. **Build → Authentication →** enable **Email/Password** (with email verification).
-3. **Build → Firestore Database →** create (production mode, region `nam5`).
-4. **Project settings → Your apps → Web (</>)** → register an app → copy the `firebaseConfig` block.
-5. Give that config to whoever builds the next version. It is safe to share; it is not a password. Pin photos stay on GitHub, so no paid storage is needed.
-
-Free limits are far above a club's needs (tens of thousands of reads and writes per day). The app is designed to stay under them with hundreds of members.
-
----
+Accounts, boards, messages, swaps, reports and the help inbox run on the same free Cloudflare Worker as alerts (`push-worker/worker.js`, a SQLite "Durable Object"). Free limits (5 million reads and 100,000 writes a day) are far above a club's needs.
+- There is no email verification yet: anyone with an @vanderbilt.edu address can join. Remove fake accounts in **Control Center → Members**.
+- The Cloudflare account belongs to whoever created it. When handing over, add the next president to it (Cloudflare → Manage account → Members) or move it to the club Gmail.
 
 ## 8. If something goes wrong
 
@@ -93,4 +87,6 @@ Free limits are far above a club's needs (tens of thousands of reads and writes 
 - **A change didn't show up:** wait 2 to 3 minutes and reopen the app. GitHub Pages takes a moment to publish.
 - **Control Center says the key was rejected:** it expired. Make a new one (section 3) and sign in again.
 - **Something looks broken after an edit:** on github.com, open `club.json` → **History** → pick the last good version → view the file and copy its contents back, or ask a technical member to revert the commit. Every change is saved, so nothing is ever truly lost.
-- **Member lost their phone:** if they saved a backup code, they add the app on the new phone, tap **Already have an account? Sign in → Restore from a backup code**, paste the code and choose a password.
+- **Member forgot their password:** Control Center → Members → search them → **Reset code**. They tap Sign in → **Forgot your password?** and enter it with a new password.
+- **Member lost their phone:** they just sign in on the new phone. Their board, lists and messages come back.
+- **Member lost their phone (older backups):** if they saved a backup code, they add the app on the new phone, tap **Already have an account? Sign in → Restore from a backup code**, paste the code and choose a password.

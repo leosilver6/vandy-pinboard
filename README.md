@@ -24,8 +24,8 @@ pins/                 pin artwork (one .webp per pin)
 ```
 
 ## Notes
-- Collections and profiles save on the phone only. There is no cloud backend yet, so other members, rankings, messaging and officer tools are not live.
-- Sign-in is required, but the email is not verified yet (that needs the backend).
+- Accounts, boards, messages and swaps live on the club's free Cloudflare server (`push-worker/`); the app keeps a copy on the phone and works offline.
+- Emails are not verified yet; officers remove fake accounts in Control Center → Members.
 - Drops and announcements come from club.json (see below). Notification settings and the in-app help form are hidden until the backend is connected (`backendLive` in index.html).
 - To update the app, upload the changed file over the old one. Code and pages update on next open.
 - If you replace a pin image with the same filename, bump `CACHE` in sw.js (e.g. pinboard-v2) so phones fetch the new art.
