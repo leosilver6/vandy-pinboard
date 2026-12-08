@@ -991,6 +991,21 @@ Only you see this
 </button>
 <sc-if value="{{ sec_acct.open }}" hint-placeholder-val="{{ false }}">
 <div style="padding:2px 16px 16px;animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<div style="font-size:13px;font-weight:800;margin-bottom:4px">Back up my board</div>
+<div style="font-size:12.5px;line-height:1.45;color:var(--ink2);margin-bottom:10px">Your board lives on this phone. Save a backup code in Notes so you can bring your pins, lists and profile to a new phone.</div>
+<button onClick="{{ saveBackup }}" style="width:100%;height:46px;margin-bottom:9px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">{{ backupLabel }}</button>
+<sc-if value="{{ showBackupText }}" hint-placeholder-val="{{ false }}">
+<textarea readonly value="{{ backupCode }}" rows="3" onFocus="{{ selectAll }}" style="width:100%;box-sizing:border-box;padding:10px 14px;margin-bottom:9px;font:inherit;font-size:12px;line-height:1.35;color:var(--ink2);background:var(--card);border:1.5px solid var(--line);border-radius:18px;outline:none;resize:none;word-break:break-all"></textarea>
+</sc-if>
+<sc-if value="{{ restoreClosed }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ openRestore }}" style="width:100%;height:40px;margin-bottom:12px;border:none;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer">Restore from a backup code</button>
+</sc-if>
+<sc-if value="{{ restoreOpen }}" hint-placeholder-val="{{ false }}">
+<textarea value="{{ restoreText }}" onInput="{{ onRestoreText }}" rows="3" placeholder="Paste your backup code" autocapitalize="off" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box;padding:10px 14px;margin-bottom:6px;font:inherit;font-size:16px;line-height:1.35;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:18px;outline:none;resize:none"></textarea>
+<div style="min-height:18px;margin:0 4px 6px;font-size:12.5px;line-height:1.4;font-weight:600;color:{{ restoreNoteColor }}">{{ restoreNote }}</div>
+<button onClick="{{ doRestore }}" style="width:100%;height:46px;margin-bottom:12px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">{{ restoreLabel }}</button>
+</sc-if>
+<div style="height:1px;background:var(--line2);margin:2px 0 14px"></div>
 <button onClick="{{ resetDemo }}" style="width:100%;height:46px;margin-bottom:9px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">{{ resetLabel }}</button>
 <sc-if value="{{ hasAccount }}" hint-placeholder-val="{{ false }}">
 <button onClick="{{ signOut }}" style="width:100%;height:46px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">Sign out</button>
@@ -2045,6 +2060,7 @@ function freshUser() {
     history: [], reminders: [], scanned: [], blocked: [], attended: [], swaps: [], requested: [], resolved: {},
     threads: [], threadId: null, notifs: [], notifPrefs: { drops: true, reminders: true, swaps: true, messages: true, news: true },
     helpText: "", draft: "", instagram: "", favoritePin: null, rateFor: null,
+    backupCode: "", backupDone: false, restoreOpen: false, restoreText: "", restoreArmed: false,
     ccOpen: false, ccClub: null, ccTokenInput: "", ccMsg: "", ccDirty: false, cmpOpen: false, cmpOther: null, cmpQr: "", picker: null, pinId: null, viewId: null, swapWith: null
   };
 }
@@ -2218,6 +2234,7 @@ class Component extends DCLogic {
     this._scrollPoll = setInterval(this._onScroll, 160);
     window.vpOnPushToken = token => this.setState({ pushToken: String(token || "") });
     nativePost("vpTheme", { theme: this.state.themePref || "system" });
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
     if (this.state.blank && !this.state.native) return;
     try {
       const raw = window.localStorage.getItem(SAVE_KEY);
@@ -3174,6 +3191,54 @@ class Component extends DCLogic {
       }, "image/png");
     }).catch(() => this.setState({ sharing: false, toast: "Couldn't make the image. Try again." }));
   }
+  backupVals() {
+    const s = this.state;
+    const make = () => {
+      const data = { v: 1, owned: [...s.owned], wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {},
+        displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram || "", favoritePin: s.favoritePin || null,
+        history: s.history || [], made: todayISO() };
+      return "PINBOARD-BACKUP:" + b64enc(JSON.stringify(data)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    };
+    const parse = txt => {
+      const m = /PINBOARD-BACKUP:([A-Za-z0-9_-]+)/.exec(String(txt || "").replace(/\s+/g, ""));
+      if (!m) return null;
+      try {
+        let b = m[1].replace(/-/g, "+").replace(/_/g, "/"); while (b.length % 4) b += "=";
+        const d = JSON.parse(b64dec(b));
+        return d && d.v === 1 && Array.isArray(d.owned) ? d : null;
+      } catch (e) { return null; }
+    };
+    const preview = parse(s.restoreText);
+    const known = preview ? preview.owned.filter(id => BY_ID[id]).length : 0;
+    return {
+      backupLabel: s.backupDone ? "Backup ready ✓" : "Save backup code",
+      showBackupText: !!s.backupCode, backupCode: s.backupCode || "",
+      selectAll: e => { try { e.target.select(); } catch (x) {} },
+      saveBackup: () => {
+        const code = make();
+        const text = "My Vandy Pinboard backup (" + todayISO() + "). In Pinboard: Profile → Settings → Account → Restore from a backup code.\n\n" + code;
+        const shown = () => this.setState({ backupCode: code, backupDone: true });
+        if (navigator.share) navigator.share({ title: "Pinboard backup", text }).then(() => this.setState({ backupDone: true, toast: "Backup saved" })).catch(shown);
+        else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => this.setState({ backupDone: true, backupCode: code, toast: "Backup code copied · paste it in Notes" })).catch(shown);
+        else shown();
+      },
+      restoreOpen: !!s.restoreOpen, restoreClosed: !s.restoreOpen,
+      openRestore: () => this.setState({ restoreOpen: true, restoreText: "", restoreArmed: false }),
+      restoreText: s.restoreText || "", onRestoreText: e => this.setState({ restoreText: e.target.value, restoreArmed: false }),
+      restoreNote: !s.restoreText ? "" : preview ? "Backup of " + (preview.displayName || "a board") + " · " + known + " pins" + (preview.made ? " · " + preview.made : "") + ". Restoring replaces the board on this phone." : "That doesn't look like a Pinboard backup code.",
+      restoreNoteColor: preview ? "var(--ink2)" : "var(--gold-2)",
+      restoreLabel: s.restoreArmed ? "Tap again to replace this board" : "Restore",
+      doRestore: () => {
+        if (!preview) return this.setState({ restoreText: s.restoreText || "" });
+        if (!s.restoreArmed) return this.setState({ restoreArmed: true });
+        const owned = new Set(preview.owned.map(String));
+        this.setState({ owned, wants: preview.wants || [], extras: preview.extras || [], extraCounts: preview.extraCounts || {},
+          displayName: preview.displayName || s.displayName, handle: preview.handle || s.handle, classYear: preview.classYear || s.classYear,
+          instagram: preview.instagram || "", favoritePin: preview.favoritePin || null, history: preview.history || [],
+          restoreOpen: false, restoreText: "", restoreArmed: false, toast: "Board restored · " + known + " pins" }, () => this.persist(owned));
+      }
+    };
+  }
   ccToken() { try { return localStorage.getItem("vp-gh-token") || ""; } catch (e) { return ""; } }
   ccLoad() {
     const token = this.ccToken(), repo = ghRepo();
@@ -3780,7 +3845,7 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    return Object.assign({}, this.modeVals(), this.extraVals(), this.settingsVals(), this.pinVals(), this.notifVals(), this.historyVals(), this.authVals(), this.appVals(), this.collVals(), this.leadVals(), this.tradeVals(), this.profileVals(), this.detailVals(), this.dropsVals(), this.swapVals(), this.dmVals(), this.wantVals(), this.compareVals(), this.shareVals(), this.ccVals());
+    return Object.assign({}, this.modeVals(), this.extraVals(), this.settingsVals(), this.pinVals(), this.notifVals(), this.historyVals(), this.authVals(), this.appVals(), this.collVals(), this.leadVals(), this.tradeVals(), this.profileVals(), this.detailVals(), this.dropsVals(), this.swapVals(), this.dmVals(), this.wantVals(), this.compareVals(), this.shareVals(), this.ccVals(), this.backupVals());
   }
 }
 </script>
