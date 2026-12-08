@@ -1,5 +1,6 @@
 {
   "_help": "Edit this file to update the app for everyone. Guide: see README.md, section 'Updating club content'.",
+  "push": "https://pinboard-push.vandypinboard.workers.dev",
   "seasons": ["2026-27", "2025-26"],
   "pins": [
     {"id": "home-sweet-home", "name": "Home Sweet Home", "season": "2025-26", "secret": false, "rarity": 1},
