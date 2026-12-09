@@ -329,6 +329,7 @@ button:active,a:active{transform:scale(.965)}
 </div>
 </sc-if>
 <div style="min-height:16px;padding:6px 4px 0;font-size:12.5px;font-weight:600;color:var(--gold-2)">{{ verifyError }}</div>
+<sc-if value="{{ verifySent }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;line-height:1.45;color:var(--ink3);margin:-2px 4px 10px">Not in your inbox? Vanderbilt's filter often holds it. Check your email quarantine, release the message and allow the sender.</div></sc-if>
 <button onClick="{{ sendVerify }}" style="height:38px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:800;cursor:pointer">{{ verifyBtnLabel }}</button>
 </div>
 </sc-if>
@@ -495,6 +496,9 @@ button:active,a:active{transform:scale(.965)}
 <div style="flex:none;padding:4px 10px;border-radius:999px;background:{{ row.rankBg }};color:{{ row.rankFg }};font-size:11px;font-weight:800">{{ row.rank }}</div>
 </div>
 </sc-for>
+<sc-if value="{{ fewMembers }}" hint-placeholder-val="{{ false }}">
+<div style="padding:16px;margin-top:10px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)"><strong style="color:var(--ink)">Bring your friends.</strong> The leaderboard and trades get better with every collector who joins.<button onClick="{{ inviteFriends }}" style="width:100%;height:46px;margin-top:12px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Invite friends</button></div>
+</sc-if>
 </div>
 </div>
 </sc-if>
@@ -706,10 +710,10 @@ button:active,a:active{transform:scale(.965)}
 </sc-if>
 
 <sc-if value="{{ noMembers }}" hint-placeholder-val="{{ false }}">
-<div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-top:18px">No other members yet. Once members join, you'll see perfect swaps, who has extras you need, and what everyone is looking for.</div>
+<div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-top:18px">No other members yet. Once members join, you'll see perfect swaps, who has extras you need, and what everyone is looking for.<button onClick="{{ inviteFriends }}" style="width:100%;height:46px;margin-top:12px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Invite friends</button></div>
 </sc-if>
 <sc-if value="{{ noTradesYet }}" hint-placeholder-val="{{ false }}">
-<div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-top:18px">No trades fit your lists yet. Add pins you're looking for and your extras, and matches will show up here.</div>
+<div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-top:18px">No trades fit your lists yet. Add pins you're looking for and your extras, and matches will show up here. More collectors means more matches.<button onClick="{{ inviteFriends }}" style="width:100%;height:46px;margin-top:12px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Invite friends</button></div>
 </sc-if>
 </sc-if>
 </div>
@@ -814,6 +818,7 @@ button:active,a:active{transform:scale(.965)}
 </div>
 
 <button onClick="{{ shareBoard }}" style="width:100%;height:46px;margin-top:22px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">{{ shareLabel }}</button>
+<button onClick="{{ inviteFriends }}" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Invite friends to Pinboard</button>
 <div style="display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 10px">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Looking for</div>
 <button onClick="{{ editWants }}" style="border:none;background:none;padding:0;font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;color:var(--gold-deep);cursor:pointer">{{ wantEditLabel }}</button>
@@ -1894,6 +1899,7 @@ Only you see this
 </div>
 <sc-if value="{{ r.hasNote }}" hint-placeholder-val="{{ false }}"><div style="margin-top:8px;padding:9px 12px;border-radius:14px;background:var(--surface);font-size:12.5px;line-height:1.45;color:var(--ink);white-space:pre-wrap">{{ r.note }}</div></sc-if>
 <div style="display:flex;gap:7px;justify-content:flex-end;margin-top:10px">
+<sc-if value="{{ r.canVerify }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.verifyMember }}" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">Verify</button></sc-if>
 <sc-if value="{{ r.canOfficer }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.officerToggle }}" style="flex:none;height:32px;padding:0 12px;border:1.5px solid {{ r.offBorder }};border-radius:999px;background:{{ r.offBg }};color:{{ r.offFg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.officerLabel }}</button></sc-if>
 <sc-if value="{{ r.canEdit }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.edit }}" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.editLabel }}</button></sc-if>
 <sc-if value="{{ r.canRemove }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.remove }}" style="flex:none;height:32px;padding:0 12px;border:none;border-radius:999px;background:{{ r.rmBg }};color:{{ r.rmFg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.rmLabel }}</button></sc-if>
@@ -2171,7 +2177,7 @@ Only you see this
 </div>
 <div style="min-height:20px;font-size:13px;font-weight:600;color:var(--gold-2);text-align:center">{{ codeError }}</div>
 <sc-if value="{{ canResendCode }}" hint-placeholder-val="{{ false }}"><button onClick="{{ resendCode }}" style="width:100%;height:44px;margin-top:8px;border:none;background:none;font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;color:var(--gold-deep);cursor:pointer">{{ resendLabel }}</button></sc-if>
-<div style="font-size:12px;line-height:1.45;color:var(--ink4);text-align:center;margin-top:4px">Not there? Check Junk or Quarantine in your Vanderbilt email. It can take a minute.</div>
+<div style="font-size:12px;line-height:1.45;color:var(--ink4);text-align:center;margin-top:4px">Not there? Vanderbilt's filter often holds it. Check your email quarantine, release the message and allow the sender. It can take a minute.</div>
 <div style="flex:1"></div>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:11px">
 <sc-for list="{{ keypad }}" as="key" hint-placeholder-count="12">
@@ -2214,6 +2220,7 @@ Only you see this
 <label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Reset code</label>
 <input value="{{ resetCode }}" onInput="{{ onResetCode }}" placeholder="{{ resetCodeHint }}" autocapitalize="characters" autocomplete="off" spellcheck="false" style="width:100%;height:52px;padding:0 18px;font:inherit;font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
 <sc-if value="{{ resetCanEmail }}" hint-placeholder-val="{{ false }}"><button onClick="{{ emailResetCode }}" style="align-self:flex-start;height:36px;margin:8px 0 0;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:800;cursor:pointer">{{ resetEmailLabel }}</button></sc-if>
+<sc-if value="{{ resetSent }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;line-height:1.45;color:var(--ink3);margin-top:8px">Not in your inbox? Vanderbilt's filter often holds it. Check your email quarantine and release the message.</div></sc-if>
 <div style="height:14px"></div>
 <label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">New password</label>
 <input type="password" value="{{ pw }}" onInput="{{ onPw }}" placeholder="At least 8 characters" autocomplete="new-password" style="width:100%;height:52px;padding:0 18px;font:inherit;font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
@@ -2743,6 +2750,7 @@ class Component extends DCLogic {
     };
     document.addEventListener("scroll", this._onScroll, true);
     this._scrollPoll = setInterval(this._onScroll, 160);
+    this.setupPullToRefresh();
     window.vpOnPushToken = token => this.setState({ pushToken: String(token || "") });
     nativePost("vpTheme", { theme: this.state.themePref || "system" });
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
@@ -3782,6 +3790,55 @@ class Component extends DCLogic {
     };
   }
 
+  // Pull down at the top of any tab to fetch the latest members, matches, messages and swaps.
+  setupPullToRefresh() {
+    const PULL = 70;
+    let y0 = null, dy = 0, busy = false, el = null;
+    const tip = () => {
+      const sc = document.getElementById("appscroll"); if (!sc || !sc.parentElement) return null;
+      let t = sc.parentElement.querySelector(".vp-ptr");
+      if (!t) {
+        t = document.createElement("div"); t.className = "vp-ptr"; t.setAttribute("aria-live", "polite");
+        t.style.cssText = "position:absolute;left:50%;top:62px;z-index:40;transform:translate(-50%,-60px);opacity:0;pointer-events:none;padding:8px 14px;border-radius:999px;background:var(--card);color:var(--ink2);box-shadow:0 4px 16px rgba(22,24,28,.14);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;white-space:nowrap;transition:transform .2s ease,opacity .2s ease";
+        sc.parentElement.appendChild(t);
+      }
+      return t;
+    };
+    const show = (text, d, anim) => { const t = tip(); if (!t) return; t.textContent = text; t.style.transition = anim ? "transform .2s ease,opacity .2s ease" : "none"; t.style.transform = "translate(-50%," + (d - 60) + "px)"; t.style.opacity = d > 8 ? "1" : "0"; };
+    const hide = () => show("", 0, true);
+    this._ptrStart = e => {
+      el = e.target && e.target.closest ? e.target.closest("#appscroll") : null;
+      if (!el || busy || el.scrollTop > 0 || this.state.stage !== "app" || !e.touches || e.touches.length !== 1) { y0 = null; return; }
+      y0 = e.touches[0].clientY; dy = 0;
+    };
+    this._ptrMove = e => {
+      if (y0 == null || !el) return;
+      if (el.scrollTop > 0) { y0 = null; hide(); return; }
+      dy = Math.max(0, e.touches[0].clientY - y0);
+      const d = Math.min(PULL + 20, dy * 0.6);
+      if (dy > 6) show(dy * 0.6 >= PULL ? "↻ Release to refresh" : "↓ Pull to refresh", d, false);
+    };
+    this._ptrEnd = () => {
+      if (y0 == null) return; y0 = null;
+      if (dy * 0.6 < PULL) { hide(); return; }
+      busy = true; show("Refreshing…", PULL, true);
+      if (this.online()) { this.syncAll(); apiCall("GET", "/me").then(r => { if (r.ok) this.setState({ verified: !!r.data.user.verified, officer: !!r.data.user.officer }, () => this.persist()); }); }
+      setTimeout(() => { busy = false; show("✓ Up to date", PULL, true); setTimeout(hide, 700); }, 900);
+    };
+    document.addEventListener("touchstart", this._ptrStart, { passive: true });
+    document.addEventListener("touchmove", this._ptrMove, { passive: true });
+    document.addEventListener("touchend", this._ptrEnd, { passive: true });
+    document.addEventListener("touchcancel", this._ptrEnd, { passive: true });
+  }
+
+  inviteFriends() {
+    const url = location.origin + location.pathname.replace(/index\.html$/, "");
+    const text = "Join me on Vandy Pinboard: log your pins, find trades and climb the leaderboard. Open the link in Safari, tap Share, then Add to Home Screen.";
+    const copy = () => { try { navigator.clipboard.writeText(text + " " + url).then(() => this.setState({ toast: "Invite link copied" }), () => this.setState({ toast: url })); } catch (e) { this.setState({ toast: url }); } };
+    if (navigator.share) navigator.share({ title: "Vandy Pinboard", text, url }).catch(err => { if (err && err.name !== "AbortError") copy(); });
+    else copy();
+  }
+
   tapPin(id, e) {
     // A finger that moved (a scroll or swipe) is not a tap.
     const d = this._tapXY; this._tapXY = null;
@@ -4006,7 +4063,7 @@ class Component extends DCLogic {
       canResetPw: !!API, openReset: () => this.setState({ stage: "reset", resetError: "", pw: "", pw2: "", resetCode: "", resetSent: false }),
       resetIntro: s.emailOn ? "Enter your Vanderbilt email and tap Email me a code. Then choose a new password." : "Message an officer in the club GroupMe for a reset code. It works for 48 hours.",
       resetCodeHint: s.emailOn ? "6-digit code from the email" : "6 letters and numbers",
-      resetCanEmail: !!(API && s.emailOn), resetEmailLabel: s.resetSending ? "Sending…" : s.resetSent ? "Code sent · resend" : "Email me a code",
+      resetSent: !!s.resetSent, resetCanEmail: !!(API && s.emailOn), resetEmailLabel: s.resetSending ? "Sending…" : s.resetSent ? "Code sent · resend" : "Email me a code",
       emailResetCode: () => {
         const v = (s.siEmail || "").trim().toLowerCase();
         if (!/^[^@\s]+@vanderbilt\.edu$/.test(v)) return this.setState({ resetError: "Enter your @vanderbilt.edu email first." });
@@ -4491,6 +4548,10 @@ class Component extends DCLogic {
       admNoMembers: !s.admLoading && (s.adm_members || []).length === 0,
       admMemberRows: (s.adm_members || []).filter(m => { const q = (s.admQuery || "").trim().toLowerCase(); return !q || [m.name, m.handle, m.email].some(x => String(x || "").toLowerCase().indexOf(q) > -1); }).map(m => Object.assign({
         title: (m.name || "Collector") + " " + (m.handle || "") + (m.officer ? " · Admin" : ""),
+        canVerify: !m.verified, verifyMember: () => this.admCall("POST", "/admin/members/" + m.id + "/verify", {}).then(r => {
+          if (!r.ok) return this.setState({ ccError: r.data.error || "Couldn't verify." });
+          this.setState({ adm_members: (this.state.adm_members || []).map(x => x.id === m.id ? Object.assign({}, x, { verified: true }) : x), toast: (m.name || "Member") + " is verified" });
+        }),
         canOfficer: true, officerLabel: m.officer ? "Admin ✓" : "Admin badge",
         offBg: m.officer ? "var(--navy)" : "transparent", offFg: m.officer ? "var(--blue-tint3)" : "var(--ink2)", offBorder: m.officer ? "var(--navy)" : "var(--line)",
         officerToggle: () => this.admCall("POST", "/admin/members/" + m.id + "/officer", { on: !m.officer }).then(r => {
@@ -5081,7 +5142,7 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    return Object.assign({}, this.modeVals(), this.extraVals(), this.settingsVals(), this.pinVals(), this.notifVals(), this.historyVals(), this.authVals(), this.appVals(), this.collVals(), this.leadVals(), this.tradeVals(), this.profileVals(), this.detailVals(), this.dropsVals(), this.swapVals(), this.dmVals(), this.wantVals(), this.compareVals(), this.shareVals(), this.ccVals(), this.backupVals(), this.pushVals(), this.netVals(), this.tourVals());
+    return Object.assign({}, this.modeVals(), this.extraVals(), this.settingsVals(), this.pinVals(), this.notifVals(), this.historyVals(), this.authVals(), this.appVals(), this.collVals(), this.leadVals(), this.tradeVals(), this.profileVals(), this.detailVals(), this.dropsVals(), this.swapVals(), this.dmVals(), this.wantVals(), this.compareVals(), this.shareVals(), this.ccVals(), this.backupVals(), this.pushVals(), this.netVals(), this.tourVals(), { inviteFriends: () => this.inviteFriends(), fewMembers: OTHERS.length < 10 });
   }
 }
 </script>

@@ -687,6 +687,11 @@ export class Club {
           } });
         }
         if ((mm = /^\/admin\/members\/([\w-]+)$/.exec(path)) && m === "DELETE") { this.removeUser(mm[1]); return json({ ok: true }); }
+        if ((mm = /^\/admin\/members\/([\w-]+)\/verify$/.exec(path)) && m === "POST") {
+          const u = this.row("SELECT id FROM users WHERE id = ? AND deleted = 0", mm[1]); if (!u) fail(404, "Member not found.");
+          this.run("UPDATE users SET verified = 1, updated = ? WHERE id = ?", this.now(), u.id);  // for codes stuck in a spam filter
+          return json({ ok: true });
+        }
         if ((mm = /^\/admin\/members\/([\w-]+)\/officer$/.exec(path)) && m === "POST") {
           const u = this.row("SELECT id FROM users WHERE id = ? AND deleted = 0", mm[1]); if (!u) fail(404, "Member not found.");
           this.run("UPDATE users SET officer = ?, updated = ? WHERE id = ?", body.on ? 1 : 0, this.now(), u.id);  // updated: members' apps pick it up
