@@ -504,16 +504,35 @@ button:active,a:active{transform:scale(.965)}
 <div style="width:40px;height:40px;flex:none;border-radius:999px;background:var(--blue-tint);color:var(--navy-fg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px">{{ th.initial }}</div>
 <div style="flex:1;min-width:0">
 <div style="display:flex;align-items:baseline;gap:7px">
-<div style="font-size:14.5px;font-weight:700">{{ th.name }}</div>
-<div style="font-size:10.5px;font-weight:800;color:var(--gold-deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">· {{ th.subject }}</div>
+<div style="font-size:14.5px;font-weight:{{ th.nameWeight }}">{{ th.name }}</div>
+<div style="font-size:10.5px;font-weight:800;color:var(--gold-deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0">{{ th.subject }}</div>
+<div style="flex:none;font-size:11px;color:var(--ink4)">{{ th.when }}</div>
 </div>
-<div style="font-size:12px;color:var(--ink4);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ th.preview }}</div>
+<div style="font-size:12px;color:{{ th.previewColor }};font-weight:{{ th.previewWeight }};margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ th.preview }}</div>
 </div>
-<div style="font-size:17px;color:var(--ink5)">›</div>
+<sc-if value="{{ th.unread }}" hint-placeholder-val="{{ false }}"><div style="width:10px;height:10px;flex:none;border-radius:999px;background:var(--gold)"></div></sc-if>
+<sc-if value="{{ th.read }}" hint-placeholder-val="{{ true }}"><div style="font-size:17px;color:var(--ink5)">›</div></sc-if>
 </div>
 </sc-for>
 </div>
-<div style="font-size:11.5px;line-height:1.45;color:var(--ink4);margin:16px 4px 0">To start a conversation, open Find trades or a pin you're missing and tap a collector. The first message has to be about a specific pin.</div>
+<sc-if value="{{ noThreads }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">No conversations yet.</div></sc-if>
+<sc-if value="{{ hasArchived }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ toggleArchived }}" style="width:100%;height:40px;margin-top:12px;border:none;background:none;font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:700;color:var(--gold-deep);cursor:pointer">{{ archivedLabel }}</button>
+<sc-if value="{{ showArchived }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ archivedList }}" as="th" hint-placeholder-count="2">
+<div style="display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:20px;background:var(--surface3)">
+<div onClick="{{ th.open }}" style="flex:1;min-width:0;cursor:pointer">
+<div style="font-size:13.5px;font-weight:700;color:var(--ink2)">{{ th.name }}</div>
+<div style="font-size:11.5px;color:var(--ink4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ th.preview }}</div>
+</div>
+<button onClick="{{ th.unarchive }}" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">Unarchive</button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</sc-if>
+<div style="font-size:11.5px;line-height:1.45;color:var(--ink4);margin:16px 4px 0">To start a conversation, open Find trades or a pin you're missing and tap a collector. The first message has to be about a specific pin. Tap a message you sent to delete it.</div>
 </sc-if>
 
 <sc-if value="{{ onInbox }}" hint-placeholder-val="{{ false }}">
@@ -542,7 +561,7 @@ button:active,a:active{transform:scale(.965)}
 <div style="width:38px;height:38px;flex:none;border-radius:999px;background:var(--surface);color:var(--ink2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px">{{ req.initial }}</div>
 <div style="flex:1;min-width:0">
 <div style="font-size:14.5px;font-weight:700">{{ req.name }}</div>
-<div style="font-size:11.5px;color:var(--ink4)">{{ req.handle }} · wants to see</div>
+<div style="font-size:11.5px;color:var(--ink4)">{{ req.handle }} · {{ req.kindLine }}</div>
 </div>
 <div style="width:44px;height:44px;flex:none;border-radius:13px;overflow:hidden;background:var(--surface)"><sc-if value="{{ req.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ req.pinImg }}" alt="{{ req.pinName }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
 </div>
@@ -1069,7 +1088,7 @@ Only you see this
 <div style="height:1px;background:var(--line2);margin:2px 0 14px"></div>
 <button onClick="{{ resetDemo }}" style="width:100%;height:46px;margin-bottom:9px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">{{ resetLabel }}</button>
 <sc-if value="{{ hasAccount }}" hint-placeholder-val="{{ false }}">
-<button onClick="{{ signOut }}" style="width:100%;height:46px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">Sign out</button>
+<button onClick="{{ signOut }}" style="width:100%;height:46px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">{{ signOutLabel }}</button>
 <button onClick="{{ openDelete }}" style="width:100%;height:44px;margin-top:6px;border:none;background:transparent;color:var(--ink3);font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer">Delete account</button>
 </sc-if>
 <sc-if value="{{ noAccount }}" hint-placeholder-val="{{ true }}">
@@ -1444,6 +1463,7 @@ Only you see this
 </div>
 </sc-for>
 </div>
+<input value="{{ swapNote }}" onInput="{{ onSwapNote }}" maxlength="200" placeholder="Add a note (optional), e.g. Rand at noon?" style="width:100%;height:48px;box-sizing:border-box;margin-bottom:12px;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
 <button onClick="{{ sendSwap }}" style="width:100%;height:50px;border:none;border-radius:999px;background:{{ swapBtnBg }};color:{{ swapBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">Send swap request</button>
 </div>
 </sc-if>
@@ -1453,16 +1473,24 @@ Only you see this
 <div style="flex:none;padding:52px 18px 12px;border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:11px">
 <button onClick="{{ closeThread }}" aria-label="Back to messages" style="flex:none;border:none;background:none;padding:0;font-size:19px;color:var(--gold-deep);cursor:pointer">←</button>
 <div style="width:36px;height:36px;flex:none;border-radius:999px;background:var(--blue-tint);color:var(--navy-fg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">{{ threadInitial }}</div>
-<div style="flex:1;min-width:0">
+<div onClick="{{ openThreadProfile }}" style="flex:1;min-width:0;cursor:pointer">
 <div style="font-size:15px;font-weight:800">{{ threadName }}</div>
-<div style="font-size:11.5px;color:var(--gold-deep);font-weight:700">About: {{ threadSubject }}</div>
+<div style="font-size:11.5px;color:var(--gold-deep);font-weight:700">{{ threadAbout }}</div>
 </div>
 <button onClick="{{ openSafety }}" aria-label="Report or block" style="flex:none;width:34px;height:34px;border:none;border-radius:999px;background:var(--surface);color:var(--ink3);font-size:15px;font-weight:800;line-height:1;cursor:pointer">⋯</button>
 </div>
-<div style="flex:1;min-height:0;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:9px">
+<div id="vp-thread-scroll" style="flex:1;min-height:0;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:9px">
 <div style="align-self:center;max-width:280px;text-align:center;font-size:11px;line-height:1.45;color:var(--ink4);padding:9px 13px;border-radius:14px;background:var(--surface3);margin-bottom:4px">Be kind and specific. Profanity, insults, and unkind language are blocked before they send.</div>
 <sc-for list="{{ threadMsgs }}" as="m" hint-placeholder-count="2">
-<div style="align-self:{{ m.align }};max-width:78%;padding:10px 14px;border-radius:{{ m.radius }};background:{{ m.bg }};color:{{ m.fg }};font-size:14px;line-height:1.4">{{ m.text }}</div>
+<sc-if value="{{ m.showDay }}" hint-placeholder-val="{{ false }}"><div style="align-self:center;font-size:11px;font-weight:700;color:var(--ink4);margin:6px 0 2px">{{ m.day }}</div></sc-if>
+<div onClick="{{ m.tap }}" style="align-self:{{ m.align }};max-width:78%;padding:10px 14px;border-radius:{{ m.radius }};background:{{ m.bg }};color:{{ m.fg }};font-size:14px;line-height:1.4;font-style:{{ m.style }};cursor:{{ m.cursor }};white-space:pre-wrap;overflow-wrap:anywhere">{{ m.text }}</div>
+<sc-if value="{{ m.showTime }}" hint-placeholder-val="{{ false }}"><div style="align-self:{{ m.align }};font-size:10.5px;color:var(--ink5);margin:-4px 6px 0">{{ m.time }}</div></sc-if>
+<sc-if value="{{ m.selected }}" hint-placeholder-val="{{ false }}">
+<div style="align-self:flex-end;display:flex;gap:6px;margin-top:-2px">
+<button onClick="{{ m.cancel }}" style="height:30px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:12px;font-weight:700;cursor:pointer">Cancel</button>
+<button onClick="{{ m.remove }}" style="height:30px;padding:0 12px;border:none;border-radius:999px;background:var(--panel);color:var(--panel-fg);font-family:'Figtree',system-ui,sans-serif;font-size:12px;font-weight:800;cursor:pointer">Delete for everyone</button>
+</div>
+</sc-if>
 </sc-for>
 </div>
 <div style="flex:none;padding:10px 16px 34px;border-top:1px solid var(--line2)">
@@ -1470,7 +1498,7 @@ Only you see this
 <div style="padding:9px 12px;margin-bottom:9px;border-radius:14px;background:var(--gold-tint2);color:var(--gold-deep);font-size:12px;line-height:1.4;font-weight:600">{{ draftError }}</div>
 </sc-if>
 <div style="display:flex;gap:9px;align-items:center">
-<input value="{{ draft }}" onInput="{{ onDraft }}" placeholder="Message about this pin…" style="flex:1;min-width:0;height:46px;padding:0 16px;font:inherit;font-size:14.5px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
+<input value="{{ draft }}" onInput="{{ onDraft }}" onKeyDown="{{ draftKey }}" enterkeyhint="send" placeholder="Message about this pin…" style="flex:1;min-width:0;height:46px;padding:0 16px;font:inherit;font-size:14.5px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
 <button onClick="{{ sendMsg }}" aria-label="Send message" style="flex:none;width:46px;height:46px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:17px;font-weight:800;cursor:pointer">↑</button>
 </div>
 </div>
@@ -1484,6 +1512,11 @@ Only you see this
 <div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1.12;margin-bottom:6px">{{ threadName }}</div>
 <div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:18px;text-wrap:pretty">If a conversation makes you uncomfortable, you can report it or stop it entirely. Both are private — they are never shown to the other collector.</div>
 <div style="display:flex;flex-direction:column;gap:9px">
+<sc-if value="{{ canArchive }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ archiveThread }}" style="width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;margin-bottom:9px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);text-align:left;cursor:pointer;font-family:'Figtree',system-ui,sans-serif;color:var(--ink)">
+<div style="flex:1;min-width:0"><div style="font-size:14.5px;font-weight:800">{{ archiveLabel }}</div><div style="font-size:12px;color:var(--ink3);margin-top:2px">{{ archiveSub }}</div></div>
+</button>
+</sc-if>
 <button onClick="{{ goReport }}" style="width:100%;padding:15px 17px;text-align:left;border:1.5px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;cursor:pointer">
 <div style="font-size:14.5px;font-weight:800">Report this conversation</div>
 <div style="font-size:12.5px;line-height:1.4;color:var(--ink2);margin-top:3px">Sends the messages to a club moderator to review.</div>
@@ -2392,7 +2425,7 @@ function freshUser() {
     threads: [], threadId: null, notifs: [], notifPrefs: { drops: true, reminders: true, swaps: true, messages: true, news: true },
     helpText: "", draft: "", instagram: "", favoritePin: null, rateFor: null,
     backupCode: "", backupDone: false, restoreOpen: false, restoreText: "", restoreArmed: false,
-    uid: null, netMsgs: {}, netSwaps: {}, netHelp: {}, appliedSwaps: [], migrateNeedsHandle: false, verified: false, verifySent: false, verifyCode: "",
+    uid: null, netMsgs: {}, netSwaps: {}, netHelp: {}, appliedSwaps: [], migrateNeedsHandle: false, archived: {}, lastRead: {}, msgSel: null, showArchived: false, verified: false, verifySent: false, verifyCode: "",
     ccOpen: false, ccClub: null, ccTokenInput: "", ccMsg: "", ccDirty: false, cmpOpen: false, cmpOther: null, cmpQr: "", picker: null, pinId: null, viewId: null, swapWith: null
   };
 }
@@ -2431,6 +2464,19 @@ function memberFrom(u) {
 }
 function pushSupported() { return !!(PUSH_BASE && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window); }
 function b64uToBytes(s) { s = String(s).replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
+function whenShort(t) {
+  const d = new Date(t), now = new Date();
+  if (d.toDateString() === now.toDateString()) return d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  const days = (now - d) / 864e5;
+  if (days < 6) return d.toLocaleDateString("en-US", { weekday: "short" });
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+}
+function dayLabel(t) {
+  const d = new Date(t), now = new Date(), y = new Date(now - 864e5);
+  if (d.toDateString() === now.toDateString()) return "Today";
+  if (d.toDateString() === y.toDateString()) return "Yesterday";
+  return d.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
+}
 function newSalt() {
   const a = new Uint8Array(16); crypto.getRandomValues(a);
   return Array.from(a, b => b.toString(16).padStart(2, "0")).join("");
@@ -2614,7 +2660,7 @@ class Component extends DCLogic {
           patch.owned = new Set(d.owned.map(String)); // keep ids not in today's list so a missing/old club.json never erases boards
           ["displayName", "handle", "classYear", "instagram", "favoritePin"].forEach(k => { if (d[k] !== undefined && d[k] !== null && d[k] !== "") patch[k] = d[k]; });
         }
-        ["themePref", "gridPref", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "uid", "appliedSwaps", "verified", "emailOn", "bannerOff", "holdHintSeen", "pushOnDevice", "pushInviteOff", "seenNews", "wants", "extras", "extraCounts", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
+        ["themePref", "gridPref", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "uid", "appliedSwaps", "archived", "lastRead", "verified", "emailOn", "bannerOff", "holdHintSeen", "pushOnDevice", "pushInviteOff", "seenNews", "wants", "extras", "extraCounts", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
         if (d.hasAccount && d.pwHash) Object.assign(patch, { hasAccount: true, email: d.email || "", stage: "app" });
         
         this._lastSnap = raw;
@@ -2625,7 +2671,7 @@ class Component extends DCLogic {
   }
   snapshot(owned) {
     const s = this.state;
-    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, uid: s.uid || null, verified: !!s.verified, emailOn: !!s.emailOn, appliedSwaps: s.appliedSwaps || [], bannerOff: s.bannerOff || "", holdHintSeen: !!s.holdHintSeen, pushOnDevice: !!s.pushOnDevice, pushInviteOff: !!s.pushInviteOff, seenNews: s.seenNews || [], wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {}, acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
+    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, uid: s.uid || null, archived: s.archived || {}, lastRead: s.lastRead || {}, verified: !!s.verified, emailOn: !!s.emailOn, appliedSwaps: s.appliedSwaps || [], bannerOff: s.bannerOff || "", holdHintSeen: !!s.holdHintSeen, pushOnDevice: !!s.pushOnDevice, pushInviteOff: !!s.pushInviteOff, seenNews: s.seenNews || [], wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {}, acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
   }
   persist(owned) {
     if (this.state.blank && !this.state.native) return;
@@ -3022,6 +3068,7 @@ class Component extends DCLogic {
         swapGet: s.swapGet.indexOf(p.id) > -1 ? s.swapGet.filter(x => x !== p.id) : s.swapGet.concat(p.id)
       }))),
       swapNoGive: give.length === 0, swapNoGet: get.length === 0,
+      swapNote: s.swapNote || "", onSwapNote: e => this.setState({ swapNote: e.target.value.slice(0, 200) }),
       swapGiveCount: s.swapGive.length, swapGetCount: s.swapGet.length,
       swapReady: s.swapGive.length > 0 || s.swapGet.length > 0,
       swapBtnBg: (s.swapGive.length || s.swapGet.length) ? "var(--gold)" : "var(--surface4)",
@@ -3030,9 +3077,11 @@ class Component extends DCLogic {
       sendSwap: () => {
         if (!s.swapGive.length && !s.swapGet.length) return;
         if (this.online()) {
-          apiCall("POST", "/swaps", { to: other.id, give: s.swapGive, get: s.swapGet }).then(r => {
+          const note = (s.swapNote || "").trim(), hit = note && flagged(note);
+          if (hit) return this.setState({ toast: "Not sent — reword “" + hit + "” in your note" });
+          apiCall("POST", "/swaps", { to: other.id, give: s.swapGive, get: s.swapGet, note }).then(r => {
             if (!r.ok) return this.setState({ toast: r.data.error || "Not sent. Try again." });
-            this.setState({ swapWith: null, swapGive: [], swapGet: [], toast: "Swap request sent to " + other.name }, () => this.syncAll());
+            this.setState({ swapWith: null, swapGive: [], swapGet: [], swapNote: "", toast: "Swap request sent to " + other.name }, () => this.syncAll());
           });
           return;
         }
@@ -3050,6 +3099,9 @@ class Component extends DCLogic {
     const s = this.state;
     const net = this.online();
     const threads = net ? this.threadsFromNet() : s.threads;
+    const lastRead = s.lastRead || {};
+    const isArchived = t => !!(s.archived || {})[t.with] && (t.lastInId || 0) <= (s.archived || {})[t.with];
+    const archivedThreads = threads.filter(t => (s.blocked || []).indexOf(t.with) === -1 && t.msgs.length && isArchived(t));
     const thread = s.threadId ? threads.find(t => t.id === s.threadId) : null;
     const nameOf = id => (OTHERS.find(c => c.id === id) || { name: "Collector" }).name;
     const blocked = s.blocked || [];
@@ -3099,25 +3151,64 @@ class Component extends DCLogic {
         unblock: () => { if (net) apiCall("POST", "/block", { id, on: false }); this.setState({ blocked: (this.state.blocked || []).filter(b => b !== id), toast: nameOf(id) + " unblocked" }); }
       })),
       hasBlocked: blocked.length > 0,
-      threadList: threads.filter(t => blocked.indexOf(t.with) === -1 && t.msgs.length).map(t => {
+      threadList: threads.filter(t => blocked.indexOf(t.with) === -1 && t.msgs.length && !isArchived(t)).map(t => {
         const last = t.msgs[t.msgs.length - 1];
+        const unread = net && t.lastInId > (lastRead[t.with] || 0) && s.threadId !== t.id;
         return {
           id: t.id, name: nameOf(t.with), initial: nameOf(t.with).charAt(0),
-          subject: BY_ID[t.subject] ? BY_ID[t.subject].name : "a pin",
-          preview: last.text.length > 58 ? last.text.slice(0, 58) + "…" : last.text,
-          mine: last.me, open: () => this.setState({ threadId: t.id, draft: "", draftError: "" })
+          subject: BY_ID[t.subject] ? "· " + BY_ID[t.subject].name : "",
+          preview: (last.me ? "You: " : "") + (last.deleted ? "Message deleted" : (last.text.length > 58 ? last.text.slice(0, 58) + "…" : last.text)),
+          when: last.at ? whenShort(last.at) : "",
+          unread, read: !unread, nameWeight: unread ? "800" : "700", previewWeight: unread ? "700" : "400", previewColor: unread ? "var(--ink)" : "var(--ink4)",
+          mine: last.me, open: () => this.setState({ threadId: t.id, draft: "", draftError: "", msgSel: null }, () => this.markRead())
         };
       }),
       threadOpen: !!thread,
       threadName: thread ? nameOf(thread.with) : "",
       threadInitial: thread ? nameOf(thread.with).charAt(0) : "",
       threadSubject: thread && BY_ID[thread.subject] ? BY_ID[thread.subject].name : "",
-      threadMsgs: thread ? thread.msgs.map((m, i) => ({
-        key: i, text: m.text,
-        bg: m.me ? "var(--gold)" : "var(--card)", fg: m.me ? "var(--on-gold)" : "var(--ink)",
-        align: m.me ? "flex-end" : "flex-start",
-        radius: m.me ? "18px 18px 6px 18px" : "18px 18px 18px 6px"
-      })) : [],
+      openThreadProfile: () => { if (thread && OTHERS.some(c => c.id === thread.with)) this.setState({ viewId: thread.with, threadId: null }); },
+      threadAbout: thread && BY_ID[thread.subject] ? "About: " + BY_ID[thread.subject].name : "Chat",
+      threadMsgs: thread ? thread.msgs.map((m, i, all) => {
+        const prev = all[i - 1], next = all[i + 1];
+        const dayOf = t => t ? new Date(t).toDateString() : "";
+        const sel = net && s.msgSel === m.id && m.me && !m.deleted;
+        return {
+          key: m.id || i, text: m.deleted ? "Message deleted" : m.text,
+          style: m.deleted ? "italic" : "normal",
+          bg: m.deleted ? "var(--surface3)" : m.me ? "var(--gold)" : "var(--card)", fg: m.deleted ? "var(--ink4)" : m.me ? "var(--on-gold)" : "var(--ink)",
+          align: m.me ? "flex-end" : "flex-start",
+          radius: m.me ? "18px 18px 6px 18px" : "18px 18px 18px 6px",
+          showDay: !!m.at && (!prev || dayOf(prev.at) !== dayOf(m.at)), day: m.at ? dayLabel(m.at) : "",
+          showTime: !!m.at && (!next || next.me !== m.me || (next.at - m.at) > 10 * 60e3), time: m.at ? new Date(m.at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : "",
+          cursor: net && m.me && !m.deleted ? "pointer" : "default",
+          tap: () => { if (net && m.me && !m.deleted && m.id) this.setState({ msgSel: s.msgSel === m.id ? null : m.id }); },
+          selected: sel, cancel: () => this.setState({ msgSel: null }),
+          remove: () => apiCall("DELETE", "/messages/" + m.id).then(r => {
+            if (!r.ok) return this.setState({ toast: r.data.error || "Couldn't delete." });
+            const nm = Object.assign({}, this.state.netMsgs || {}); if (nm[m.id]) nm[m.id] = Object.assign({}, nm[m.id], { deleted: true, text: "" });
+            this.setState({ netMsgs: nm, msgSel: null, toast: "Message deleted" });
+          })
+        };
+      }) : [],
+      draftKey: e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); this.dmVals().sendMsg(); } },
+      noThreads: net && !threads.some(t => blocked.indexOf(t.with) === -1 && t.msgs.length && !isArchived(t)),
+      hasArchived: archivedThreads.length > 0, showArchived: !!s.showArchived,
+      archivedLabel: (s.showArchived ? "Hide archived" : "Archived") + " (" + archivedThreads.length + ")",
+      toggleArchived: () => this.setState({ showArchived: !s.showArchived }),
+      archivedList: archivedThreads.map(t => { const last = t.msgs[t.msgs.length - 1]; return { name: nameOf(t.with), preview: last.deleted ? "Message deleted" : last.text,
+        open: () => this.setState({ threadId: t.id, draft: "" }, () => this.markRead()),
+        unarchive: () => { const a = Object.assign({}, s.archived || {}); delete a[t.with]; this.setState({ archived: a, toast: "Moved back to Messages" }, () => this.persist()); } }; }),
+      canArchive: net && !!thread && thread.msgs.length > 0,
+      archiveLabel: thread && isArchived(thread) ? "Unarchive conversation" : "Archive conversation",
+      archiveSub: thread && isArchived(thread) ? "Move it back to your Messages list." : "Hide it from Messages. It comes back if they message you again.",
+      archiveThread: () => {
+        if (!thread) return;
+        const a = Object.assign({}, s.archived || {});
+        if (isArchived(thread)) delete a[thread.with]; else a[thread.with] = thread.lastId || 1;
+        const on = !!a[thread.with];
+        this.setState({ archived: a, safety: null, threadId: on ? null : s.threadId, toast: on ? "Conversation archived" : "Moved back to Messages" }, () => this.persist());
+      },
       draft: s.draft, draftError: s.draftError,
       onDraft: e => this.setState({ draft: e.target.value, draftError: "" }),
       closeThread: () => this.setState({ threadId: null, draft: "", draftError: "" }),
@@ -3195,7 +3286,7 @@ class Component extends DCLogic {
         const pin = BY_ID[r.pin];
         const status = s.resolved[r.id];
         return {
-          id: r.id, name: from.name, handle: from.handle, initial: from.name.charAt(0),
+          id: r.id, name: from.name, handle: from.handle, initial: from.name.charAt(0), kindLine: "wants to see",
           pinName: pin.name, pinImg: pin.img, hasImg: !!pin.img, note: r.note,
           open: !status, done: !!status, canComplete: status === "accepted",
           complete: () => this.logSwap({ with: from.id, gave: [], got: [], about: pin.name },
@@ -3315,7 +3406,8 @@ class Component extends DCLogic {
       onInstagram: e => this.setState({ instagram: e.target.value }),
       openFavPicker: () => this.setState({ picker: "favorite" }),
       resetDemo: () => { const b = this.state.blank; const base = b ? new Set() : new Set(ME_START); this.persist(base); this.setState({ owned: base, requested: [], resolved: {}, swaps: [], wants: [], extras: [], extraCounts: {}, scanned: [], toast: b ? "Board cleared" : "Demo board reset" }); },
-      signOut: () => { try { ["vp-gh-token", "vp-gh-user", "vp-gh-admin"].forEach(k => localStorage.removeItem(k)); } catch (e) {} this.stopCamera(); if (API && getTok()) { this.netSignOut(); return; } this.setState({ ccOpen: false, ccClub: null, cmpOpen: false, stage: "email", hasAccount: false, email: "", code: "", pw: "", pw2: "", settingsOpen: false, settingsSec: null }, () => this.persist()) },
+      signOutLabel: s.signOutArmed ? "Tap again to sign out" : "Sign out",
+      signOut: () => { if (!s.signOutArmed) { this.setState({ signOutArmed: true }); clearTimeout(this._soT); this._soT = setTimeout(() => this.setState({ signOutArmed: false }), 4000); return; } this.setState({ signOutArmed: false }); try { ["vp-gh-token", "vp-gh-user", "vp-gh-admin"].forEach(k => localStorage.removeItem(k)); } catch (e) {} this.stopCamera(); if (API && getTok()) { this.netSignOut(); return; } this.setState({ ccOpen: false, ccClub: null, cmpOpen: false, stage: "email", hasAccount: false, email: "", code: "", pw: "", pw2: "", settingsOpen: false, settingsSec: null }, () => this.persist()) },
       pickerOpen: s.picker === "favorite",
       pickerTiles: PINS.filter(p => s.owned.has(p.id) && p.img).map(p => ({
         id: p.id, name: p.name, img: p.img,
@@ -3442,15 +3534,15 @@ class Component extends DCLogic {
       })),
       goHome: () => this.stopCamera() || this.setState({ cmpOpen: false, scanOpen: false, scan: null, deleteOpen: false, policyOpen: false, tab: "home", viewId: null, dropsOpen: false, notifOpen: false, threadId: null, swapWith: null, pinId: null, picker: null, safety: null, editing: false, settingsSec: null }),
       goCollection: () => this.setState({ tab: "collection", viewId: null }),
-      goLeaderboard: () => this.setState({ tab: "leaderboard", viewId: null }),
-      goTrade: () => this.setState({ tab: "trade", viewId: null }),
+      goLeaderboard: () => { this.setState({ tab: "leaderboard", viewId: null }); this.syncAll(); },
+      goTrade: () => { this.setState({ tab: "trade", viewId: null }); this.syncAll(); },
       goProfile: () => this.setState({ tab: "profile", viewId: null }),
       cHome: !s.viewId && s.tab === "home" ? "var(--gold-deep)" : "var(--ink3)",
       cColl: !s.viewId && s.tab === "collection" ? "var(--gold-deep)" : "var(--ink3)",
       cLead: !s.viewId && s.tab === "leaderboard" ? "var(--gold-deep)" : "var(--ink3)",
       cTrade: !s.viewId && s.tab === "trade" ? "var(--gold-deep)" : "var(--ink3)",
       cProf: !s.viewId && s.tab === "profile" ? "var(--gold-deep)" : "var(--ink3)",
-      hasBadge: inbox.length > 0, badgeCount: inbox.length,
+      hasBadge: this.online() ? this.unreadCount() > 0 : inbox.length > 0, badgeCount: this.online() ? this.unreadCount() : inbox.length,
       toastTop: (s.pinId || s.picker || s.swapWith || s.cmpOpen || s.ccOpen) ? "58px" : "auto",
       toastBottom: (s.pinId || s.picker || s.swapWith || s.cmpOpen || s.ccOpen) ? "auto" : "104px",
       toastOn: !!s.toast, toast: s.toast
@@ -3552,7 +3644,7 @@ class Component extends DCLogic {
     return {
       hasUnread: unread > 0, unreadCount: unread,
       notifOpen: !!s.notifOpen,
-      openNotifs: () => this.setState({ notifOpen: true }),
+      openNotifs: () => { this.setState({ notifOpen: true }); this.syncAll(); },
       closeNotifs: () => this.setState({ notifOpen: false }),
       markAllRead: () => { markSeen(clubNotes.map(n => n.id)); this.setState({ notifs: (s.notifs || []).map(n => Object.assign({}, n, { unread: false })) }); },
       notifEmpty: shown.length === 0,
@@ -3603,6 +3695,15 @@ class Component extends DCLogic {
 
   componentDidUpdate() {
     const s = this.state;
+    if (s.threadId) {
+      const t = this.online() ? this.threadsFromNet().find(x => x.id === s.threadId) : (s.threads || []).find(x => x.id === s.threadId);
+      const key = s.threadId + ":" + (t ? t.msgs.length : 0);
+      if (key !== this._threadKey) {
+        this._threadKey = key;
+        setTimeout(() => { const el = document.getElementById("vp-thread-scroll"); if (el) el.scrollTop = el.scrollHeight; }, 30);
+        if (this.online()) setTimeout(() => this.markRead(), 0);
+      }
+    } else this._threadKey = "";
     if (s.toast !== this._lastToast) {
       this._lastToast = s.toast;
       clearTimeout(this._toastT);
@@ -3760,7 +3861,13 @@ class Component extends DCLogic {
     } else if (this.state.hasAccount && this.state.pwHash) {
       this.setState({ stage: "migrate", pw: "", migrateError: "" });
     }
-    this._poll = setInterval(() => { if (document.visibilityState === "visible") this.syncAll(); }, 60000);
+    this._pollN = 0;
+    this._poll = setInterval(() => {
+      if (document.visibilityState !== "visible") return;
+      this._pollN++;
+      const s = this.state, busy = !!s.threadId || s.tab === "trade";   // chatting: check every 10 s, otherwise every minute
+      if (busy || this._pollN % 6 === 0) this.syncAll();
+    }, 10000);
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") this.syncAll(); });
     window.addEventListener("online", () => { this.scheduleBoardPush(); this.syncAll(); });
   }
@@ -3972,7 +4079,7 @@ class Component extends DCLogic {
         const note = (w.give.length ? "Offers " + names(w.give) : "") + (w.give.length && w.get.length ? " · " : "") + (w.get.length ? "Wants your " + names(w.get) : "") + (w.note ? " · “" + w.note + "”" : "");
         const status = w.status === "pending" ? null : w.status;
         return {
-          id: w.id, name: from.name, handle: from.handle, initial: from.name.charAt(0),
+          id: w.id, name: from.name, handle: from.handle, initial: from.name.charAt(0), kindLine: "swap request · " + whenShort(w.updated || w.at || Date.now()),
           pinName: shown.name, pinImg: shown.img || "", hasImg: !!shown.img, note,
           open: !status, done: !!status, canComplete: status === "accepted",
           complete: () => this.swapAction(w.id, "complete", "Swap logged · your board was updated"),
@@ -3984,15 +4091,29 @@ class Component extends DCLogic {
         };
       });
   }
+  markRead() {
+    const s = this.state; if (!s.threadId) return;
+    const t = this.threadsFromNet().find(x => x.id === s.threadId); if (!t) return;
+    const lr = Object.assign({}, s.lastRead || {});
+    if ((lr[t.with] || 0) < t.lastId) { lr[t.with] = t.lastId; this.setState({ lastRead: lr }, () => this.persist()); }
+  }
+  unreadCount() {
+    if (!this.online()) return 0;
+    const s = this.state, blocked = s.blocked || [], lr = s.lastRead || {}, arch = s.archived || {};
+    const threads = this.threadsFromNet().filter(t => blocked.indexOf(t.with) === -1 && t.lastInId > (lr[t.with] || 0) && t.id !== s.threadId && !(arch[t.with] && t.lastInId <= arch[t.with]));
+    const swaps = Object.values(s.netSwaps || {}).filter(w => w.to === s.uid && w.status === "pending" && blocked.indexOf(w.from) === -1).length;
+    return threads.length + swaps;
+  }
   threadsFromNet() {
     const s = this.state, me = s.uid, by = {};
     Object.values(s.netMsgs || {}).sort((a, b) => a.id - b.id).forEach(m => {
       const other = m.from === me ? m.to : m.from;
       const t = by[other] || (by[other] = { id: "t-" + other, with: other, subject: m.pin || null, msgs: [], last: 0 });
       if (m.pin) t.subject = m.pin;
-      t.msgs.push({ me: m.from === me, text: m.text, at: m.at }); t.last = m.at;
+      t.msgs.push({ id: m.id, me: m.from === me, text: m.text, deleted: !!m.deleted, at: m.at }); t.last = m.at;
     });
     (s.threads || []).forEach(t => { if (!by[t.with]) by[t.with] = Object.assign({}, t, { id: "t-" + t.with, msgs: t.msgs || [], last: Date.now() }); });
+    Object.values(by).forEach(t => { t.lastId = t.msgs.reduce((n, m) => Math.max(n, m.id || 0), 0); t.lastInId = t.msgs.reduce((n, m) => !m.me && !m.deleted ? Math.max(n, m.id || 0) : n, 0); });
     return Object.values(by).sort((a, b) => b.last - a.last);
   }
   pushVals() {

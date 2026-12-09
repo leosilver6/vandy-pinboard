@@ -237,6 +237,8 @@ export class Club {
     q(`CREATE TABLE IF NOT EXISTS hits (k TEXT, t INTEGER)`);
     q(`CREATE TABLE IF NOT EXISTS codes (email TEXT, purpose TEXT, code TEXT, expires INTEGER, tries INTEGER DEFAULT 0, PRIMARY KEY (email, purpose))`);
     try { q(`ALTER TABLE users ADD COLUMN verified INTEGER DEFAULT 0`); } catch (e) {}
+    try { q(`ALTER TABLE messages ADD COLUMN deleted INTEGER DEFAULT 0`); } catch (e) {}
+    try { q(`ALTER TABLE messages ADD COLUMN updated INTEGER`); } catch (e) {}
     q(`CREATE INDEX IF NOT EXISTS hits_k ON hits(k, t)`);
   }
   rows(query, ...args) { return this.sql.exec(query, ...args).toArray(); }
@@ -480,8 +482,8 @@ export class Club {
       if (path === "/inbox" && m === "GET") {
         const u = await this.auth(req);
         const since = Number(url.searchParams.get("since")) || 0;
-        const messages = this.rows("SELECT * FROM messages WHERE (to_id = ? OR from_id = ?) AND created >= ? ORDER BY id LIMIT 1000", u.id, u.id, since)
-          .map(x => ({ id: x.id, from: x.from_id, to: x.to_id, pin: x.pin, text: x.body, at: x.created }));
+        const messages = this.rows("SELECT * FROM messages WHERE (to_id = ? OR from_id = ?) AND (created >= ? OR updated >= ?) ORDER BY id LIMIT 1000", u.id, u.id, since, since)
+          .map(x => ({ id: x.id, from: x.from_id, to: x.to_id, pin: x.pin, text: x.deleted ? "" : x.body, deleted: !!x.deleted, at: x.created }));
         const swaps = this.rows("SELECT * FROM swaps WHERE (to_id = ? OR from_id = ?) AND updated >= ? ORDER BY id LIMIT 500", u.id, u.id, since)
           .map(x => ({ id: x.id, from: x.from_id, to: x.to_id, give: parse(x.give, []), get: parse(x.get, []), note: x.note || "", status: x.status, at: x.created, updated: x.updated }));
         const help = this.rows("SELECT id, kind, body, reply, created, replied FROM help WHERE by_id = ? AND (created >= ? OR replied >= ?) ORDER BY id", u.id, since, since);
@@ -500,6 +502,13 @@ export class Club {
         const id = this.row("SELECT last_insert_rowid() AS id").id;
         await this.pushTo(to.id, { title: "Message from " + u.name, body: text.slice(0, 120), tag: "msg-" + u.id, url: "./" });
         return json({ message: { id, from: u.id, to: to.id, pin: str(body.pin, 64) || null, text, at: t } });
+      }
+      if ((mm = /^\/messages\/(\d+)$/.exec(path)) && m === "DELETE") {
+        const u = await this.auth(req);
+        const msg = this.row("SELECT * FROM messages WHERE id = ?", Number(mm[1]));
+        if (!msg || msg.from_id !== u.id) fail(404, "You can only delete your own messages.");
+        this.run("UPDATE messages SET deleted = 1, body = '', updated = ? WHERE id = ?", this.now(), msg.id);
+        return json({ ok: true, id: msg.id });
       }
       if (path === "/swaps" && m === "POST") {
         const u = await this.auth(req);
