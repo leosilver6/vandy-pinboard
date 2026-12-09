@@ -1,6 +1,6 @@
 {
   "_help": "Edit this file to update the app for everyone. Guide: see README.md, section 'Updating club content'.",
-  "updated": "2026-12-09T05:51:29.614Z",
+  "updated": "2026-12-09T15:43:36.167Z",
   "seasons": ["2026-27", "2025-26"],
   "pins": [
     {"id": "home-sweet-home", "name": "Home Sweet Home", "season": "2025-26", "secret": false, "rarity": 1},
@@ -60,8 +60,6 @@
     {"id": "a10", "mark": "L", "name": "Stacks Pass", "description": "Own both Southern Festival pins and the Writing Studio pin", "rule": {"type": "pins", "pins": ["writing-studio", "southern-festival-books-2025", "southern-festival-books-2026"]}}
   ],
   "drops": [],
-  "announcements": [
-    {"id": "n1796795489613", "date": "2026-12-08", "title": "Test", "body": "This is a test message to see if it works", "push": true}
-  ],
+  "announcements": [],
   "push": "https://pinboard-push.vandypinboard.workers.dev"
 }
