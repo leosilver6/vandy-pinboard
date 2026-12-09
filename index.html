@@ -304,6 +304,20 @@ button:active,a:active{transform:scale(.965)}
 
 </sc-if>
 
+<sc-if value="{{ hasMatchCard }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ goMatches }}" style="display:flex;gap:12px;align-items:center;padding:14px 16px;margin-top:14px;border-radius:24px;background:var(--card);cursor:pointer;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div style="display:flex;flex:none">
+<sc-for list="{{ matchThumbs }}" as="t" hint-placeholder-count="3">
+<div style="width:40px;height:40px;margin-right:-10px;border-radius:12px;overflow:hidden;background:var(--surface);border:2px solid var(--card)"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
+</sc-for>
+</div>
+<div style="flex:1;min-width:0;margin-left:10px">
+<div style="font-size:14.5px;font-weight:800;line-height:1.25">{{ matchTitle }}</div>
+<div style="font-size:12.5px;line-height:1.4;color:var(--ink2);margin-top:2px">{{ matchSub }}</div>
+</div>
+<div style="font-size:18px;color:var(--ink5)">›</div>
+</div>
+</sc-if>
 <sc-if value="{{ needVerify }}" hint-placeholder-val="{{ false }}">
 <div style="padding:16px;margin-top:14px;border-radius:24px;background:var(--card);box-shadow:0 2px 10px rgba(22,24,28,.05)">
 <div style="font-size:14.5px;font-weight:800;line-height:1.25">Verify your email</div>
@@ -441,7 +455,7 @@ button:active,a:active{transform:scale(.965)}
 </sc-if>
 </div>
 <div style="font-size:{{ nameSize }};font-weight:700;line-height:1.2;margin-top:6px;color:{{ pin.nameColor }};display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere">{{ pin.name }}</div>
-<sc-if value="{{ showRarity }}" hint-placeholder-val="{{ true }}"><div style="font-size:10.5px;color:var(--ink4);margin-top:1px">✪ {{ pin.rarity }}</div></sc-if>
+<sc-if value="{{ showRarity }}" hint-placeholder-val="{{ true }}"><div style="font-size:10.5px;color:var(--ink4);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ pin.rarity }}</div></sc-if>
 </div>
 </sc-for>
 </div>
@@ -457,6 +471,11 @@ button:active,a:active{transform:scale(.965)}
 <sc-if value="{{ onLead }}" hint-placeholder-val="{{ false }}">
 <div style="padding:0 20px;animation:vpFade .26s cubic-bezier(.2,.8,.3,1) both">
 <div style="font-family:'Caprasimo',serif;font-size:29px;line-height:1.05;margin-bottom:16px;text-align:center">Leaderboard</div>
+<div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:10px">
+<sc-for list="{{ leadModes }}" as="chip" hint-placeholder-count="2">
+<button onClick="{{ chip.pick }}" style="flex:1;height:36px;border:none;border-radius:999px;background:{{ chip.bg }};color:{{ chip.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:700;cursor:pointer">{{ chip.label }}</button>
+</sc-for>
+</div>
 <div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:18px">
 <sc-for list="{{ yearChips }}" as="chip" hint-placeholder-count="3">
 <button onClick="{{ chip.pick }}" style="flex:1;height:38px;border:none;border-radius:999px;background:{{ chip.bg }};color:{{ chip.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer">{{ chip.label }}</button>
@@ -475,7 +494,7 @@ button:active,a:active{transform:scale(.965)}
 </sc-if>
 </div>
 <div style="height:6px;border-radius:999px;background:var(--page1);overflow:hidden;margin:7px 0 5px"><div style="height:100%;border-radius:999px;background:{{ row.barColor }};width:{{ row.pctW }}"></div></div>
-<div style="font-size:11.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ row.owned }}/{{ row.total }} official · {{ row.secretOwned }} secret</div>
+<div style="font-size:11.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ row.line }}</div>
 </div>
 <div style="flex:none;padding:4px 10px;border-radius:999px;background:{{ row.rankBg }};color:{{ row.rankFg }};font-size:11px;font-weight:800">{{ row.rank }}</div>
 </div>
@@ -779,7 +798,7 @@ button:active,a:active{transform:scale(.965)}
 
 <div style="display:flex;align-items:center;gap:9px;margin-bottom:14px">
 <div style="padding:5px 13px;border-radius:999px;background:{{ profRankBg }};color:{{ profRankFg }};font-size:12.5px;font-weight:800">{{ profRank }}</div>
-<div style="font-size:13px;color:var(--ink2)">{{ profPct }}% complete</div>
+<div style="font-size:13px;color:var(--ink2)">{{ profPct }}% complete · <strong style="color:var(--ink)">{{ profScore }} pts</strong></div>
 </div>
 
 <div style="display:flex;align-items:baseline;justify-content:space-between;margin:22px 0 12px">
@@ -1254,7 +1273,7 @@ Only you see this
 
 <div style="display:flex;gap:10px;margin-bottom:14px">
 <div style="flex:1;background:var(--card);border-radius:22px;padding:15px 14px;text-align:center">
-<div style="font-family:'Caprasimo',serif;font-size:22px;line-height:1">✪ {{ pinRarity }}</div>
+<div style="font-family:'Caprasimo',serif;font-size:22px;line-height:1">{{ pinRarity }}</div>
 <div style="font-size:11px;color:var(--ink4);margin-top:5px">{{ pinRarityLabel }}</div>
 </div>
 <div style="flex:1;background:var(--card);border-radius:22px;padding:15px 14px;text-align:center">
@@ -1263,7 +1282,7 @@ Only you see this
 </div>
 <div style="flex:1;background:var(--card);border-radius:22px;padding:15px 14px;text-align:center">
 <div style="font-family:'Caprasimo',serif;font-size:22px;line-height:1">{{ pinHolderPct }}%</div>
-<div style="font-size:11px;color:var(--ink4);margin-top:5px">Circulation</div>
+<div style="font-size:11px;color:var(--ink4);margin-top:5px">of collectors own it</div>
 </div>
 </div>
 
@@ -1689,7 +1708,8 @@ Only you see this
 <button onClick="{{ c.pick }}" style="flex:1;height:40px;border-radius:999px;border:1.5px solid {{ c.border }};background:{{ c.bg }};color:{{ c.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer">{{ c.label }}</button>
 </sc-for>
 </div>
-<label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Rarity</label>
+<label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">{{ pRarityTitle }}</label>
+<div style="font-size:12px;line-height:1.4;color:var(--ink3);margin:-4px 0 10px">{{ pRarityHelp }}</div>
 <div style="display:flex;gap:7px;margin-bottom:14px">
 <sc-for list="{{ pRarityChips }}" as="c" hint-placeholder-count="4">
 <button onClick="{{ c.pick }}" style="flex:1;height:40px;border-radius:999px;border:1.5px solid {{ c.border }};background:{{ c.bg }};color:{{ c.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer">{{ c.label }}</button>
@@ -2477,6 +2497,35 @@ function dayLabel(t) {
   if (d.toDateString() === y.toDateString()) return "Yesterday";
   return d.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
 }
+// ---- Live rarity ----
+// Official pins: tier from the share of active collectors who own it (blended with the officers' starting guess
+// while the club is small). Secret pins: tier set by officers. Each tier is worth points; score = points owned.
+const TIERS = [
+  { key: "Legendary", max: 0.04, pts: 8, color: "var(--navy-deep)", bg: "var(--blue-l)" },
+  { key: "Epic", max: 0.10, pts: 5, color: "var(--gold-3)", bg: "var(--gold-soft)" },
+  { key: "Rare", max: 0.25, pts: 3, color: "var(--navy-fg)", bg: "var(--blue-tint)" },
+  { key: "Uncommon", max: 0.50, pts: 2, color: "var(--gold-deep)", bg: "var(--gold-tint2)" },
+  { key: "Common", max: 1.01, pts: 1, color: "var(--ink2)", bg: "var(--line2)" }
+];
+const START_SHARE = { 1: 0.6, 1.5: 0.3, 2: 0.12 };            // officers' starting guess for official pins
+const SECRET_TIER = { 1: "Rare", 1.5: "Epic", 2: "Legendary" }; // officers' tier for secret pins
+const tierByName = n => TIERS.find(t => t.key === n) || TIERS[2];
+const tierForShare = share => TIERS.find(t => share < t.max) || TIERS[4];
+let _rarityMemo = { sig: "", table: {} };
+function rarityTable(people) {
+  const active = people.filter(p => OFFICIAL.some(o => p.owned.has(o.id)));
+  const sig = active.length + ":" + active.map(p => p.id + ":" + p.owned.size).join(",");
+  if (sig === _rarityMemo.sig) return _rarityMemo.table;
+  const n = active.length, w = Math.max(0, Math.min(1, (n - 1) / 19)), table = {};
+  PINS.forEach(p => {
+    const owners = active.filter(x => x.owned.has(p.id)).length;
+    if (p.secret) { const t = tierByName(SECRET_TIER[p.rarity] || "Rare"); table[p.id] = { tier: t, pts: t.pts, owners, share: n ? owners / n : 0, live: false }; return; }
+    const live = n ? owners / n : 0, start = START_SHARE[p.rarity] != null ? START_SHARE[p.rarity] : 0.4;
+    const share = w * live + (1 - w) * start, t = tierForShare(share);
+    table[p.id] = { tier: t, pts: t.pts, owners, share: n ? owners / n : 0, live: w >= 1 };
+  });
+  _rarityMemo = { sig, table }; return table;
+}
 function newSalt() {
   const a = new Uint8Array(16); crypto.getRandomValues(a);
   return Array.from(a, b => b.toString(16).padStart(2, "0")).join("");
@@ -2699,19 +2748,28 @@ class Component extends DCLogic {
     const officials = year === "Overall" ? OFFICIAL : OFFICIAL.filter(p => p.year === year);
     const secrets = year === "Overall" ? SECRET : SECRET.filter(p => p.year === year);
     const ownedOfficial = officials.filter(p => person.owned.has(p.id));
+    const rt = rarityTable(this.everyone());
+    const score = officials.concat(secrets).filter(p => person.owned.has(p.id)).reduce((n, p) => n + ((rt[p.id] || {}).pts || 0), 0);
     const pct = officials.length ? (ownedOfficial.length / officials.length) * 100 : 0;
     let rank = "Bronze";
     for (const [t, r] of RANKS) { if (pct / 100 >= t) { rank = r; break; } }
     return {
-      owned: ownedOfficial.length, total: officials.length, pct, rank,
+      owned: ownedOfficial.length, total: officials.length, pct, rank, score,
       rarity: ownedOfficial.reduce((s, p) => s + (p.rarity || 0), 0),
       secretOwned: secrets.filter(p => person.owned.has(p.id)).length,
       secretTotal: secrets.length,
       perfect: officials.length > 0 && ownedOfficial.length === officials.length
     };
   }
-  board(year) {
+  board(year, mode) {
     const list = year === "Overall" ? this.everyone() : this.everyone();
+    if (mode === "score") {
+      // Top score: highest score first; same score shares a place; official pins then name order within.
+      const rows = list.map(p => ({ person:p, s:this.statsFor(p, year) }))
+        .sort((a, b) => b.s.score - a.s.score || b.s.owned - a.s.owned || a.person.name.localeCompare(b.person.name));
+      rows.forEach((row, i) => { const prev = rows[i - 1]; row.place = prev && row.s.score === prev.s.score ? prev.place : i + 1; });
+      return rows;
+    }
     // Place: most official pins, then most secret pins. Same official AND secret count = shared place (1, 1, 3…).
     // Within a shared place the hidden rarity score orders the list, then name.
     const rows = list.map(p => ({ person:p, s:this.statsFor(p, year) }))
@@ -2977,7 +3035,7 @@ class Component extends DCLogic {
           filter: have ? "none" : this.missingFilter(),
           ring: have ? "var(--gold)" : "transparent",
           nameColor: have ? "var(--ink)" : "var(--ink3)",
-          rarity: p.rarity === null ? "TBD" : String(p.rarity),
+          rarity: (() => { const r = rarityTable(this.everyone())[p.id]; return r ? r.tier.key + " · " + r.pts : "—"; })(),
           scale: s.pressId === p.id ? 0.93 : 1,
           down: () => this.pressStart(p.id),
           up: () => this.pressEnd(),
@@ -3359,6 +3417,7 @@ class Component extends DCLogic {
     const fav = s.favoritePin && s.owned.has(s.favoritePin) ? BY_ID[s.favoritePin] : null;
     const awards = this.awards();
     return {
+      profScore: this.statsFor(me, "Overall").score,
       profName: me.name, profHandle: me.handle, profClass: String(me.classYear),
       profInstagram: s.instagram,
       profInitial: me.name.charAt(0).toUpperCase(),
@@ -3455,7 +3514,9 @@ class Component extends DCLogic {
     const s = this.state;
     const medals = { 1: "①", 2: "②", 3: "③" };
     return {
-      leadRows: this.board(s.year).map(r => ({
+      leadModes: [["pins", "Most pins"], ["score", "Top score"]].map(([k, l]) => ({ label: l, bg: (s.leadMode || "pins") === k ? "var(--card)" : "transparent", fg: (s.leadMode || "pins") === k ? "var(--ink)" : "var(--ink3)", pick: () => this.setState({ leadMode: k }) })),
+      leadRows: this.board(s.year, s.leadMode).map(r => ({
+        line: s.leadMode === "score" ? r.s.score + " pts · " + r.s.owned + "/" + r.s.total + " official · " + r.s.secretOwned + " secret" : r.s.owned + "/" + r.s.total + " official · " + r.s.secretOwned + " secret",
         place: "#" + r.place,
         placeColor: r.place <= 3 ? "var(--gold)" : "var(--ink4)",
         initial: r.person.name.charAt(0),
@@ -3695,6 +3756,7 @@ class Component extends DCLogic {
 
   componentDidUpdate() {
     const s = this.state;
+    this.syncAppBadge();
     if (s.threadId) {
       const t = this.online() ? this.threadsFromNet().find(x => x.id === s.threadId) : (s.threads || []).find(x => x.id === s.threadId);
       const key = s.threadId + ":" + (t ? t.msgs.length : 0);
@@ -3934,6 +3996,19 @@ class Component extends DCLogic {
             () => this.applyUser(r.data.user, { pw: "", pw2: "", resetCode: "", tab: "home", toast: "Password changed · you're signed in" }));
         });
       },
+      ...(() => {
+        const wants = (s.wants || []).filter(id => BY_ID[id] && !s.owned.has(id)), blocked = s.blocked || [];
+        const people = OTHERS.filter(c => blocked.indexOf(c.id) === -1 && (c.extras || []).some(id => wants.indexOf(id) > -1));
+        const pins = Array.from(new Set(people.flatMap(c => (c.extras || []).filter(id => wants.indexOf(id) > -1))));
+        const theyWant = OTHERS.filter(c => blocked.indexOf(c.id) === -1 && (c.wants || []).some(id => (s.extras || []).indexOf(id) > -1 && s.owned.has(id))).length;
+        return {
+          hasMatchCard: s.stage === "app" && people.length > 0,
+          matchTitle: people.length + " collector" + (people.length === 1 ? " has" : "s have") + " pins you're looking for",
+          matchSub: pins.slice(0, 3).map(id => BY_ID[id].name).join(", ") + (pins.length > 3 ? " and more" : "") + (theyWant ? " · " + theyWant + " want your extras" : ""),
+          matchThumbs: pins.slice(0, 3).map(id => ({ name: BY_ID[id].name, img: BY_ID[id].img || "", hasImg: !!BY_ID[id].img })),
+          goMatches: () => this.setState({ tab: "trade", tradeTab: "matches", viewId: null }, () => this.syncAll())
+        };
+      })(),
       needVerify: !!(API && s.emailOn && getTok() && s.stage === "app" && s.hasAccount && !s.verified),
       acctEmailShown: s.acctEmail || s.email || "your email",
       verifySent: !!s.verifySent, verifyCode: s.verifyCode || "",
@@ -4096,6 +4171,21 @@ class Component extends DCLogic {
     const t = this.threadsFromNet().find(x => x.id === s.threadId); if (!t) return;
     const lr = Object.assign({}, s.lastRead || {});
     if ((lr[t.with] || 0) < t.lastId) { lr[t.with] = t.lastId; this.setState({ lastRead: lr }, () => this.persist()); }
+  }
+  badgeTotal() {
+    // Trade (unread chats + pending swap requests) + unread club news, drops and officer replies in the bell.
+    if (!this.state.hasAccount || this.state.stage !== "app") return 0;
+    let n = this.unreadCount();
+    try { const nv = this.notifVals(); n += (nv.notifList || []).filter(x => x.unread && !/^(m-|s-)/.test(x.id)).length; } catch (e) {}
+    return n;
+  }
+  syncAppBadge() {
+    const n = this.badgeTotal();
+    if (n === this._badgeN) return; this._badgeN = n;
+    try {
+      if (navigator.setAppBadge) { if (n > 0) navigator.setAppBadge(n).catch(() => {}); else if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {}); }
+      if (window.caches) caches.open("pinboard-badge").then(c => c.put("count", new Response(String(n)))).catch(() => {});
+    } catch (e) {}
   }
   unreadCount() {
     if (!this.online()) return 0;
@@ -4512,7 +4602,9 @@ class Component extends DCLogic {
       pImgLabel: s.pImg ? "Change photo" : (pEditing ? "Replace photo" : "Choose photo"),
       onPImg: e => { const file = e.target.files && e.target.files[0]; if (!file) return; squareImage(file).then(img => this.setState({ pImg: img, ccError: "" })).catch(() => fail("Couldn't read that photo. Try a JPG or PNG.")); },
       pSeasonChips: seasons.slice(0, 4).map(y => chip(pSeason === y, y, () => this.setState({ pSeason: y }))),
-      pRarityChips: [[1, "✪ 1"], [1.5, "✪ 1.5"], [2, "✪ 2"], [null, "TBD"]].map(([v, l]) => chip(pRarity === v, l, () => this.setState({ pRarity: v }))),
+      pRarityTitle: s.pSecret ? "Rarity tier" : "Starting rarity",
+      pRarityHelp: s.pSecret ? "Secret pins keep the tier you set. It sets their points." : "Just a first guess. Once collectors log it, rarity updates on its own from how many own it.",
+      pRarityChips: (s.pSecret ? [[1, "Rare"], [1.5, "Epic"], [2, "Legendary"]] : [[1, "Common"], [1.5, "Rare"], [2, "Very rare"], [null, "Not sure"]]).map(([v, l]) => chip(pRarity === v, l, () => this.setState({ pRarity: v }))),
       pTypeChips: [[false, "Official"], [true, "Secret"]].map(([v, l]) => chip(!!s.pSecret === v, l, () => this.setState({ pSecret: v }))),
       cancelPinEdit: () => this.setState(resetPin),
       savePin: () => {
@@ -4537,7 +4629,7 @@ class Component extends DCLogic {
       },
       ccPinCount: pins.length,
       ccPinRows: pins.slice().reverse().map(p => Object.assign({
-        title: p.name, sub: p.season + " · " + (p.secret ? "Secret" : "Official") + " · ✪ " + (typeof p.rarity === "number" ? p.rarity : "TBD") + (s.adm_pins ? (q => " · owned by " + q.owned + " · wanted by " + q.wanted + " · " + q.extras + " extra" + (q.extras === 1 ? "" : "s"))(Object.assign({ owned: 0, wanted: 0, extras: 0 }, (s.adm_pins.pins || {})[p.id] || {})) : ""),
+        title: p.name, sub: p.season + " · " + (p.secret ? "Secret" : "Official") + " · " + ((r => r ? r.tier.key + " (" + r.pts + " pts)" : "")(rarityTable(this.everyone())[p.id])) + (s.adm_pins ? (q => " · owned by " + q.owned + " · wanted by " + q.wanted + " · " + q.extras + " extra" + (q.extras === 1 ? "" : "s"))(Object.assign({ owned: 0, wanted: 0, extras: 0 }, (s.adm_pins.pins || {})[p.id] || {})) : ""),
         img: pinImg(p), hasImg: !!pinImg(p), canEdit: true, editLabel: "Edit",
         edit: () => this.setState({ pEdit: p.id, pName: p.name, pSeason: p.season, pSecret: !!p.secret, pRarity: typeof p.rarity === "number" ? p.rarity : null, pImg: null, ccError: "" }),
         remove: confirm("p" + p.id, () => this.ccSave(d => { d.pins = (d.pins || []).filter(x => x.id !== p.id); d.drops = (d.drops || []).filter(x => x.pin !== p.id); (d.awards || []).forEach(a => { if (a.rule && Array.isArray(a.rule.pins)) a.rule.pins = a.rule.pins.filter(x => x !== p.id); }); }, "Remove pin: " + p.name).catch(() => {}))
@@ -4764,10 +4856,10 @@ class Component extends DCLogic {
       pinStatusText: have ? "In your collection" : "Still missing", pinScanned: (s.scanned || []).indexOf(p.id) > -1,
       pinStatusBg: have ? "var(--gold)" : "var(--surface)",
       pinStatusFg: have ? "var(--on-gold)" : "var(--ink3)",
-      pinRarity: p.rarity === null ? "TBD" : String(p.rarity),
-      pinRarityLabel: p.rarity === null ? "Rarity pending" : p.rarity >= 2 ? "Very rare" : p.rarity >= 1.5 ? "Rare" : "Common",
+      ...(() => { const r = rarityTable(this.everyone())[p.id] || { tier: TIERS[2], pts: 3, share: 0 }; return {
+        pinRarity: r.pts + " pt" + (r.pts === 1 ? "" : "s"), pinRarityLabel: r.tier.key + (p.secret ? " · set by officers" : r.live ? "" : " · settling"),
+        pinHolderPct: Math.round(r.share * 100) }; })(),
       pinHolders: count, pinBoardCount: total,
-      pinHolderPct: Math.round((count / total) * 100),
       pinHasDrop: !!drop, pinNoDrop: !drop, pinDropKicker: dropKicker,
       pinDropDate: drop ? drop.date : "", pinDropTime: drop ? drop.time : "",
       pinDropPlace: drop ? drop.place : "", pinDropNote: drop ? drop.note : "",

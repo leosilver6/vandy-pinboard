@@ -345,6 +345,38 @@ export class Club {
     }
     if (consume) this.run("DELETE FROM codes WHERE email = ? AND purpose = ?", email, purpose);
   }
+  async pinNames() {
+    if (this._club && this._club.until > Date.now()) return this._club.names;
+    const names = {};
+    try { const r = await fetch((this.env.SITE || "").replace(/\/?$/, "/") + "club.json"); if (r.ok) (await r.json()).pins.forEach(p => { names[p.id] = p.name; }); } catch (e) {}
+    this._club = { names, until: Date.now() + HOUR }; return names;
+  }
+  // When someone lists a new extra or starts looking for a pin, tell the members on the other side of that match.
+  async matchAlerts(u, before, after) {
+    const added = (k) => after[k].filter(id => before[k].indexOf(id) === -1);
+    const newExtras = added("extras"), newWants = added("wants");
+    if (!newExtras.length && !newWants.length) return;
+    const names = await this.pinNames(), pn = id => names[id] || id.replace(/-/g, " ");
+    const others = this.rows("SELECT id, owned, wants, extras, verified FROM users WHERE deleted = 0 AND id != ?", u.id)
+      .filter(x => !(this.emailOn() && !x.verified) && !this.blockedEither(u.id, x.id));
+    const sent = new Set(); let count = 0;
+    const once = (key) => { const n = this.row("SELECT COUNT(*) AS n FROM hits WHERE k = ? AND t > ?", key, Date.now() - 7 * 864e5).n; if (n) return false; this.run("INSERT INTO hits (k, t) VALUES (?, ?)", key, Date.now()); return true; };
+    for (const x of others) {
+      if (count >= 25) break;
+      const wants = parse(x.wants, []), extras = parse(x.extras, []), owned = parse(x.owned, []);
+      const forThem = newExtras.find(id => wants.indexOf(id) > -1 && owned.indexOf(id) === -1);
+      if (forThem && !sent.has(x.id) && once("match:e:" + x.id + ":" + forThem)) {
+        sent.add(x.id); count++;
+        await this.pushTo(x.id, { title: u.name + " has an extra " + pn(forThem), body: "It's on your looking-for list. Open Trade → Find trades to swap.", tag: "match-" + forThem, url: "./" });
+        continue;
+      }
+      const theyHave = newWants.find(id => extras.indexOf(id) > -1);
+      if (theyHave && !sent.has(x.id) && once("match:w:" + x.id + ":" + theyHave)) {
+        sent.add(x.id); count++;
+        await this.pushTo(x.id, { title: u.name + " is looking for " + pn(theyHave), body: "You have an extra. Open Trade → Find trades to offer it.", tag: "match-" + theyHave, url: "./" });
+      }
+    }
+  }
   async pushTo(uid, msg) {
     const links = this.rows("SELECT sub FROM pushlinks WHERE uid = ?", uid);
     if (!links.length) return;
@@ -457,6 +489,10 @@ export class Club {
         const bf = this.boardFields(Object.assign({ owned: parse(u.owned, []), wants: parse(u.wants, []), extras: parse(u.extras, []), extraCounts: parse(u.counts, {}), history: parse(u.history, []), instagram: u.instagram, favoritePin: u.fav }, body));
         this.run(`UPDATE users SET name = ?, handle = ?, class_year = ?, instagram = ?, fav = ?, owned = ?, wants = ?, extras = ?, counts = ?, history = ?, updated = ? WHERE id = ?`,
           p.name, p.handle, p.classYear, bf.instagram, bf.fav, bf.owned, bf.wants, bf.extras, bf.counts, bf.history, this.now(), u.id);
+        if (!(this.emailOn() && !u.verified)) {
+          const before = { extras: parse(u.extras, []), wants: parse(u.wants, []) }, after = { extras: parse(bf.extras, []), wants: parse(bf.wants, []) };
+          this.ctx.waitUntil(this.matchAlerts(Object.assign({}, u, { name: p.name }), before, after).catch(() => {}));
+        }
         return json({ user: this.privateUser(this.row("SELECT * FROM users WHERE id = ?", u.id)) });
       }
       if (path === "/me" && m === "DELETE") { const u = await this.auth(req); this.removeUser(u.id); return json({ ok: true }); }
