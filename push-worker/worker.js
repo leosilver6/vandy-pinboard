@@ -145,7 +145,21 @@ async function tick(env) {
       }
     }
   }
+  await weekly(env);
   return sendBatch(env);
+}
+
+// Sundays at 6 PM Nashville time, once: nudge quiet members who have trades waiting.
+async function weekly(env, force) {
+  if (!env.CLUB) return null;
+  const p = {}; new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", weekday: "short", hour: "numeric", hour12: false, year: "numeric", month: "2-digit", day: "2-digit" })
+    .formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
+  if (!force && (p.weekday !== "Sun" || Number(p.hour) !== 18)) return null;
+  const key = "weekly:" + p.year + "-" + p.month + "-" + p.day;
+  if (!force && await env.PUSH.get(key)) return null;
+  await env.PUSH.put(key, "1", { expirationTtl: 3 * 86400 });
+  const stub = env.CLUB.get(env.CLUB.idFromName("club"));
+  try { return await (await stub.fetch("https://club/internal/weekly")).json(); } catch (e) { return null; }
 }
 
 // ---------- HTTP ----------
@@ -378,6 +392,35 @@ export class Club {
       }
     }
   }
+  // Sunday-evening nudge for members who haven't opened the app in a week but have trades waiting.
+  async weeklyDigest() {
+    const now = Date.now(), week = 7 * 864e5;
+    const all = this.rows("SELECT id, owned, wants, extras, verified, seen, created FROM users WHERE deleted = 0")
+      .filter(x => !(this.emailOn() && !x.verified))
+      .map(x => ({ id: x.id, seen: x.seen || x.created || 0, owned: new Set(parse(x.owned, [])), wants: parse(x.wants, []), extras: parse(x.extras, []) }));
+    const linked = new Set(this.rows("SELECT DISTINCT uid FROM pushlinks").map(r => r.uid));
+    const blocks = this.rows("SELECT uid, bid FROM blocks"), blocked = (a, b) => blocks.some(r => (r.uid === a && r.bid === b) || (r.uid === b && r.bid === a));
+    const quiet = all.filter(x => linked.has(x.id) && x.seen < now - week && (x.wants.length || x.extras.length));
+    let sent = 0; const log = [];
+    for (const me of quiet) {
+      if (sent >= 300) break;
+      if (this.row("SELECT COUNT(*) AS n FROM hits WHERE k = ? AND t > ?", "weekly:" + me.id, now - 6 * 864e5).n) continue;
+      let have = 0, want = 0;
+      for (const x of all) {
+        if (x.id === me.id || blocked(me.id, x.id)) continue;
+        if (x.extras.some(id => me.wants.indexOf(id) > -1 && !me.owned.has(id))) have++;
+        else if (me.extras.some(id => x.wants.indexOf(id) > -1 && !x.owned.has(id))) want++;
+      }
+      const n = have + want; if (!n) continue;
+      this.run("INSERT INTO hits (k, t) VALUES (?, ?)", "weekly:" + me.id, now);
+      const title = have ? have + (have === 1 ? " collector has" : " collectors have") + " pins you're looking for"
+                         : want + (want === 1 ? " collector is" : " collectors are") + " looking for your extras";
+      const body = have && want ? "And " + want + " " + (want === 1 ? "wants" : "want") + " your extras. Open Trade → Find trades." : "Open Trade → Find trades to set up a swap.";
+      await this.pushTo(me.id, { title, body, tag: "weekly", url: "./" });
+      sent++; log.push(me.id + ": " + title);
+    }
+    return { quiet: quiet.length, sent, log: log.slice(0, 20) };
+  }
   async pushTo(uid, msg) {
     const links = this.rows("SELECT sub FROM pushlinks WHERE uid = ?", uid);
     if (!links.length) return;
@@ -407,6 +450,8 @@ export class Club {
   async fetch(req) {
     try {
       const url = new URL(req.url);
+      // Only the scheduled tick can reach this: public requests are forwarded here only under /api/.
+      if (url.pathname === "/internal/weekly") return json(await this.weeklyDigest());
       const path = url.pathname.replace(/^\/api/, "");
       const m = req.method;
       const body = ["POST", "PUT", "DELETE"].includes(m) ? await req.json().catch(() => ({})) : {};
