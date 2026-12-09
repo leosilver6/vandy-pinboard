@@ -246,6 +246,7 @@ export class Club {
     q(`CREATE TABLE IF NOT EXISTS reports (id INTEGER PRIMARY KEY AUTOINCREMENT, by_id TEXT, about_id TEXT, reason TEXT, note TEXT, context TEXT, status TEXT DEFAULT 'open', created INTEGER)`);
     q(`CREATE TABLE IF NOT EXISTS help (id INTEGER PRIMARY KEY AUTOINCREMENT, by_id TEXT, kind TEXT, body TEXT, reply TEXT, created INTEGER, replied INTEGER)`);
     q(`CREATE TABLE IF NOT EXISTS blocks (uid TEXT, bid TEXT, PRIMARY KEY (uid, bid))`);
+    q(`CREATE TABLE IF NOT EXISTS mutes (uid TEXT, mid TEXT, PRIMARY KEY (uid, mid))`);
     q(`CREATE TABLE IF NOT EXISTS pushlinks (sub TEXT PRIMARY KEY, uid TEXT)`);
     q(`CREATE TABLE IF NOT EXISTS resets (uid TEXT PRIMARY KEY, code TEXT, expires INTEGER)`);
     q(`CREATE TABLE IF NOT EXISTS hits (k TEXT, t INTEGER)`);
@@ -505,6 +506,17 @@ export class Club {
         if (await this.hashPw(pwKey, u.salt) !== u.pw) fail(401, "That password isn't right.", { field: "password" });
         return json({ token: await this.newSession(u.id), user: this.privateUser(u) });
       }
+      if (path === "/me/password" && m === "POST") {
+        const u = await this.auth(req);
+        const oldKey = this.checkPwKey(body.oldKey), newKey = this.checkPwKey(body.pwKey);
+        this.limit("pwchange:" + u.id, 10, HOUR);
+        if (await this.hashPw(oldKey, u.salt) !== u.pw) fail(401, "Your current password isn't right.", { field: "old" });
+        const salt = rand(12);
+        this.run("UPDATE users SET pw = ?, salt = ? WHERE id = ?", await this.hashPw(newKey, salt), salt, u.id);
+        // Sign out every other phone; this one gets a fresh session.
+        this.run("DELETE FROM sessions WHERE uid = ?", u.id);
+        return json({ ok: true, token: await this.newSession(u.id) });
+      }
       if (path === "/reset" && m === "POST") {
         const email = this.checkEmail(body.email); const pwKey = this.checkPwKey(body.pwKey);
         this.limit("reset:" + ip, 60, HOUR); this.limit("reset:" + email, 8, HOUR);
@@ -553,7 +565,8 @@ export class Club {
           .map(x => (hideUnverified && !x.deleted && !x.verified) ? { id: x.id, deleted: 1, updated: x.updated } : x)  // unverified accounts stay invisible
           .filter(x => !x.deleted || since > 0);
         const blocks = this.rows("SELECT bid FROM blocks WHERE uid = ?", u.id).map(b => b.bid);
-        return json({ members: list.map(x => this.publicUser(x)), blocked: blocks, now: Date.now() });
+        const muted = this.rows("SELECT mid FROM mutes WHERE uid = ?", u.id).map(b => b.mid);
+        return json({ members: list.map(x => this.publicUser(x)), blocked: blocks, muted, now: Date.now() });
       }
       if (path === "/handle" && m === "GET") {
         const h = "@" + str(url.searchParams.get("h"), 21).toLowerCase().replace(/^@/, "");
@@ -582,7 +595,9 @@ export class Club {
         const t = this.now();
         this.run("INSERT INTO messages (from_id, to_id, pin, body, created) VALUES (?, ?, ?, ?, ?)", u.id, to.id, str(body.pin, 64) || null, text, t);
         const id = this.row("SELECT last_insert_rowid() AS id").id;
-        await this.pushTo(to.id, { title: "Message from " + u.name, body: text.slice(0, 120), tag: "msg-" + u.id, url: "./" });
+        if (this.typing) this.typing.delete(u.id + ">" + to.id);
+        if (!this.row("SELECT 1 AS x FROM mutes WHERE uid = ? AND mid = ?", to.id, u.id))
+          await this.pushTo(to.id, { title: "Message from " + u.name, body: text.slice(0, 120), tag: "msg-" + u.id, url: "./" });
         return json({ message: { id, from: u.id, to: to.id, pin: str(body.pin, 64) || null, text, at: t } });
       }
       if ((mm = /^\/messages\/(\d+)$/.exec(path)) && m === "DELETE") {
@@ -627,6 +642,26 @@ export class Club {
         const u = await this.auth(req);
         this.limit("report:" + u.id, 20, 24 * HOUR);
         this.run("INSERT INTO reports (by_id, about_id, reason, note, context, created) VALUES (?, ?, ?, ?, ?, ?)", u.id, str(body.about, 32), str(body.reason, 80), str(body.note, 600), str(body.context, 1500), Date.now());
+        return json({ ok: true });
+      }
+      // Typing indicator: kept in memory only (never stored), expires after a few seconds.
+      if (path === "/typing" && m === "POST") {
+        const u = await this.auth(req); const to = str(body.to, 32);
+        this.typing = this.typing || new Map();
+        if (to && !this.blockedEither(u.id, to)) this.typing.set(u.id + ">" + to, Date.now());
+        if (this.typing.size > 5000) this.typing.clear();
+        return json({ ok: true });
+      }
+      if (path === "/typing" && m === "GET") {
+        const u = await this.auth(req); const w = str(url.searchParams.get("with"), 32);
+        const at = this.typing ? this.typing.get(w + ">" + u.id) || 0 : 0;
+        const r = this.row("SELECT MAX(id) AS id, MAX(COALESCE(updated, created)) AS t FROM messages WHERE (from_id = ? AND to_id = ?) OR (from_id = ? AND to_id = ?)", w, u.id, u.id, w);
+        return json({ typing: Date.now() - at < 7000, last: r.id || 0, sig: (r.id || 0) + ":" + (r.t || 0) });
+      }
+      if (path === "/mute" && m === "POST") {
+        const u = await this.auth(req); const b = str(body.id, 32);
+        if (body.on === false) this.run("DELETE FROM mutes WHERE uid = ? AND mid = ?", u.id, b);
+        else this.run("INSERT OR IGNORE INTO mutes (uid, mid) VALUES (?, ?)", u.id, b);
         return json({ ok: true });
       }
       if (path === "/block" && m === "POST") {

@@ -472,11 +472,17 @@ button:active,a:active{transform:scale(.965)}
 <button onClick="{{ chip.pick }}" style="flex:1;height:36px;border:none;border-radius:999px;background:{{ chip.bg }};color:{{ chip.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:700;cursor:pointer">{{ chip.label }}</button>
 </sc-for>
 </div>
-<div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:18px">
+<div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:12px">
 <sc-for list="{{ yearChips }}" as="chip" hint-placeholder-count="3">
 <button onClick="{{ chip.pick }}" style="flex:1;height:38px;border:none;border-radius:999px;background:{{ chip.bg }};color:{{ chip.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer">{{ chip.label }}</button>
 </sc-for>
 </div>
+<div style="position:relative;margin-bottom:16px">
+<div style="position:absolute;left:16px;top:0;bottom:0;display:flex;align-items:center;pointer-events:none;color:var(--ink4)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.3-4.3"></path></svg></div>
+<input value="{{ leadQuery }}" onInput="{{ onLeadQuery }}" placeholder="Search members by name or @handle" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:100%;height:44px;box-sizing:border-box;padding:0 42px 0 42px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;outline:none">
+<sc-if value="{{ hasLeadQuery }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearLeadQuery }}" aria-label="Clear search" style="position:absolute;right:8px;top:7px;width:30px;height:30px;border:none;border-radius:999px;background:var(--surface);color:var(--ink3);font-size:14px;cursor:pointer">✕</button></sc-if>
+</div>
+<sc-if value="{{ leadNoHits }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:10px">No member matches “{{ leadQuery }}”.</div></sc-if>
 <div style="display:flex;flex-direction:column;gap:9px">
 <sc-for list="{{ leadRows }}" as="row" hint-placeholder-count="8">
 <div onClick="{{ row.open }}" style="display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:22px;background:{{ row.bg }};border:1.5px solid {{ row.border }};cursor:pointer;box-shadow:0 2px 8px rgba(22,24,28,.05)">
@@ -525,6 +531,7 @@ button:active,a:active{transform:scale(.965)}
 <div style="display:flex;align-items:baseline;gap:7px">
 <div style="font-size:14.5px;font-weight:{{ th.nameWeight }}">{{ th.name }}</div>
 <sc-if value="{{ th.officer }}" hint-placeholder-val="{{ false }}"><span style="flex:none;padding:1px 7px;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase">Admin</span></sc-if>
+<sc-if value="{{ th.muted }}" hint-placeholder-val="{{ false }}"><span aria-label="Muted" style="flex:none;font-size:11px;font-weight:700;color:var(--ink4)">Muted</span></sc-if>
 <div style="font-size:10.5px;font-weight:800;color:var(--gold-deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0">{{ th.subject }}</div>
 <div style="flex:none;font-size:11px;color:var(--ink4)">{{ th.when }}</div>
 </div>
@@ -722,15 +729,15 @@ button:active,a:active{transform:scale(.965)}
 <sc-if value="{{ onProf }}" hint-placeholder-val="{{ false }}">
 <div style="padding:0 20px;animation:vpFade .26s cubic-bezier(.2,.8,.3,1) both">
 <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
-<div onClick="{{ openFavPicker }}" style="position:relative;width:70px;height:70px;flex:none;border-radius:999px;overflow:hidden;background:var(--panel);color:var(--panel-fg);display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:26px;cursor:pointer;border:2.5px solid var(--gold)">
-<sc-if value="{{ profHasAvatar }}" hint-placeholder-val="{{ false }}"><img src="{{ profAvatar }}" alt="{{ profFavName }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
-<sc-if value="{{ profNoAvatar }}" hint-placeholder-val="{{ true }}"><span>{{ profInitial }}</span></sc-if>
+<div style="position:relative;width:70px;height:70px;flex:none;border-radius:999px;overflow:hidden;background:var(--panel);color:var(--panel-fg);display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:26px;border:2.5px solid var(--gold)">
+<span>{{ profInitial }}</span>
 </div>
 <div style="flex:1;min-width:0">
 <div style="font-family:'Caprasimo',serif;font-size:24px;line-height:1.05">{{ profName }}</div>
 <sc-if value="{{ profOfficer }}" hint-placeholder-val="{{ false }}"><div style="margin-top:6px;display:flex"><span style="flex:none;padding:1px 7px;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase">Admin</span></div></sc-if>
 <div style="font-size:13px;color:var(--ink4);margin-top:3px">{{ profHandle }} · Class of {{ profClass }}</div>
 <div style="font-size:12.5px;color:var(--gold-deep);font-weight:700;margin-top:2px">{{ profInstagram }}</div>
+<sc-if value="{{ profHasAvatar }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:var(--ink3);margin-top:2px">Favorite pin: <strong style="color:var(--ink2)">{{ profFavName }}</strong></div></sc-if>
 </div>
 <button onClick="{{ toggleEdit }}" style="flex:none;height:34px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">Edit</button>
 </div>
@@ -749,7 +756,7 @@ button:active,a:active{transform:scale(.965)}
 <button onClick="{{ cy.pick }}" style="flex:1;height:42px;border-radius:999px;border:1.5px solid {{ cy.border }};background:{{ cy.bg }};color:{{ cy.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer">{{ cy.label }}</button>
 </sc-for>
 </div>
-<label style="display:block;font-size:11.5px;font-weight:700;color:var(--ink3);margin-bottom:6px">Profile photo</label>
+<label style="display:block;font-size:11.5px;font-weight:700;color:var(--ink3);margin-bottom:6px">Favorite pin</label>
 <button onClick="{{ openFavPicker }}" style="display:flex;align-items:center;gap:11px;width:100%;padding:9px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;text-align:left">
 <span style="width:34px;height:34px;flex:none;border-radius:999px;overflow:hidden;background:var(--surface);display:block">
 <sc-if value="{{ profHasAvatar }}" hint-placeholder-val="{{ false }}"><img src="{{ profAvatar }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
@@ -1128,6 +1135,21 @@ Only you see this
 <div style="min-height:18px;margin:0 4px 6px;font-size:12.5px;line-height:1.4;font-weight:600;color:{{ restoreNoteColor }}">{{ restoreNote }}</div>
 <button onClick="{{ doRestore }}" style="width:100%;height:46px;margin-bottom:12px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">{{ restoreLabel }}</button>
 </sc-if>
+<sc-if value="{{ canChangePw }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ cpClosed }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ openChangePw }}" style="width:100%;height:46px;margin-bottom:12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Change password</button>
+</sc-if>
+<sc-if value="{{ cpOpen }}" hint-placeholder-val="{{ false }}">
+<div style="font-size:13px;font-weight:800;margin:6px 0 8px">Change password</div>
+<input type="password" value="{{ cpOld }}" onInput="{{ onCpOld }}" placeholder="Current password" autocomplete="current-password" style="width:100%;box-sizing:border-box;height:46px;padding:0 16px;margin-bottom:8px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;outline:none">
+<input type="password" value="{{ cpNew }}" onInput="{{ onCpNew }}" placeholder="New password (at least 8 characters)" autocomplete="new-password" style="width:100%;box-sizing:border-box;height:46px;padding:0 16px;margin-bottom:8px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;outline:none">
+<input type="password" value="{{ cpNew2 }}" onInput="{{ onCpNew2 }}" placeholder="Type the new password again" autocomplete="new-password" style="width:100%;box-sizing:border-box;height:46px;padding:0 16px;margin-bottom:8px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;outline:none">
+<div style="min-height:18px;margin:0 4px 6px;font-size:12.5px;line-height:1.4;font-weight:600;color:var(--gold-2)">{{ cpMsg }}</div>
+<button onClick="{{ saveChangePw }}" style="width:100%;height:46px;margin-bottom:6px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">{{ cpBtnLabel }}</button>
+<button onClick="{{ closeChangePw }}" style="width:100%;height:40px;margin-bottom:12px;border:none;background:transparent;color:var(--ink3);font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer">Cancel</button>
+<div style="font-size:12px;line-height:1.45;color:var(--ink3);margin:-4px 4px 12px">Your other phones will be signed out.</div>
+</sc-if>
+</sc-if>
 <div style="height:1px;background:var(--line2);margin:2px 0 14px"></div>
 <button onClick="{{ resetDemo }}" style="width:100%;height:46px;margin-bottom:9px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">{{ resetLabel }}</button>
 <sc-if value="{{ hasAccount }}" hint-placeholder-val="{{ false }}">
@@ -1184,6 +1206,7 @@ Only you see this
 <div style="font-family:'Caprasimo',serif;font-size:25px;line-height:1.05">{{ detailName }}</div>
 <sc-if value="{{ detailOfficer }}" hint-placeholder-val="{{ false }}"><div style="margin-top:6px;display:flex"><span style="flex:none;padding:1px 7px;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase">Admin</span></div></sc-if>
 <div style="font-size:13px;color:var(--ink4);margin-top:3px">{{ detailHandle }}{{ detailClass }}</div>
+<sc-if value="{{ detailHasFav }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:var(--ink3);margin-top:2px">Favorite pin: <strong style="color:var(--ink2)">{{ detailFav }}</strong></div></sc-if>
 </div>
 <div style="flex:none;padding:5px 12px;border-radius:999px;background:{{ detailRankBg }};color:{{ detailRankFg }};font-size:12px;font-weight:800">{{ detailRank }}</div>
 </div>
@@ -1561,6 +1584,7 @@ Only you see this
 </div>
 </sc-if>
 </sc-for>
+<sc-if value="{{ threadTyping }}" hint-placeholder-val="{{ false }}"><div aria-live="polite" style="align-self:flex-start;padding:9px 14px;border-radius:18px 18px 18px 6px;background:var(--card);color:var(--ink3);font-size:13px;font-style:italic;animation:vpFade .2s ease both">{{ typingName }} is typing…</div></sc-if>
 </div>
 <div style="flex:none;padding:10px 16px 34px;border-top:1px solid var(--line2)">
 <sc-if value="{{ draftError }}" hint-placeholder-val="{{ false }}">
@@ -1581,6 +1605,11 @@ Only you see this
 <div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1.12;margin-bottom:6px">{{ threadName }}</div>
 <div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:18px;text-wrap:pretty">If a conversation makes you uncomfortable, you can report it or stop it entirely. Both are private — they are never shown to the other collector.</div>
 <div style="display:flex;flex-direction:column;gap:9px">
+<sc-if value="{{ canMute }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ muteThread }}" style="width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);text-align:left;cursor:pointer;font-family:'Figtree',system-ui,sans-serif;color:var(--ink)">
+<div style="flex:1;min-width:0"><div style="font-size:14.5px;font-weight:800">{{ muteLabel }}</div><div style="font-size:12px;color:var(--ink3);margin-top:2px">{{ muteSub }}</div></div>
+</button>
+</sc-if>
 <sc-if value="{{ canArchive }}" hint-placeholder-val="{{ false }}">
 <button onClick="{{ archiveThread }}" style="width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;margin-bottom:9px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);text-align:left;cursor:pointer;font-family:'Figtree',system-ui,sans-serif;color:var(--ink)">
 <div style="flex:1;min-width:0"><div style="font-size:14.5px;font-weight:800">{{ archiveLabel }}</div><div style="font-size:12px;color:var(--ink3);margin-top:2px">{{ archiveSub }}</div></div>
@@ -1634,8 +1663,8 @@ Only you see this
 <sc-if value="{{ pickerOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:var(--bg);overflow-y:auto;padding:56px 20px 24px;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
 <button onClick="{{ closePicker }}" style="display:inline-flex;align-items:center;gap:6px;border:none;background:none;padding:0 0 14px;font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Profile</button>
-<div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1.05;margin-bottom:6px">Pick your photo</div>
-<p style="margin:0 0 18px;font-size:13px;line-height:1.5;color:var(--ink2)">Choose a favorite from the pins you own.</p>
+<div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1.05;margin-bottom:6px">Pick your favorite pin</div>
+<p style="margin:0 0 18px;font-size:13px;line-height:1.5;color:var(--ink2)">It shows on your profile. Choose from the pins you own.</p>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:11px">
 <sc-for list="{{ pickerTiles }}" as="p" hint-placeholder-count="9">
 <div onClick="{{ p.choose }}" style="cursor:pointer">
@@ -2133,7 +2162,7 @@ Only you see this
 </sc-if>
 
 <sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;left:20px;right:20px;top:{{ toastTop }};bottom:{{ toastBottom }};height:fit-content;z-index:40;pointer-events:none;padding:12px 16px;border-radius:18px;background:var(--panel);color:var(--panel-fg);font-size:13.5px;font-weight:600;text-align:center">{{ toast }}</div>
+<div style="position:absolute;left:20px;right:20px;top:{{ toastTop }};bottom:{{ toastBottom }};height:fit-content;z-index:40;pointer-events:none;padding:12px 16px;border-radius:18px;background:var(--panel);color:var(--panel-fg);font-size:13.5px;font-weight:600;text-align:center;display:flex;align-items:center;justify-content:center;gap:12px"><span>{{ toast }}</span><sc-if value="{{ toastCanUndo }}" hint-placeholder-val="{{ false }}"><button onClick="{{ undoToast }}" style="pointer-events:auto;flex:none;height:30px;padding:0 12px;margin:-6px -6px -6px 0;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">Undo</button></sc-if></div>
 </sc-if>
 
 </div>
@@ -2764,7 +2793,7 @@ class Component extends DCLogic {
           patch.owned = new Set(d.owned.map(String)); // keep ids not in today's list so a missing/old club.json never erases boards
           ["displayName", "handle", "classYear", "instagram", "favoritePin"].forEach(k => { if (d[k] !== undefined && d[k] !== null && d[k] !== "") patch[k] = d[k]; });
         }
-        ["themePref", "gridPref", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "uid", "appliedSwaps", "archived", "lastRead", "verified", "emailOn", "bannerOff", "holdHintSeen", "tourSeen", "officer", "pushOnDevice", "pushInviteOff", "seenNews", "wants", "extras", "extraCounts", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
+        ["themePref", "gridPref", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "uid", "appliedSwaps", "archived", "lastRead", "verified", "emailOn", "bannerOff", "holdHintSeen", "tourSeen", "officer", "muted", "pushOnDevice", "pushInviteOff", "seenNews", "wants", "extras", "extraCounts", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
         if (d.hasAccount && d.pwHash) Object.assign(patch, { hasAccount: true, email: d.email || "", stage: "app" });
         
         this._lastSnap = raw;
@@ -2775,7 +2804,7 @@ class Component extends DCLogic {
   }
   snapshot(owned) {
     const s = this.state;
-    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, uid: s.uid || null, archived: s.archived || {}, lastRead: s.lastRead || {}, verified: !!s.verified, emailOn: !!s.emailOn, appliedSwaps: s.appliedSwaps || [], bannerOff: s.bannerOff || "", holdHintSeen: !!s.holdHintSeen, tourSeen: s.tourSeen !== false, officer: !!s.officer, pushOnDevice: !!s.pushOnDevice, pushInviteOff: !!s.pushInviteOff, seenNews: s.seenNews || [], wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {}, acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
+    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, uid: s.uid || null, archived: s.archived || {}, lastRead: s.lastRead || {}, verified: !!s.verified, emailOn: !!s.emailOn, appliedSwaps: s.appliedSwaps || [], bannerOff: s.bannerOff || "", holdHintSeen: !!s.holdHintSeen, tourSeen: s.tourSeen !== false, officer: !!s.officer, muted: s.muted || [], pushOnDevice: !!s.pushOnDevice, pushInviteOff: !!s.pushInviteOff, seenNews: s.seenNews || [], wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {}, acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
   }
   persist(owned) {
     if (this.state.blank && !this.state.native) return;
@@ -2843,8 +2872,14 @@ class Component extends DCLogic {
     const wants = owned.has(id) ? (this.state.wants || []).filter(x => x !== id) : (this.state.wants || []);
     const extras = owned.has(id) ? (this.state.extras || []) : (this.state.extras || []).filter(x => x !== id);
     const extraCounts = Object.assign({}, this.state.extraCounts || {}); if (!owned.has(id)) delete extraCounts[id];
+    const before = { owned: this.state.owned, scanned: this.state.scanned, wants: this.state.wants, extras: this.state.extras, extraCounts: this.state.extraCounts };
+    const toast = (owned.has(id) ? "Added " : "Removed ") + BY_ID[id].name;
     this.persist(owned);
-    this.setState({ owned, scanned, wants, extras, extraCounts, toast: (owned.has(id) ? "Added " : "Removed ") + BY_ID[id].name });
+    this.setState({ owned, scanned, wants, extras, extraCounts, toast, toastUndo: { toast, before } });
+  }
+  undoToggle() {
+    const u = this.state.toastUndo; if (!u) return;
+    this.setState(Object.assign({}, u.before, { toast: "Undone", toastUndo: null }), () => this.persist());
   }
 
   nameCheck(value, kind) {
@@ -3266,7 +3301,7 @@ class Component extends DCLogic {
         const last = t.msgs[t.msgs.length - 1];
         const unread = net && t.lastInId > (lastRead[t.with] || 0) && s.threadId !== t.id;
         return {
-          id: t.id, name: nameOf(t.with), initial: nameOf(t.with).charAt(0), officer: !!(OTHERS.find(x => x.id === t.with) || {}).officer,
+          id: t.id, name: nameOf(t.with), initial: nameOf(t.with).charAt(0), muted: (s.muted || []).indexOf(t.with) > -1, officer: !!(OTHERS.find(x => x.id === t.with) || {}).officer,
           subject: BY_ID[t.subject] ? "· " + BY_ID[t.subject].name : "",
           preview: (last.me ? "You: " : "") + (last.deleted ? "Message deleted" : (last.text.length > 58 ? last.text.slice(0, 58) + "…" : last.text)),
           when: last.at ? whenShort(last.at) : "",
@@ -3310,6 +3345,16 @@ class Component extends DCLogic {
       archivedList: archivedThreads.map(t => { const last = t.msgs[t.msgs.length - 1]; return { name: nameOf(t.with), preview: last.deleted ? "Message deleted" : last.text,
         open: () => this.setState({ threadId: t.id, draft: "" }, () => this.markRead()),
         unarchive: () => { const a = Object.assign({}, s.archived || {}); delete a[t.with]; this.setState({ archived: a, toast: "Moved back to Messages" }, () => this.persist()); } }; }),
+      canMute: net && !!thread,
+      muteLabel: thread && (s.muted || []).indexOf(thread.with) > -1 ? "Unmute conversation" : "Mute conversation",
+      muteSub: thread && (s.muted || []).indexOf(thread.with) > -1 ? "Get lock-screen alerts for their messages again." : "No lock-screen alerts for their messages. You'll still see them here.",
+      muteThread: () => {
+        if (!thread) return;
+        const who = thread.with, on = (s.muted || []).indexOf(who) === -1;
+        const muted = on ? (s.muted || []).concat(who) : (s.muted || []).filter(x => x !== who);
+        this.setState({ muted, safety: null, toast: on ? "Conversation muted" : "Conversation unmuted" }, () => this.persist());
+        apiCall("POST", "/mute", { id: who, on }).then(r => { if (!r.ok) this.setState({ muted: s.muted || [], toast: "Couldn't change that. Try again." }); });
+      },
       canArchive: net && !!thread && thread.msgs.length > 0,
       archiveLabel: thread && isArchived(thread) ? "Unarchive conversation" : "Archive conversation",
       archiveSub: thread && isArchived(thread) ? "Move it back to your Messages list." : "Hide it from Messages. It comes back if they message you again.",
@@ -3321,7 +3366,11 @@ class Component extends DCLogic {
         this.setState({ archived: a, safety: null, threadId: on ? null : s.threadId, toast: on ? "Conversation archived" : "Moved back to Messages" }, () => this.persist());
       },
       draft: s.draft, draftError: s.draftError,
-      onDraft: e => this.setState({ draft: e.target.value, draftError: "" }),
+      onDraft: e => {
+        this.setState({ draft: e.target.value, draftError: "" });
+        if (net && thread && e.target.value.trim() && Date.now() - (this._typingSent || 0) > 4000) { this._typingSent = Date.now(); apiCall("POST", "/typing", { to: thread.with }); }
+      },
+      threadTyping: !!(thread && s.peerTyping === thread.with), typingName: thread ? nameOf(thread.with).split(" ")[0] : "",
       closeThread: () => this.setState({ threadId: null, draft: "", draftError: "" }),
       sendMsg: () => {
         const text = s.draft.trim();
@@ -3524,7 +3573,7 @@ class Component extends DCLogic {
       pickerTiles: PINS.filter(p => s.owned.has(p.id) && p.img).map(p => ({
         id: p.id, name: p.name, img: p.img,
         ring: s.favoritePin === p.id ? "var(--gold)" : "transparent",
-        choose: () => this.setState({ favoritePin: p.id, picker: null, toast: p.name + " is your photo" })
+        choose: () => this.setState({ favoritePin: p.id, picker: null, toast: p.name + " is your favorite pin" })
       })),
       closePicker: () => this.setState({ picker: null })
     };
@@ -3540,7 +3589,7 @@ class Component extends DCLogic {
     const theyNeed = (person.wants || []).filter(pid => (this.state.extras || []).indexOf(pid) > -1).length;
     const pthumbs = ids => (ids || []).filter(pid => BY_ID[pid]).map(pid => ({ id: pid, name: BY_ID[pid].name, img: BY_ID[pid].img || "", hasImg: !!BY_ID[pid].img, open: () => this.setState({ pinId: pid }) }));
     return {
-      detailName: person.name, detailHandle: person.handle, detailOfficer: !!person.officer,
+      detailName: person.name, detailHandle: person.handle, detailHasFav: !!(person.favoritePin && BY_ID[person.favoritePin]), detailFav: person.favoritePin && BY_ID[person.favoritePin] ? BY_ID[person.favoritePin].name : "", detailOfficer: !!person.officer,
       detailInitial: person.name.charAt(0),
       detailClass: person.classYear ? " · Class of " + person.classYear : "",
       detailOwned: st.owned, detailTotal: st.total, detailPct: st.pct.toFixed(0),
@@ -3568,9 +3617,14 @@ class Component extends DCLogic {
     const medals = { 1: "①", 2: "②", 3: "③" };
     const byScore = (s.leadMode || "score") === "score", leadBoard = this.board(s.year, s.leadMode || "score");
     const topScore = Math.max(0, ...leadBoard.map(r => r.s.score));
+    const leadQ = (s.leadQuery || "").trim().toLowerCase().replace(/^@/, "");
+    const leadHits = !leadQ ? leadBoard : leadBoard.filter(r => (r.person.name || "").toLowerCase().indexOf(leadQ) > -1 || (r.person.handle || "").toLowerCase().replace(/^@/, "").indexOf(leadQ) > -1);
     return {
       leadModes: [["score", "Top score"], ["pins", "Most pins"]].map(([k, l]) => ({ label: l, bg: (s.leadMode || "score") === k ? "var(--card)" : "transparent", fg: (s.leadMode || "score") === k ? "var(--ink)" : "var(--ink3)", pick: () => this.setState({ leadMode: k }) })),
-      leadRows: leadBoard.map(r => ({
+      leadQuery: s.leadQuery || "", hasLeadQuery: !!(s.leadQuery || "").trim(),
+      onLeadQuery: e => this.setState({ leadQuery: e.target.value }), clearLeadQuery: () => this.setState({ leadQuery: "" }),
+      leadNoHits: !!leadQ && !leadHits.length,
+      leadRows: leadHits.map(r => ({
         line: byScore ? r.s.score + " pt" + (r.s.score === 1 ? "" : "s") : r.s.owned + "/" + r.s.total + " official · " + r.s.secretOwned + " secret",
         place: "#" + r.place,
         placeColor: r.place <= 3 ? "var(--gold)" : "var(--ink4)",
@@ -3658,7 +3712,7 @@ class Component extends DCLogic {
       hasBadge: this.online() ? this.unreadCount() > 0 : inbox.length > 0, badgeCount: this.online() ? this.unreadCount() : inbox.length,
       toastTop: (s.pinId || s.picker || s.swapWith || s.cmpOpen || s.ccOpen) ? "58px" : "auto",
       toastBottom: (s.pinId || s.picker || s.swapWith || s.cmpOpen || s.ccOpen) ? "auto" : "104px",
-      toastOn: !!s.toast, toast: s.toast
+      toastOn: !!s.toast, toast: s.toast, toastCanUndo: !!(s.toast && s.toastUndo && s.toastUndo.toast === s.toast), undoToast: () => this.undoToggle()
     };
   }
 
@@ -3861,7 +3915,8 @@ class Component extends DCLogic {
     if (s.toast !== this._lastToast) {
       this._lastToast = s.toast;
       clearTimeout(this._toastT);
-      if (s.toast) this._toastT = setTimeout(() => this.setState({ toast: "" }), 2400);
+      const undoable = !!(s.toast && s.toastUndo && s.toastUndo.toast === s.toast);
+      if (s.toast) this._toastT = setTimeout(() => this.setState({ toast: "", toastUndo: null }), undoable ? 4000 : 2400);
     }
     if ((s.themePref || "system") !== this._lastTheme) { this._lastTheme = s.themePref || "system"; nativePost("vpTheme", { theme: this._lastTheme }); }
     this.persist();
@@ -4019,9 +4074,23 @@ class Component extends DCLogic {
     this._poll = setInterval(() => {
       if (document.visibilityState !== "visible") return;
       this._pollN++;
-      const s = this.state, busy = !!s.threadId || s.tab === "trade";   // chatting: check every 10 s, otherwise every minute
+      const s = this.state, busy = s.tab === "trade" && !s.threadId;   // Trade tab: every 10 s (an open chat has its own faster check), otherwise every minute
       if (busy || this._pollN % 6 === 0) this.syncAll();
     }, 10000);
+    // Open chat: every 4 s, a light check for "typing…" and new messages from that person.
+    this._typingPoll = setInterval(() => {
+      const s = this.state;
+      if (document.visibilityState !== "visible" || !s.threadId || !this.online()) { if (s.peerTyping) this.setState({ peerTyping: null }); return; }
+      const t = this.threadsFromNet().find(x => x.id === s.threadId); if (!t) return;
+      apiCall("GET", "/typing?with=" + encodeURIComponent(t.with)).then(r => {
+        if (!r.ok || this.state.threadId !== s.threadId) return;
+        const who = r.data.typing ? t.with : null;
+        if (who !== this.state.peerTyping) this.setState({ peerTyping: who }, () => { const el = document.getElementById("vp-thread-scroll"); if (el && who) el.scrollTop = el.scrollHeight; });
+        const key = s.threadId, prev = (this._chatSig || {})[key];
+        this._chatSig = Object.assign({}, this._chatSig, { [key]: r.data.sig });
+        if (prev !== r.data.sig || (r.data.last || 0) > (t.lastId || 0)) this.syncAll();   // first check after opening also refreshes once
+      });
+    }, 4000);
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") this.syncAll(); });
     window.addEventListener("online", () => { this.scheduleBoardPush(); this.syncAll(); });
   }
@@ -4188,6 +4257,7 @@ class Component extends DCLogic {
         try { localStorage.setItem("vp-members", JSON.stringify({ since: this._membersSince, list })); } catch (e) {}
         const srvBlocked = mr.data.blocked || [];
         patch.blocked = Array.from(new Set((this.state.blocked || []).concat(srvBlocked)));
+        if (Array.isArray(mr.data.muted)) patch.muted = mr.data.muted;
         patch.netTick = Date.now();
       }
       if (ir.ok) {
@@ -5036,6 +5106,40 @@ class Component extends DCLogic {
     };
   }
 
+  changePwVals() {
+    const s = this.state;
+    const close = { cpOpen: false, cpOld: "", cpNew: "", cpNew2: "", cpMsg: "", cpBusy: false };
+    return {
+      canChangePw: !!(this.online() && s.hasAccount), cpOpen: !!s.cpOpen, cpClosed: !s.cpOpen,
+      cpOld: s.cpOld || "", cpNew: s.cpNew || "", cpNew2: s.cpNew2 || "", cpMsg: s.cpMsg || "",
+      cpBtnLabel: s.cpBusy ? "Saving…" : "Save new password",
+      onCpOld: e => this.setState({ cpOld: e.target.value, cpMsg: "" }),
+      onCpNew: e => this.setState({ cpNew: e.target.value, cpMsg: "" }),
+      onCpNew2: e => this.setState({ cpNew2: e.target.value, cpMsg: "" }),
+      openChangePw: () => this.setState(Object.assign({}, close, { cpOpen: true })),
+      closeChangePw: () => this.setState(close),
+      saveChangePw: () => {
+        if (s.cpBusy) return;
+        const oldPw = s.cpOld || "", pw = s.cpNew || "";
+        if (!oldPw) return this.setState({ cpMsg: "Enter your current password." });
+        if (pw.length < 8) return this.setState({ cpMsg: "Use at least 8 characters." });
+        if (pw !== (s.cpNew2 || "")) return this.setState({ cpMsg: "The new passwords don't match." });
+        if (pw === oldPw) return this.setState({ cpMsg: "Pick a password you haven't used here." });
+        const email = s.acctEmail || s.email;
+        this.setState({ cpBusy: true, cpMsg: "" });
+        Promise.all([deriveKey(email, oldPw), deriveKey(email, pw)])
+          .then(([oldKey, pwKey]) => apiCall("POST", "/me/password", { oldKey, pwKey }))
+          .then(r => {
+            if (r.status === 401 && r.data && r.data.field !== "old") return this.sessionEnded();
+            if (!r.ok) return this.setState({ cpBusy: false, cpMsg: (r.data && r.data.error) || "Couldn't change it. Try again." });
+            setTok(r.data.token);
+            const salt = newSalt();
+            hashPw(pw, salt).then(h => this.setState(Object.assign({}, close, { pwSalt: salt, pwHash: h, toast: "Password changed" }), () => this.persist()));
+          }, () => this.setState({ cpBusy: false, cpMsg: "No connection. Try again." }));
+      }
+    };
+  }
+
   settingsVals() {
     const s = this.state;
     const seg = (opts, cur, key) => opts.map(o => ({
@@ -5142,7 +5246,7 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    return Object.assign({}, this.modeVals(), this.extraVals(), this.settingsVals(), this.pinVals(), this.notifVals(), this.historyVals(), this.authVals(), this.appVals(), this.collVals(), this.leadVals(), this.tradeVals(), this.profileVals(), this.detailVals(), this.dropsVals(), this.swapVals(), this.dmVals(), this.wantVals(), this.compareVals(), this.shareVals(), this.ccVals(), this.backupVals(), this.pushVals(), this.netVals(), this.tourVals(), { inviteFriends: () => this.inviteFriends(), fewMembers: OTHERS.length < 10 });
+    return Object.assign({}, this.modeVals(), this.extraVals(), this.settingsVals(), this.pinVals(), this.notifVals(), this.historyVals(), this.authVals(), this.appVals(), this.collVals(), this.leadVals(), this.tradeVals(), this.profileVals(), this.detailVals(), this.dropsVals(), this.swapVals(), this.dmVals(), this.wantVals(), this.compareVals(), this.shareVals(), this.ccVals(), this.backupVals(), this.pushVals(), this.netVals(), this.tourVals(), this.changePwVals(), { inviteFriends: () => this.inviteFriends(), fewMembers: OTHERS.length < 10 });
   }
 }
 </script>
