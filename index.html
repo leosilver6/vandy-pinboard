@@ -404,11 +404,6 @@ button:active,a:active{transform:scale(.965)}
 <button onClick="{{ clearQuery }}" aria-label="Clear search" style="position:absolute;right:8px;top:7px;width:30px;height:30px;border:none;border-radius:999px;background:var(--surface);color:var(--ink3);font-size:14px;cursor:pointer">✕</button>
 </sc-if>
 </div>
-<div role="group" aria-label="Pins per row" style="flex:none;display:flex;gap:3px;padding:4px;border-radius:999px;background:var(--surface)">
-<sc-for list="{{ gridQuick }}" as="g" hint-placeholder-count="3">
-<button onClick="{{ g.pick }}" aria-label="{{ g.aria }}" style="width:36px;height:36px;border:none;border-radius:999px;background:{{ g.bg }};color:{{ g.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:800;cursor:pointer">{{ g.label }}</button>
-</sc-for>
-</div>
 </div>
 
 <div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:16px">
@@ -3548,10 +3543,12 @@ class Component extends DCLogic {
   leadVals() {
     const s = this.state;
     const medals = { 1: "①", 2: "②", 3: "③" };
+    const byScore = (s.leadMode || "score") === "score", leadBoard = this.board(s.year, s.leadMode || "score");
+    const topScore = Math.max(0, ...leadBoard.map(r => r.s.score));
     return {
       leadModes: [["score", "Top score"], ["pins", "Most pins"]].map(([k, l]) => ({ label: l, bg: (s.leadMode || "score") === k ? "var(--card)" : "transparent", fg: (s.leadMode || "score") === k ? "var(--ink)" : "var(--ink3)", pick: () => this.setState({ leadMode: k }) })),
-      leadRows: this.board(s.year, s.leadMode || "score").map(r => ({
-        line: (s.leadMode || "score") === "score" ? r.s.score + " pts · " + r.s.owned + "/" + r.s.total + " official · " + r.s.secretOwned + " secret" : r.s.owned + "/" + r.s.total + " official · " + r.s.secretOwned + " secret",
+      leadRows: leadBoard.map(r => ({
+        line: byScore ? r.s.score + " pt" + (r.s.score === 1 ? "" : "s") : r.s.owned + "/" + r.s.total + " official · " + r.s.secretOwned + " secret",
         place: "#" + r.place,
         placeColor: r.place <= 3 ? "var(--gold)" : "var(--ink4)",
         initial: r.person.name.charAt(0),
@@ -3562,7 +3559,7 @@ class Component extends DCLogic {
         border: r.person.isMe ? "var(--gold-soft)" : "transparent",
         barColor: r.person.isMe ? "var(--gold)" : "var(--blue-l)",
         owned: r.s.owned, total: r.s.total,
-        pctW: r.s.pct.toFixed(1) + "%",
+        pctW: byScore ? (topScore ? (100 * r.s.score / topScore).toFixed(1) : "0") + "%" : r.s.pct.toFixed(1) + "%",
         secretOwned: r.s.secretOwned,
         rank: r.s.rank, rankBg: RANK_BG[r.s.rank], rankFg: RANK_COLOR[r.s.rank],
         open: () => this.setState({ viewId: r.person.id })
@@ -3595,7 +3592,6 @@ class Component extends DCLogic {
       secretLabel: size >= 5 ? "S" : "Secret", secretPad: size >= 5 ? "1px 5px" : "2px 7px", secretSize: size >= 5 ? "8.5px" : "9px",
       nameSize: size >= 5 ? "9.5px" : size === 4 ? "10.5px" : "11.5px", soonSize: size >= 5 ? "8px" : "10.5px",
       showRarity: size < 5,
-      gridQuick: [3, 4, 5].map((n, k) => ({ label: String(grid.opts[k]), aria: grid.opts[k] + " pins per row", bg: cols === grid.opts[k] ? "var(--card)" : "transparent", fg: cols === grid.opts[k] ? "var(--ink)" : "var(--ink3)", pick: () => this.setState({ gridPref: n }, () => this.persist()) })),
       hasAccount: s.hasAccount, noAccount: !s.hasAccount,
       startSignUp: () => this.setState({ stage: "email", email: "", code: "", emailError: "", codeError: "" }),
       onHome: !s.viewId && s.tab === "home",
