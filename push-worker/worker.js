@@ -239,6 +239,7 @@ export class Club {
     try { q(`ALTER TABLE users ADD COLUMN verified INTEGER DEFAULT 0`); } catch (e) {}
     try { q(`ALTER TABLE messages ADD COLUMN deleted INTEGER DEFAULT 0`); } catch (e) {}
     try { q(`ALTER TABLE messages ADD COLUMN updated INTEGER`); } catch (e) {}
+    try { q(`ALTER TABLE users ADD COLUMN officer INTEGER DEFAULT 0`); } catch (e) {}
     q(`CREATE INDEX IF NOT EXISTS hits_k ON hits(k, t)`);
   }
   rows(query, ...args) { return this.sql.exec(query, ...args).toArray(); }
@@ -258,7 +259,7 @@ export class Club {
     if (u.deleted) return { id: u.id, deleted: true, updated: u.updated };
     const verified = !!u.verified;
     return { id: u.id, name: u.name, handle: u.handle, classYear: u.class_year, instagram: u.instagram || "", favoritePin: u.fav || null,
-      owned: parse(u.owned, []), wants: parse(u.wants, []), extras: parse(u.extras, []), extraCounts: parse(u.counts, {}), verified, updated: u.updated };
+      owned: parse(u.owned, []), wants: parse(u.wants, []), extras: parse(u.extras, []), extraCounts: parse(u.counts, {}), verified, officer: !!u.officer, updated: u.updated };
   }
   privateUser(u) { return Object.assign(this.publicUser(u), { email: u.email, history: parse(u.history, []) }); }
 
@@ -607,8 +608,8 @@ export class Club {
       if (path.startsWith("/admin/")) {
         const off = await this.officer(req);
         if (path === "/admin/members" && m === "GET") {
-          const list = this.rows("SELECT id, email, name, handle, class_year, owned, created, seen, verified FROM users WHERE deleted = 0 ORDER BY created DESC");
-          return json({ members: list.map(x => ({ id: x.id, email: x.email, name: x.name, handle: x.handle, classYear: x.class_year, pins: parse(x.owned, []).length, created: x.created, seen: x.seen, verified: !!x.verified })), admin: off.admin });
+          const list = this.rows("SELECT id, email, name, handle, class_year, owned, created, seen, verified, officer FROM users WHERE deleted = 0 ORDER BY created DESC");
+          return json({ members: list.map(x => ({ id: x.id, email: x.email, name: x.name, handle: x.handle, classYear: x.class_year, pins: parse(x.owned, []).length, created: x.created, seen: x.seen, verified: !!x.verified, officer: !!x.officer })), admin: off.admin });
         }
         if (path === "/admin/pins" && m === "GET") {
           const pins = {};
@@ -641,6 +642,11 @@ export class Club {
           } });
         }
         if ((mm = /^\/admin\/members\/([\w-]+)$/.exec(path)) && m === "DELETE") { this.removeUser(mm[1]); return json({ ok: true }); }
+        if ((mm = /^\/admin\/members\/([\w-]+)\/officer$/.exec(path)) && m === "POST") {
+          const u = this.row("SELECT id FROM users WHERE id = ? AND deleted = 0", mm[1]); if (!u) fail(404, "Member not found.");
+          this.run("UPDATE users SET officer = ?, updated = ? WHERE id = ?", body.on ? 1 : 0, this.now(), u.id);  // updated: members' apps pick it up
+          return json({ ok: true, officer: !!body.on });
+        }
         if ((mm = /^\/admin\/members\/([\w-]+)\/reset$/.exec(path)) && m === "POST") {
           const u = this.row("SELECT id FROM users WHERE id = ? AND deleted = 0", mm[1]); if (!u) fail(404, "Member not found.");
           const alpha = "ACDEFGHJKMNPQRTUVWXY34679"; const a = new Uint8Array(6); crypto.getRandomValues(a);

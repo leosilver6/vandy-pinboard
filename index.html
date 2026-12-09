@@ -492,6 +492,7 @@ button:active,a:active{transform:scale(.965)}
 <sc-if value="{{ row.isMe }}" hint-placeholder-val="{{ false }}">
 <span style="padding:1px 7px;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase">You</span>
 </sc-if>
+<sc-if value="{{ row.isOfficer }}" hint-placeholder-val="{{ false }}"><span style="flex:none;padding:1px 7px;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase">Officer</span></sc-if>
 </div>
 <div style="height:6px;border-radius:999px;background:var(--page1);overflow:hidden;margin:7px 0 5px"><div style="height:100%;border-radius:999px;background:{{ row.barColor }};width:{{ row.pctW }}"></div></div>
 <div style="font-size:11.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ row.line }}</div>
@@ -524,6 +525,7 @@ button:active,a:active{transform:scale(.965)}
 <div style="flex:1;min-width:0">
 <div style="display:flex;align-items:baseline;gap:7px">
 <div style="font-size:14.5px;font-weight:{{ th.nameWeight }}">{{ th.name }}</div>
+<sc-if value="{{ th.officer }}" hint-placeholder-val="{{ false }}"><span style="flex:none;padding:1px 7px;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase">Officer</span></sc-if>
 <div style="font-size:10.5px;font-weight:800;color:var(--gold-deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0">{{ th.subject }}</div>
 <div style="flex:none;font-size:11px;color:var(--ink4)">{{ th.when }}</div>
 </div>
@@ -727,6 +729,7 @@ button:active,a:active{transform:scale(.965)}
 </div>
 <div style="flex:1;min-width:0">
 <div style="font-family:'Caprasimo',serif;font-size:24px;line-height:1.05">{{ profName }}</div>
+<sc-if value="{{ profOfficer }}" hint-placeholder-val="{{ false }}"><div style="margin-top:6px;display:flex"><span style="flex:none;padding:1px 7px;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase">Club officer</span></div></sc-if>
 <div style="font-size:13px;color:var(--ink4);margin-top:3px">{{ profHandle }} · Class of {{ profClass }}</div>
 <div style="font-size:12.5px;color:var(--gold-deep);font-weight:700;margin-top:2px">{{ profInstagram }}</div>
 </div>
@@ -1164,7 +1167,8 @@ Only you see this
 <div style="width:60px;height:60px;flex:none;border-radius:999px;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:24px">{{ detailInitial }}</div>
 <div style="flex:1;min-width:0">
 <div style="font-family:'Caprasimo',serif;font-size:25px;line-height:1.05">{{ detailName }}</div>
-<div style="font-size:13px;color:var(--ink4);margin-top:3px">{{ detailHandle }} · {{ detailClass }}</div>
+<sc-if value="{{ detailOfficer }}" hint-placeholder-val="{{ false }}"><div style="margin-top:6px;display:flex"><span style="flex:none;padding:1px 7px;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase">Club officer</span></div></sc-if>
+<div style="font-size:13px;color:var(--ink4);margin-top:3px">{{ detailHandle }}{{ detailClass }}</div>
 </div>
 <div style="flex:none;padding:5px 12px;border-radius:999px;background:{{ detailRankBg }};color:{{ detailRankFg }};font-size:12px;font-weight:800">{{ detailRank }}</div>
 </div>
@@ -1524,7 +1528,7 @@ Only you see this
 <button onClick="{{ closeThread }}" aria-label="Back to messages" style="flex:none;border:none;background:none;padding:0;font-size:19px;color:var(--gold-deep);cursor:pointer">←</button>
 <div style="width:36px;height:36px;flex:none;border-radius:999px;background:var(--blue-tint);color:var(--navy-fg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">{{ threadInitial }}</div>
 <div onClick="{{ openThreadProfile }}" style="flex:1;min-width:0;cursor:pointer">
-<div style="font-size:15px;font-weight:800">{{ threadName }}</div>
+<div style="display:flex;align-items:center;gap:7px"><div style="font-size:15px;font-weight:800">{{ threadName }}</div><sc-if value="{{ threadOfficer }}" hint-placeholder-val="{{ false }}"><span style="flex:none;padding:1px 7px;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase">Officer</span></sc-if></div>
 <div style="font-size:11.5px;color:var(--gold-deep);font-weight:700">{{ threadAbout }}</div>
 </div>
 <button onClick="{{ openSafety }}" aria-label="Report or block" style="flex:none;width:34px;height:34px;border:none;border-radius:999px;background:var(--surface);color:var(--ink3);font-size:15px;font-weight:800;line-height:1;cursor:pointer">⋯</button>
@@ -1880,6 +1884,7 @@ Only you see this
 </div>
 <sc-if value="{{ r.hasNote }}" hint-placeholder-val="{{ false }}"><div style="margin-top:8px;padding:9px 12px;border-radius:14px;background:var(--surface);font-size:12.5px;line-height:1.45;color:var(--ink);white-space:pre-wrap">{{ r.note }}</div></sc-if>
 <div style="display:flex;gap:7px;justify-content:flex-end;margin-top:10px">
+<sc-if value="{{ r.canOfficer }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.officerToggle }}" style="flex:none;height:32px;padding:0 12px;border:1.5px solid {{ r.offBorder }};border-radius:999px;background:{{ r.offBg }};color:{{ r.offFg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.officerLabel }}</button></sc-if>
 <sc-if value="{{ r.canEdit }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.edit }}" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.editLabel }}</button></sc-if>
 <sc-if value="{{ r.canRemove }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.remove }}" style="flex:none;height:32px;padding:0 12px;border:none;border-radius:999px;background:{{ r.rmBg }};color:{{ r.rmFg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.rmLabel }}</button></sc-if>
 </div>
@@ -2513,7 +2518,7 @@ function deriveKey(email, pw) {
 }
 function memberFrom(u) {
   return { id: u.id, name: u.name || "Collector", handle: u.handle || "", classYear: u.classYear || "", instagram: u.instagram || "", favoritePin: u.favoritePin || null,
-    owned: new Set(u.owned || []), wants: u.wants || [], extras: u.extras || [], extraCounts: u.extraCounts || {} };
+    owned: new Set(u.owned || []), wants: u.wants || [], extras: u.extras || [], extraCounts: u.extraCounts || {}, officer: !!u.officer };
 }
 function pushSupported() { return !!(PUSH_BASE && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window); }
 function b64uToBytes(s) { s = String(s).replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
@@ -2741,7 +2746,7 @@ class Component extends DCLogic {
           patch.owned = new Set(d.owned.map(String)); // keep ids not in today's list so a missing/old club.json never erases boards
           ["displayName", "handle", "classYear", "instagram", "favoritePin"].forEach(k => { if (d[k] !== undefined && d[k] !== null && d[k] !== "") patch[k] = d[k]; });
         }
-        ["themePref", "gridPref", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "uid", "appliedSwaps", "archived", "lastRead", "verified", "emailOn", "bannerOff", "holdHintSeen", "tourSeen", "pushOnDevice", "pushInviteOff", "seenNews", "wants", "extras", "extraCounts", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
+        ["themePref", "gridPref", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "uid", "appliedSwaps", "archived", "lastRead", "verified", "emailOn", "bannerOff", "holdHintSeen", "tourSeen", "officer", "pushOnDevice", "pushInviteOff", "seenNews", "wants", "extras", "extraCounts", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
         if (d.hasAccount && d.pwHash) Object.assign(patch, { hasAccount: true, email: d.email || "", stage: "app" });
         
         this._lastSnap = raw;
@@ -2752,7 +2757,7 @@ class Component extends DCLogic {
   }
   snapshot(owned) {
     const s = this.state;
-    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, uid: s.uid || null, archived: s.archived || {}, lastRead: s.lastRead || {}, verified: !!s.verified, emailOn: !!s.emailOn, appliedSwaps: s.appliedSwaps || [], bannerOff: s.bannerOff || "", holdHintSeen: !!s.holdHintSeen, tourSeen: s.tourSeen !== false, pushOnDevice: !!s.pushOnDevice, pushInviteOff: !!s.pushInviteOff, seenNews: s.seenNews || [], wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {}, acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
+    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, uid: s.uid || null, archived: s.archived || {}, lastRead: s.lastRead || {}, verified: !!s.verified, emailOn: !!s.emailOn, appliedSwaps: s.appliedSwaps || [], bannerOff: s.bannerOff || "", holdHintSeen: !!s.holdHintSeen, tourSeen: s.tourSeen !== false, officer: !!s.officer, pushOnDevice: !!s.pushOnDevice, pushInviteOff: !!s.pushInviteOff, seenNews: s.seenNews || [], wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {}, acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
   }
   persist(owned) {
     if (this.state.blank && !this.state.native) return;
@@ -2773,7 +2778,7 @@ class Component extends DCLogic {
     this.setState({ scanOpen: true, owned, scanned: prev.indexOf(id) > -1 ? prev : prev.concat(id), scan: { id, had }, scanError: "", scanCode: "" });
   }
 
-  me() { return { id:"me", name:this.state.displayName || "You", handle:this.state.handle || "@you", classYear:this.state.classYear, owned:this.state.owned, isMe:true }; }
+  me() { return { id:"me", name:this.state.displayName || "You", handle:this.state.handle || "@you", classYear:this.state.classYear, owned:this.state.owned, isMe:true, officer: !!this.state.officer }; }
   everyone() { return [this.me()].concat(OTHERS); }
 
   statsFor(person, year) {
@@ -3243,7 +3248,7 @@ class Component extends DCLogic {
         const last = t.msgs[t.msgs.length - 1];
         const unread = net && t.lastInId > (lastRead[t.with] || 0) && s.threadId !== t.id;
         return {
-          id: t.id, name: nameOf(t.with), initial: nameOf(t.with).charAt(0),
+          id: t.id, name: nameOf(t.with), initial: nameOf(t.with).charAt(0), officer: !!(OTHERS.find(x => x.id === t.with) || {}).officer,
           subject: BY_ID[t.subject] ? "· " + BY_ID[t.subject].name : "",
           preview: (last.me ? "You: " : "") + (last.deleted ? "Message deleted" : (last.text.length > 58 ? last.text.slice(0, 58) + "…" : last.text)),
           when: last.at ? whenShort(last.at) : "",
@@ -3252,7 +3257,7 @@ class Component extends DCLogic {
         };
       }),
       threadOpen: !!thread,
-      threadName: thread ? nameOf(thread.with) : "",
+      threadName: thread ? nameOf(thread.with) : "", threadOfficer: !!(thread && (OTHERS.find(x => x.id === thread.with) || {}).officer),
       threadInitial: thread ? nameOf(thread.with).charAt(0) : "",
       threadSubject: thread && BY_ID[thread.subject] ? BY_ID[thread.subject].name : "",
       openThreadProfile: () => { if (thread && OTHERS.some(c => c.id === thread.with)) this.setState({ viewId: thread.with, threadId: null }); },
@@ -3448,7 +3453,7 @@ class Component extends DCLogic {
     const awards = this.awards();
     return {
       profScore: this.statsFor(me, "Overall").score,
-      profName: me.name, profHandle: me.handle, profClass: String(me.classYear),
+      profName: me.name, profOfficer: !!s.officer, profHandle: me.handle, profClass: String(me.classYear),
       profInstagram: s.instagram,
       profInitial: me.name.charAt(0).toUpperCase(),
       profAvatar: fav ? fav.img : "", profHasAvatar: !!fav, profNoAvatar: !fav,
@@ -3517,9 +3522,9 @@ class Component extends DCLogic {
     const theyNeed = (person.wants || []).filter(pid => (this.state.extras || []).indexOf(pid) > -1).length;
     const pthumbs = ids => (ids || []).filter(pid => BY_ID[pid]).map(pid => ({ id: pid, name: BY_ID[pid].name, img: BY_ID[pid].img || "", hasImg: !!BY_ID[pid].img, open: () => this.setState({ pinId: pid }) }));
     return {
-      detailName: person.name, detailHandle: person.handle,
+      detailName: person.name, detailHandle: person.handle, detailOfficer: !!person.officer,
       detailInitial: person.name.charAt(0),
-      detailClass: "Class of " + person.classYear,
+      detailClass: person.classYear ? " · Class of " + person.classYear : "",
       detailOwned: st.owned, detailTotal: st.total, detailPct: st.pct.toFixed(0),
       detailPctW: st.pct.toFixed(1) + "%",
       detailRank: st.rank, detailRankBg: RANK_BG[st.rank], detailRankFg: RANK_COLOR[st.rank],
@@ -3550,7 +3555,7 @@ class Component extends DCLogic {
         place: "#" + r.place,
         placeColor: r.place <= 3 ? "var(--gold)" : "var(--ink4)",
         initial: r.person.name.charAt(0),
-        name: r.person.name, isMe: !!r.person.isMe,
+        name: r.person.name, isMe: !!r.person.isMe, isOfficer: !!r.person.officer,
         avatarBg: r.person.isMe ? "var(--panel)" : "var(--surface)",
         avatarFg: r.person.isMe ? "var(--panel-fg)" : "var(--ink2)",
         bg: r.person.isMe ? "var(--gold-tint3)" : "var(--card)",
@@ -4061,7 +4066,7 @@ class Component extends DCLogic {
   applyUser(u, extra) {
     const patch = Object.assign({ uid: u.id, displayName: u.name, handle: u.handle, classYear: u.classYear || this.state.classYear, instagram: u.instagram || "",
       favoritePin: u.favoritePin || null, owned: new Set(u.owned || []), wants: u.wants || [], extras: u.extras || [], extraCounts: u.extraCounts || {},
-      history: Array.isArray(u.history) ? u.history : [], email: u.email, acctEmail: u.email, verified: !!u.verified, hasAccount: true, stage: "app", authBusy: false, authError: "" }, extra || {});
+      history: Array.isArray(u.history) ? u.history : [], email: u.email, acctEmail: u.email, verified: !!u.verified, officer: !!u.officer, hasAccount: true, stage: "app", authBusy: false, authError: "" }, extra || {});
     this._boardSig = JSON.stringify({ owned: u.owned, wants: u.wants, extras: u.extras, extraCounts: u.extraCounts, history: u.history, instagram: u.instagram || "", favoritePin: u.favoritePin || null, name: u.name, handle: u.handle, classYear: u.classYear });
     try { localStorage.removeItem("vp-dirty"); } catch (e) {}
     this.setState(patch, () => { this.persist(); this.linkPush(); this.syncAll(true); });
@@ -4474,7 +4479,14 @@ class Component extends DCLogic {
       admQuery: s.admQuery || "", onAdmQuery: e => this.setState({ admQuery: e.target.value }),
       admNoMembers: !s.admLoading && (s.adm_members || []).length === 0,
       admMemberRows: (s.adm_members || []).filter(m => { const q = (s.admQuery || "").trim().toLowerCase(); return !q || [m.name, m.handle, m.email].some(x => String(x || "").toLowerCase().indexOf(q) > -1); }).map(m => Object.assign({
-        title: (m.name || "Collector") + " " + (m.handle || ""),
+        title: (m.name || "Collector") + " " + (m.handle || "") + (m.officer ? " · Officer" : ""),
+        canOfficer: true, officerLabel: m.officer ? "Officer ✓" : "Officer badge",
+        offBg: m.officer ? "var(--navy)" : "transparent", offFg: m.officer ? "var(--blue-tint3)" : "var(--ink2)", offBorder: m.officer ? "var(--navy)" : "var(--line)",
+        officerToggle: () => this.admCall("POST", "/admin/members/" + m.id + "/officer", { on: !m.officer }).then(r => {
+          if (!r.ok) return this.setState({ ccError: r.data.error || "Couldn't change the badge." });
+          this.setState({ adm_members: (this.state.adm_members || []).map(x => x.id === m.id ? Object.assign({}, x, { officer: !m.officer }) : x),
+            toast: (m.name || "Member") + (m.officer ? " no longer shows the officer badge" : " now shows the officer badge") });
+        }),
         sub: m.email + (m.verified ? " ✓ verified" : " · not verified") + " · " + (m.classYear ? "Class of " + m.classYear + " · " : "") + m.pins + " pins · joined " + new Date(m.created).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
         hasNote: !!(s.admCodes || {})[m.id], note: (s.admCodes || {})[m.id] ? "Reset code: " + s.admCodes[m.id] + "  ·  works for 48 hours. Send it to " + (m.name || "them") + " privately." : "",
         canEdit: true, editLabel: "Reset code", canRemove: true,
