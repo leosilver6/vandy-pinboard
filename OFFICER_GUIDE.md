@@ -26,8 +26,8 @@ This is for whoever runs the Vanderbilt Pin Collecting Club's app. You don't nee
 
 1. Make a free GitHub account if you don't have one.
 2. The owner invites you: **Control Center → Team → Add an officer** (your GitHub username). Accept the email from GitHub.
-3. Make your access key (once a year): open <https://github.com/settings/tokens/new?scopes=public_repo&description=Pinboard%20officer> (or tap **Get a key on GitHub** in the app's Officer tools). It pre-fills the note and the **public_repo** box. Choose an expiration (e.g. 1 year), tap **Generate token**, and copy the key (starts with `ghp_`).
-4. In Pinboard: **Profile → Settings → Officer tools →** paste the key → **Sign in** → **Open Control Center**.
+3. Make your access key (once a year): open <https://github.com/settings/tokens/new?scopes=public_repo&description=Pinboard%20officer> (or tap **Get a key on GitHub** in the app's Admin tools). It pre-fills the note and the **public_repo** box. Choose an expiration (e.g. 1 year), tap **Generate token**, and copy the key (starts with `ghp_`).
+4. In Pinboard: **Profile → Settings → Admin tools →** paste the key → **Sign in** → **Open Control Center**.
 
 Treat the key like a password. If a phone is lost, delete the key on github.com (same page) and make a new one. Signing out of the app also removes it from that phone.
 
@@ -44,7 +44,7 @@ Changes go live for everyone within a few minutes. Members see them the next tim
 | **Pins** | Each pin shows how many members own it, want it and have extras. Add a pin: choose a photo (cropped and shrunk automatically), name, season, an optional starting rarity for official pins (Common, Rare, Very rare or Not sure), Official or Secret. Rarity then updates by itself from how many members own each pin (Common, Uncommon, Rare, Epic, Legendary, worth 1, 2, 3, 5 and 8 points). Secret pins need no rarity: they start out Rare and settle the same way. Edit or replace photos later. Removing a pin also removes its drops and takes it out of awards. |
 | **More** | Start the next season (do this each fall before adding that year's pins). Add, edit or remove awards: own N pins, own N% of pins, find N secret pins, complete a season, own specific pins, or complete N swaps. |
 | **Team** | (Owner only) Invite officers, cancel invites, remove officers. |
-| **Members** | **Overview** at the top: total members, new and active this week, swaps done, messages, phones with alerts on, plus anything waiting on you, and pin popularity (most wanted, rarest in collections, most extras up for trade). Then every account: search, **Reset code** for a member who forgot their password (send it to them privately; it works 48 hours), **Officer badge** (shows a navy *Officer* tag next to that member's name everywhere in the app; tap again to take it off; give it to each officer's own account), **Remove** an account, **Export emails (.csv)**. |
+| **Members** | **Overview** at the top: total members, new and active this week, swaps done, messages, phones with alerts on, plus anything waiting on you, and pin popularity (most wanted, rarest in collections, most extras up for trade). Then every account: search, **Reset code** for a member who forgot their password (send it to them privately; it works 48 hours), **Admin badge** (shows a navy *Admin* tag next to that member's name everywhere in the app; tap again to take it off; give it to each officer's own account), **Remove** an account, **Export emails (.csv)**. |
 | **Reports** | Conversations members reported, with the last messages. **Dismiss**, or **Remove member**. |
 | **Help** | Questions sent from Profile → Settings → Questions & help. **Reply**: it shows in the member's notifications (and lock screen if alerts are on). |
 

@@ -32,7 +32,7 @@ pins/                 pin artwork (one .webp per pin)
 
 ## Updating club content (for officers)
 
-**Easiest: the Control Center in the app.** Profile → Settings → **Officer tools** → sign in once with a GitHub access key (open https://github.com/settings/tokens/new?scopes=public_repo&description=Pinboard%20officer, or tap **Get a key on GitHub** in Officer tools). Your GitHub account must be an owner or collaborator on this repo. Then **Open Control Center** to post and edit announcements, schedule drops, add or edit pins (with photo upload), start a new season, add and edit awards, and (owner only) invite or remove officers in the **Team** tab. Each save updates `club.json` here and goes live for everyone within a few minutes. Reports, the help inbox, the collector list and push alerts need the cloud backend and aren't in it yet.
+**Easiest: the Control Center in the app.** Profile → Settings → **Admin tools** → sign in once with a GitHub access key (open https://github.com/settings/tokens/new?scopes=public_repo&description=Pinboard%20officer, or tap **Get a key on GitHub** in Admin tools). Your GitHub account must be an owner or collaborator on this repo. Then **Open Control Center** to post and edit announcements, schedule drops, add or edit pins (with photo upload), start a new season, add and edit awards, and (owner only) invite or remove officers in the **Team** tab. Each save updates `club.json` here and goes live for everyone within a few minutes. Reports, the help inbox, the collector list and push alerts need the cloud backend and aren't in it yet.
 
 **By hand:** everything that changes over the years lives in **`club.json`**. Edit it on github.com and every member's app picks it up the next time they open it. No code changes needed.
 
