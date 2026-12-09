@@ -1739,6 +1739,7 @@ Only you see this
 <button onClick="{{ c.pick }}" style="flex:1;height:40px;border-radius:999px;border:1.5px solid {{ c.border }};background:{{ c.bg }};color:{{ c.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer">{{ c.label }}</button>
 </sc-for>
 </div>
+<sc-if value="{{ pShowRarity }}" hint-placeholder-val="{{ true }}">
 <label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">{{ pRarityTitle }}</label>
 <div style="font-size:12px;line-height:1.4;color:var(--ink3);margin:-4px 0 10px">{{ pRarityHelp }}</div>
 <div style="display:flex;gap:7px;margin-bottom:14px">
@@ -1746,6 +1747,7 @@ Only you see this
 <button onClick="{{ c.pick }}" style="flex:1;height:40px;border-radius:999px;border:1.5px solid {{ c.border }};background:{{ c.bg }};color:{{ c.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer">{{ c.label }}</button>
 </sc-for>
 </div>
+</sc-if>
 <label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Type</label>
 <div style="display:flex;gap:7px;margin-bottom:14px">
 <sc-for list="{{ pTypeChips }}" as="c" hint-placeholder-count="4">
@@ -2529,8 +2531,8 @@ function dayLabel(t) {
   return d.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
 }
 // ---- Live rarity ----
-// Official pins: tier from the share of active collectors who own it (blended with the officers' starting guess
-// while the club is small). Secret pins: tier set by officers. Each tier is worth points; score = points owned.
+// Every pin (official and secret): tier from the share of active collectors who own it, blended with a starting
+// guess while the club is small. Each tier is worth points; score = points owned.
 const TIERS = [
   { key: "Legendary", max: 0.04, pts: 8, color: "var(--navy-deep)", bg: "var(--blue-l)" },
   { key: "Epic", max: 0.10, pts: 5, color: "var(--gold-3)", bg: "var(--gold-soft)" },
@@ -2538,8 +2540,8 @@ const TIERS = [
   { key: "Uncommon", max: 0.50, pts: 2, color: "var(--gold-deep)", bg: "var(--gold-tint2)" },
   { key: "Common", max: 1.01, pts: 1, color: "var(--ink2)", bg: "var(--line2)" }
 ];
-const START_SHARE = { 1: 0.6, 1.5: 0.3, 2: 0.12 };            // officers' starting guess for official pins
-const SECRET_TIER = { 1: "Rare", 1.5: "Epic", 2: "Legendary" }; // officers' tier for secret pins
+const START_SHARE = { 1: 0.6, 1.5: 0.3, 2: 0.12 };  // officers' optional starting guess for official pins
+const SECRET_START = 0.15;                           // secret pins weren't advertised, so they start out Rare
 const tierByName = n => TIERS.find(t => t.key === n) || TIERS[2];
 const tierForShare = share => TIERS.find(t => share < t.max) || TIERS[4];
 let _rarityMemo = { sig: "", table: {} };
@@ -2550,8 +2552,7 @@ function rarityTable(people) {
   const n = active.length, w = Math.max(0, Math.min(1, (n - 1) / 19)), table = {};
   PINS.forEach(p => {
     const owners = active.filter(x => x.owned.has(p.id)).length;
-    if (p.secret) { const t = tierByName(SECRET_TIER[p.rarity] || "Rare"); table[p.id] = { tier: t, pts: t.pts, owners, share: n ? owners / n : 0, live: false }; return; }
-    const live = n ? owners / n : 0, start = START_SHARE[p.rarity] != null ? START_SHARE[p.rarity] : 0.4;
+    const live = n ? owners / n : 0, start = p.secret ? SECRET_START : START_SHARE[p.rarity] != null ? START_SHARE[p.rarity] : 0.4;
     const share = w * live + (1 - w) * start, t = tierForShare(share);
     table[p.id] = { tier: t, pts: t.pts, owners, share: n ? owners / n : 0, live: w >= 1 };
   });
@@ -2794,7 +2795,7 @@ class Component extends DCLogic {
   }
   board(year, mode) {
     const list = year === "Overall" ? this.everyone() : this.everyone();
-    if (mode === "score") {
+    if ((mode || "score") === "score") {
       // Top score: highest score first; same score shares a place; official pins then name order within.
       const rows = list.map(p => ({ person:p, s:this.statsFor(p, year) }))
         .sort((a, b) => b.s.score - a.s.score || b.s.owned - a.s.owned || a.person.name.localeCompare(b.person.name));
@@ -3543,9 +3544,9 @@ class Component extends DCLogic {
     const s = this.state;
     const medals = { 1: "①", 2: "②", 3: "③" };
     return {
-      leadModes: [["pins", "Most pins"], ["score", "Top score"]].map(([k, l]) => ({ label: l, bg: (s.leadMode || "pins") === k ? "var(--card)" : "transparent", fg: (s.leadMode || "pins") === k ? "var(--ink)" : "var(--ink3)", pick: () => this.setState({ leadMode: k }) })),
-      leadRows: this.board(s.year, s.leadMode).map(r => ({
-        line: s.leadMode === "score" ? r.s.score + " pts · " + r.s.owned + "/" + r.s.total + " official · " + r.s.secretOwned + " secret" : r.s.owned + "/" + r.s.total + " official · " + r.s.secretOwned + " secret",
+      leadModes: [["score", "Top score"], ["pins", "Most pins"]].map(([k, l]) => ({ label: l, bg: (s.leadMode || "score") === k ? "var(--card)" : "transparent", fg: (s.leadMode || "score") === k ? "var(--ink)" : "var(--ink3)", pick: () => this.setState({ leadMode: k }) })),
+      leadRows: this.board(s.year, s.leadMode || "score").map(r => ({
+        line: (s.leadMode || "score") === "score" ? r.s.score + " pts · " + r.s.owned + "/" + r.s.total + " official · " + r.s.secretOwned + " secret" : r.s.owned + "/" + r.s.total + " official · " + r.s.secretOwned + " secret",
         place: "#" + r.place,
         placeColor: r.place <= 3 ? "var(--gold)" : "var(--ink4)",
         initial: r.person.name.charAt(0),
@@ -3614,9 +3615,7 @@ class Component extends DCLogic {
       aheadName: ahead ? ahead.person.name : "",
       aheadInitial: ahead ? ahead.person.name.charAt(0) : "",
       aheadPlace: ahead ? ahead.place : "",
-      aheadGap: !ahead ? "" : (ahead.s.owned > st.owned
-        ? (ahead.s.owned - st.owned) + " pin" + (ahead.s.owned - st.owned === 1 ? "" : "s") + " ahead of you"
-        : (ahead.s.secretOwned - st.secretOwned) + " secret pin" + (ahead.s.secretOwned - st.secretOwned === 1 ? "" : "s") + " ahead of you"),
+      aheadGap: !ahead ? "" : (ahead.s.score - st.score) + " pt" + (ahead.s.score - st.score === 1 ? "" : "s") + " ahead of you",
       latest: PINS.filter(p => p.year === SEASONS[0]).slice().reverse().slice(0, 6).map(p => ({
         img: p.img, name: p.name, hasImg: !!p.img, filter: tint(p.id),
         status: s.owned.has(p.id) ? "In your board" : (p.secret ? "Secret · missing" : "Missing"),
@@ -4622,9 +4621,10 @@ class Component extends DCLogic {
       pImgLabel: s.pImg ? "Change photo" : (pEditing ? "Replace photo" : "Choose photo"),
       onPImg: e => { const file = e.target.files && e.target.files[0]; if (!file) return; squareImage(file).then(img => this.setState({ pImg: img, ccError: "" })).catch(() => fail("Couldn't read that photo. Try a JPG or PNG.")); },
       pSeasonChips: seasons.slice(0, 4).map(y => chip(pSeason === y, y, () => this.setState({ pSeason: y }))),
-      pRarityTitle: s.pSecret ? "Rarity tier" : "Starting rarity",
-      pRarityHelp: s.pSecret ? "Secret pins keep the tier you set. It sets their points." : "Just a first guess. Once collectors log it, rarity updates on its own from how many own it.",
-      pRarityChips: (s.pSecret ? [[1, "Rare"], [1.5, "Epic"], [2, "Legendary"]] : [[1, "Common"], [1.5, "Rare"], [2, "Very rare"], [null, "Not sure"]]).map(([v, l]) => chip(pRarity === v, l, () => this.setState({ pRarity: v }))),
+      pShowRarity: !s.pSecret,
+      pRarityTitle: "Starting rarity",
+      pRarityHelp: "Optional first guess. Once collectors log it, rarity updates on its own from how many own it. Secret pins work the same way, so they need no rarity.",
+      pRarityChips: [[1, "Common"], [1.5, "Rare"], [2, "Very rare"], [null, "Not sure"]].map(([v, l]) => chip(pRarity === v, l, () => this.setState({ pRarity: v }))),
       pTypeChips: [[false, "Official"], [true, "Secret"]].map(([v, l]) => chip(!!s.pSecret === v, l, () => this.setState({ pSecret: v }))),
       cancelPinEdit: () => this.setState(resetPin),
       savePin: () => {
@@ -4877,7 +4877,7 @@ class Component extends DCLogic {
       pinStatusBg: have ? "var(--gold)" : "var(--surface)",
       pinStatusFg: have ? "var(--on-gold)" : "var(--ink3)",
       ...(() => { const r = rarityTable(this.everyone())[p.id] || { tier: TIERS[2], pts: 3, share: 0 }; return {
-        pinRarity: r.pts + " pt" + (r.pts === 1 ? "" : "s"), pinRarityLabel: r.tier.key + (p.secret ? " · set by officers" : r.live ? "" : " · settling"),
+        pinRarity: r.pts + " pt" + (r.pts === 1 ? "" : "s"), pinRarityLabel: r.tier.key + (r.live ? "" : " · settling"),
         pinHolderPct: Math.round(r.share * 100) }; })(),
       pinHolders: count, pinBoardCount: total,
       pinHasDrop: !!drop, pinNoDrop: !drop, pinDropKicker: dropKicker,
@@ -4930,7 +4930,7 @@ class Component extends DCLogic {
       { tab: "collection", kicker: "Collection", title: "Tap a pin to open it", body: "Every pin opens a card. Tap Mark as collected for the ones you own, and see its rarity, its drop and who has it." },
       { tab: "collection", kicker: "Trading", title: "Extras and wants", body: "On a pin you own, tap I have an extra to trade to list your duplicate. On one you're missing, tap I'm looking for this so collectors with an extra can find you." },
       { tab: "trade", trade: "matches", kicker: "Trade", title: "Find your swaps", body: "Find trades lists people who have pins you want and want pins you have. Send a swap request, message them, then accept when you meet up." },
-      { tab: "leaderboard", kicker: "Ranks", title: "Climb the leaderboard", body: "Ranked by official pins, with secret pins breaking ties. Tap anyone to see their board and offer a swap. Top score shows rarity points." },
+      { tab: "leaderboard", kicker: "Ranks", title: "Climb the leaderboard", body: "Every pin is worth points, and rarer pins are worth more. Secret pins count too. Tap anyone to see their board and offer a swap, or switch to Most pins for a straight count." },
       { tab: "home", kicker: "Stay in the loop", title: "Alerts and badges", body: "Turn on notifications to hear about messages, swap requests and pins that match your list. Red badges show what's new, and drops appear on Home." },
       { tab: "home", kicker: "All set", title: "Happy collecting", body: "You can replay this tour any time from Profile → Settings → App tour." }
     ];
