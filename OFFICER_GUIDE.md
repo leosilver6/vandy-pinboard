@@ -44,7 +44,7 @@ Changes go live for everyone within a few minutes. Members see them the next tim
 | **Pins** | Each pin shows how many members own it, want it and have extras. Add a pin: choose a photo (cropped and shrunk automatically), name, season, an optional starting rarity for official pins (Common, Rare, Very rare or Not sure), Official or Secret. Rarity then updates by itself from how many members own each pin (Common, Uncommon, Rare, Epic, Legendary, worth 1, 2, 3, 5 and 8 points). Secret pins need no rarity: they start out Rare and settle the same way. Edit or replace photos later. Removing a pin also removes its drops and takes it out of awards. |
 | **More** | Start the next season (do this each fall before adding that year's pins). Add, edit or remove awards: own N pins, own N% of pins, find N secret pins, complete a season, own specific pins, or complete N swaps. |
 | **Team** | (Owner only) Invite officers, cancel invites, remove officers. |
-| **Members** | **Overview** at the top: total members, new and active this week, swaps done, messages, phones with alerts on, plus anything waiting on you, and pin popularity (most wanted, rarest in collections, most extras up for trade). Then every account: search, **Reset code** for a member who forgot their password (send it to them privately; it works 48 hours), **Remove** an account, **Export emails (.csv)**. |
+| **Members** | **Overview** at the top: total members, new and active this week, swaps done, messages, phones with alerts on, plus anything waiting on you, and pin popularity (most wanted, rarest in collections, most extras up for trade). Then every account: search, **Reset code** for a member who forgot their password (send it to them privately; it works 48 hours), **Officer badge** (shows a navy *Officer* tag next to that member's name everywhere in the app; tap again to take it off; give it to each officer's own account), **Remove** an account, **Export emails (.csv)**. |
 | **Reports** | Conversations members reported, with the last messages. **Dismiss**, or **Remove member**. |
 | **Help** | Questions sent from Profile → Settings → Questions & help. **Reply**: it shows in the member's notifications (and lock screen if alerts are on). |
 
@@ -71,6 +71,11 @@ Changes go live for everyone within a few minutes. Members see them the next tim
 Members can turn on alerts (Home card or **Settings → Lock-screen alerts**). They then get:
 - every drop **1 hour before** and **when it starts** (automatic from the Drops tab)
 - announcements posted with **Also send as alert** (News tab; on by default)
+- messages, swap requests, accepted swaps and officer replies, just for them
+- **match alerts**: when someone lists an extra of a pin on their looking-for list, or starts looking for a pin they have spare (at most once a week per pin)
+- a **Sunday 6 PM reminder** if they haven't opened the app in a week and have trades waiting ("3 collectors have pins you're looking for")
+
+The app icon shows a red number for unread messages, swap requests and news.
 
 It runs on a free Cloudflare Worker (code in `push-worker/`). Nothing to do day to day. If alerts ever stop, check the worker's status page (its URL is the `push` value in `club.json`, plus `/status`).
 iPhones need iOS 16.4+ and Pinboard opened from the Home Screen.
