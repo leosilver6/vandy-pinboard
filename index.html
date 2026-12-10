@@ -443,6 +443,12 @@ button:active,a:active{transform:scale(.965)}
 <button onClick="{{ clearQuery }}" aria-label="Clear search" style="position:absolute;right:8px;top:7px;width:30px;height:30px;border:none;border-radius:999px;background:var(--surface);color:var(--ink3);font-size:14px;cursor:pointer">✕</button>
 </sc-if>
 </div>
+<div style="position:relative;flex:none;height:44px;padding:0 14px 0 12px;box-sizing:border-box;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink2);display:flex;align-items:center;gap:6px;font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:800">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"></path></svg>{{ sortShort }}
+<select value="{{ sortPref }}" onChange="{{ onSort }}" aria-label="Sort pins" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer">
+<sc-for list="{{ sortOpts }}" as="so" hint-placeholder-count="4"><option value="{{ so.v }}">{{ so.label }}</option></sc-for>
+</select>
+</div>
 </div>
 
 <div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:16px">
@@ -2649,6 +2655,7 @@ function deriveKey(email, pw) {
     .then(b => { let s = ""; new Uint8Array(b).forEach(x => { s += String.fromCharCode(x); }); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); });
 }
 const ROLES = [["undergrad", "Undergrad"], ["grad", "Grad student"], ["postdoc", "Postdoc"], ["faculty", "Faculty"], ["staff", "Staff"]];
+const SORTS = [["new", "Newest first", "Newest"], ["old", "Oldest first", "Oldest"], ["rare", "Rarest first", "Rarest"], ["az", "A to Z", "A–Z"]];
 function classLabel(v) {
   if (typeof v === "number" || /^\d{4}$/.test(String(v || ""))) return "Class of " + v;
   const r = ROLES.find(x => x[0] === v); return r ? r[1] : "";
@@ -2891,7 +2898,7 @@ class Component extends DCLogic {
           patch.owned = new Set(d.owned.map(String)); // keep ids not in today's list so a missing/old club.json never erases boards
           ["displayName", "handle", "classYear", "instagram", "favoritePin"].forEach(k => { if (d[k] !== undefined && d[k] !== null && d[k] !== "") patch[k] = d[k]; });
         }
-        ["themePref", "gridPref", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "uid", "appliedSwaps", "archived", "lastRead", "verified", "emailOn", "bannerOff", "holdHintSeen", "tourSeen", "officer", "muted", "pushOnDevice", "pushInviteOff", "seenNews", "wants", "extras", "extraCounts", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
+        ["themePref", "gridPref", "sortPref", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "uid", "appliedSwaps", "archived", "lastRead", "verified", "emailOn", "bannerOff", "holdHintSeen", "tourSeen", "officer", "muted", "pushOnDevice", "pushInviteOff", "seenNews", "wants", "extras", "extraCounts", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
         if (d.hasAccount && d.pwHash) Object.assign(patch, { hasAccount: true, email: d.email || "", stage: "app" });
         
         this._lastSnap = raw;
@@ -2902,7 +2909,7 @@ class Component extends DCLogic {
   }
   snapshot(owned) {
     const s = this.state;
-    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, uid: s.uid || null, archived: s.archived || {}, lastRead: s.lastRead || {}, verified: !!s.verified, emailOn: !!s.emailOn, appliedSwaps: s.appliedSwaps || [], bannerOff: s.bannerOff || "", holdHintSeen: !!s.holdHintSeen, tourSeen: s.tourSeen !== false, officer: !!s.officer, muted: s.muted || [], pushOnDevice: !!s.pushOnDevice, pushInviteOff: !!s.pushInviteOff, seenNews: s.seenNews || [], wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {}, acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
+    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, sortPref: s.sortPref || "", missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, uid: s.uid || null, archived: s.archived || {}, lastRead: s.lastRead || {}, verified: !!s.verified, emailOn: !!s.emailOn, appliedSwaps: s.appliedSwaps || [], bannerOff: s.bannerOff || "", holdHintSeen: !!s.holdHintSeen, tourSeen: s.tourSeen !== false, officer: !!s.officer, muted: s.muted || [], pushOnDevice: !!s.pushOnDevice, pushInviteOff: !!s.pushInviteOff, seenNews: s.seenNews || [], wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {}, acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
   }
   persist(owned) {
     if (this.state.blank && !this.state.native) return;
@@ -3174,6 +3181,18 @@ class Component extends DCLogic {
     };
   }
 
+  // pins have no dates: club.json lists them oldest → newest, so list position is release order
+  sortPins(list, sort) {
+    const idx = p => PINS.indexOf(p);
+    if (sort === "old") return list.slice().sort((a, b) => idx(a) - idx(b));
+    if (sort === "az") return list.slice().sort((a, b) => a.name.localeCompare(b.name) || idx(b) - idx(a));
+    if (sort === "rare") {
+      const rt = rarityTable(this.everyone()), pt = p => (rt[p.id] || {}).pts || 0, sh = p => (rt[p.id] || {}).share ?? 1;
+      return list.slice().sort((a, b) => pt(b) - pt(a) || sh(a) - sh(b) || idx(b) - idx(a));
+    }
+    return list.slice().sort((a, b) => idx(b) - idx(a));
+  }
+
   missingFilter() {
     const t = this.state.missLook || this.props.missingPinTreatment || "Grayscale";
     if (t === "Full color") return "none";
@@ -3187,13 +3206,17 @@ class Component extends DCLogic {
     const yearPool = s.year === "Overall" ? PINS : PINS.filter(p => p.year === s.year);
     const q = (s.query || "").trim().toLowerCase();
     const own = s.ownFilter || "All";
-    const pool = yearPool.filter(p => {
+    const sort = SORTS.some(x => x[0] === s.sortPref) ? s.sortPref : "new";
+    const pool = this.sortPins(yearPool.filter(p => {
       if (q && p.name.toLowerCase().indexOf(q) === -1) return false;
       if (own === "Owned" && !s.owned.has(p.id)) return false;
       if (own === "Missing" && s.owned.has(p.id)) return false;
       return true;
-    });
+    }), sort);
     return {
+      sortPref: sort, sortShort: SORTS.find(x => x[0] === sort)[2],
+      sortOpts: SORTS.map(x => ({ v: x[0], label: x[1] })),
+      onSort: e => this.setState({ sortPref: e.target.value }),
       query: s.query || "",
       hasQuery: !!(s.query || "").length,
       setQuery: e => this.setState({ query: e.target.value }),
