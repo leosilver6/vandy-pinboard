@@ -386,7 +386,9 @@ function IOSDevice({
         left: 0,
         right: 0,
         bottom: 0,
-        top: window.__VP_WEB ? -34 : 0,
+        // Start just below the phone's status bar (time, Dynamic Island, battery). The app's own 52px top spacing was
+        // designed for a fake status bar, so subtract 34px of it; on phones with no overlap the safe area is 0.
+        top: window.__VP_WEB ? 'calc(var(--vp-safe-top, env(safe-area-inset-top, 0px)) - 34px)' : 0,
         zIndex: 1000,
         overflow: 'hidden'
       }

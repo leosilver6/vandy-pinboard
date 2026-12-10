@@ -145,7 +145,21 @@ async function tick(env) {
       }
     }
   }
+  await weekly(env);
   return sendBatch(env);
+}
+
+// Sundays at 6 PM Nashville time, once: nudge quiet members who have trades waiting.
+async function weekly(env, force) {
+  if (!env.CLUB) return null;
+  const p = {}; new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", weekday: "short", hour: "numeric", hour12: false, year: "numeric", month: "2-digit", day: "2-digit" })
+    .formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
+  if (!force && (p.weekday !== "Sun" || Number(p.hour) !== 18)) return null;
+  const key = "weekly:" + p.year + "-" + p.month + "-" + p.day;
+  if (!force && await env.PUSH.get(key)) return null;
+  await env.PUSH.put(key, "1", { expirationTtl: 3 * 86400 });
+  const stub = env.CLUB.get(env.CLUB.idFromName("club"));
+  try { return await (await stub.fetch("https://club/internal/weekly")).json(); } catch (e) { return null; }
 }
 
 // ---------- HTTP ----------
@@ -232,11 +246,15 @@ export class Club {
     q(`CREATE TABLE IF NOT EXISTS reports (id INTEGER PRIMARY KEY AUTOINCREMENT, by_id TEXT, about_id TEXT, reason TEXT, note TEXT, context TEXT, status TEXT DEFAULT 'open', created INTEGER)`);
     q(`CREATE TABLE IF NOT EXISTS help (id INTEGER PRIMARY KEY AUTOINCREMENT, by_id TEXT, kind TEXT, body TEXT, reply TEXT, created INTEGER, replied INTEGER)`);
     q(`CREATE TABLE IF NOT EXISTS blocks (uid TEXT, bid TEXT, PRIMARY KEY (uid, bid))`);
+    q(`CREATE TABLE IF NOT EXISTS mutes (uid TEXT, mid TEXT, PRIMARY KEY (uid, mid))`);
     q(`CREATE TABLE IF NOT EXISTS pushlinks (sub TEXT PRIMARY KEY, uid TEXT)`);
     q(`CREATE TABLE IF NOT EXISTS resets (uid TEXT PRIMARY KEY, code TEXT, expires INTEGER)`);
     q(`CREATE TABLE IF NOT EXISTS hits (k TEXT, t INTEGER)`);
     q(`CREATE TABLE IF NOT EXISTS codes (email TEXT, purpose TEXT, code TEXT, expires INTEGER, tries INTEGER DEFAULT 0, PRIMARY KEY (email, purpose))`);
     try { q(`ALTER TABLE users ADD COLUMN verified INTEGER DEFAULT 0`); } catch (e) {}
+    try { q(`ALTER TABLE messages ADD COLUMN deleted INTEGER DEFAULT 0`); } catch (e) {}
+    try { q(`ALTER TABLE messages ADD COLUMN updated INTEGER`); } catch (e) {}
+    try { q(`ALTER TABLE users ADD COLUMN officer INTEGER DEFAULT 0`); } catch (e) {}
     q(`CREATE INDEX IF NOT EXISTS hits_k ON hits(k, t)`);
   }
   rows(query, ...args) { return this.sql.exec(query, ...args).toArray(); }
@@ -256,7 +274,7 @@ export class Club {
     if (u.deleted) return { id: u.id, deleted: true, updated: u.updated };
     const verified = !!u.verified;
     return { id: u.id, name: u.name, handle: u.handle, classYear: u.class_year, instagram: u.instagram || "", favoritePin: u.fav || null,
-      owned: parse(u.owned, []), wants: parse(u.wants, []), extras: parse(u.extras, []), extraCounts: parse(u.counts, {}), verified, updated: u.updated };
+      owned: parse(u.owned, []), wants: parse(u.wants, []), extras: parse(u.extras, []), extraCounts: parse(u.counts, {}), verified, officer: !!u.officer, updated: u.updated };
   }
   privateUser(u) { return Object.assign(this.publicUser(u), { email: u.email, history: parse(u.history, []) }); }
 
@@ -302,7 +320,8 @@ export class Club {
     if (RESERVED.indexOf(handle.slice(1)) > -1 || RESERVED.indexOf(name.toLowerCase().replace(/[^a-z]/g, "")) > -1) fail(400, "That name is reserved for club officers.");
     const taken = this.row("SELECT id FROM users WHERE handle = ? AND deleted = 0 AND id != ?", handle, selfId || "");
     if (taken) fail(409, "That handle is taken. Try another.", { field: "handle" });
-    const cy = Number(b.classYear); return { name, handle, classYear: cy >= 2020 && cy <= 2040 ? cy : null };
+    const cy = Number(b.classYear), role = ["grad", "postdoc", "faculty", "staff"].indexOf(b.classYear) > -1 ? b.classYear : null;
+    return { name, handle, classYear: role || (cy >= 2020 && cy <= 2050 ? cy : null) };
   }
   boardFields(b) {
     const counts = {}; if (b.extraCounts && typeof b.extraCounts === "object") for (const k of Object.keys(b.extraCounts).slice(0, 400)) { const n = Math.round(Number(b.extraCounts[k])); if (n >= 1 && n <= 9) counts[str(k, 64)] = n; }
@@ -343,6 +362,67 @@ export class Club {
     }
     if (consume) this.run("DELETE FROM codes WHERE email = ? AND purpose = ?", email, purpose);
   }
+  async pinNames() {
+    if (this._club && this._club.until > Date.now()) return this._club.names;
+    const names = {};
+    try { const r = await fetch((this.env.SITE || "").replace(/\/?$/, "/") + "club.json"); if (r.ok) (await r.json()).pins.forEach(p => { names[p.id] = p.name; }); } catch (e) {}
+    this._club = { names, until: Date.now() + HOUR }; return names;
+  }
+  // When someone lists a new extra or starts looking for a pin, tell the members on the other side of that match.
+  async matchAlerts(u, before, after) {
+    const added = (k) => after[k].filter(id => before[k].indexOf(id) === -1);
+    const newExtras = added("extras"), newWants = added("wants");
+    if (!newExtras.length && !newWants.length) return;
+    const names = await this.pinNames(), pn = id => names[id] || id.replace(/-/g, " ");
+    const others = this.rows("SELECT id, owned, wants, extras, verified FROM users WHERE deleted = 0 AND id != ?", u.id)
+      .filter(x => !(this.emailOn() && !x.verified) && !this.blockedEither(u.id, x.id));
+    const sent = new Set(); let count = 0;
+    const once = (key) => { const n = this.row("SELECT COUNT(*) AS n FROM hits WHERE k = ? AND t > ?", key, Date.now() - 7 * 864e5).n; if (n) return false; this.run("INSERT INTO hits (k, t) VALUES (?, ?)", key, Date.now()); return true; };
+    for (const x of others) {
+      if (count >= 25) break;
+      const wants = parse(x.wants, []), extras = parse(x.extras, []), owned = parse(x.owned, []);
+      const forThem = newExtras.find(id => wants.indexOf(id) > -1 && owned.indexOf(id) === -1);
+      if (forThem && !sent.has(x.id) && once("match:e:" + x.id + ":" + forThem)) {
+        sent.add(x.id); count++;
+        await this.pushTo(x.id, { title: u.name + " has an extra " + pn(forThem), body: "It's on your looking-for list. Open Trade → Find trades to swap.", tag: "match-" + forThem, url: "./" });
+        continue;
+      }
+      const theyHave = newWants.find(id => extras.indexOf(id) > -1);
+      if (theyHave && !sent.has(x.id) && once("match:w:" + x.id + ":" + theyHave)) {
+        sent.add(x.id); count++;
+        await this.pushTo(x.id, { title: u.name + " is looking for " + pn(theyHave), body: "You have an extra. Open Trade → Find trades to offer it.", tag: "match-" + theyHave, url: "./" });
+      }
+    }
+  }
+  // Sunday-evening nudge for members who haven't opened the app in a week but have trades waiting.
+  async weeklyDigest() {
+    const now = Date.now(), week = 7 * 864e5;
+    const all = this.rows("SELECT id, owned, wants, extras, verified, seen, created FROM users WHERE deleted = 0")
+      .filter(x => !(this.emailOn() && !x.verified))
+      .map(x => ({ id: x.id, seen: x.seen || x.created || 0, owned: new Set(parse(x.owned, [])), wants: parse(x.wants, []), extras: parse(x.extras, []) }));
+    const linked = new Set(this.rows("SELECT DISTINCT uid FROM pushlinks").map(r => r.uid));
+    const blocks = this.rows("SELECT uid, bid FROM blocks"), blocked = (a, b) => blocks.some(r => (r.uid === a && r.bid === b) || (r.uid === b && r.bid === a));
+    const quiet = all.filter(x => linked.has(x.id) && x.seen < now - week && (x.wants.length || x.extras.length));
+    let sent = 0; const log = [];
+    for (const me of quiet) {
+      if (sent >= 300) break;
+      if (this.row("SELECT COUNT(*) AS n FROM hits WHERE k = ? AND t > ?", "weekly:" + me.id, now - 6 * 864e5).n) continue;
+      let have = 0, want = 0;
+      for (const x of all) {
+        if (x.id === me.id || blocked(me.id, x.id)) continue;
+        if (x.extras.some(id => me.wants.indexOf(id) > -1 && !me.owned.has(id))) have++;
+        else if (me.extras.some(id => x.wants.indexOf(id) > -1 && !x.owned.has(id))) want++;
+      }
+      const n = have + want; if (!n) continue;
+      this.run("INSERT INTO hits (k, t) VALUES (?, ?)", "weekly:" + me.id, now);
+      const title = have ? have + (have === 1 ? " collector has" : " collectors have") + " pins you're looking for"
+                         : want + (want === 1 ? " collector is" : " collectors are") + " looking for your extras";
+      const body = have && want ? "And " + want + " " + (want === 1 ? "wants" : "want") + " your extras. Open Trade → Find trades." : "Open Trade → Find trades to set up a swap.";
+      await this.pushTo(me.id, { title, body, tag: "weekly", url: "./" });
+      sent++; log.push(me.id + ": " + title);
+    }
+    return { quiet: quiet.length, sent, log: log.slice(0, 20) };
+  }
   async pushTo(uid, msg) {
     const links = this.rows("SELECT sub FROM pushlinks WHERE uid = ?", uid);
     if (!links.length) return;
@@ -372,6 +452,8 @@ export class Club {
   async fetch(req) {
     try {
       const url = new URL(req.url);
+      // Only the scheduled tick can reach this: public requests are forwarded here only under /api/.
+      if (url.pathname === "/internal/weekly") return json(await this.weeklyDigest());
       const path = url.pathname.replace(/^\/api/, "");
       const m = req.method;
       const body = ["POST", "PUT", "DELETE"].includes(m) ? await req.json().catch(() => ({})) : {};
@@ -425,6 +507,17 @@ export class Club {
         if (await this.hashPw(pwKey, u.salt) !== u.pw) fail(401, "That password isn't right.", { field: "password" });
         return json({ token: await this.newSession(u.id), user: this.privateUser(u) });
       }
+      if (path === "/me/password" && m === "POST") {
+        const u = await this.auth(req);
+        const oldKey = this.checkPwKey(body.oldKey), newKey = this.checkPwKey(body.pwKey);
+        this.limit("pwchange:" + u.id, 10, HOUR);
+        if (await this.hashPw(oldKey, u.salt) !== u.pw) fail(401, "Your current password isn't right.", { field: "old" });
+        const salt = rand(12);
+        this.run("UPDATE users SET pw = ?, salt = ? WHERE id = ?", await this.hashPw(newKey, salt), salt, u.id);
+        // Sign out every other phone; this one gets a fresh session.
+        this.run("DELETE FROM sessions WHERE uid = ?", u.id);
+        return json({ ok: true, token: await this.newSession(u.id) });
+      }
       if (path === "/reset" && m === "POST") {
         const email = this.checkEmail(body.email); const pwKey = this.checkPwKey(body.pwKey);
         this.limit("reset:" + ip, 60, HOUR); this.limit("reset:" + email, 8, HOUR);
@@ -455,6 +548,10 @@ export class Club {
         const bf = this.boardFields(Object.assign({ owned: parse(u.owned, []), wants: parse(u.wants, []), extras: parse(u.extras, []), extraCounts: parse(u.counts, {}), history: parse(u.history, []), instagram: u.instagram, favoritePin: u.fav }, body));
         this.run(`UPDATE users SET name = ?, handle = ?, class_year = ?, instagram = ?, fav = ?, owned = ?, wants = ?, extras = ?, counts = ?, history = ?, updated = ? WHERE id = ?`,
           p.name, p.handle, p.classYear, bf.instagram, bf.fav, bf.owned, bf.wants, bf.extras, bf.counts, bf.history, this.now(), u.id);
+        if (!(this.emailOn() && !u.verified)) {
+          const before = { extras: parse(u.extras, []), wants: parse(u.wants, []) }, after = { extras: parse(bf.extras, []), wants: parse(bf.wants, []) };
+          this.ctx.waitUntil(this.matchAlerts(Object.assign({}, u, { name: p.name }), before, after).catch(() => {}));
+        }
         return json({ user: this.privateUser(this.row("SELECT * FROM users WHERE id = ?", u.id)) });
       }
       if (path === "/me" && m === "DELETE") { const u = await this.auth(req); this.removeUser(u.id); return json({ ok: true }); }
@@ -469,7 +566,8 @@ export class Club {
           .map(x => (hideUnverified && !x.deleted && !x.verified) ? { id: x.id, deleted: 1, updated: x.updated } : x)  // unverified accounts stay invisible
           .filter(x => !x.deleted || since > 0);
         const blocks = this.rows("SELECT bid FROM blocks WHERE uid = ?", u.id).map(b => b.bid);
-        return json({ members: list.map(x => this.publicUser(x)), blocked: blocks, now: Date.now() });
+        const muted = this.rows("SELECT mid FROM mutes WHERE uid = ?", u.id).map(b => b.mid);
+        return json({ members: list.map(x => this.publicUser(x)), blocked: blocks, muted, now: Date.now() });
       }
       if (path === "/handle" && m === "GET") {
         const h = "@" + str(url.searchParams.get("h"), 21).toLowerCase().replace(/^@/, "");
@@ -480,8 +578,8 @@ export class Club {
       if (path === "/inbox" && m === "GET") {
         const u = await this.auth(req);
         const since = Number(url.searchParams.get("since")) || 0;
-        const messages = this.rows("SELECT * FROM messages WHERE (to_id = ? OR from_id = ?) AND created >= ? ORDER BY id LIMIT 1000", u.id, u.id, since)
-          .map(x => ({ id: x.id, from: x.from_id, to: x.to_id, pin: x.pin, text: x.body, at: x.created }));
+        const messages = this.rows("SELECT * FROM messages WHERE (to_id = ? OR from_id = ?) AND (created >= ? OR updated >= ?) ORDER BY id LIMIT 1000", u.id, u.id, since, since)
+          .map(x => ({ id: x.id, from: x.from_id, to: x.to_id, pin: x.pin, text: x.deleted ? "" : x.body, deleted: !!x.deleted, at: x.created }));
         const swaps = this.rows("SELECT * FROM swaps WHERE (to_id = ? OR from_id = ?) AND updated >= ? ORDER BY id LIMIT 500", u.id, u.id, since)
           .map(x => ({ id: x.id, from: x.from_id, to: x.to_id, give: parse(x.give, []), get: parse(x.get, []), note: x.note || "", status: x.status, at: x.created, updated: x.updated }));
         const help = this.rows("SELECT id, kind, body, reply, created, replied FROM help WHERE by_id = ? AND (created >= ? OR replied >= ?) ORDER BY id", u.id, since, since);
@@ -498,8 +596,17 @@ export class Club {
         const t = this.now();
         this.run("INSERT INTO messages (from_id, to_id, pin, body, created) VALUES (?, ?, ?, ?, ?)", u.id, to.id, str(body.pin, 64) || null, text, t);
         const id = this.row("SELECT last_insert_rowid() AS id").id;
-        await this.pushTo(to.id, { title: "Message from " + u.name, body: text.slice(0, 120), tag: "msg-" + u.id, url: "./" });
+        if (this.typing) this.typing.delete(u.id + ">" + to.id);
+        if (!this.row("SELECT 1 AS x FROM mutes WHERE uid = ? AND mid = ?", to.id, u.id))
+          await this.pushTo(to.id, { title: "Message from " + u.name, body: text.slice(0, 120), tag: "msg-" + u.id, url: "./" });
         return json({ message: { id, from: u.id, to: to.id, pin: str(body.pin, 64) || null, text, at: t } });
+      }
+      if ((mm = /^\/messages\/(\d+)$/.exec(path)) && m === "DELETE") {
+        const u = await this.auth(req);
+        const msg = this.row("SELECT * FROM messages WHERE id = ?", Number(mm[1]));
+        if (!msg || msg.from_id !== u.id) fail(404, "You can only delete your own messages.");
+        this.run("UPDATE messages SET deleted = 1, body = '', updated = ? WHERE id = ?", this.now(), msg.id);
+        return json({ ok: true, id: msg.id });
       }
       if (path === "/swaps" && m === "POST") {
         const u = await this.auth(req);
@@ -538,6 +645,26 @@ export class Club {
         this.run("INSERT INTO reports (by_id, about_id, reason, note, context, created) VALUES (?, ?, ?, ?, ?, ?)", u.id, str(body.about, 32), str(body.reason, 80), str(body.note, 600), str(body.context, 1500), Date.now());
         return json({ ok: true });
       }
+      // Typing indicator: kept in memory only (never stored), expires after a few seconds.
+      if (path === "/typing" && m === "POST") {
+        const u = await this.auth(req); const to = str(body.to, 32);
+        this.typing = this.typing || new Map();
+        if (to && !this.blockedEither(u.id, to)) this.typing.set(u.id + ">" + to, Date.now());
+        if (this.typing.size > 5000) this.typing.clear();
+        return json({ ok: true });
+      }
+      if (path === "/typing" && m === "GET") {
+        const u = await this.auth(req); const w = str(url.searchParams.get("with"), 32);
+        const at = this.typing ? this.typing.get(w + ">" + u.id) || 0 : 0;
+        const r = this.row("SELECT MAX(id) AS id, MAX(COALESCE(updated, created)) AS t FROM messages WHERE (from_id = ? AND to_id = ?) OR (from_id = ? AND to_id = ?)", w, u.id, u.id, w);
+        return json({ typing: Date.now() - at < 7000, last: r.id || 0, sig: (r.id || 0) + ":" + (r.t || 0) });
+      }
+      if (path === "/mute" && m === "POST") {
+        const u = await this.auth(req); const b = str(body.id, 32);
+        if (body.on === false) this.run("DELETE FROM mutes WHERE uid = ? AND mid = ?", u.id, b);
+        else this.run("INSERT OR IGNORE INTO mutes (uid, mid) VALUES (?, ?)", u.id, b);
+        return json({ ok: true });
+      }
       if (path === "/block" && m === "POST") {
         const u = await this.auth(req); const b = str(body.id, 32);
         if (body.on === false) this.run("DELETE FROM blocks WHERE uid = ? AND bid = ?", u.id, b);
@@ -562,8 +689,8 @@ export class Club {
       if (path.startsWith("/admin/")) {
         const off = await this.officer(req);
         if (path === "/admin/members" && m === "GET") {
-          const list = this.rows("SELECT id, email, name, handle, class_year, owned, created, seen, verified FROM users WHERE deleted = 0 ORDER BY created DESC");
-          return json({ members: list.map(x => ({ id: x.id, email: x.email, name: x.name, handle: x.handle, classYear: x.class_year, pins: parse(x.owned, []).length, created: x.created, seen: x.seen, verified: !!x.verified })), admin: off.admin });
+          const list = this.rows("SELECT id, email, name, handle, class_year, owned, created, seen, verified, officer FROM users WHERE deleted = 0 ORDER BY created DESC");
+          return json({ members: list.map(x => ({ id: x.id, email: x.email, name: x.name, handle: x.handle, classYear: x.class_year, pins: parse(x.owned, []).length, created: x.created, seen: x.seen, verified: !!x.verified, officer: !!x.officer })), admin: off.admin });
         }
         if (path === "/admin/pins" && m === "GET") {
           const pins = {};
@@ -596,6 +723,16 @@ export class Club {
           } });
         }
         if ((mm = /^\/admin\/members\/([\w-]+)$/.exec(path)) && m === "DELETE") { this.removeUser(mm[1]); return json({ ok: true }); }
+        if ((mm = /^\/admin\/members\/([\w-]+)\/verify$/.exec(path)) && m === "POST") {
+          const u = this.row("SELECT id FROM users WHERE id = ? AND deleted = 0", mm[1]); if (!u) fail(404, "Member not found.");
+          this.run("UPDATE users SET verified = 1, updated = ? WHERE id = ?", this.now(), u.id);  // for codes stuck in a spam filter
+          return json({ ok: true });
+        }
+        if ((mm = /^\/admin\/members\/([\w-]+)\/officer$/.exec(path)) && m === "POST") {
+          const u = this.row("SELECT id FROM users WHERE id = ? AND deleted = 0", mm[1]); if (!u) fail(404, "Member not found.");
+          this.run("UPDATE users SET officer = ?, updated = ? WHERE id = ?", body.on ? 1 : 0, this.now(), u.id);  // updated: members' apps pick it up
+          return json({ ok: true, officer: !!body.on });
+        }
         if ((mm = /^\/admin\/members\/([\w-]+)\/reset$/.exec(path)) && m === "POST") {
           const u = this.row("SELECT id FROM users WHERE id = ? AND deleted = 0", mm[1]); if (!u) fail(404, "Member not found.");
           const alpha = "ACDEFGHJKMNPQRTUVWXY34679"; const a = new Uint8Array(6); crypto.getRandomValues(a);

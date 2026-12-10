@@ -1,7 +1,7 @@
 // Vandy Pinboard offline support.
 // Pages, code and styles: network first (so updates arrive right away), cached copy when offline.
 // Pin art, icons and fonts: cached after first view, served instantly.
-const CACHE = "pinboard-v3";
+const CACHE = "pinboard-v4";
 const CORE = [
   "./", "index.html", "privacy.html", "manifest.webmanifest", "club.json",
   "app/support.js", "app/ds-bundle.js", "app/styles.css", "app/ios-frame.js",
@@ -16,7 +16,7 @@ self.addEventListener("install", e => {
 
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== "pinboard-badge").map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
@@ -71,6 +71,7 @@ self.addEventListener("push", e => {
       } catch (x) {}
     }
     await self.registration.showNotification(msg.title, { body: msg.body, tag: msg.tag || undefined, icon: "icons/icon-192.png", badge: "icons/icon-192.png", data: { url: msg.url || "./" } });
+    await bumpBadge();
   })());
 });
 self.addEventListener("notificationclick", e => {
@@ -80,3 +81,14 @@ self.addEventListener("notificationclick", e => {
     return self.clients.openWindow((e.notification.data && e.notification.data.url) || "./");
   }));
 });
+
+// App icon badge: +1 for each alert while Pinboard is closed; the app sets the exact number when it opens.
+async function bumpBadge() {
+  try {
+    if (!self.navigator.setAppBadge) return;
+    const c = await caches.open("pinboard-badge");
+    const r = await c.match("count"); const n = (r ? parseInt(await r.text(), 10) || 0 : 0) + 1;
+    await c.put("count", new Response(String(n)));
+    await self.navigator.setAppBadge(n);
+  } catch (e) {}
+}

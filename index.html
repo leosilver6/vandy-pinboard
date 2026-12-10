@@ -50,8 +50,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 #vp-install{display:none}
-html:not(.vp-gate) body{background:#ded2b8}
-@media (prefers-color-scheme: dark){html:not(.vp-gate) body{background:#05070a}}
+html:not(.vp-gate) body{background:#ffffff}
+@media (prefers-color-scheme: dark){html:not(.vp-gate) body{background:#101215}}
 #vp-loaderr{display:none}
 html.vp-loaderr #vp-install{display:none !important}
 html.vp-loaderr #vp-loaderr{display:flex;flex-direction:column;justify-content:center;min-height:100vh;box-sizing:border-box;max-width:460px;margin:0 auto;padding:40px 26px;font-family:'Figtree',system-ui,sans-serif;color:#16181c}
@@ -130,7 +130,7 @@ html.vp-gate #vp-install{color:#f2efe6}
 --blue-tint:#2a3c4b;--blue-tint2:#1f2e3a;--blue-tint3:#cfe2ee;
 --navy:#16222c;--navy-fg:#a6c4d8;
 --page1:#0b0d10;--page2:#05070a;}}
-body{margin:0;background:var(--page1);font-family:"Figtree",system-ui,sans-serif}
+body{margin:0;-webkit-tap-highlight-color:transparent;background:var(--page1);font-family:"Figtree",system-ui,sans-serif}
 [data-vp-theme="light"]{color-scheme:light;
 --bg:#ffffff;--card:#faf1de;--surface:#f2e6c8;--surface2:#f4e8cd;--surface3:#f7f4ec;--surface4:#e8e3d6;
 --line:#e0d7c2;--line2:#f0e9d9;--bar:rgba(255,255,255,.93);
@@ -204,7 +204,7 @@ button:active,a:active{transform:scale(.965)}
 <div style="position:absolute;top:7px;right:7px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:999px;background:var(--gold);color:var(--on-gold);border:2px solid var(--card);font-size:9.5px;font-weight:800;display:flex;align-items:center;justify-content:center">{{ unreadCount }}</div>
 </sc-if>
 </button>
-<div style="width:46px;height:46px;flex:none;border-radius:999px;background:var(--panel);color:var(--panel-fg);display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:18px">{{ myInitial }}</div>
+<button onClick="{{ goProfile }}" aria-label="My profile" style="width:46px;height:46px;flex:none;padding:0;border:none;border-radius:999px;overflow:hidden;background:var(--panel);color:var(--panel-fg);display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(22,24,28,.06)"><sc-if value="{{ myHasFav }}" hint-placeholder-val="{{ false }}"><img src="{{ myFavImg }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ myNoFav }}" hint-placeholder-val="{{ true }}">{{ myInitial }}</sc-if></button>
 </div>
 </div>
 
@@ -278,8 +278,8 @@ button:active,a:active{transform:scale(.965)}
 <div style="font-size:14px;color:var(--ink2)">of {{ boardCount }} collectors</div>
 </div>
 <sc-if value="{{ hasAhead }}" hint-placeholder-val="{{ true }}">
-<div style="display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:18px;background:var(--surface2)">
-<div style="width:34px;height:34px;flex:none;border-radius:999px;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">{{ aheadInitial }}</div>
+<div onClick="{{ openAhead }}" style="display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:18px;background:var(--surface2);cursor:pointer">
+<div style="width:34px;height:34px;flex:none;border-radius:999px;overflow:hidden;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px"><sc-if value="{{ aheadHasFav }}" hint-placeholder-val="{{ false }}"><img src="{{ aheadFavImg }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ aheadNoFav }}" hint-placeholder-val="{{ true }}">{{ aheadInitial }}</sc-if></div>
 <div style="flex:1;min-width:0">
 <div style="font-size:14px;font-weight:700">{{ aheadName }}</div>
 <div style="font-size:12px;color:var(--ink2)">{{ aheadGap }}</div>
@@ -304,6 +304,20 @@ button:active,a:active{transform:scale(.965)}
 
 </sc-if>
 
+<sc-if value="{{ hasMatchCard }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ goMatches }}" style="display:flex;gap:12px;align-items:center;padding:14px 16px;margin-top:14px;border-radius:24px;background:var(--card);cursor:pointer;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div style="display:flex;flex:none">
+<sc-for list="{{ matchThumbs }}" as="t" hint-placeholder-count="3">
+<div style="width:40px;height:40px;margin-right:-10px;border-radius:12px;overflow:hidden;background:var(--surface);border:2px solid var(--card)"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
+</sc-for>
+</div>
+<div style="flex:1;min-width:0;margin-left:10px">
+<div style="font-size:14.5px;font-weight:800;line-height:1.25">{{ matchTitle }}</div>
+<div style="font-size:12.5px;line-height:1.4;color:var(--ink2);margin-top:2px">{{ matchSub }}</div>
+</div>
+<div style="font-size:18px;color:var(--ink5)">›</div>
+</div>
+</sc-if>
 <sc-if value="{{ needVerify }}" hint-placeholder-val="{{ false }}">
 <div style="padding:16px;margin-top:14px;border-radius:24px;background:var(--card);box-shadow:0 2px 10px rgba(22,24,28,.05)">
 <div style="font-size:14.5px;font-weight:800;line-height:1.25">Verify your email</div>
@@ -315,6 +329,7 @@ button:active,a:active{transform:scale(.965)}
 </div>
 </sc-if>
 <div style="min-height:16px;padding:6px 4px 0;font-size:12.5px;font-weight:600;color:var(--gold-2)">{{ verifyError }}</div>
+<sc-if value="{{ verifySent }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;line-height:1.45;color:var(--ink3);margin:-2px 4px 10px">Not in your inbox? Vanderbilt's filter often holds it. Check your email quarantine, release the message and allow the sender.</div></sc-if>
 <button onClick="{{ sendVerify }}" style="height:38px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:800;cursor:pointer">{{ verifyBtnLabel }}</button>
 </div>
 </sc-if>
@@ -390,11 +405,6 @@ button:active,a:active{transform:scale(.965)}
 <button onClick="{{ clearQuery }}" aria-label="Clear search" style="position:absolute;right:8px;top:7px;width:30px;height:30px;border:none;border-radius:999px;background:var(--surface);color:var(--ink3);font-size:14px;cursor:pointer">✕</button>
 </sc-if>
 </div>
-<div role="group" aria-label="Pins per row" style="flex:none;display:flex;gap:3px;padding:4px;border-radius:999px;background:var(--surface)">
-<sc-for list="{{ gridQuick }}" as="g" hint-placeholder-count="3">
-<button onClick="{{ g.pick }}" aria-label="{{ g.aria }}" style="width:36px;height:36px;border:none;border-radius:999px;background:{{ g.bg }};color:{{ g.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:800;cursor:pointer">{{ g.label }}</button>
-</sc-for>
-</div>
 </div>
 
 <div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:16px">
@@ -404,7 +414,7 @@ button:active,a:active{transform:scale(.965)}
 </div>
 <sc-if value="{{ showHoldHint }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;align-items:center;gap:10px;margin:-6px 0 14px;padding:10px 12px 10px 14px;border-radius:18px;background:var(--card);font-size:12.5px;line-height:1.4;color:var(--ink2)">
-<div style="flex:1;min-width:0"><strong style="color:var(--ink)">Tap</strong> a pin to mark it collected. <strong style="color:var(--ink)">Press and hold</strong> for details, your looking-for list and trading.</div>
+<div style="flex:1;min-width:0"><strong style="color:var(--ink)">Tap any pin</strong> to mark it collected, see who has it, put an extra up for trade or add it to your looking-for list.</div>
 <button onClick="{{ hideHoldHint }}" aria-label="Got it" style="flex:none;height:30px;padding:0 12px;border:none;border-radius:999px;background:var(--surface);color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:12px;font-weight:800;cursor:pointer">Got it</button>
 </div>
 </sc-if>
@@ -425,10 +435,13 @@ button:active,a:active{transform:scale(.965)}
 </div>
 </div>
 
+<div style="display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 2px 12px;font-size:11.5px;font-weight:700;color:var(--ink3)">
+<sc-for list="{{ rarityKey }}" as="rk" hint-placeholder-count="5"><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;border:2.5px solid {{ rk.color }};box-sizing:border-box"></span>{{ rk.label }}</span></sc-for>
+</div>
 <div style="display:grid;grid-template-columns:{{ gridCols }};gap:{{ gridGap }}">
 <sc-for list="{{ collPins }}" as="pin" hint-placeholder-count="12">
-<div onPointerDown="{{ pin.down }}" onPointerUp="{{ pin.up }}" onPointerLeave="{{ pin.up }}" onPointerCancel="{{ pin.up }}" onContextMenu="{{ pin.ctx }}" onClick="{{ pin.click }}" style="min-width:0;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation">
-<div style="position:relative;width:100%;aspect-ratio:1;border-radius:{{ tileRadius }};overflow:hidden;background:var(--surface);border:2px solid {{ pin.ring }};box-shadow:0 2px 8px rgba(22,24,28,.07);transform:scale({{ pin.scale }});transition:transform .18s ease">
+<div onPointerDown="{{ pin.down }}" onContextMenu="{{ pin.ctx }}" onClick="{{ pin.click }}" style="min-width:0;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation">
+<div style="position:relative;width:100%;aspect-ratio:1;border-radius:{{ tileRadius }};overflow:hidden;background:var(--surface);border:2.5px solid {{ pin.ring }};box-shadow:0 2px 8px rgba(22,24,28,.07);">
 <sc-if value="{{ pin.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ pin.img }}" alt="{{ pin.name }}" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;filter:{{ pin.filter }};pointer-events:none"></sc-if>
 <sc-if value="{{ pin.noImg }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4px;text-align:center;background:var(--surface);font-size:{{ soonSize }};line-height:1.2;font-weight:700;color:var(--ink3);filter:{{ pin.filter }}">Image coming soon</div>
@@ -436,12 +449,14 @@ button:active,a:active{transform:scale(.965)}
 <sc-if value="{{ pin.secret }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;top:{{ badgeInset }};left:{{ badgeInset }};padding:{{ secretPad }};border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-size:{{ secretSize }};font-weight:800;letter-spacing:.06em;text-transform:uppercase;pointer-events:none">{{ secretLabel }}</div>
 </sc-if>
+<sc-if value="{{ pin.hasSpare }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:{{ badgeInset }};bottom:{{ badgeInset }};padding:{{ sparePad }};border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:{{ spareSize }};font-weight:800;pointer-events:none">{{ pin.spareLabel }}</div>
+</sc-if>
 <sc-if value="{{ pin.have }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;right:{{ badgeInset }};bottom:{{ badgeInset }};width:{{ checkSize }};height:{{ checkSize }};border-radius:999px;background:var(--gold);color:var(--on-gold);display:flex;align-items:center;justify-content:center;font-size:{{ checkFont }};font-weight:800;pointer-events:none">✓</div>
 </sc-if>
 </div>
 <div style="font-size:{{ nameSize }};font-weight:700;line-height:1.2;margin-top:6px;color:{{ pin.nameColor }};display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere">{{ pin.name }}</div>
-<sc-if value="{{ showRarity }}" hint-placeholder-val="{{ true }}"><div style="font-size:10.5px;color:var(--ink4);margin-top:1px">✪ {{ pin.rarity }}</div></sc-if>
 </div>
 </sc-for>
 </div>
@@ -457,29 +472,44 @@ button:active,a:active{transform:scale(.965)}
 <sc-if value="{{ onLead }}" hint-placeholder-val="{{ false }}">
 <div style="padding:0 20px;animation:vpFade .26s cubic-bezier(.2,.8,.3,1) both">
 <div style="font-family:'Caprasimo',serif;font-size:29px;line-height:1.05;margin-bottom:16px;text-align:center">Leaderboard</div>
-<div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:18px">
+<div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:10px">
+<sc-for list="{{ leadModes }}" as="chip" hint-placeholder-count="2">
+<button onClick="{{ chip.pick }}" style="flex:1;height:36px;border:none;border-radius:999px;background:{{ chip.bg }};color:{{ chip.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:700;cursor:pointer">{{ chip.label }}</button>
+</sc-for>
+</div>
+<div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:12px">
 <sc-for list="{{ yearChips }}" as="chip" hint-placeholder-count="3">
 <button onClick="{{ chip.pick }}" style="flex:1;height:38px;border:none;border-radius:999px;background:{{ chip.bg }};color:{{ chip.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer">{{ chip.label }}</button>
 </sc-for>
 </div>
+<div style="position:relative;margin-bottom:16px">
+<div style="position:absolute;left:16px;top:0;bottom:0;display:flex;align-items:center;pointer-events:none;color:var(--ink4)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.3-4.3"></path></svg></div>
+<input value="{{ leadQuery }}" onInput="{{ onLeadQuery }}" placeholder="Search members by name or @handle" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:100%;height:44px;box-sizing:border-box;padding:0 42px 0 42px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;outline:none">
+<sc-if value="{{ hasLeadQuery }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearLeadQuery }}" aria-label="Clear search" style="position:absolute;right:8px;top:7px;width:30px;height:30px;border:none;border-radius:999px;background:var(--surface);color:var(--ink3);font-size:14px;cursor:pointer">✕</button></sc-if>
+</div>
+<sc-if value="{{ leadNoHits }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:10px">No member matches “{{ leadQuery }}”.</div></sc-if>
 <div style="display:flex;flex-direction:column;gap:9px">
 <sc-for list="{{ leadRows }}" as="row" hint-placeholder-count="8">
 <div onClick="{{ row.open }}" style="display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:22px;background:{{ row.bg }};border:1.5px solid {{ row.border }};cursor:pointer;box-shadow:0 2px 8px rgba(22,24,28,.05)">
 <div style="width:26px;flex:none;text-align:center;font-family:'Caprasimo',serif;font-size:16px;color:{{ row.placeColor }}">{{ row.place }}</div>
-<div style="width:40px;height:40px;flex:none;border-radius:999px;background:{{ row.avatarBg }};color:{{ row.avatarFg }};display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px">{{ row.initial }}</div>
+<div style="width:40px;height:40px;flex:none;border-radius:999px;overflow:hidden;background:{{ row.avatarBg }};color:{{ row.avatarFg }};display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px"><sc-if value="{{ row.hasFav }}" hint-placeholder-val="{{ false }}"><img src="{{ row.favImg }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ row.noFav }}" hint-placeholder-val="{{ true }}">{{ row.initial }}</sc-if></div>
 <div style="flex:1;min-width:0">
 <div style="display:flex;align-items:center;gap:7px">
 <div style="font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ row.name }}</div>
 <sc-if value="{{ row.isMe }}" hint-placeholder-val="{{ false }}">
 <span style="padding:1px 7px;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase">You</span>
 </sc-if>
+<sc-if value="{{ row.isOfficer }}" hint-placeholder-val="{{ false }}"><span style="flex:none;padding:1px 7px;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase">Admin</span></sc-if>
 </div>
 <div style="height:6px;border-radius:999px;background:var(--page1);overflow:hidden;margin:7px 0 5px"><div style="height:100%;border-radius:999px;background:{{ row.barColor }};width:{{ row.pctW }}"></div></div>
-<div style="font-size:11.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ row.owned }}/{{ row.total }} official · {{ row.secretOwned }} secret</div>
+<div style="font-size:11.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ row.line }}</div>
 </div>
 <div style="flex:none;padding:4px 10px;border-radius:999px;background:{{ row.rankBg }};color:{{ row.rankFg }};font-size:11px;font-weight:800">{{ row.rank }}</div>
 </div>
 </sc-for>
+<sc-if value="{{ fewMembers }}" hint-placeholder-val="{{ false }}">
+<div style="padding:16px;margin-top:10px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)"><strong style="color:var(--ink)">Bring your friends.</strong> The leaderboard and trades get better with every collector who joins.<button onClick="{{ inviteFriends }}" style="width:100%;height:46px;margin-top:12px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Invite friends</button></div>
+</sc-if>
 </div>
 </div>
 </sc-if>
@@ -504,16 +534,37 @@ button:active,a:active{transform:scale(.965)}
 <div style="width:40px;height:40px;flex:none;border-radius:999px;background:var(--blue-tint);color:var(--navy-fg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px">{{ th.initial }}</div>
 <div style="flex:1;min-width:0">
 <div style="display:flex;align-items:baseline;gap:7px">
-<div style="font-size:14.5px;font-weight:700">{{ th.name }}</div>
-<div style="font-size:10.5px;font-weight:800;color:var(--gold-deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">· {{ th.subject }}</div>
+<div style="font-size:14.5px;font-weight:{{ th.nameWeight }}">{{ th.name }}</div>
+<sc-if value="{{ th.officer }}" hint-placeholder-val="{{ false }}"><span style="flex:none;padding:1px 7px;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase">Admin</span></sc-if>
+<sc-if value="{{ th.muted }}" hint-placeholder-val="{{ false }}"><span aria-label="Muted" style="flex:none;font-size:11px;font-weight:700;color:var(--ink4)">Muted</span></sc-if>
+<div style="font-size:10.5px;font-weight:800;color:var(--gold-deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0">{{ th.subject }}</div>
+<div style="flex:none;font-size:11px;color:var(--ink4)">{{ th.when }}</div>
 </div>
-<div style="font-size:12px;color:var(--ink4);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ th.preview }}</div>
+<div style="font-size:12px;color:{{ th.previewColor }};font-weight:{{ th.previewWeight }};margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ th.preview }}</div>
 </div>
-<div style="font-size:17px;color:var(--ink5)">›</div>
+<sc-if value="{{ th.unread }}" hint-placeholder-val="{{ false }}"><div style="width:10px;height:10px;flex:none;border-radius:999px;background:var(--gold)"></div></sc-if>
+<sc-if value="{{ th.read }}" hint-placeholder-val="{{ true }}"><div style="font-size:17px;color:var(--ink5)">›</div></sc-if>
 </div>
 </sc-for>
 </div>
-<div style="font-size:11.5px;line-height:1.45;color:var(--ink4);margin:16px 4px 0">To start a conversation, open Find trades or a pin you're missing and tap a collector. The first message has to be about a specific pin.</div>
+<sc-if value="{{ noThreads }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">No conversations yet.</div></sc-if>
+<sc-if value="{{ hasArchived }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ toggleArchived }}" style="width:100%;height:40px;margin-top:12px;border:none;background:none;font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:700;color:var(--gold-deep);cursor:pointer">{{ archivedLabel }}</button>
+<sc-if value="{{ showArchived }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ archivedList }}" as="th" hint-placeholder-count="2">
+<div style="display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:20px;background:var(--surface3)">
+<div onClick="{{ th.open }}" style="flex:1;min-width:0;cursor:pointer">
+<div style="font-size:13.5px;font-weight:700;color:var(--ink2)">{{ th.name }}</div>
+<div style="font-size:11.5px;color:var(--ink4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ th.preview }}</div>
+</div>
+<button onClick="{{ th.unarchive }}" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">Unarchive</button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</sc-if>
+<div style="font-size:11.5px;line-height:1.45;color:var(--ink4);margin:16px 4px 0">To start a conversation, open Find trades or a pin you're missing and tap a collector. The first message has to be about a specific pin. Tap a message you sent to delete it.</div>
 </sc-if>
 
 <sc-if value="{{ onInbox }}" hint-placeholder-val="{{ false }}">
@@ -542,7 +593,7 @@ button:active,a:active{transform:scale(.965)}
 <div style="width:38px;height:38px;flex:none;border-radius:999px;background:var(--surface);color:var(--ink2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px">{{ req.initial }}</div>
 <div style="flex:1;min-width:0">
 <div style="font-size:14.5px;font-weight:700">{{ req.name }}</div>
-<div style="font-size:11.5px;color:var(--ink4)">{{ req.handle }} · wants to see</div>
+<div style="font-size:11.5px;color:var(--ink4)">{{ req.handle }} · {{ req.kindLine }}</div>
 </div>
 <div style="width:44px;height:44px;flex:none;border-radius:13px;overflow:hidden;background:var(--surface)"><sc-if value="{{ req.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ req.pinImg }}" alt="{{ req.pinName }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
 </div>
@@ -671,10 +722,10 @@ button:active,a:active{transform:scale(.965)}
 </sc-if>
 
 <sc-if value="{{ noMembers }}" hint-placeholder-val="{{ false }}">
-<div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-top:18px">No other members yet. Once members join, you'll see perfect swaps, who has extras you need, and what everyone is looking for.</div>
+<div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-top:18px">No other members yet. Once members join, you'll see perfect swaps, who has extras you need, and what everyone is looking for.<button onClick="{{ inviteFriends }}" style="width:100%;height:46px;margin-top:12px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Invite friends</button></div>
 </sc-if>
 <sc-if value="{{ noTradesYet }}" hint-placeholder-val="{{ false }}">
-<div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-top:18px">No trades fit your lists yet. Add pins you're looking for and your extras, and matches will show up here.</div>
+<div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-top:18px">No trades fit your lists yet. Add pins you're looking for and your extras, and matches will show up here. More collectors means more matches.<button onClick="{{ inviteFriends }}" style="width:100%;height:46px;margin-top:12px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Invite friends</button></div>
 </sc-if>
 </sc-if>
 </div>
@@ -683,14 +734,15 @@ button:active,a:active{transform:scale(.965)}
 <sc-if value="{{ onProf }}" hint-placeholder-val="{{ false }}">
 <div style="padding:0 20px;animation:vpFade .26s cubic-bezier(.2,.8,.3,1) both">
 <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
-<div onClick="{{ openFavPicker }}" style="position:relative;width:70px;height:70px;flex:none;border-radius:999px;overflow:hidden;background:var(--panel);color:var(--panel-fg);display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:26px;cursor:pointer;border:2.5px solid var(--gold)">
-<sc-if value="{{ profHasAvatar }}" hint-placeholder-val="{{ false }}"><img src="{{ profAvatar }}" alt="{{ profFavName }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
-<sc-if value="{{ profNoAvatar }}" hint-placeholder-val="{{ true }}"><span>{{ profInitial }}</span></sc-if>
+<div style="position:relative;width:70px;height:70px;flex:none;border-radius:999px;overflow:hidden;background:var(--panel);color:var(--panel-fg);display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:26px;border:2.5px solid var(--gold)">
+<span>{{ profInitial }}</span>
 </div>
 <div style="flex:1;min-width:0">
 <div style="font-family:'Caprasimo',serif;font-size:24px;line-height:1.05">{{ profName }}</div>
-<div style="font-size:13px;color:var(--ink4);margin-top:3px">{{ profHandle }} · Class of {{ profClass }}</div>
+<sc-if value="{{ profOfficer }}" hint-placeholder-val="{{ false }}"><div style="margin-top:6px;display:flex"><span style="flex:none;padding:1px 7px;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase">Admin</span></div></sc-if>
+<div style="font-size:13px;color:var(--ink4);margin-top:3px">{{ profHandle }} · {{ profClass }}</div>
 <div style="font-size:12.5px;color:var(--gold-deep);font-weight:700;margin-top:2px">{{ profInstagram }}</div>
+<sc-if value="{{ profHasAvatar }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:var(--ink3);margin-top:2px">Favorite pin: <strong style="color:var(--ink2)">{{ profFavName }}</strong></div></sc-if>
 </div>
 <button onClick="{{ toggleEdit }}" style="flex:none;height:34px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">Edit</button>
 </div>
@@ -703,13 +755,19 @@ button:active,a:active{transform:scale(.965)}
 <div style="min-height:18px;padding:5px 6px 0;margin-bottom:9px;font-size:12px;line-height:1.35;font-weight:600;color:{{ nameNoteColor }}">{{ nameNote }}</div>
 <label style="display:block;font-size:11.5px;font-weight:700;color:var(--ink3);margin-bottom:6px">Instagram</label>
 <input value="{{ profInstagram }}" onInput="{{ onInstagram }}" placeholder="@yourhandle" style="width:100%;height:46px;margin-bottom:14px;padding:0 16px;font:inherit;font-size:15px;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;outline:none">
-<label style="display:block;font-size:11.5px;font-weight:700;color:var(--ink3);margin-bottom:6px">Grade level</label>
-<div style="display:flex;gap:8px;margin-bottom:14px">
-<sc-for list="{{ classYears }}" as="cy" hint-placeholder-count="4">
-<button onClick="{{ cy.pick }}" style="flex:1;height:42px;border-radius:999px;border:1.5px solid {{ cy.border }};background:{{ cy.bg }};color:{{ cy.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer">{{ cy.label }}</button>
+<label style="display:block;font-size:11.5px;font-weight:700;color:var(--ink3);margin-bottom:6px">I'm a</label>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ roleOpts }}" as="ro" hint-placeholder-count="5">
+<button onClick="{{ ro.pick }}" style="flex:1 1 auto;height:40px;padding:0 14px;border-radius:999px;border:1.5px solid {{ ro.border }};background:{{ ro.bg }};color:{{ ro.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer">{{ ro.label }}</button>
 </sc-for>
 </div>
-<label style="display:block;font-size:11.5px;font-weight:700;color:var(--ink3);margin-bottom:6px">Profile photo</label>
+<sc-if value="{{ isUndergrad }}" hint-placeholder-val="{{ true }}">
+<select value="{{ classYearVal }}" onChange="{{ onClassYear }}" aria-label="Class year" style="width:100%;height:46px;box-sizing:border-box;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-top:9px">
+<sc-for list="{{ yearOpts }}" as="yo" hint-placeholder-count="6"><option value="{{ yo.v }}">{{ yo.label }}</option></sc-for>
+</select>
+</sc-if>
+<div style="height:14px"></div>
+<label style="display:block;font-size:11.5px;font-weight:700;color:var(--ink3);margin-bottom:6px">Favorite pin</label>
 <button onClick="{{ openFavPicker }}" style="display:flex;align-items:center;gap:11px;width:100%;padding:9px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;text-align:left">
 <span style="width:34px;height:34px;flex:none;border-radius:999px;overflow:hidden;background:var(--surface);display:block">
 <sc-if value="{{ profHasAvatar }}" hint-placeholder-val="{{ false }}"><img src="{{ profAvatar }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
@@ -760,7 +818,7 @@ button:active,a:active{transform:scale(.965)}
 
 <div style="display:flex;align-items:center;gap:9px;margin-bottom:14px">
 <div style="padding:5px 13px;border-radius:999px;background:{{ profRankBg }};color:{{ profRankFg }};font-size:12.5px;font-weight:800">{{ profRank }}</div>
-<div style="font-size:13px;color:var(--ink2)">{{ profPct }}% complete</div>
+<div style="font-size:13px;color:var(--ink2)">{{ profPct }}% complete · <strong style="color:var(--ink)">{{ profScore }} pts</strong></div>
 </div>
 
 <div style="display:flex;align-items:baseline;justify-content:space-between;margin:22px 0 12px">
@@ -778,6 +836,7 @@ button:active,a:active{transform:scale(.965)}
 </div>
 
 <button onClick="{{ shareBoard }}" style="width:100%;height:46px;margin-top:22px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">{{ shareLabel }}</button>
+<button onClick="{{ inviteFriends }}" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Invite friends to Pinboard</button>
 <div style="display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 10px">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Looking for</div>
 <button onClick="{{ editWants }}" style="border:none;background:none;padding:0;font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;color:var(--gold-deep);cursor:pointer">{{ wantEditLabel }}</button>
@@ -853,8 +912,10 @@ Only you see this
 </button>
 <sc-if value="{{ settingsOpen }}" hint-placeholder-val="{{ false }}">
 <div style="animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<div style="height:6px;margin-top:6px;border-top:1px solid var(--line2)"></div>
 <sc-if value="{{ notifPrefsLive }}" hint-placeholder-val="{{ false }}">
-<button onClick="{{ sec_notifs.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:none;border-top:1px solid var(--line2);background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<button onClick="{{ sec_notifs.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--gold-tint2);color:var(--gold-deep);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
 <div style="flex:1;min-width:0">
 <div style="font-size:14.5px;font-weight:700">Notifications</div>
 <div style="font-size:12px;color:var(--ink3);margin-top:1px">Choose what alerts you get</div>
@@ -862,7 +923,7 @@ Only you see this
 <div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_notifs.rot }}deg);transition:transform .2s ease">›</div>
 </button>
 <sc-if value="{{ sec_notifs.open }}" hint-placeholder-val="{{ false }}">
-<div style="padding:2px 16px 16px;animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
 <sc-for list="{{ notifPrefList }}" as="p" hint-placeholder-count="5">
 <div onClick="{{ p.toggle }}" style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid {{ p.rule }};cursor:pointer">
 <div style="flex:1;min-width:0">
@@ -878,7 +939,8 @@ Only you see this
 </sc-if>
 </sc-if>
 <sc-if value="{{ pushAvailable }}" hint-placeholder-val="{{ false }}">
-<button onClick="{{ sec_alerts.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:none;border-top:1px solid var(--line2);background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<button onClick="{{ sec_alerts.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--gold-tint2);color:var(--gold-deep);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
 <div style="flex:1;min-width:0">
 <div style="font-size:14.5px;font-weight:700">Lock-screen alerts</div>
 <div style="font-size:12px;color:var(--ink3);margin-top:1px">{{ pushSub }}</div>
@@ -886,7 +948,7 @@ Only you see this
 <div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_alerts.rot }}deg);transition:transform .2s ease">›</div>
 </button>
 <sc-if value="{{ sec_alerts.open }}" hint-placeholder-val="{{ false }}">
-<div style="padding:2px 16px 16px;animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
 <sc-if value="{{ pushIsOn }}" hint-placeholder-val="{{ false }}">
 <div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px">Alerts are on. You'll get pin drops 1 hour before and when they start, plus club announcements.</div>
 <button onClick="{{ pushTest }}" style="width:100%;height:46px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">{{ pushTestLabel }}</button>
@@ -903,7 +965,8 @@ Only you see this
 </div>
 </sc-if>
 </sc-if>
-<button onClick="{{ sec_look.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:none;border-top:1px solid var(--line2);background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<button onClick="{{ sec_look.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--blue-tint);color:var(--navy-fg);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1.2"/><circle cx="17.5" cy="10.5" r="1.2"/><circle cx="8.5" cy="7.5" r="1.2"/><circle cx="6.5" cy="12.5" r="1.2"/><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A5.7 5.7 0 0 0 22 9.8C22 5.5 17.5 2 12 2z"/></svg></div>
 <div style="flex:1;min-width:0">
 <div style="font-size:14.5px;font-weight:700">Appearance</div>
 <div style="font-size:12px;color:var(--ink3);margin-top:1px">Theme, grid size and missing pins</div>
@@ -911,7 +974,7 @@ Only you see this
 <div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_look.rot }}deg);transition:transform .2s ease">›</div>
 </button>
 <sc-if value="{{ sec_look.open }}" hint-placeholder-val="{{ false }}">
-<div style="padding:2px 16px 16px;animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin:12px 0 7px">Theme</div>
 <div style="display:flex;gap:5px;padding:4px;border-radius:999px;background:var(--surface)">
 <sc-for list="{{ themeOpts }}" as="o" hint-placeholder-count="3">
@@ -932,7 +995,9 @@ Only you see this
 </div>
 </div>
 </sc-if>
-<button onClick="{{ sec_blocked.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:none;border-top:1px solid var(--line2);background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="height:6px;margin-top:6px;border-top:1px solid var(--line2)"></div>
+<button onClick="{{ sec_blocked.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--surface);color:var(--ink2);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div>
 <div style="flex:1;min-width:0">
 <div style="font-size:14.5px;font-weight:700">Blocked collectors</div>
 <div style="font-size:12px;color:var(--ink3);margin-top:1px">{{ blockedSub }}</div>
@@ -940,7 +1005,7 @@ Only you see this
 <div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_blocked.rot }}deg);transition:transform .2s ease">›</div>
 </button>
 <sc-if value="{{ sec_blocked.open }}" hint-placeholder-val="{{ false }}">
-<div style="padding:2px 16px 16px;animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
 <sc-if value="{{ hasBlocked }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{ blockedList }}" as="b" hint-placeholder-count="1">
@@ -958,7 +1023,8 @@ Only you see this
 </div>
 </sc-if>
 <sc-if value="{{ backendLive }}" hint-placeholder-val="{{ false }}">
-<button onClick="{{ sec_help.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:none;border-top:1px solid var(--line2);background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<button onClick="{{ sec_help.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--blue-tint);color:var(--navy-fg);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></div>
 <div style="flex:1;min-width:0">
 <div style="font-size:14.5px;font-weight:700">Questions & help</div>
 <div style="font-size:12px;color:var(--ink3);margin-top:1px">Message the officers</div>
@@ -966,7 +1032,7 @@ Only you see this
 <div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_help.rot }}deg);transition:transform .2s ease">›</div>
 </button>
 <sc-if value="{{ sec_help.open }}" hint-placeholder-val="{{ false }}">
-<div style="padding:2px 16px 16px;animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
 <div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px;text-wrap:pretty">Ask an officer anything, suggest a pin, or flag a problem with the app.</div>
 <div style="display:flex;gap:7px;margin-bottom:12px">
 <sc-for list="{{ helpKinds }}" as="k" hint-placeholder-count="3">
@@ -978,7 +1044,8 @@ Only you see this
 </div>
 </sc-if>
 </sc-if>
-<button onClick="{{ sec_group.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:none;border-top:1px solid var(--line2);background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<button onClick="{{ sec_group.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--gold-tint2);color:var(--gold-deep);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg></div>
 <div style="flex:1;min-width:0">
 <div style="font-size:14.5px;font-weight:700">Club GroupMe</div>
 <div style="font-size:12px;color:var(--ink3);margin-top:1px">Drop announcements, questions and chat</div>
@@ -986,36 +1053,22 @@ Only you see this
 <div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_group.rot }}deg);transition:transform .2s ease">›</div>
 </button>
 <sc-if value="{{ sec_group.open }}" hint-placeholder-val="{{ false }}">
-<div style="padding:2px 16px 16px;animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
 <div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px;text-wrap:pretty">Pin drops are announced here first, often on short notice. It's also the place to ask an officer a question, suggest a pin, or report a problem with the app.</div>
 <a href="https://groupme.com/join_group/113953985/wTyqZvW5" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;box-sizing:border-box;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;text-decoration:none">Join the GroupMe <span style="font-size:15px">↗</span></a>
 </div>
 </sc-if>
-<button onClick="{{ sec_officer.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:none;border-top:1px solid var(--line2);background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="height:6px;margin-top:6px;border-top:1px solid var(--line2)"></div>
+<button onClick="{{ tourReplay }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--gold-tint2);color:var(--gold-deep);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg></div>
 <div style="flex:1;min-width:0">
-<div style="font-size:14.5px;font-weight:700">Officer tools</div>
-<div style="font-size:12px;color:var(--ink3);margin-top:1px">{{ officerSub }}</div>
+<div style="font-size:14.5px;font-weight:700">App tour</div>
+<div style="font-size:12px;color:var(--ink3);margin-top:1px">How to log pins, trade and climb the ranks</div>
 </div>
-<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_officer.rot }}deg);transition:transform .2s ease">›</div>
+<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800">›</div>
 </button>
-<sc-if value="{{ sec_officer.open }}" hint-placeholder-val="{{ false }}">
-<div style="padding:2px 16px 16px;animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
-<sc-if value="{{ ccSignedIn }}" hint-placeholder-val="{{ false }}">
-<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px">Signed in as <strong style="color:var(--ink)">{{ ccUser }}</strong>. Changes you make update every collector's app.</div>
-<button onClick="{{ openCC }}" style="width:100%;height:46px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">Open Control Center</button>
-<button onClick="{{ ccSignOut }}" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Sign out of officer tools</button>
-</sc-if>
-<sc-if value="{{ ccSignedOut }}" hint-placeholder-val="{{ true }}">
-<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px">For club officers. Sign in with a GitHub access key from an account that can edit the club's app. Members don't need this.</div>
-<input type="password" value="{{ ccTokenInput }}" onInput="{{ onCcToken }}" placeholder="Paste GitHub access key" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%;height:50px;box-sizing:border-box;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px">
-<div style="min-height:18px;margin:-6px 4px 8px;font-size:12.5px;line-height:1.4;font-weight:600;color:var(--gold-2)">{{ ccMsg }}</div>
-<button onClick="{{ ccSignIn }}" style="width:100%;height:46px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">{{ ccSignInLabel }}</button>
-<a href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=Pinboard%20officer" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;box-sizing:border-box;margin-top:9px;border-radius:999px;border:1.5px solid var(--line);color:var(--gold-deep);text-decoration:none;font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800">Get a key on GitHub ↗</a>
-<div style="font-size:12px;line-height:1.5;color:var(--ink3);margin-top:12px"><strong style="color:var(--ink2)">Getting a key (once a year):</strong> tap the button above and sign in to GitHub. Set an expiration, tap <strong style="color:var(--ink2)">Generate token</strong> at the bottom, copy the key (it starts with ghp_) and paste it here. Your GitHub account must be an owner or officer on the club's app.</div>
-</sc-if>
-</div>
-</sc-if>
-<button onClick="{{ sec_about.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:none;border-top:1px solid var(--line2);background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<button onClick="{{ sec_about.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--blue-tint);color:var(--navy-fg);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
 <div style="flex:1;min-width:0">
 <div style="font-size:14.5px;font-weight:700">Privacy & about</div>
 <div style="font-size:12px;color:var(--ink3);margin-top:1px">What we store and who sees it</div>
@@ -1023,7 +1076,7 @@ Only you see this
 <div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_about.rot }}deg);transition:transform .2s ease">›</div>
 </button>
 <sc-if value="{{ sec_about.open }}" hint-placeholder-val="{{ false }}">
-<div style="padding:2px 16px 16px;animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
 <div style="display:flex;flex-direction:column;gap:12px;padding:6px 0 14px">
 <div>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin-bottom:3px">Club members see</div>
@@ -1043,7 +1096,34 @@ Only you see this
 <div style="font-size:11.5px;color:var(--ink4);text-align:center;margin-top:12px">Vandy Pinboard · Version {{ appVersion }}</div>
 </div>
 </sc-if>
-<button onClick="{{ sec_acct.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:none;border-top:1px solid var(--line2);background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<button onClick="{{ sec_officer.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--navy);color:var(--blue-tint3);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2"/><path d="M16 7l3 3"/></svg></div>
+<div style="flex:1;min-width:0">
+<div style="font-size:14.5px;font-weight:700">Admin tools</div>
+<div style="font-size:12px;color:var(--ink3);margin-top:1px">{{ officerSub }}</div>
+</div>
+<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_officer.rot }}deg);transition:transform .2s ease">›</div>
+</button>
+<sc-if value="{{ sec_officer.open }}" hint-placeholder-val="{{ false }}">
+<div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<sc-if value="{{ ccSignedIn }}" hint-placeholder-val="{{ false }}">
+<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px">Signed in as <strong style="color:var(--ink)">{{ ccUser }}</strong>. Changes you make update every collector's app.</div>
+<button onClick="{{ openCC }}" style="width:100%;height:46px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">Open Control Center</button>
+<button onClick="{{ ccSignOut }}" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Sign out of Admin tools</button>
+</sc-if>
+<sc-if value="{{ ccSignedOut }}" hint-placeholder-val="{{ true }}">
+<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px">For club officers. Sign in with a GitHub access key from an account that can edit the club's app. Members don't need this.</div>
+<input type="password" value="{{ ccTokenInput }}" onInput="{{ onCcToken }}" placeholder="Paste GitHub access key" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%;height:50px;box-sizing:border-box;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px">
+<div style="min-height:18px;margin:-6px 4px 8px;font-size:12.5px;line-height:1.4;font-weight:600;color:var(--gold-2)">{{ ccMsg }}</div>
+<button onClick="{{ ccSignIn }}" style="width:100%;height:46px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">{{ ccSignInLabel }}</button>
+<a href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=Pinboard%20officer" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;box-sizing:border-box;margin-top:9px;border-radius:999px;border:1.5px solid var(--line);color:var(--gold-deep);text-decoration:none;font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800">Get a key on GitHub ↗</a>
+<div style="font-size:12px;line-height:1.5;color:var(--ink3);margin-top:12px"><strong style="color:var(--ink2)">Getting a key (once a year):</strong> tap the button above and sign in to GitHub. Set an expiration, tap <strong style="color:var(--ink2)">Generate token</strong> at the bottom, copy the key (it starts with ghp_) and paste it here. Your GitHub account must be an owner or officer on the club's app.</div>
+</sc-if>
+</div>
+</sc-if>
+<div style="height:6px;margin-top:6px;border-top:1px solid var(--line2)"></div>
+<button onClick="{{ sec_acct.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--panel);color:var(--panel-fg);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
 <div style="flex:1;min-width:0">
 <div style="font-size:14.5px;font-weight:700">Account</div>
 <div style="font-size:12px;color:var(--ink3);margin-top:1px">{{ acctSub }}</div>
@@ -1051,7 +1131,7 @@ Only you see this
 <div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_acct.rot }}deg);transition:transform .2s ease">›</div>
 </button>
 <sc-if value="{{ sec_acct.open }}" hint-placeholder-val="{{ false }}">
-<div style="padding:2px 16px 16px;animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
 <div style="font-size:13px;font-weight:800;margin-bottom:4px">Back up my board</div>
 <div style="font-size:12.5px;line-height:1.45;color:var(--ink2);margin-bottom:10px">Your board lives on this phone. Save a backup code in Notes so you can bring your pins, lists and profile to a new phone.</div>
 <button onClick="{{ saveBackup }}" style="width:100%;height:46px;margin-bottom:9px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">{{ backupLabel }}</button>
@@ -1066,17 +1146,33 @@ Only you see this
 <div style="min-height:18px;margin:0 4px 6px;font-size:12.5px;line-height:1.4;font-weight:600;color:{{ restoreNoteColor }}">{{ restoreNote }}</div>
 <button onClick="{{ doRestore }}" style="width:100%;height:46px;margin-bottom:12px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">{{ restoreLabel }}</button>
 </sc-if>
+<sc-if value="{{ canChangePw }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ cpClosed }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ openChangePw }}" style="width:100%;height:46px;margin-bottom:12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Change password</button>
+</sc-if>
+<sc-if value="{{ cpOpen }}" hint-placeholder-val="{{ false }}">
+<div style="font-size:13px;font-weight:800;margin:6px 0 8px">Change password</div>
+<input type="password" value="{{ cpOld }}" onInput="{{ onCpOld }}" placeholder="Current password" autocomplete="current-password" style="width:100%;box-sizing:border-box;height:46px;padding:0 16px;margin-bottom:8px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;outline:none">
+<input type="password" value="{{ cpNew }}" onInput="{{ onCpNew }}" placeholder="New password (at least 8 characters)" autocomplete="new-password" style="width:100%;box-sizing:border-box;height:46px;padding:0 16px;margin-bottom:8px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;outline:none">
+<input type="password" value="{{ cpNew2 }}" onInput="{{ onCpNew2 }}" placeholder="Type the new password again" autocomplete="new-password" style="width:100%;box-sizing:border-box;height:46px;padding:0 16px;margin-bottom:8px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;outline:none">
+<div style="min-height:18px;margin:0 4px 6px;font-size:12.5px;line-height:1.4;font-weight:600;color:var(--gold-2)">{{ cpMsg }}</div>
+<button onClick="{{ saveChangePw }}" style="width:100%;height:46px;margin-bottom:6px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">{{ cpBtnLabel }}</button>
+<button onClick="{{ closeChangePw }}" style="width:100%;height:40px;margin-bottom:12px;border:none;background:transparent;color:var(--ink3);font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer">Cancel</button>
+<div style="font-size:12px;line-height:1.45;color:var(--ink3);margin:-4px 4px 12px">Your other phones will be signed out.</div>
+</sc-if>
+</sc-if>
 <div style="height:1px;background:var(--line2);margin:2px 0 14px"></div>
 <button onClick="{{ resetDemo }}" style="width:100%;height:46px;margin-bottom:9px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">{{ resetLabel }}</button>
 <sc-if value="{{ hasAccount }}" hint-placeholder-val="{{ false }}">
-<button onClick="{{ signOut }}" style="width:100%;height:46px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">Sign out</button>
+<button onClick="{{ signOut }}" style="width:100%;height:46px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">{{ signOutLabel }}</button>
 <button onClick="{{ openDelete }}" style="width:100%;height:44px;margin-top:6px;border:none;background:transparent;color:var(--ink3);font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer">Delete account</button>
 </sc-if>
 <sc-if value="{{ noAccount }}" hint-placeholder-val="{{ true }}">
 <div style="font-size:12.5px;line-height:1.45;color:var(--ink3);text-align:center">Your board is saved on this phone.</div>
 </sc-if>
 </div>
-</sc-if>
+</sc-if><div style="height:8px"></div>
+
 </div>
 </sc-if>
 </div>
@@ -1119,7 +1215,9 @@ Only you see this
 <div style="width:60px;height:60px;flex:none;border-radius:999px;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:24px">{{ detailInitial }}</div>
 <div style="flex:1;min-width:0">
 <div style="font-family:'Caprasimo',serif;font-size:25px;line-height:1.05">{{ detailName }}</div>
-<div style="font-size:13px;color:var(--ink4);margin-top:3px">{{ detailHandle }} · {{ detailClass }}</div>
+<sc-if value="{{ detailOfficer }}" hint-placeholder-val="{{ false }}"><div style="margin-top:6px;display:flex"><span style="flex:none;padding:1px 7px;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase">Admin</span></div></sc-if>
+<div style="font-size:13px;color:var(--ink4);margin-top:3px">{{ detailHandle }}{{ detailClass }}</div>
+<sc-if value="{{ detailHasFav }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:var(--ink3);margin-top:2px">Favorite pin: <strong style="color:var(--ink2)">{{ detailFav }}</strong></div></sc-if>
 </div>
 <div style="flex:none;padding:5px 12px;border-radius:999px;background:{{ detailRankBg }};color:{{ detailRankFg }};font-size:12px;font-weight:800">{{ detailRank }}</div>
 </div>
@@ -1176,7 +1274,7 @@ Only you see this
 <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin:0 -20px;padding-left:20px;padding-right:20px">
 <sc-for list="{{ detailExtras }}" as="t" hint-placeholder-count="4">
 <div onClick="{{ t.open }}" style="width:76px;flex:none;cursor:pointer">
-<div style="width:76px;height:76px;border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:0 2px 8px rgba(22,24,28,.08)"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
+<div style="position:relative;width:76px;height:76px;border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:0 2px 8px rgba(22,24,28,.08)"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ t.multi }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:4px;bottom:4px;padding:1px 6px;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:10.5px;font-weight:800">×{{ t.count }}</div></sc-if></div>
 <div style="font-size:11px;font-weight:700;line-height:1.25;margin-top:6px">{{ t.name }}</div>
 </div>
 </sc-for>
@@ -1187,21 +1285,49 @@ Only you see this
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Their board</div>
 <div style="font-size:11.5px;color:var(--ink4)">{{ detailBoardCount }} pins owned</div>
 </div>
-<div style="display:grid;grid-template-columns:{{ gridCols }};gap:10px">
-<sc-for list="{{ detailTiles }}" as="tile" hint-placeholder-count="12">
-<div>
-<div style="position:relative;width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--surface);border:2px solid {{ tile.ring }}">
-<sc-if value="{{ tile.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ tile.img }}" alt="{{ tile.name }}" style="width:100%;height:100%;object-fit:cover;display:block;filter:{{ tile.filter }}"></sc-if>
-<sc-if value="{{ tile.noImg }}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:6px;text-align:center;background:var(--surface);font-size:9.5px;font-weight:700;color:var(--ink3);filter:{{ tile.filter }}">Image coming soon</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 2px 12px;font-size:11.5px;font-weight:700;color:var(--ink3)">
+<sc-for list="{{ rarityKey }}" as="rk" hint-placeholder-count="5"><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;border:2.5px solid {{ rk.color }};box-sizing:border-box"></span>{{ rk.label }}</span></sc-for>
+</div>
+<div style="display:grid;grid-template-columns:{{ gridCols }};gap:{{ gridGap }}">
+<sc-for list="{{ detailTiles }}" as="pin" hint-placeholder-count="12">
+<div onPointerDown="{{ pin.down }}" onContextMenu="{{ pin.ctx }}" onClick="{{ pin.click }}" style="min-width:0;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation">
+<div style="position:relative;width:100%;aspect-ratio:1;border-radius:{{ tileRadius }};overflow:hidden;background:var(--surface);border:2.5px solid {{ pin.ring }};box-shadow:0 2px 8px rgba(22,24,28,.07);">
+<sc-if value="{{ pin.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ pin.img }}" alt="{{ pin.name }}" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;filter:{{ pin.filter }};pointer-events:none"></sc-if>
+<sc-if value="{{ pin.noImg }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4px;text-align:center;background:var(--surface);font-size:{{ soonSize }};line-height:1.2;font-weight:700;color:var(--ink3);filter:{{ pin.filter }}">Image coming soon</div>
 </sc-if>
-<sc-if value="{{ tile.secret }}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;top:5px;left:5px;padding:1px 6px;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-size:8.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase">Secret</div>
+<sc-if value="{{ pin.secret }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;top:{{ badgeInset }};left:{{ badgeInset }};padding:{{ secretPad }};border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-size:{{ secretSize }};font-weight:800;letter-spacing:.06em;text-transform:uppercase;pointer-events:none">{{ secretLabel }}</div>
+</sc-if>
+<sc-if value="{{ pin.hasSpare }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:{{ badgeInset }};bottom:{{ badgeInset }};padding:{{ sparePad }};border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:{{ spareSize }};font-weight:800;pointer-events:none">{{ pin.spareLabel }}</div>
+</sc-if>
+<sc-if value="{{ pin.have }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;right:{{ badgeInset }};bottom:{{ badgeInset }};width:{{ checkSize }};height:{{ checkSize }};border-radius:999px;background:var(--gold);color:var(--on-gold);display:flex;align-items:center;justify-content:center;font-size:{{ checkFont }};font-weight:800;pointer-events:none">✓</div>
 </sc-if>
 </div>
-<div style="font-size:10.5px;font-weight:700;line-height:1.25;margin-top:6px;color:{{ tile.nameColor }}">{{ tile.name }}</div>
+<div style="font-size:{{ nameSize }};font-weight:700;line-height:1.2;margin-top:6px;color:{{ pin.nameColor }};display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere">{{ pin.name }}</div>
 </div>
 </sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ tourOn }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;z-index:60;background:rgba(22,24,28,.38);animation:vpVeil .22s ease both"></div>
+<div role="dialog" aria-label="App tour" style="position:absolute;left:14px;right:14px;bottom:calc(96px + env(safe-area-inset-bottom, 0px));z-index:61;background:var(--bg);border-radius:28px;padding:20px 20px 18px;box-shadow:0 10px 36px rgba(22,24,28,.3);animation:vpSheet .3s cubic-bezier(.2,.85,.3,1) both">
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--gold-deep)">{{ tourKicker }}</div>
+<sc-if value="{{ tourNotLast }}" hint-placeholder-val="{{ true }}"><button onClick="{{ tourSkip }}" style="height:30px;padding:0 12px;border:none;border-radius:999px;background:var(--surface);color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:12px;font-weight:800;cursor:pointer">Skip tour</button></sc-if>
+</div>
+<div style="font-family:'Caprasimo',serif;font-size:24px;line-height:1.1;margin-bottom:8px;text-wrap:pretty">{{ tourTitle }}</div>
+<div style="font-size:13.5px;line-height:1.5;color:var(--ink2);text-wrap:pretty">{{ tourBody }}</div>
+<div style="display:flex;align-items:center;gap:10px;margin-top:18px">
+<div style="display:flex;gap:5px;flex:1;align-items:center" aria-label="{{ tourCount }}">
+<sc-for list="{{ tourDots }}" as="d" hint-placeholder-count="7"><div style="width:{{ d.w }};height:6px;border-radius:999px;background:{{ d.bg }};transition:width .2s ease"></div></sc-for>
+</div>
+<sc-if value="{{ tourHasBack }}" hint-placeholder-val="{{ false }}"><button onClick="{{ tourBack }}" style="height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">Back</button></sc-if>
+<button onClick="{{ tourNext }}" style="height:44px;padding:0 20px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">{{ tourNextLabel }}</button>
 </div>
 </div>
 </sc-if>
@@ -1228,6 +1354,9 @@ Only you see this
 <div style="font-size:12.5px;color:var(--ink2);margin-top:6px">{{ pinYear }} season</div>
 </div>
 </div>
+<sc-if value="{{ pinMissing }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ pinToggle }}" style="width:100%;height:50px;margin:0 0 14px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">Mark as collected</button>
+</sc-if>
 
 <sc-if value="{{ pinSecret }}" hint-placeholder-val="{{ false }}">
 <div style="padding:12px 15px;border-radius:20px;background:var(--navy);color:var(--blue-tint3);font-size:12.5px;line-height:1.45;margin-bottom:14px">Secret pins are a bonus tally. This one does not count toward your completion percentage or your rank.</div>
@@ -1235,7 +1364,7 @@ Only you see this
 
 <div style="display:flex;gap:10px;margin-bottom:14px">
 <div style="flex:1;background:var(--card);border-radius:22px;padding:15px 14px;text-align:center">
-<div style="font-family:'Caprasimo',serif;font-size:22px;line-height:1">✪ {{ pinRarity }}</div>
+<div style="font-family:'Caprasimo',serif;font-size:22px;line-height:1">{{ pinRarity }}</div>
 <div style="font-size:11px;color:var(--ink4);margin-top:5px">{{ pinRarityLabel }}</div>
 </div>
 <div style="flex:1;background:var(--card);border-radius:22px;padding:15px 14px;text-align:center">
@@ -1244,7 +1373,7 @@ Only you see this
 </div>
 <div style="flex:1;background:var(--card);border-radius:22px;padding:15px 14px;text-align:center">
 <div style="font-family:'Caprasimo',serif;font-size:22px;line-height:1">{{ pinHolderPct }}%</div>
-<div style="font-size:11px;color:var(--ink4);margin-top:5px">Circulation</div>
+<div style="font-size:11px;color:var(--ink4);margin-top:5px">of collectors own it</div>
 </div>
 </div>
 
@@ -1305,7 +1434,9 @@ Only you see this
 </div>
 </div>
 </sc-if>
+<sc-if value="{{ pinOwned }}" hint-placeholder-val="{{ false }}">
 <button onClick="{{ pinToggle }}" style="width:100%;height:50px;margin-top:18px;border:none;border-radius:999px;background:{{ pinBtnBg }};color:{{ pinBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">{{ pinBtnText }}</button>
+</sc-if>
 <button onClick="{{ closePin }}" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Close</button>
 </div>
 </sc-if>
@@ -1444,6 +1575,7 @@ Only you see this
 </div>
 </sc-for>
 </div>
+<input value="{{ swapNote }}" onInput="{{ onSwapNote }}" maxlength="200" placeholder="Add a note (optional), e.g. Rand at noon?" style="width:100%;height:48px;box-sizing:border-box;margin-bottom:12px;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
 <button onClick="{{ sendSwap }}" style="width:100%;height:50px;border:none;border-radius:999px;background:{{ swapBtnBg }};color:{{ swapBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">Send swap request</button>
 </div>
 </sc-if>
@@ -1453,24 +1585,33 @@ Only you see this
 <div style="flex:none;padding:52px 18px 12px;border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:11px">
 <button onClick="{{ closeThread }}" aria-label="Back to messages" style="flex:none;border:none;background:none;padding:0;font-size:19px;color:var(--gold-deep);cursor:pointer">←</button>
 <div style="width:36px;height:36px;flex:none;border-radius:999px;background:var(--blue-tint);color:var(--navy-fg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">{{ threadInitial }}</div>
-<div style="flex:1;min-width:0">
-<div style="font-size:15px;font-weight:800">{{ threadName }}</div>
-<div style="font-size:11.5px;color:var(--gold-deep);font-weight:700">About: {{ threadSubject }}</div>
+<div onClick="{{ openThreadProfile }}" style="flex:1;min-width:0;cursor:pointer">
+<div style="display:flex;align-items:center;gap:7px"><div style="font-size:15px;font-weight:800">{{ threadName }}</div><sc-if value="{{ threadOfficer }}" hint-placeholder-val="{{ false }}"><span style="flex:none;padding:1px 7px;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase">Admin</span></sc-if></div>
+<div style="font-size:11.5px;color:var(--gold-deep);font-weight:700">{{ threadAbout }}</div>
 </div>
 <button onClick="{{ openSafety }}" aria-label="Report or block" style="flex:none;width:34px;height:34px;border:none;border-radius:999px;background:var(--surface);color:var(--ink3);font-size:15px;font-weight:800;line-height:1;cursor:pointer">⋯</button>
 </div>
-<div style="flex:1;min-height:0;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:9px">
+<div id="vp-thread-scroll" style="flex:1;min-height:0;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:9px">
 <div style="align-self:center;max-width:280px;text-align:center;font-size:11px;line-height:1.45;color:var(--ink4);padding:9px 13px;border-radius:14px;background:var(--surface3);margin-bottom:4px">Be kind and specific. Profanity, insults, and unkind language are blocked before they send.</div>
 <sc-for list="{{ threadMsgs }}" as="m" hint-placeholder-count="2">
-<div style="align-self:{{ m.align }};max-width:78%;padding:10px 14px;border-radius:{{ m.radius }};background:{{ m.bg }};color:{{ m.fg }};font-size:14px;line-height:1.4">{{ m.text }}</div>
+<sc-if value="{{ m.showDay }}" hint-placeholder-val="{{ false }}"><div style="align-self:center;font-size:11px;font-weight:700;color:var(--ink4);margin:6px 0 2px">{{ m.day }}</div></sc-if>
+<div onClick="{{ m.tap }}" style="align-self:{{ m.align }};max-width:78%;padding:10px 14px;border-radius:{{ m.radius }};background:{{ m.bg }};color:{{ m.fg }};font-size:14px;line-height:1.4;font-style:{{ m.style }};cursor:{{ m.cursor }};white-space:pre-wrap;overflow-wrap:anywhere">{{ m.text }}</div>
+<sc-if value="{{ m.showTime }}" hint-placeholder-val="{{ false }}"><div style="align-self:{{ m.align }};font-size:10.5px;color:var(--ink5);margin:-4px 6px 0">{{ m.time }}</div></sc-if>
+<sc-if value="{{ m.selected }}" hint-placeholder-val="{{ false }}">
+<div style="align-self:flex-end;display:flex;gap:6px;margin-top:-2px">
+<button onClick="{{ m.cancel }}" style="height:30px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:12px;font-weight:700;cursor:pointer">Cancel</button>
+<button onClick="{{ m.remove }}" style="height:30px;padding:0 12px;border:none;border-radius:999px;background:var(--panel);color:var(--panel-fg);font-family:'Figtree',system-ui,sans-serif;font-size:12px;font-weight:800;cursor:pointer">Delete for everyone</button>
+</div>
+</sc-if>
 </sc-for>
+<sc-if value="{{ threadTyping }}" hint-placeholder-val="{{ false }}"><div aria-live="polite" style="align-self:flex-start;padding:9px 14px;border-radius:18px 18px 18px 6px;background:var(--card);color:var(--ink3);font-size:13px;font-style:italic;animation:vpFade .2s ease both">{{ typingName }} is typing…</div></sc-if>
 </div>
 <div style="flex:none;padding:10px 16px 34px;border-top:1px solid var(--line2)">
 <sc-if value="{{ draftError }}" hint-placeholder-val="{{ false }}">
 <div style="padding:9px 12px;margin-bottom:9px;border-radius:14px;background:var(--gold-tint2);color:var(--gold-deep);font-size:12px;line-height:1.4;font-weight:600">{{ draftError }}</div>
 </sc-if>
 <div style="display:flex;gap:9px;align-items:center">
-<input value="{{ draft }}" onInput="{{ onDraft }}" placeholder="Message about this pin…" style="flex:1;min-width:0;height:46px;padding:0 16px;font:inherit;font-size:14.5px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
+<input value="{{ draft }}" onInput="{{ onDraft }}" onKeyDown="{{ draftKey }}" enterkeyhint="send" placeholder="Message about this pin…" style="flex:1;min-width:0;height:46px;padding:0 16px;font:inherit;font-size:14.5px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
 <button onClick="{{ sendMsg }}" aria-label="Send message" style="flex:none;width:46px;height:46px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:17px;font-weight:800;cursor:pointer">↑</button>
 </div>
 </div>
@@ -1484,6 +1625,16 @@ Only you see this
 <div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1.12;margin-bottom:6px">{{ threadName }}</div>
 <div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:18px;text-wrap:pretty">If a conversation makes you uncomfortable, you can report it or stop it entirely. Both are private — they are never shown to the other collector.</div>
 <div style="display:flex;flex-direction:column;gap:9px">
+<sc-if value="{{ canMute }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ muteThread }}" style="width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);text-align:left;cursor:pointer;font-family:'Figtree',system-ui,sans-serif;color:var(--ink)">
+<div style="flex:1;min-width:0"><div style="font-size:14.5px;font-weight:800">{{ muteLabel }}</div><div style="font-size:12px;color:var(--ink3);margin-top:2px">{{ muteSub }}</div></div>
+</button>
+</sc-if>
+<sc-if value="{{ canArchive }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ archiveThread }}" style="width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;margin-bottom:9px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);text-align:left;cursor:pointer;font-family:'Figtree',system-ui,sans-serif;color:var(--ink)">
+<div style="flex:1;min-width:0"><div style="font-size:14.5px;font-weight:800">{{ archiveLabel }}</div><div style="font-size:12px;color:var(--ink3);margin-top:2px">{{ archiveSub }}</div></div>
+</button>
+</sc-if>
 <button onClick="{{ goReport }}" style="width:100%;padding:15px 17px;text-align:left;border:1.5px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;cursor:pointer">
 <div style="font-size:14.5px;font-weight:800">Report this conversation</div>
 <div style="font-size:12.5px;line-height:1.4;color:var(--ink2);margin-top:3px">Sends the messages to a club moderator to review.</div>
@@ -1532,8 +1683,8 @@ Only you see this
 <sc-if value="{{ pickerOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:var(--bg);overflow-y:auto;padding:56px 20px 24px;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
 <button onClick="{{ closePicker }}" style="display:inline-flex;align-items:center;gap:6px;border:none;background:none;padding:0 0 14px;font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Profile</button>
-<div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1.05;margin-bottom:6px">Pick your photo</div>
-<p style="margin:0 0 18px;font-size:13px;line-height:1.5;color:var(--ink2)">Choose a favorite from the pins you own.</p>
+<div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1.05;margin-bottom:6px">Pick your favorite pin</div>
+<p style="margin:0 0 18px;font-size:13px;line-height:1.5;color:var(--ink2)">It shows as your picture on the leaderboard and Home. Choose from the pins you own.</p>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:11px">
 <sc-for list="{{ pickerTiles }}" as="p" hint-placeholder-count="9">
 <div onClick="{{ p.choose }}" style="cursor:pointer">
@@ -1656,12 +1807,15 @@ Only you see this
 <button onClick="{{ c.pick }}" style="flex:1;height:40px;border-radius:999px;border:1.5px solid {{ c.border }};background:{{ c.bg }};color:{{ c.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer">{{ c.label }}</button>
 </sc-for>
 </div>
-<label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Rarity</label>
+<sc-if value="{{ pShowRarity }}" hint-placeholder-val="{{ true }}">
+<label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">{{ pRarityTitle }}</label>
+<div style="font-size:12px;line-height:1.4;color:var(--ink3);margin:-4px 0 10px">{{ pRarityHelp }}</div>
 <div style="display:flex;gap:7px;margin-bottom:14px">
 <sc-for list="{{ pRarityChips }}" as="c" hint-placeholder-count="4">
 <button onClick="{{ c.pick }}" style="flex:1;height:40px;border-radius:999px;border:1.5px solid {{ c.border }};background:{{ c.bg }};color:{{ c.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer">{{ c.label }}</button>
 </sc-for>
 </div>
+</sc-if>
 <label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Type</label>
 <div style="display:flex;gap:7px;margin-bottom:14px">
 <sc-for list="{{ pTypeChips }}" as="c" hint-placeholder-count="4">
@@ -1794,6 +1948,8 @@ Only you see this
 </div>
 <sc-if value="{{ r.hasNote }}" hint-placeholder-val="{{ false }}"><div style="margin-top:8px;padding:9px 12px;border-radius:14px;background:var(--surface);font-size:12.5px;line-height:1.45;color:var(--ink);white-space:pre-wrap">{{ r.note }}</div></sc-if>
 <div style="display:flex;gap:7px;justify-content:flex-end;margin-top:10px">
+<sc-if value="{{ r.canVerify }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.verifyMember }}" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">Verify</button></sc-if>
+<sc-if value="{{ r.canOfficer }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.officerToggle }}" style="flex:none;height:32px;padding:0 12px;border:1.5px solid {{ r.offBorder }};border-radius:999px;background:{{ r.offBg }};color:{{ r.offFg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.officerLabel }}</button></sc-if>
 <sc-if value="{{ r.canEdit }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.edit }}" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.editLabel }}</button></sc-if>
 <sc-if value="{{ r.canRemove }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.remove }}" style="flex:none;height:32px;padding:0 12px;border:none;border-radius:999px;background:{{ r.rmBg }};color:{{ r.rmFg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.rmLabel }}</button></sc-if>
 </div>
@@ -1894,7 +2050,7 @@ Only you see this
 </sc-if>
 <sc-if value="{{ teamIsOwner }}" hint-placeholder-val="{{ false }}">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:24px 0 6px">Add an officer</div>
-<div style="font-size:12.5px;line-height:1.45;color:var(--ink3);margin-bottom:12px">Enter their GitHub username. GitHub emails them an invite; once they accept, they make an access key and sign in under Officer tools.</div>
+<div style="font-size:12.5px;line-height:1.45;color:var(--ink3);margin-bottom:12px">Enter their GitHub username. GitHub emails them an invite; once they accept, they make an access key and sign in under Admin tools.</div>
 <input value="{{ teamInvite }}" onInput="{{ onTeamInvite }}" placeholder="GitHub username" autocapitalize="off" autocomplete="off" spellcheck="false" style="width:100%;height:50px;box-sizing:border-box;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px">
 <button onClick="{{ sendInvite }}" style="width:100%;height:50px;border:none;border-radius:999px;background:{{ ccBtnBg }};color:{{ ccBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">{{ inviteLabel }}</button>
 </sc-if>
@@ -2026,7 +2182,7 @@ Only you see this
 </sc-if>
 
 <sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;left:20px;right:20px;top:{{ toastTop }};bottom:{{ toastBottom }};height:fit-content;z-index:40;pointer-events:none;padding:12px 16px;border-radius:18px;background:var(--panel);color:var(--panel-fg);font-size:13.5px;font-weight:600;text-align:center">{{ toast }}</div>
+<div style="position:absolute;left:20px;right:20px;top:{{ toastTop }};bottom:{{ toastBottom }};height:fit-content;z-index:40;pointer-events:none;padding:12px 16px;border-radius:18px;background:var(--panel);color:var(--panel-fg);font-size:13.5px;font-weight:600;text-align:center;display:flex;align-items:center;justify-content:center;gap:12px"><span>{{ toast }}</span><sc-if value="{{ toastCanUndo }}" hint-placeholder-val="{{ false }}"><button onClick="{{ undoToast }}" style="pointer-events:auto;flex:none;height:30px;padding:0 12px;margin:-6px -6px -6px 0;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">Undo</button></sc-if></div>
 </sc-if>
 
 </div>
@@ -2070,7 +2226,7 @@ Only you see this
 </div>
 <div style="min-height:20px;font-size:13px;font-weight:600;color:var(--gold-2);text-align:center">{{ codeError }}</div>
 <sc-if value="{{ canResendCode }}" hint-placeholder-val="{{ false }}"><button onClick="{{ resendCode }}" style="width:100%;height:44px;margin-top:8px;border:none;background:none;font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;color:var(--gold-deep);cursor:pointer">{{ resendLabel }}</button></sc-if>
-<div style="font-size:12px;line-height:1.45;color:var(--ink4);text-align:center;margin-top:4px">Not there? Check Junk or Quarantine in your Vanderbilt email. It can take a minute.</div>
+<div style="font-size:12px;line-height:1.45;color:var(--ink4);text-align:center;margin-top:4px">Not there? Vanderbilt's filter often holds it. Check your email quarantine, release the message and allow the sender. It can take a minute.</div>
 <div style="flex:1"></div>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:11px">
 <sc-for list="{{ keypad }}" as="key" hint-placeholder-count="12">
@@ -2113,6 +2269,7 @@ Only you see this
 <label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Reset code</label>
 <input value="{{ resetCode }}" onInput="{{ onResetCode }}" placeholder="{{ resetCodeHint }}" autocapitalize="characters" autocomplete="off" spellcheck="false" style="width:100%;height:52px;padding:0 18px;font:inherit;font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
 <sc-if value="{{ resetCanEmail }}" hint-placeholder-val="{{ false }}"><button onClick="{{ emailResetCode }}" style="align-self:flex-start;height:36px;margin:8px 0 0;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:800;cursor:pointer">{{ resetEmailLabel }}</button></sc-if>
+<sc-if value="{{ resetSent }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;line-height:1.45;color:var(--ink3);margin-top:8px">Not in your inbox? Vanderbilt's filter often holds it. Check your email quarantine and release the message.</div></sc-if>
 <div style="height:14px"></div>
 <label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">New password</label>
 <input type="password" value="{{ pw }}" onInput="{{ onPw }}" placeholder="At least 8 characters" autocomplete="new-password" style="width:100%;height:52px;padding:0 18px;font:inherit;font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
@@ -2206,12 +2363,18 @@ Only you see this
 <label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Confirm password</label>
 <input type="password" value="{{ pw2 }}" onInput="{{ onPw2 }}" placeholder="Type it again" autocomplete="new-password" style="width:100%;height:52px;padding:0 18px;font:inherit;font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
 <div style="min-height:19px;padding:6px 6px 0;margin-bottom:11px;font-size:12.5px;line-height:1.35;font-weight:600;color:{{ pwNoteColor }}">{{ pwNote }}</div>
-<label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Class year</label>
-<div style="display:flex;gap:9px">
-<sc-for list="{{ classYears }}" as="cy" hint-placeholder-count="4">
-<button onClick="{{ cy.pick }}" style="flex:1;height:48px;border-radius:999px;border:1.5px solid {{ cy.border }};background:{{ cy.bg }};color:{{ cy.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:700;cursor:pointer">{{ cy.label }}</button>
+<label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">I'm a</label>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ roleOpts }}" as="ro" hint-placeholder-count="5">
+<button onClick="{{ ro.pick }}" style="flex:1 1 auto;height:44px;padding:0 14px;border-radius:999px;border:1.5px solid {{ ro.border }};background:{{ ro.bg }};color:{{ ro.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">{{ ro.label }}</button>
 </sc-for>
 </div>
+<sc-if value="{{ isUndergrad }}" hint-placeholder-val="{{ true }}">
+<select value="{{ classYearVal }}" onChange="{{ onClassYear }}" aria-label="Class year" style="width:100%;height:52px;box-sizing:border-box;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-top:9px">
+<sc-for list="{{ yearOpts }}" as="yo" hint-placeholder-count="6"><option value="{{ yo.v }}">{{ yo.label }}</option></sc-for>
+</select>
+</sc-if>
+<div style="height:0px"></div>
 <div style="flex:1;min-height:24px"></div>
 <button onClick="{{ finishSetup }}" style="width:100%;height:54px;border:none;border-radius:999px;background:{{ setupBtnBg }};color:{{ setupBtnFg }};font-family:'Caprasimo',serif;font-size:17px;cursor:pointer" style-active="transform:scale(.98)">{{ setupBtnLabel }}</button>
 <div style="min-height:18px;padding:8px 4px 0;font-size:13px;line-height:1.4;font-weight:600;color:var(--gold-2);text-align:center">{{ setupError }}</div>
@@ -2251,7 +2414,7 @@ function parsePinCode(raw) {
   const m = /([A-Z0-9]{6})$/.exec(t);
   return m && CODE_TO_ID[m[1]] ? CODE_TO_ID[m[1]] : null;
 }
-// ---- Officer tools: edit club.json on GitHub (free, no backend) ----
+// ---- Admin tools: edit club.json on GitHub (free, no backend) ----
 const GH_API = "https://api.github.com";
 function ghRepo() {
   if (CLUB.github && /^[\w.-]+\/[\w.-]+$/.test(CLUB.github)) { const a = CLUB.github.split("/"); return { o: a[0], r: a[1] }; }
@@ -2392,7 +2555,7 @@ function freshUser() {
     threads: [], threadId: null, notifs: [], notifPrefs: { drops: true, reminders: true, swaps: true, messages: true, news: true },
     helpText: "", draft: "", instagram: "", favoritePin: null, rateFor: null,
     backupCode: "", backupDone: false, restoreOpen: false, restoreText: "", restoreArmed: false,
-    uid: null, netMsgs: {}, netSwaps: {}, netHelp: {}, appliedSwaps: [], migrateNeedsHandle: false, verified: false, verifySent: false, verifyCode: "",
+    uid: null, netMsgs: {}, netSwaps: {}, netHelp: {}, appliedSwaps: [], migrateNeedsHandle: false, archived: {}, lastRead: {}, msgSel: null, showArchived: false, verified: false, verifySent: false, verifyCode: "",
     ccOpen: false, ccClub: null, ccTokenInput: "", ccMsg: "", ccDirty: false, cmpOpen: false, cmpOther: null, cmpQr: "", picker: null, pinId: null, viewId: null, swapWith: null
   };
 }
@@ -2425,12 +2588,65 @@ function deriveKey(email, pw) {
     .then(k => crypto.subtle.deriveBits({ name: "PBKDF2", salt: e.encode("vandy-pinboard:" + String(email).trim().toLowerCase()), iterations: 150000, hash: "SHA-256" }, k, 256))
     .then(b => { let s = ""; new Uint8Array(b).forEach(x => { s += String.fromCharCode(x); }); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); });
 }
+const ROLES = [["undergrad", "Undergrad"], ["grad", "Grad student"], ["postdoc", "Postdoc"], ["faculty", "Faculty"], ["staff", "Staff"]];
+function classLabel(v) {
+  if (typeof v === "number" || /^\d{4}$/.test(String(v || ""))) return "Class of " + v;
+  const r = ROLES.find(x => x[0] === v); return r ? r[1] : "";
+}
+// graduating classes still on campus: from this year's seniors through six years out (updates itself each summer)
+function classYearList(cur) {
+  const d = new Date(), first = d.getFullYear() + (d.getMonth() >= 5 ? 1 : 0);
+  const ys = []; for (let y = first; y <= first + 5; y++) ys.push(y);
+  if (typeof cur === "number" && ys.indexOf(cur) < 0) { ys.push(cur); ys.sort((a, b) => a - b); }
+  return ys;
+}
 function memberFrom(u) {
   return { id: u.id, name: u.name || "Collector", handle: u.handle || "", classYear: u.classYear || "", instagram: u.instagram || "", favoritePin: u.favoritePin || null,
-    owned: new Set(u.owned || []), wants: u.wants || [], extras: u.extras || [], extraCounts: u.extraCounts || {} };
+    owned: new Set(u.owned || []), wants: u.wants || [], extras: u.extras || [], extraCounts: u.extraCounts || {}, officer: !!u.officer };
 }
 function pushSupported() { return !!(PUSH_BASE && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window); }
 function b64uToBytes(s) { s = String(s).replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
+function whenShort(t) {
+  const d = new Date(t), now = new Date();
+  if (d.toDateString() === now.toDateString()) return d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  const days = (now - d) / 864e5;
+  if (days < 6) return d.toLocaleDateString("en-US", { weekday: "short" });
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+}
+function dayLabel(t) {
+  const d = new Date(t), now = new Date(), y = new Date(now - 864e5);
+  if (d.toDateString() === now.toDateString()) return "Today";
+  if (d.toDateString() === y.toDateString()) return "Yesterday";
+  return d.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
+}
+// ---- Live rarity ----
+// Every pin (official and secret): tier from the share of active collectors who own it, blended with a starting
+// guess while the club is small. Each tier is worth points; score = points owned.
+const TIERS = [
+  { key: "Legendary", max: 0.04, pts: 8, color: "var(--navy-deep)", bg: "var(--blue-l)", ring: "#e0a91b" },
+  { key: "Epic", max: 0.10, pts: 5, color: "var(--gold-3)", bg: "var(--gold-soft)", ring: "#8b5cc4" },
+  { key: "Rare", max: 0.25, pts: 3, color: "var(--navy-fg)", bg: "var(--blue-tint)", ring: "#3b82d6" },
+  { key: "Uncommon", max: 0.50, pts: 2, color: "var(--gold-deep)", bg: "var(--gold-tint2)", ring: "#3f9d5f" },
+  { key: "Common", max: 1.01, pts: 1, color: "var(--ink2)", bg: "var(--line2)", ring: "#b4ada0" }
+];
+const START_SHARE = { 1: 0.6, 1.5: 0.3, 2: 0.12 };  // officers' optional starting guess for official pins
+const SECRET_START = 0.15;                           // secret pins weren't advertised, so they start out Rare
+const tierByName = n => TIERS.find(t => t.key === n) || TIERS[2];
+const tierForShare = share => TIERS.find(t => share < t.max) || TIERS[4];
+let _rarityMemo = { sig: "", table: {} };
+function rarityTable(people) {
+  const active = people.filter(p => OFFICIAL.some(o => p.owned.has(o.id)));
+  const sig = active.length + ":" + active.map(p => p.id + ":" + p.owned.size).join(",");
+  if (sig === _rarityMemo.sig) return _rarityMemo.table;
+  const n = active.length, w = Math.max(0, Math.min(1, (n - 1) / 19)), table = {};
+  PINS.forEach(p => {
+    const owners = active.filter(x => x.owned.has(p.id)).length;
+    const live = n ? owners / n : 0, start = p.secret ? SECRET_START : START_SHARE[p.rarity] != null ? START_SHARE[p.rarity] : 0.4;
+    const share = w * live + (1 - w) * start, t = tierForShare(share);
+    table[p.id] = { tier: t, pts: t.pts, owners, share: n ? owners / n : 0, live: w >= 1 };
+  });
+  _rarityMemo = { sig, table }; return table;
+}
 function newSalt() {
   const a = new Uint8Array(16); crypto.getRandomValues(a);
   return Array.from(a, b => b.toString(16).padStart(2, "0")).join("");
@@ -2472,9 +2688,9 @@ const ME_START = buildOwned({ o25:24, o26:6, s25:1, s26:1, seed:4242 });
 
 const SEASONS = (CLUB.seasons && CLUB.seasons.length) ? CLUB.seasons.map(String) : Array.from(new Set(PINS.map(p => p.year))).sort().reverse();
 const YEARS = ["Overall"].concat(SEASONS);
-const RANKS = [[0.95,"Grand Master"],[0.85,"Master"],[0.70,"Diamond"],[0.50,"Gold"],[0.20,"Silver"],[0,"Bronze"]];
-const RANK_COLOR = { "Bronze":"var(--gold-deep)", "Silver":"var(--ink2)", "Gold":"var(--gold-2)", "Diamond":"var(--navy-fg)", "Master":"var(--gold-3)", "Grand Master":"var(--navy-deep)" };
-const RANK_BG = { "Bronze":"var(--gold-tint2)", "Silver":"var(--line2)", "Gold":"var(--gold-tint)", "Diamond":"var(--blue-tint)", "Master":"var(--gold-soft)", "Grand Master":"var(--blue-l)" };
+const RANKS = [[0.95,"Pin Warrior"],[0.85,"Master"],[0.70,"Diamond"],[0.50,"Gold"],[0.20,"Silver"],[0,"Bronze"]];
+const RANK_COLOR = { "Bronze":"var(--gold-deep)", "Silver":"var(--ink2)", "Gold":"var(--gold-2)", "Diamond":"var(--navy-fg)", "Master":"var(--gold-3)", "Pin Warrior":"var(--navy-deep)" };
+const RANK_BG = { "Bronze":"var(--gold-tint2)", "Silver":"var(--line2)", "Gold":"var(--gold-tint)", "Diamond":"var(--blue-tint)", "Master":"var(--gold-soft)", "Pin Warrior":"var(--blue-l)" };
 
 const INBOX = [
   { id:"r1", from:"c3", pin:"mr-c", note:"Saw you got Mr. C at the WBB game — can I see it in person Thursday?" },
@@ -2601,6 +2817,7 @@ class Component extends DCLogic {
     };
     document.addEventListener("scroll", this._onScroll, true);
     this._scrollPoll = setInterval(this._onScroll, 160);
+    this.setupPullToRefresh();
     window.vpOnPushToken = token => this.setState({ pushToken: String(token || "") });
     nativePost("vpTheme", { theme: this.state.themePref || "system" });
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
@@ -2614,7 +2831,7 @@ class Component extends DCLogic {
           patch.owned = new Set(d.owned.map(String)); // keep ids not in today's list so a missing/old club.json never erases boards
           ["displayName", "handle", "classYear", "instagram", "favoritePin"].forEach(k => { if (d[k] !== undefined && d[k] !== null && d[k] !== "") patch[k] = d[k]; });
         }
-        ["themePref", "gridPref", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "uid", "appliedSwaps", "verified", "emailOn", "bannerOff", "holdHintSeen", "pushOnDevice", "pushInviteOff", "seenNews", "wants", "extras", "extraCounts", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
+        ["themePref", "gridPref", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "uid", "appliedSwaps", "archived", "lastRead", "verified", "emailOn", "bannerOff", "holdHintSeen", "tourSeen", "officer", "muted", "pushOnDevice", "pushInviteOff", "seenNews", "wants", "extras", "extraCounts", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
         if (d.hasAccount && d.pwHash) Object.assign(patch, { hasAccount: true, email: d.email || "", stage: "app" });
         
         this._lastSnap = raw;
@@ -2625,7 +2842,7 @@ class Component extends DCLogic {
   }
   snapshot(owned) {
     const s = this.state;
-    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, uid: s.uid || null, verified: !!s.verified, emailOn: !!s.emailOn, appliedSwaps: s.appliedSwaps || [], bannerOff: s.bannerOff || "", holdHintSeen: !!s.holdHintSeen, pushOnDevice: !!s.pushOnDevice, pushInviteOff: !!s.pushInviteOff, seenNews: s.seenNews || [], wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {}, acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
+    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, uid: s.uid || null, archived: s.archived || {}, lastRead: s.lastRead || {}, verified: !!s.verified, emailOn: !!s.emailOn, appliedSwaps: s.appliedSwaps || [], bannerOff: s.bannerOff || "", holdHintSeen: !!s.holdHintSeen, tourSeen: s.tourSeen !== false, officer: !!s.officer, muted: s.muted || [], pushOnDevice: !!s.pushOnDevice, pushInviteOff: !!s.pushInviteOff, seenNews: s.seenNews || [], wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {}, acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
   }
   persist(owned) {
     if (this.state.blank && !this.state.native) return;
@@ -2646,31 +2863,44 @@ class Component extends DCLogic {
     this.setState({ scanOpen: true, owned, scanned: prev.indexOf(id) > -1 ? prev : prev.concat(id), scan: { id, had }, scanError: "", scanCode: "" });
   }
 
-  me() { return { id:"me", name:this.state.displayName || "You", handle:this.state.handle || "@you", classYear:this.state.classYear, owned:this.state.owned, isMe:true }; }
+  me() { return { id:"me", name:this.state.displayName || "You", handle:this.state.handle || "@you", classYear:this.state.classYear, owned:this.state.owned, isMe:true, officer: !!this.state.officer, favoritePin: this.state.favoritePin || null }; }
+  favImg(person) { const f = person && person.favoritePin && BY_ID[person.favoritePin]; return f && f.img && person.owned && person.owned.has(f.id) ? f.img : ""; }
   everyone() { return [this.me()].concat(OTHERS); }
 
   statsFor(person, year) {
     const officials = year === "Overall" ? OFFICIAL : OFFICIAL.filter(p => p.year === year);
     const secrets = year === "Overall" ? SECRET : SECRET.filter(p => p.year === year);
     const ownedOfficial = officials.filter(p => person.owned.has(p.id));
+    const rt = rarityTable(this.everyone());
+    const score = officials.concat(secrets).filter(p => person.owned.has(p.id)).reduce((n, p) => n + ((rt[p.id] || {}).pts || 0), 0);
     const pct = officials.length ? (ownedOfficial.length / officials.length) * 100 : 0;
     let rank = "Bronze";
     for (const [t, r] of RANKS) { if (pct / 100 >= t) { rank = r; break; } }
     return {
-      owned: ownedOfficial.length, total: officials.length, pct, rank,
+      owned: ownedOfficial.length, total: officials.length, pct, rank, score,
       rarity: ownedOfficial.reduce((s, p) => s + (p.rarity || 0), 0),
       secretOwned: secrets.filter(p => person.owned.has(p.id)).length,
       secretTotal: secrets.length,
       perfect: officials.length > 0 && ownedOfficial.length === officials.length
     };
   }
-  board(year) {
+  board(year, mode) {
     const list = year === "Overall" ? this.everyone() : this.everyone();
-    // Same number of official pins = same place (1, 1, 3…). Within a shared place, the hidden rarity score orders the list.
+    if ((mode || "score") === "score") {
+      // Top score: highest score first; same score shares a place; official pins then name order within.
+      const rows = list.map(p => ({ person:p, s:this.statsFor(p, year) }))
+        .sort((a, b) => b.s.score - a.s.score || b.s.owned - a.s.owned || a.person.name.localeCompare(b.person.name));
+      rows.forEach((row, i) => { const prev = rows[i - 1]; row.place = prev && row.s.score === prev.s.score ? prev.place : i + 1; });
+      return rows;
+    }
+    // Place: most official pins, then most secret pins. Same official AND secret count = shared place (1, 1, 3…).
+    // Within a shared place the hidden rarity score orders the list, then name.
     const rows = list.map(p => ({ person:p, s:this.statsFor(p, year) }))
-      .sort((a, b) => b.s.owned - a.s.owned || b.s.rarity - a.s.rarity || a.person.name.localeCompare(b.person.name));
-    rows.forEach((row, i) => { row.place = i > 0 && row.s.owned === rows[i - 1].s.owned ? rows[i - 1].place : i + 1; });
-    rows.forEach(row => { row.tied = rows.filter(r => r.place === row.place).length > 1; });
+      .sort((a, b) => b.s.owned - a.s.owned || b.s.secretOwned - a.s.secretOwned || b.s.rarity - a.s.rarity || a.person.name.localeCompare(b.person.name));
+    rows.forEach((row, i) => {
+      const prev = rows[i - 1];
+      row.place = prev && row.s.owned === prev.s.owned && row.s.secretOwned === prev.s.secretOwned ? prev.place : i + 1;
+    });
     return rows;
   }
 
@@ -2681,8 +2911,14 @@ class Component extends DCLogic {
     const wants = owned.has(id) ? (this.state.wants || []).filter(x => x !== id) : (this.state.wants || []);
     const extras = owned.has(id) ? (this.state.extras || []) : (this.state.extras || []).filter(x => x !== id);
     const extraCounts = Object.assign({}, this.state.extraCounts || {}); if (!owned.has(id)) delete extraCounts[id];
+    const before = { owned: this.state.owned, scanned: this.state.scanned, wants: this.state.wants, extras: this.state.extras, extraCounts: this.state.extraCounts };
+    const toast = (owned.has(id) ? "Added " : "Removed ") + BY_ID[id].name;
     this.persist(owned);
-    this.setState({ owned, scanned, wants, extras, extraCounts, toast: (owned.has(id) ? "Added " : "Removed ") + BY_ID[id].name });
+    this.setState({ owned, scanned, wants, extras, extraCounts, toast, toastUndo: { toast, before } });
+  }
+  undoToggle() {
+    const u = this.state.toastUndo; if (!u) return;
+    this.setState(Object.assign({}, u.before, { toast: "Undone", toastUndo: null }), () => this.persist());
   }
 
   nameCheck(value, kind) {
@@ -2831,13 +3067,14 @@ class Component extends DCLogic {
           }
         }
       })),
-      classYears: [2027,2028,2029,2030].map(y => ({
-        label: "’" + String(y).slice(-2),
-        bg: s.classYear === y ? "var(--gold)" : "var(--card)",
-        fg: s.classYear === y ? "var(--on-gold)" : "var(--ink)",
-        border: s.classYear === y ? "var(--gold)" : "var(--line)",
-        pick: () => this.setState({ classYear: y })
-      })),
+      roleOpts: ROLES.map(([k, l]) => { const on = k === "undergrad" ? typeof s.classYear === "number" : s.classYear === k; return {
+        label: l, bg: on ? "var(--gold)" : "var(--card)", fg: on ? "var(--on-gold)" : "var(--ink)", border: on ? "var(--gold)" : "var(--line)",
+        pick: () => this.setState({ classYear: k === "undergrad" ? (typeof s.classYear === "number" ? s.classYear : classYearList()[3]) : k })
+      }; }),
+      isUndergrad: typeof s.classYear === "number",
+      classYearVal: String(s.classYear),
+      yearOpts: classYearList(s.classYear).map(y => ({ v: String(y), label: "Class of " + y })),
+      onClassYear: e => this.setState({ classYear: Number(e.target.value) }),
       setupError: s.setupError || "", setupBtnLabel: s.authBusy ? "Creating your account…" : "Start collecting",
       finishSetup: () => {
         if (s.authBusy) return;
@@ -2846,7 +3083,7 @@ class Component extends DCLogic {
         const fresh = !!(s.acctEmail && s.acctEmail !== email);
         const salt = newSalt();
         hashPw(s.pw, salt).then(h => {
-          const patch = { stage: "app", hasAccount: true, email, acctEmail: email, pwSalt: salt, pwHash: h, pw: "", pw2: "", tab: "home", toast: "Account created · you'll stay signed in" };
+          const patch = { stage: "app", hasAccount: true, email, acctEmail: email, pwSalt: salt, pwHash: h, pw: "", pw2: "", tab: "home", toast: "Account created · you'll stay signed in", tourSeen: false, tourStep: 0 };
           if (fresh || s.pendingRestore) Object.assign(patch, freshUser());
           const pr = s.pendingRestore;
           if (pr) {
@@ -2920,24 +3157,28 @@ class Component extends DCLogic {
       collPctW: st.pct.toFixed(1) + "%",
       collRank: st.rank, collRankBg: RANK_BG[st.rank], collRankFg: RANK_COLOR[st.rank],
       collSecretOwned: st.secretOwned, collSecretTotal: st.secretTotal,
-      collPins: pool.map(p => {
-        const have = s.owned.has(p.id);
-        return {
-          id: p.id, name: p.name, img: p.img || "", noImg: !p.img, hasImg: !!p.img,
-          have, secret: p.secret && (this.props.showSecretBadges ?? true),
-          filter: have ? "none" : this.missingFilter(),
-          ring: have ? "var(--gold)" : "transparent",
-          nameColor: have ? "var(--ink)" : "var(--ink3)",
-          rarity: p.rarity === null ? "TBD" : String(p.rarity),
-          scale: s.pressId === p.id ? 0.93 : 1,
-          down: () => this.pressStart(p.id),
-          up: () => this.pressEnd(),
-          ctx: e => { e.preventDefault(); },
-          click: () => { if (this._held) { this._held = false; return; } this.toggle(p.id); }
-        };
-      })
+      collPins: (rt => pool.map(p => this.pinTile(Object.assign(this.me(), { extras: s.extras || [], extraCounts: s.extraCounts || {} }), p, rt)))(rarityTable(this.everyone())),
+      rarityKey: this.rarityLegend()
     };
   }
+
+  // one grid tile: border color = live rarity tier, ×N = spare copies up for trade
+  pinTile(person, p, rt) {
+    const have = person.owned.has(p.id), tier = (rt[p.id] || {}).tier || TIERS[4];
+    const spare = have && (person.extras || []).indexOf(p.id) > -1 ? ((person.extraCounts || {})[p.id] || 1) : 0;
+    return {
+      id: p.id, name: p.name, img: p.img || "", noImg: !p.img, hasImg: !!p.img,
+      have, secret: p.secret && (this.props.showSecretBadges ?? true),
+      filter: have ? "none" : this.missingFilter(),
+      ring: tier.ring + (have ? "" : "8c"), tierName: tier.key,
+      hasSpare: spare > 0, spareLabel: "×" + spare,
+      nameColor: have ? "var(--ink)" : "var(--ink3)",
+      down: e => { this._tapXY = e && e.clientX != null ? [e.clientX, e.clientY] : null; },
+      ctx: e => { e.preventDefault(); },
+      click: e => this.tapPin(p.id, e)
+    };
+  }
+  rarityLegend() { return TIERS.slice().reverse().map(t => ({ label: t.key, color: t.ring })); }
 
   tiles(person, year) {
     const pool = year === "Overall" ? PINS : PINS.filter(p => p.year === year);
@@ -3019,6 +3260,7 @@ class Component extends DCLogic {
         swapGet: s.swapGet.indexOf(p.id) > -1 ? s.swapGet.filter(x => x !== p.id) : s.swapGet.concat(p.id)
       }))),
       swapNoGive: give.length === 0, swapNoGet: get.length === 0,
+      swapNote: s.swapNote || "", onSwapNote: e => this.setState({ swapNote: e.target.value.slice(0, 200) }),
       swapGiveCount: s.swapGive.length, swapGetCount: s.swapGet.length,
       swapReady: s.swapGive.length > 0 || s.swapGet.length > 0,
       swapBtnBg: (s.swapGive.length || s.swapGet.length) ? "var(--gold)" : "var(--surface4)",
@@ -3027,9 +3269,11 @@ class Component extends DCLogic {
       sendSwap: () => {
         if (!s.swapGive.length && !s.swapGet.length) return;
         if (this.online()) {
-          apiCall("POST", "/swaps", { to: other.id, give: s.swapGive, get: s.swapGet }).then(r => {
+          const note = (s.swapNote || "").trim(), hit = note && flagged(note);
+          if (hit) return this.setState({ toast: "Not sent — reword “" + hit + "” in your note" });
+          apiCall("POST", "/swaps", { to: other.id, give: s.swapGive, get: s.swapGet, note }).then(r => {
             if (!r.ok) return this.setState({ toast: r.data.error || "Not sent. Try again." });
-            this.setState({ swapWith: null, swapGive: [], swapGet: [], toast: "Swap request sent to " + other.name }, () => this.syncAll());
+            this.setState({ swapWith: null, swapGive: [], swapGet: [], swapNote: "", toast: "Swap request sent to " + other.name }, () => this.syncAll());
           });
           return;
         }
@@ -3047,6 +3291,9 @@ class Component extends DCLogic {
     const s = this.state;
     const net = this.online();
     const threads = net ? this.threadsFromNet() : s.threads;
+    const lastRead = s.lastRead || {};
+    const isArchived = t => !!(s.archived || {})[t.with] && (t.lastInId || 0) <= (s.archived || {})[t.with];
+    const archivedThreads = threads.filter(t => (s.blocked || []).indexOf(t.with) === -1 && t.msgs.length && isArchived(t));
     const thread = s.threadId ? threads.find(t => t.id === s.threadId) : null;
     const nameOf = id => (OTHERS.find(c => c.id === id) || { name: "Collector" }).name;
     const blocked = s.blocked || [];
@@ -3096,27 +3343,80 @@ class Component extends DCLogic {
         unblock: () => { if (net) apiCall("POST", "/block", { id, on: false }); this.setState({ blocked: (this.state.blocked || []).filter(b => b !== id), toast: nameOf(id) + " unblocked" }); }
       })),
       hasBlocked: blocked.length > 0,
-      threadList: threads.filter(t => blocked.indexOf(t.with) === -1 && t.msgs.length).map(t => {
+      threadList: threads.filter(t => blocked.indexOf(t.with) === -1 && t.msgs.length && !isArchived(t)).map(t => {
         const last = t.msgs[t.msgs.length - 1];
+        const unread = net && t.lastInId > (lastRead[t.with] || 0) && s.threadId !== t.id;
         return {
-          id: t.id, name: nameOf(t.with), initial: nameOf(t.with).charAt(0),
-          subject: BY_ID[t.subject] ? BY_ID[t.subject].name : "a pin",
-          preview: last.text.length > 58 ? last.text.slice(0, 58) + "…" : last.text,
-          mine: last.me, open: () => this.setState({ threadId: t.id, draft: "", draftError: "" })
+          id: t.id, name: nameOf(t.with), initial: nameOf(t.with).charAt(0), muted: (s.muted || []).indexOf(t.with) > -1, officer: !!(OTHERS.find(x => x.id === t.with) || {}).officer,
+          subject: BY_ID[t.subject] ? "· " + BY_ID[t.subject].name : "",
+          preview: (last.me ? "You: " : "") + (last.deleted ? "Message deleted" : (last.text.length > 58 ? last.text.slice(0, 58) + "…" : last.text)),
+          when: last.at ? whenShort(last.at) : "",
+          unread, read: !unread, nameWeight: unread ? "800" : "700", previewWeight: unread ? "700" : "400", previewColor: unread ? "var(--ink)" : "var(--ink4)",
+          mine: last.me, open: () => this.setState({ threadId: t.id, draft: "", draftError: "", msgSel: null }, () => this.markRead())
         };
       }),
       threadOpen: !!thread,
-      threadName: thread ? nameOf(thread.with) : "",
+      threadName: thread ? nameOf(thread.with) : "", threadOfficer: !!(thread && (OTHERS.find(x => x.id === thread.with) || {}).officer),
       threadInitial: thread ? nameOf(thread.with).charAt(0) : "",
       threadSubject: thread && BY_ID[thread.subject] ? BY_ID[thread.subject].name : "",
-      threadMsgs: thread ? thread.msgs.map((m, i) => ({
-        key: i, text: m.text,
-        bg: m.me ? "var(--gold)" : "var(--card)", fg: m.me ? "var(--on-gold)" : "var(--ink)",
-        align: m.me ? "flex-end" : "flex-start",
-        radius: m.me ? "18px 18px 6px 18px" : "18px 18px 18px 6px"
-      })) : [],
+      openThreadProfile: () => { if (thread && OTHERS.some(c => c.id === thread.with)) this.setState({ viewId: thread.with, threadId: null }); },
+      threadAbout: thread && BY_ID[thread.subject] ? "About: " + BY_ID[thread.subject].name : "Chat",
+      threadMsgs: thread ? thread.msgs.map((m, i, all) => {
+        const prev = all[i - 1], next = all[i + 1];
+        const dayOf = t => t ? new Date(t).toDateString() : "";
+        const sel = net && s.msgSel === m.id && m.me && !m.deleted;
+        return {
+          key: m.id || i, text: m.deleted ? "Message deleted" : m.text,
+          style: m.deleted ? "italic" : "normal",
+          bg: m.deleted ? "var(--surface3)" : m.me ? "var(--gold)" : "var(--card)", fg: m.deleted ? "var(--ink4)" : m.me ? "var(--on-gold)" : "var(--ink)",
+          align: m.me ? "flex-end" : "flex-start",
+          radius: m.me ? "18px 18px 6px 18px" : "18px 18px 18px 6px",
+          showDay: !!m.at && (!prev || dayOf(prev.at) !== dayOf(m.at)), day: m.at ? dayLabel(m.at) : "",
+          showTime: !!m.at && (!next || next.me !== m.me || (next.at - m.at) > 10 * 60e3), time: m.at ? new Date(m.at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : "",
+          cursor: net && m.me && !m.deleted ? "pointer" : "default",
+          tap: () => { if (net && m.me && !m.deleted && m.id) this.setState({ msgSel: s.msgSel === m.id ? null : m.id }); },
+          selected: sel, cancel: () => this.setState({ msgSel: null }),
+          remove: () => apiCall("DELETE", "/messages/" + m.id).then(r => {
+            if (!r.ok) return this.setState({ toast: r.data.error || "Couldn't delete." });
+            const nm = Object.assign({}, this.state.netMsgs || {}); if (nm[m.id]) nm[m.id] = Object.assign({}, nm[m.id], { deleted: true, text: "" });
+            this.setState({ netMsgs: nm, msgSel: null, toast: "Message deleted" });
+          })
+        };
+      }) : [],
+      draftKey: e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); this.dmVals().sendMsg(); } },
+      noThreads: net && !threads.some(t => blocked.indexOf(t.with) === -1 && t.msgs.length && !isArchived(t)),
+      hasArchived: archivedThreads.length > 0, showArchived: !!s.showArchived,
+      archivedLabel: (s.showArchived ? "Hide archived" : "Archived") + " (" + archivedThreads.length + ")",
+      toggleArchived: () => this.setState({ showArchived: !s.showArchived }),
+      archivedList: archivedThreads.map(t => { const last = t.msgs[t.msgs.length - 1]; return { name: nameOf(t.with), preview: last.deleted ? "Message deleted" : last.text,
+        open: () => this.setState({ threadId: t.id, draft: "" }, () => this.markRead()),
+        unarchive: () => { const a = Object.assign({}, s.archived || {}); delete a[t.with]; this.setState({ archived: a, toast: "Moved back to Messages" }, () => this.persist()); } }; }),
+      canMute: net && !!thread,
+      muteLabel: thread && (s.muted || []).indexOf(thread.with) > -1 ? "Unmute conversation" : "Mute conversation",
+      muteSub: thread && (s.muted || []).indexOf(thread.with) > -1 ? "Get lock-screen alerts for their messages again." : "No lock-screen alerts for their messages. You'll still see them here.",
+      muteThread: () => {
+        if (!thread) return;
+        const who = thread.with, on = (s.muted || []).indexOf(who) === -1;
+        const muted = on ? (s.muted || []).concat(who) : (s.muted || []).filter(x => x !== who);
+        this.setState({ muted, safety: null, toast: on ? "Conversation muted" : "Conversation unmuted" }, () => this.persist());
+        apiCall("POST", "/mute", { id: who, on }).then(r => { if (!r.ok) this.setState({ muted: s.muted || [], toast: "Couldn't change that. Try again." }); });
+      },
+      canArchive: net && !!thread && thread.msgs.length > 0,
+      archiveLabel: thread && isArchived(thread) ? "Unarchive conversation" : "Archive conversation",
+      archiveSub: thread && isArchived(thread) ? "Move it back to your Messages list." : "Hide it from Messages. It comes back if they message you again.",
+      archiveThread: () => {
+        if (!thread) return;
+        const a = Object.assign({}, s.archived || {});
+        if (isArchived(thread)) delete a[thread.with]; else a[thread.with] = thread.lastId || 1;
+        const on = !!a[thread.with];
+        this.setState({ archived: a, safety: null, threadId: on ? null : s.threadId, toast: on ? "Conversation archived" : "Moved back to Messages" }, () => this.persist());
+      },
       draft: s.draft, draftError: s.draftError,
-      onDraft: e => this.setState({ draft: e.target.value, draftError: "" }),
+      onDraft: e => {
+        this.setState({ draft: e.target.value, draftError: "" });
+        if (net && thread && e.target.value.trim() && Date.now() - (this._typingSent || 0) > 4000) { this._typingSent = Date.now(); apiCall("POST", "/typing", { to: thread.with }); }
+      },
+      threadTyping: !!(thread && s.peerTyping === thread.with), typingName: thread ? nameOf(thread.with).split(" ")[0] : "",
       closeThread: () => this.setState({ threadId: null, draft: "", draftError: "" }),
       sendMsg: () => {
         const text = s.draft.trim();
@@ -3192,7 +3492,7 @@ class Component extends DCLogic {
         const pin = BY_ID[r.pin];
         const status = s.resolved[r.id];
         return {
-          id: r.id, name: from.name, handle: from.handle, initial: from.name.charAt(0),
+          id: r.id, name: from.name, handle: from.handle, initial: from.name.charAt(0), kindLine: "wants to see",
           pinName: pin.name, pinImg: pin.img, hasImg: !!pin.img, note: r.note,
           open: !status, done: !!status, canComplete: status === "accepted",
           complete: () => this.logSwap({ with: from.id, gave: [], got: [], about: pin.name },
@@ -3265,7 +3565,8 @@ class Component extends DCLogic {
     const fav = s.favoritePin && s.owned.has(s.favoritePin) ? BY_ID[s.favoritePin] : null;
     const awards = this.awards();
     return {
-      profName: me.name, profHandle: me.handle, profClass: String(me.classYear),
+      profScore: this.statsFor(me, "Overall").score,
+      profName: me.name, profOfficer: !!s.officer, profHandle: me.handle, profClass: classLabel(me.classYear) || "Collector",
       profInstagram: s.instagram,
       profInitial: me.name.charAt(0).toUpperCase(),
       profAvatar: fav ? fav.img : "", profHasAvatar: !!fav, profNoAvatar: !fav,
@@ -3312,12 +3613,13 @@ class Component extends DCLogic {
       onInstagram: e => this.setState({ instagram: e.target.value }),
       openFavPicker: () => this.setState({ picker: "favorite" }),
       resetDemo: () => { const b = this.state.blank; const base = b ? new Set() : new Set(ME_START); this.persist(base); this.setState({ owned: base, requested: [], resolved: {}, swaps: [], wants: [], extras: [], extraCounts: {}, scanned: [], toast: b ? "Board cleared" : "Demo board reset" }); },
-      signOut: () => { try { ["vp-gh-token", "vp-gh-user", "vp-gh-admin"].forEach(k => localStorage.removeItem(k)); } catch (e) {} this.stopCamera(); if (API && getTok()) { this.netSignOut(); return; } this.setState({ ccOpen: false, ccClub: null, cmpOpen: false, stage: "email", hasAccount: false, email: "", code: "", pw: "", pw2: "", settingsOpen: false, settingsSec: null }, () => this.persist()) },
+      signOutLabel: s.signOutArmed ? "Tap again to sign out" : "Sign out",
+      signOut: () => { if (!s.signOutArmed) { this.setState({ signOutArmed: true }); clearTimeout(this._soT); this._soT = setTimeout(() => this.setState({ signOutArmed: false }), 4000); return; } this.setState({ signOutArmed: false }); try { ["vp-gh-token", "vp-gh-user", "vp-gh-admin"].forEach(k => localStorage.removeItem(k)); } catch (e) {} this.stopCamera(); if (API && getTok()) { this.netSignOut(); return; } this.setState({ ccOpen: false, ccClub: null, cmpOpen: false, stage: "email", hasAccount: false, email: "", code: "", pw: "", pw2: "", settingsOpen: false, settingsSec: null }, () => this.persist()) },
       pickerOpen: s.picker === "favorite",
       pickerTiles: PINS.filter(p => s.owned.has(p.id) && p.img).map(p => ({
         id: p.id, name: p.name, img: p.img,
         ring: s.favoritePin === p.id ? "var(--gold)" : "transparent",
-        choose: () => this.setState({ favoritePin: p.id, picker: null, toast: p.name + " is your photo" })
+        choose: () => this.setState({ favoritePin: p.id, picker: null, toast: p.name + " is your favorite pin" })
       })),
       closePicker: () => this.setState({ picker: null })
     };
@@ -3331,18 +3633,18 @@ class Component extends DCLogic {
     const place = this.board("Overall").find(r => r.person.id === id).place;
     const theyHave = (person.extras || []).filter(pid => BY_ID[pid] && !this.state.owned.has(pid)).length;
     const theyNeed = (person.wants || []).filter(pid => (this.state.extras || []).indexOf(pid) > -1).length;
-    const pthumbs = ids => (ids || []).filter(pid => BY_ID[pid]).map(pid => ({ id: pid, name: BY_ID[pid].name, img: BY_ID[pid].img || "", hasImg: !!BY_ID[pid].img, open: () => this.setState({ pinId: pid }) }));
+    const pthumbs = (ids, counts) => (ids || []).filter(pid => BY_ID[pid]).map(pid => ({ id: pid, name: BY_ID[pid].name, img: BY_ID[pid].img || "", hasImg: !!BY_ID[pid].img, multi: ((counts || {})[pid] || 1) > 1, count: (counts || {})[pid] || 1, open: () => this.setState({ pinId: pid }) }));
     return {
-      detailName: person.name, detailHandle: person.handle,
+      detailName: person.name, detailHandle: person.handle, detailHasFav: !!(person.favoritePin && BY_ID[person.favoritePin]), detailFav: person.favoritePin && BY_ID[person.favoritePin] ? BY_ID[person.favoritePin].name : "", detailOfficer: !!person.officer,
       detailInitial: person.name.charAt(0),
-      detailClass: "Class of " + person.classYear,
+      detailClass: classLabel(person.classYear) ? " · " + classLabel(person.classYear) : "",
       detailOwned: st.owned, detailTotal: st.total, detailPct: st.pct.toFixed(0),
       detailPctW: st.pct.toFixed(1) + "%",
       detailRank: st.rank, detailRankBg: RANK_BG[st.rank], detailRankFg: RANK_COLOR[st.rank],
       detailSecret: st.secretOwned, detailSecretTotal: st.secretTotal,
       detailPlace: place, detailIsMe: !!person.isMe, detailNotMe: !person.isMe,
       detailTheyHave: theyHave, detailTheyNeed: theyNeed,
-      detailWants: pthumbs(person.wants), detailExtras: pthumbs(person.extras),
+      detailWants: pthumbs(person.wants), detailExtras: pthumbs(person.extras, person.extraCounts || {}),
       detailHasWants: !person.isMe && (person.wants || []).length > 0, detailHasExtras: !person.isMe && (person.extras || []).length > 0,
       detailRequested: this.state.requested.indexOf(id) > -1,
       detailBtnLabel: this.state.requested.indexOf(id) > -1 ? "Swap requested" : "Build a swap",
@@ -3350,7 +3652,7 @@ class Component extends DCLogic {
       detailBtnFg: this.state.requested.indexOf(id) > -1 ? "var(--ink2)" : "var(--on-gold)",
       detailRequest: () => this.setState({ swapWith: id, swapGive: [], swapGet: [] }),
       detailMessage: () => this.dmVals().startThread(id),
-      detailTiles: this.tiles(person, "Overall").filter(t => t.have),
+      detailTiles: (rt => PINS.map(p => this.pinTile(person, p, rt)))(rarityTable(this.everyone())),
       detailBoardCount: PINS.filter(p => person.owned.has(p.id)).length,
       closeDetail: () => this.setState({ viewId: null })
     };
@@ -3359,19 +3661,29 @@ class Component extends DCLogic {
   leadVals() {
     const s = this.state;
     const medals = { 1: "①", 2: "②", 3: "③" };
+    const byScore = (s.leadMode || "score") === "score", leadBoard = this.board(s.year, s.leadMode || "score");
+    const topScore = Math.max(0, ...leadBoard.map(r => r.s.score));
+    const leadQ = (s.leadQuery || "").trim().toLowerCase().replace(/^@/, "");
+    const leadHits = !leadQ ? leadBoard : leadBoard.filter(r => (r.person.name || "").toLowerCase().indexOf(leadQ) > -1 || (r.person.handle || "").toLowerCase().replace(/^@/, "").indexOf(leadQ) > -1);
     return {
-      leadRows: this.board(s.year).map(r => ({
+      leadModes: [["score", "Top score"], ["pins", "Most pins"]].map(([k, l]) => ({ label: l, bg: (s.leadMode || "score") === k ? "var(--card)" : "transparent", fg: (s.leadMode || "score") === k ? "var(--ink)" : "var(--ink3)", pick: () => this.setState({ leadMode: k }) })),
+      leadQuery: s.leadQuery || "", hasLeadQuery: !!(s.leadQuery || "").trim(),
+      onLeadQuery: e => this.setState({ leadQuery: e.target.value }), clearLeadQuery: () => this.setState({ leadQuery: "" }),
+      leadNoHits: !!leadQ && !leadHits.length,
+      leadRows: leadHits.map(r => ({
+        line: byScore ? r.s.score + " pt" + (r.s.score === 1 ? "" : "s") : r.s.owned + "/" + r.s.total + " official · " + r.s.secretOwned + " secret",
         place: "#" + r.place,
         placeColor: r.place <= 3 ? "var(--gold)" : "var(--ink4)",
         initial: r.person.name.charAt(0),
-        name: r.person.name, isMe: !!r.person.isMe,
+        favImg: this.favImg(r.person), hasFav: !!this.favImg(r.person), noFav: !this.favImg(r.person),
+        name: r.person.name, isMe: !!r.person.isMe, isOfficer: !!r.person.officer,
         avatarBg: r.person.isMe ? "var(--panel)" : "var(--surface)",
         avatarFg: r.person.isMe ? "var(--panel-fg)" : "var(--ink2)",
         bg: r.person.isMe ? "var(--gold-tint3)" : "var(--card)",
         border: r.person.isMe ? "var(--gold-soft)" : "transparent",
         barColor: r.person.isMe ? "var(--gold)" : "var(--blue-l)",
         owned: r.s.owned, total: r.s.total,
-        pctW: r.s.pct.toFixed(1) + "%",
+        pctW: byScore ? (topScore ? (100 * r.s.score / topScore).toFixed(1) : "0") + "%" : r.s.pct.toFixed(1) + "%",
         secretOwned: r.s.secretOwned,
         rank: r.s.rank, rankBg: RANK_BG[r.s.rank], rankFg: RANK_COLOR[r.s.rank],
         open: () => this.setState({ viewId: r.person.id })
@@ -3389,7 +3701,7 @@ class Component extends DCLogic {
     const me = this.me();
     const rows = this.board("Overall");
     const mine = rows.find(r => r.person.isMe);
-    const ahead = rows.filter(r => r.s.owned > mine.s.owned).slice(-1)[0];
+    const ahead = rows.filter(r => r.place < mine.place).slice(-1)[0];
     const st = mine.s;
     const nextDrop = DROPS.find(d => d.status !== "past");
     const newest = nextDrop ? BY_ID[nextDrop.pin] : (PINS[PINS.length - 1] || { name: "", img: null });
@@ -3403,8 +3715,7 @@ class Component extends DCLogic {
       checkSize: size >= 5 ? "16px" : size === 4 ? "20px" : "24px", checkFont: size >= 5 ? "10px" : size === 4 ? "11.5px" : "13px",
       secretLabel: size >= 5 ? "S" : "Secret", secretPad: size >= 5 ? "1px 5px" : "2px 7px", secretSize: size >= 5 ? "8.5px" : "9px",
       nameSize: size >= 5 ? "9.5px" : size === 4 ? "10.5px" : "11.5px", soonSize: size >= 5 ? "8px" : "10.5px",
-      showRarity: size < 5,
-      gridQuick: [3, 4, 5].map((n, k) => ({ label: String(grid.opts[k]), aria: grid.opts[k] + " pins per row", bg: cols === grid.opts[k] ? "var(--card)" : "transparent", fg: cols === grid.opts[k] ? "var(--ink)" : "var(--ink3)", pick: () => this.setState({ gridPref: n }, () => this.persist()) })),
+      spareSize: size >= 5 ? "8.5px" : size === 4 ? "9.5px" : "10.5px", sparePad: size >= 5 ? "0 4px" : "1px 6px",
       hasAccount: s.hasAccount, noAccount: !s.hasAccount,
       startSignUp: () => this.setState({ stage: "email", email: "", code: "", emailError: "", codeError: "" }),
       onHome: !s.viewId && s.tab === "home",
@@ -3416,6 +3727,7 @@ class Component extends DCLogic {
       greeting: "Anchor down",
       firstName: (s.displayName || "You").split(" ")[0],
       myInitial: (s.displayName || "Y").trim().charAt(0).toUpperCase(),
+      myFavImg: this.favImg(this.me()), myHasFav: !!this.favImg(this.me()), myNoFav: !this.favImg(this.me()),
       bannerOn: !!nextDrop && s.bannerOff !== nextDrop.id + nextDrop.when && (this.props.showDropBanner ?? true),
       dismissBanner: () => this.setState({ bannerOff: nextDrop ? nextDrop.id + nextDrop.when : "" }, () => this.persist()),
       newestImg: newest.img, newestHasImg: !!newest.img, newestName: newest.name,
@@ -3428,27 +3740,29 @@ class Component extends DCLogic {
       hasAhead: !!ahead,
       aheadName: ahead ? ahead.person.name : "",
       aheadInitial: ahead ? ahead.person.name.charAt(0) : "",
+      aheadFavImg: ahead ? this.favImg(ahead.person) : "", aheadHasFav: !!(ahead && this.favImg(ahead.person)), aheadNoFav: !(ahead && this.favImg(ahead.person)),
+      openAhead: () => { if (ahead) this.setState({ viewId: ahead.person.id }); },
       aheadPlace: ahead ? ahead.place : "",
-      aheadGap: ahead ? (ahead.s.owned - st.owned) + " pin" + (ahead.s.owned - st.owned === 1 ? "" : "s") + " ahead of you" : "",
+      aheadGap: !ahead ? "" : (ahead.s.score - st.score) + " pt" + (ahead.s.score - st.score === 1 ? "" : "s") + " ahead of you",
       latest: PINS.filter(p => p.year === SEASONS[0]).slice().reverse().slice(0, 6).map(p => ({
         img: p.img, name: p.name, hasImg: !!p.img, filter: tint(p.id),
         status: s.owned.has(p.id) ? "In your board" : (p.secret ? "Secret · missing" : "Missing"),
-        open: () => this.toggle(p.id)
+        open: () => this.setState({ pinId: p.id })
       })),
       goHome: () => this.stopCamera() || this.setState({ cmpOpen: false, scanOpen: false, scan: null, deleteOpen: false, policyOpen: false, tab: "home", viewId: null, dropsOpen: false, notifOpen: false, threadId: null, swapWith: null, pinId: null, picker: null, safety: null, editing: false, settingsSec: null }),
       goCollection: () => this.setState({ tab: "collection", viewId: null }),
-      goLeaderboard: () => this.setState({ tab: "leaderboard", viewId: null }),
-      goTrade: () => this.setState({ tab: "trade", viewId: null }),
+      goLeaderboard: () => { this.setState({ tab: "leaderboard", viewId: null }); this.syncAll(); },
+      goTrade: () => { this.setState({ tab: "trade", viewId: null }); this.syncAll(); },
       goProfile: () => this.setState({ tab: "profile", viewId: null }),
       cHome: !s.viewId && s.tab === "home" ? "var(--gold-deep)" : "var(--ink3)",
       cColl: !s.viewId && s.tab === "collection" ? "var(--gold-deep)" : "var(--ink3)",
       cLead: !s.viewId && s.tab === "leaderboard" ? "var(--gold-deep)" : "var(--ink3)",
       cTrade: !s.viewId && s.tab === "trade" ? "var(--gold-deep)" : "var(--ink3)",
       cProf: !s.viewId && s.tab === "profile" ? "var(--gold-deep)" : "var(--ink3)",
-      hasBadge: inbox.length > 0, badgeCount: inbox.length,
+      hasBadge: this.online() ? this.unreadCount() > 0 : inbox.length > 0, badgeCount: this.online() ? this.unreadCount() : inbox.length,
       toastTop: (s.pinId || s.picker || s.swapWith || s.cmpOpen || s.ccOpen) ? "58px" : "auto",
       toastBottom: (s.pinId || s.picker || s.swapWith || s.cmpOpen || s.ccOpen) ? "auto" : "104px",
-      toastOn: !!s.toast, toast: s.toast
+      toastOn: !!s.toast, toast: s.toast, toastCanUndo: !!(s.toast && s.toastUndo && s.toastUndo.toast === s.toast), undoToast: () => this.undoToggle()
     };
   }
 
@@ -3547,7 +3861,7 @@ class Component extends DCLogic {
     return {
       hasUnread: unread > 0, unreadCount: unread,
       notifOpen: !!s.notifOpen,
-      openNotifs: () => this.setState({ notifOpen: true }),
+      openNotifs: () => { this.setState({ notifOpen: true }); this.syncAll(); },
       closeNotifs: () => this.setState({ notifOpen: false }),
       markAllRead: () => { markSeen(clubNotes.map(n => n.id)); this.setState({ notifs: (s.notifs || []).map(n => Object.assign({}, n, { unread: false })) }); },
       notifEmpty: shown.length === 0,
@@ -3580,28 +3894,79 @@ class Component extends DCLogic {
     };
   }
 
-  pressStart(id) {
-    this._held = false;
-    clearTimeout(this._pressTimer);
-    this.setState({ pressId: id });
-    this._pressTimer = setTimeout(() => {
-      this._held = true;
-      try { if (navigator.vibrate) navigator.vibrate(14); } catch (e) {}
-      this.setState({ pressId: null, pinId: id, holdHintSeen: true });
-    }, 420);
+  // Pull down at the top of any tab to fetch the latest members, matches, messages and swaps.
+  setupPullToRefresh() {
+    const PULL = 70;
+    let y0 = null, dy = 0, busy = false, el = null;
+    const tip = () => {
+      const sc = document.getElementById("appscroll"); if (!sc || !sc.parentElement) return null;
+      let t = sc.parentElement.querySelector(".vp-ptr");
+      if (!t) {
+        t = document.createElement("div"); t.className = "vp-ptr"; t.setAttribute("aria-live", "polite");
+        t.style.cssText = "position:absolute;left:50%;top:62px;z-index:40;transform:translate(-50%,-60px);opacity:0;pointer-events:none;padding:8px 14px;border-radius:999px;background:var(--card);color:var(--ink2);box-shadow:0 4px 16px rgba(22,24,28,.14);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;white-space:nowrap;transition:transform .2s ease,opacity .2s ease";
+        sc.parentElement.appendChild(t);
+      }
+      return t;
+    };
+    const show = (text, d, anim) => { const t = tip(); if (!t) return; t.textContent = text; t.style.transition = anim ? "transform .2s ease,opacity .2s ease" : "none"; t.style.transform = "translate(-50%," + (d - 60) + "px)"; t.style.opacity = d > 8 ? "1" : "0"; };
+    const hide = () => show("", 0, true);
+    this._ptrStart = e => {
+      el = e.target && e.target.closest ? e.target.closest("#appscroll") : null;
+      if (!el || busy || el.scrollTop > 0 || this.state.stage !== "app" || !e.touches || e.touches.length !== 1) { y0 = null; return; }
+      y0 = e.touches[0].clientY; dy = 0;
+    };
+    this._ptrMove = e => {
+      if (y0 == null || !el) return;
+      if (el.scrollTop > 0) { y0 = null; hide(); return; }
+      dy = Math.max(0, e.touches[0].clientY - y0);
+      const d = Math.min(PULL + 20, dy * 0.6);
+      if (dy > 6) show(dy * 0.6 >= PULL ? "↻ Release to refresh" : "↓ Pull to refresh", d, false);
+    };
+    this._ptrEnd = () => {
+      if (y0 == null) return; y0 = null;
+      if (dy * 0.6 < PULL) { hide(); return; }
+      busy = true; show("Refreshing…", PULL, true);
+      if (this.online()) { this.syncAll(); apiCall("GET", "/me").then(r => { if (r.ok) this.setState({ verified: !!r.data.user.verified, officer: !!r.data.user.officer }, () => this.persist()); }); }
+      setTimeout(() => { busy = false; show("✓ Up to date", PULL, true); setTimeout(hide, 700); }, 900);
+    };
+    document.addEventListener("touchstart", this._ptrStart, { passive: true });
+    document.addEventListener("touchmove", this._ptrMove, { passive: true });
+    document.addEventListener("touchend", this._ptrEnd, { passive: true });
+    document.addEventListener("touchcancel", this._ptrEnd, { passive: true });
   }
 
-  pressEnd() {
-    clearTimeout(this._pressTimer);
-    if (this.state.pressId) this.setState({ pressId: null });
+  inviteFriends() {
+    const url = location.origin + location.pathname.replace(/index\.html$/, "");
+    const text = "Join me on Vandy Pinboard: log your pins, find trades and climb the leaderboard. Open the link in Safari, tap Share, then Add to Home Screen.";
+    const copy = () => { try { navigator.clipboard.writeText(text + " " + url).then(() => this.setState({ toast: "Invite link copied" }), () => this.setState({ toast: url })); } catch (e) { this.setState({ toast: url }); } };
+    if (navigator.share) navigator.share({ title: "Vandy Pinboard", text, url }).catch(err => { if (err && err.name !== "AbortError") copy(); });
+    else copy();
+  }
+
+  tapPin(id, e) {
+    // A finger that moved (a scroll or swipe) is not a tap.
+    const d = this._tapXY; this._tapXY = null;
+    if (d && e && e.clientX != null && Math.hypot(e.clientX - d[0], e.clientY - d[1]) > 10) return;
+    this.setState({ pinId: id, holdHintSeen: true });
   }
 
   componentDidUpdate() {
     const s = this.state;
+    this.syncAppBadge();
+    if (s.threadId) {
+      const t = this.online() ? this.threadsFromNet().find(x => x.id === s.threadId) : (s.threads || []).find(x => x.id === s.threadId);
+      const key = s.threadId + ":" + (t ? t.msgs.length : 0);
+      if (key !== this._threadKey) {
+        this._threadKey = key;
+        setTimeout(() => { const el = document.getElementById("vp-thread-scroll"); if (el) el.scrollTop = el.scrollHeight; }, 30);
+        if (this.online()) setTimeout(() => this.markRead(), 0);
+      }
+    } else this._threadKey = "";
     if (s.toast !== this._lastToast) {
       this._lastToast = s.toast;
       clearTimeout(this._toastT);
-      if (s.toast) this._toastT = setTimeout(() => this.setState({ toast: "" }), 2400);
+      const undoable = !!(s.toast && s.toastUndo && s.toastUndo.toast === s.toast);
+      if (s.toast) this._toastT = setTimeout(() => this.setState({ toast: "", toastUndo: null }), undoable ? 4000 : 2400);
     }
     if ((s.themePref || "system") !== this._lastTheme) { this._lastTheme = s.themePref || "system"; nativePost("vpTheme", { theme: this._lastTheme }); }
     this.persist();
@@ -3659,7 +4024,7 @@ class Component extends DCLogic {
       c.fillStyle = "#16181c"; c.font = "76px Caprasimo, Georgia, serif"; c.textBaseline = "alphabetic";
       c.fillText(s.displayName || "Collector", 104, 316);
       c.fillStyle = "#57534a"; c.font = "600 34px Figtree, system-ui, sans-serif";
-      c.fillText((s.handle || "") + " · Class of " + s.classYear, 104, 368);
+      c.fillText((s.handle || "") + " · " + classLabel(s.classYear), 104, 368);
       c.fillStyle = "#16181c"; c.font = "150px Caprasimo, Georgia, serif";
       const big = st.owned + "/" + st.total; c.fillText(big, 104, 540);
       const bw = c.measureText(big).width;
@@ -3755,7 +4120,27 @@ class Component extends DCLogic {
     } else if (this.state.hasAccount && this.state.pwHash) {
       this.setState({ stage: "migrate", pw: "", migrateError: "" });
     }
-    this._poll = setInterval(() => { if (document.visibilityState === "visible") this.syncAll(); }, 60000);
+    this._pollN = 0;
+    this._poll = setInterval(() => {
+      if (document.visibilityState !== "visible") return;
+      this._pollN++;
+      const s = this.state, busy = s.tab === "trade" && !s.threadId;   // Trade tab: every 10 s (an open chat has its own faster check), otherwise every minute
+      if (busy || this._pollN % 6 === 0) this.syncAll();
+    }, 10000);
+    // Open chat: every 4 s, a light check for "typing…" and new messages from that person.
+    this._typingPoll = setInterval(() => {
+      const s = this.state;
+      if (document.visibilityState !== "visible" || !s.threadId || !this.online()) { if (s.peerTyping) this.setState({ peerTyping: null }); return; }
+      const t = this.threadsFromNet().find(x => x.id === s.threadId); if (!t) return;
+      apiCall("GET", "/typing?with=" + encodeURIComponent(t.with)).then(r => {
+        if (!r.ok || this.state.threadId !== s.threadId) return;
+        const who = r.data.typing ? t.with : null;
+        if (who !== this.state.peerTyping) this.setState({ peerTyping: who }, () => { const el = document.getElementById("vp-thread-scroll"); if (el && who) el.scrollTop = el.scrollHeight; });
+        const key = s.threadId, prev = (this._chatSig || {})[key];
+        this._chatSig = Object.assign({}, this._chatSig, { [key]: r.data.sig });
+        if (prev !== r.data.sig || (r.data.last || 0) > (t.lastId || 0)) this.syncAll();   // first check after opening also refreshes once
+      });
+    }, 4000);
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") this.syncAll(); });
     window.addEventListener("online", () => { this.scheduleBoardPush(); this.syncAll(); });
   }
@@ -3797,7 +4182,7 @@ class Component extends DCLogic {
       canResetPw: !!API, openReset: () => this.setState({ stage: "reset", resetError: "", pw: "", pw2: "", resetCode: "", resetSent: false }),
       resetIntro: s.emailOn ? "Enter your Vanderbilt email and tap Email me a code. Then choose a new password." : "Message an officer in the club GroupMe for a reset code. It works for 48 hours.",
       resetCodeHint: s.emailOn ? "6-digit code from the email" : "6 letters and numbers",
-      resetCanEmail: !!(API && s.emailOn), resetEmailLabel: s.resetSending ? "Sending…" : s.resetSent ? "Code sent · resend" : "Email me a code",
+      resetSent: !!s.resetSent, resetCanEmail: !!(API && s.emailOn), resetEmailLabel: s.resetSending ? "Sending…" : s.resetSent ? "Code sent · resend" : "Email me a code",
       emailResetCode: () => {
         const v = (s.siEmail || "").trim().toLowerCase();
         if (!/^[^@\s]+@vanderbilt\.edu$/.test(v)) return this.setState({ resetError: "Enter your @vanderbilt.edu email first." });
@@ -3822,6 +4207,19 @@ class Component extends DCLogic {
             () => this.applyUser(r.data.user, { pw: "", pw2: "", resetCode: "", tab: "home", toast: "Password changed · you're signed in" }));
         });
       },
+      ...(() => {
+        const wants = (s.wants || []).filter(id => BY_ID[id] && !s.owned.has(id)), blocked = s.blocked || [];
+        const people = OTHERS.filter(c => blocked.indexOf(c.id) === -1 && (c.extras || []).some(id => wants.indexOf(id) > -1));
+        const pins = Array.from(new Set(people.flatMap(c => (c.extras || []).filter(id => wants.indexOf(id) > -1))));
+        const theyWant = OTHERS.filter(c => blocked.indexOf(c.id) === -1 && (c.wants || []).some(id => (s.extras || []).indexOf(id) > -1 && s.owned.has(id))).length;
+        return {
+          hasMatchCard: s.stage === "app" && people.length > 0,
+          matchTitle: people.length + " collector" + (people.length === 1 ? " has" : "s have") + " pins you're looking for",
+          matchSub: pins.slice(0, 3).map(id => BY_ID[id].name).join(", ") + (pins.length > 3 ? " and more" : "") + (theyWant ? " · " + theyWant + " want your extras" : ""),
+          matchThumbs: pins.slice(0, 3).map(id => ({ name: BY_ID[id].name, img: BY_ID[id].img || "", hasImg: !!BY_ID[id].img })),
+          goMatches: () => this.setState({ tab: "trade", tradeTab: "matches", viewId: null }, () => this.syncAll())
+        };
+      })(),
       needVerify: !!(API && s.emailOn && getTok() && s.stage === "app" && s.hasAccount && !s.verified),
       acctEmailShown: s.acctEmail || s.email || "your email",
       verifySent: !!s.verifySent, verifyCode: s.verifyCode || "",
@@ -3855,7 +4253,7 @@ class Component extends DCLogic {
   applyUser(u, extra) {
     const patch = Object.assign({ uid: u.id, displayName: u.name, handle: u.handle, classYear: u.classYear || this.state.classYear, instagram: u.instagram || "",
       favoritePin: u.favoritePin || null, owned: new Set(u.owned || []), wants: u.wants || [], extras: u.extras || [], extraCounts: u.extraCounts || {},
-      history: Array.isArray(u.history) ? u.history : [], email: u.email, acctEmail: u.email, verified: !!u.verified, hasAccount: true, stage: "app", authBusy: false, authError: "" }, extra || {});
+      history: Array.isArray(u.history) ? u.history : [], email: u.email, acctEmail: u.email, verified: !!u.verified, officer: !!u.officer, hasAccount: true, stage: "app", authBusy: false, authError: "" }, extra || {});
     this._boardSig = JSON.stringify({ owned: u.owned, wants: u.wants, extras: u.extras, extraCounts: u.extraCounts, history: u.history, instagram: u.instagram || "", favoritePin: u.favoritePin || null, name: u.name, handle: u.handle, classYear: u.classYear });
     try { localStorage.removeItem("vp-dirty"); } catch (e) {}
     this.setState(patch, () => { this.persist(); this.linkPush(); this.syncAll(true); });
@@ -3909,6 +4307,7 @@ class Component extends DCLogic {
         try { localStorage.setItem("vp-members", JSON.stringify({ since: this._membersSince, list })); } catch (e) {}
         const srvBlocked = mr.data.blocked || [];
         patch.blocked = Array.from(new Set((this.state.blocked || []).concat(srvBlocked)));
+        if (Array.isArray(mr.data.muted)) patch.muted = mr.data.muted;
         patch.netTick = Date.now();
       }
       if (ir.ok) {
@@ -3967,7 +4366,7 @@ class Component extends DCLogic {
         const note = (w.give.length ? "Offers " + names(w.give) : "") + (w.give.length && w.get.length ? " · " : "") + (w.get.length ? "Wants your " + names(w.get) : "") + (w.note ? " · “" + w.note + "”" : "");
         const status = w.status === "pending" ? null : w.status;
         return {
-          id: w.id, name: from.name, handle: from.handle, initial: from.name.charAt(0),
+          id: w.id, name: from.name, handle: from.handle, initial: from.name.charAt(0), kindLine: "swap request · " + whenShort(w.updated || w.at || Date.now()),
           pinName: shown.name, pinImg: shown.img || "", hasImg: !!shown.img, note,
           open: !status, done: !!status, canComplete: status === "accepted",
           complete: () => this.swapAction(w.id, "complete", "Swap logged · your board was updated"),
@@ -3979,15 +4378,44 @@ class Component extends DCLogic {
         };
       });
   }
+  markRead() {
+    const s = this.state; if (!s.threadId) return;
+    const t = this.threadsFromNet().find(x => x.id === s.threadId); if (!t) return;
+    const lr = Object.assign({}, s.lastRead || {});
+    if ((lr[t.with] || 0) < t.lastId) { lr[t.with] = t.lastId; this.setState({ lastRead: lr }, () => this.persist()); }
+  }
+  badgeTotal() {
+    // Trade (unread chats + pending swap requests) + unread club news, drops and officer replies in the bell.
+    if (!this.state.hasAccount || this.state.stage !== "app") return 0;
+    let n = this.unreadCount();
+    try { const nv = this.notifVals(); n += (nv.notifList || []).filter(x => x.unread && !/^(m-|s-)/.test(x.id)).length; } catch (e) {}
+    return n;
+  }
+  syncAppBadge() {
+    const n = this.badgeTotal();
+    if (n === this._badgeN) return; this._badgeN = n;
+    try {
+      if (navigator.setAppBadge) { if (n > 0) navigator.setAppBadge(n).catch(() => {}); else if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {}); }
+      if (window.caches) caches.open("pinboard-badge").then(c => c.put("count", new Response(String(n)))).catch(() => {});
+    } catch (e) {}
+  }
+  unreadCount() {
+    if (!this.online()) return 0;
+    const s = this.state, blocked = s.blocked || [], lr = s.lastRead || {}, arch = s.archived || {};
+    const threads = this.threadsFromNet().filter(t => blocked.indexOf(t.with) === -1 && t.lastInId > (lr[t.with] || 0) && t.id !== s.threadId && !(arch[t.with] && t.lastInId <= arch[t.with]));
+    const swaps = Object.values(s.netSwaps || {}).filter(w => w.to === s.uid && w.status === "pending" && blocked.indexOf(w.from) === -1).length;
+    return threads.length + swaps;
+  }
   threadsFromNet() {
     const s = this.state, me = s.uid, by = {};
     Object.values(s.netMsgs || {}).sort((a, b) => a.id - b.id).forEach(m => {
       const other = m.from === me ? m.to : m.from;
       const t = by[other] || (by[other] = { id: "t-" + other, with: other, subject: m.pin || null, msgs: [], last: 0 });
       if (m.pin) t.subject = m.pin;
-      t.msgs.push({ me: m.from === me, text: m.text, at: m.at }); t.last = m.at;
+      t.msgs.push({ id: m.id, me: m.from === me, text: m.text, deleted: !!m.deleted, at: m.at }); t.last = m.at;
     });
     (s.threads || []).forEach(t => { if (!by[t.with]) by[t.with] = Object.assign({}, t, { id: "t-" + t.with, msgs: t.msgs || [], last: Date.now() }); });
+    Object.values(by).forEach(t => { t.lastId = t.msgs.reduce((n, m) => Math.max(n, m.id || 0), 0); t.lastInId = t.msgs.reduce((n, m) => !m.me && !m.deleted ? Math.max(n, m.id || 0) : n, 0); });
     return Object.values(by).sort((a, b) => b.last - a.last);
   }
   pushVals() {
@@ -4082,7 +4510,7 @@ class Component extends DCLogic {
   ccToken() { try { return localStorage.getItem("vp-gh-token") || ""; } catch (e) { return ""; } }
   ccLoad() {
     const token = this.ccToken(), repo = ghRepo();
-    if (!token || !repo) return this.setState({ ccLoading: false, ccError: repo ? "Sign in to officer tools first." : "Officer tools only work on the club's GitHub site." });
+    if (!token || !repo) return this.setState({ ccLoading: false, ccError: repo ? "Sign in to Admin tools first." : "Admin tools only work on the club's GitHub site." });
     this.setState({ ccLoading: true, ccError: "" });
     ghFetch(token, "/repos/" + repo.o + "/" + repo.r + "/contents/club.json").then(r => { if (!r.ok) throw r; return r.json(); })
       .then(f => this.setState({ ccClub: JSON.parse(b64dec(f.content)), ccLoading: false }))
@@ -4090,7 +4518,7 @@ class Component extends DCLogic {
   }
   ccSave(mutate, message, files) {
     const token = this.ccToken(), repo = ghRepo();
-    if (!token || !repo) { this.setState({ ccError: "Sign in to officer tools first." }); return Promise.reject(new Error("auth")); }
+    if (!token || !repo) { this.setState({ ccError: "Sign in to Admin tools first." }); return Promise.reject(new Error("auth")); }
     const base = "/repos/" + repo.o + "/" + repo.r + "/contents/";
     this.setState({ ccBusy: true, ccError: "" });
     const putFile = (path, b64) => ghFetch(token, base + path).then(r => r.ok ? r.json() : null)
@@ -4139,7 +4567,7 @@ class Component extends DCLogic {
     apiCall("GET", path, undefined, { "X-GitHub-Token": tok }).then(r => {
       if (kind === "members") apiCall("GET", "/admin/stats", undefined, { "X-GitHub-Token": tok }).then(st => { if (st.ok) this.setState({ adm_stats: st.data.stats }); });
       if (kind === "members") this.admLoadPins();
-      if (!r.ok) return this.setState({ admLoading: false, ccError: r.status === 403 ? "Your officer key isn't allowed. Sign out of officer tools and sign in again." : (r.data.error || "Couldn't load. Check your connection.") });
+      if (!r.ok) return this.setState({ admLoading: false, ccError: r.status === 403 ? "Your officer key isn't allowed. Sign out of Admin tools and sign in again." : (r.data.error || "Couldn't load. Check your connection.") });
       this.setState({ admLoading: false, ["adm_" + kind]: r.data[kind] });
     });
   }
@@ -4183,25 +4611,25 @@ class Component extends DCLogic {
     const resetAward = { aEdit: null, aName: "", aMark: "", aValue: "", aType: "count", aPins: [], aSeason: "" };
     const resetPin = { pEdit: null, pName: "", pSecret: false, pRarity: 1, pImg: null, pSeason: "" };
     return {
-      officerSub: signedIn ? "Signed in · Control Center" : "Club officers only",
+      officerSub: signedIn ? "Signed in · Control Center" : "Admins only",
       ccSignedIn: signedIn, ccSignedOut: !signedIn, ccUser: user || "officer",
       ccTokenInput: s.ccTokenInput || "", onCcToken: e => this.setState({ ccTokenInput: e.target.value.trim(), ccMsg: "" }),
       ccMsg: s.ccMsg || "", ccSignInLabel: s.ccChecking ? "Checking…" : "Sign in",
       ccSignIn: () => {
         const t = (s.ccTokenInput || "").trim(), repo = ghRepo();
         if (!t) return this.setState({ ccMsg: "Paste your GitHub access key first." });
-        if (!repo) return this.setState({ ccMsg: "Officer tools only work on the club's GitHub site." });
+        if (!repo) return this.setState({ ccMsg: "Admin tools only work on the club's GitHub site." });
         this.setState({ ccChecking: true, ccMsg: "" });
         Promise.all([ghFetch(t, "/repos/" + repo.o + "/" + repo.r), ghFetch(t, "/user")])
           .then(([r, u]) => Promise.all([r.ok ? r.json() : Promise.reject(r), u.ok ? u.json() : {}]))
           .then(([info, me]) => {
             if (!info.permissions || !info.permissions.push) throw { status: 403 };
             try { localStorage.setItem("vp-gh-token", t); localStorage.setItem("vp-gh-user", me.login || ""); localStorage.setItem("vp-gh-admin", info.permissions.admin ? "1" : ""); } catch (e) {}
-            this.setState({ ccChecking: false, ccTokenInput: "", ccMsg: "", toast: "Officer tools unlocked" });
+            this.setState({ ccChecking: false, ccTokenInput: "", ccMsg: "", toast: "Admin tools unlocked" });
           })
           .catch(err => this.setState({ ccChecking: false, ccMsg: err && err.status === 401 ? "That key didn't work. Check you copied all of it." : (err && (err.status === 403 || err.status === 404)) ? "That GitHub account can't edit the club's app. Ask the owner to add you as a collaborator." : "Couldn't reach GitHub. Check your connection." }));
       },
-      ccSignOut: () => { try { localStorage.removeItem("vp-gh-token"); localStorage.removeItem("vp-gh-user"); localStorage.removeItem("vp-gh-admin"); } catch (e) {} this.setState({ ccOpen: false, ccClub: null, toast: "Signed out of officer tools" }); },
+      ccSignOut: () => { try { localStorage.removeItem("vp-gh-token"); localStorage.removeItem("vp-gh-user"); localStorage.removeItem("vp-gh-admin"); } catch (e) {} this.setState({ ccOpen: false, ccClub: null, toast: "Signed out of Admin tools" }); },
       openCC: () => { this.setState({ ccOpen: true, ccTab: s.ccTab || "news", ccConfirm: null }); this.ccLoad(); },
       closeCC: () => { if (s.ccDirty) { this.setState({ ccOpen: false }); setTimeout(() => location.reload(), 150); } else this.setState({ ccOpen: false }); },
       ccOpen: !!s.ccOpen, ccLoading: !!s.ccLoading, ccError: s.ccError || "", ccHasError: !!s.ccError,
@@ -4239,8 +4667,19 @@ class Component extends DCLogic {
       admQuery: s.admQuery || "", onAdmQuery: e => this.setState({ admQuery: e.target.value }),
       admNoMembers: !s.admLoading && (s.adm_members || []).length === 0,
       admMemberRows: (s.adm_members || []).filter(m => { const q = (s.admQuery || "").trim().toLowerCase(); return !q || [m.name, m.handle, m.email].some(x => String(x || "").toLowerCase().indexOf(q) > -1); }).map(m => Object.assign({
-        title: (m.name || "Collector") + " " + (m.handle || ""),
-        sub: m.email + (m.verified ? " ✓ verified" : " · not verified") + " · " + (m.classYear ? "Class of " + m.classYear + " · " : "") + m.pins + " pins · joined " + new Date(m.created).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
+        title: (m.name || "Collector") + " " + (m.handle || "") + (m.officer ? " · Admin" : ""),
+        canVerify: !m.verified, verifyMember: () => this.admCall("POST", "/admin/members/" + m.id + "/verify", {}).then(r => {
+          if (!r.ok) return this.setState({ ccError: r.data.error || "Couldn't verify." });
+          this.setState({ adm_members: (this.state.adm_members || []).map(x => x.id === m.id ? Object.assign({}, x, { verified: true }) : x), toast: (m.name || "Member") + " is verified" });
+        }),
+        canOfficer: true, officerLabel: m.officer ? "Admin ✓" : "Admin badge",
+        offBg: m.officer ? "var(--navy)" : "transparent", offFg: m.officer ? "var(--blue-tint3)" : "var(--ink2)", offBorder: m.officer ? "var(--navy)" : "var(--line)",
+        officerToggle: () => this.admCall("POST", "/admin/members/" + m.id + "/officer", { on: !m.officer }).then(r => {
+          if (!r.ok) return this.setState({ ccError: r.data.error || "Couldn't change the badge." });
+          this.setState({ adm_members: (this.state.adm_members || []).map(x => x.id === m.id ? Object.assign({}, x, { officer: !m.officer }) : x),
+            toast: (m.name || "Member") + (m.officer ? " no longer shows the Admin badge" : " now shows the Admin badge") });
+        }),
+        sub: m.email + (m.verified ? " ✓ verified" : " · not verified") + " · " + (classLabel(m.classYear) ? classLabel(m.classYear) + " · " : "") + m.pins + " pins · joined " + new Date(m.created).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
         hasNote: !!(s.admCodes || {})[m.id], note: (s.admCodes || {})[m.id] ? "Reset code: " + s.admCodes[m.id] + "  ·  works for 48 hours. Send it to " + (m.name || "them") + " privately." : "",
         canEdit: true, editLabel: "Reset code", canRemove: true,
         edit: () => this.admCall("POST", "/admin/members/" + m.id + "/reset", {}).then(r => r.ok ? this.setState({ admCodes: Object.assign({}, this.state.admCodes || {}, { [m.id]: r.data.code }) }) : this.setState({ ccError: r.data.error || "Couldn't make a code." })),
@@ -4386,7 +4825,10 @@ class Component extends DCLogic {
       pImgLabel: s.pImg ? "Change photo" : (pEditing ? "Replace photo" : "Choose photo"),
       onPImg: e => { const file = e.target.files && e.target.files[0]; if (!file) return; squareImage(file).then(img => this.setState({ pImg: img, ccError: "" })).catch(() => fail("Couldn't read that photo. Try a JPG or PNG.")); },
       pSeasonChips: seasons.slice(0, 4).map(y => chip(pSeason === y, y, () => this.setState({ pSeason: y }))),
-      pRarityChips: [[1, "✪ 1"], [1.5, "✪ 1.5"], [2, "✪ 2"], [null, "TBD"]].map(([v, l]) => chip(pRarity === v, l, () => this.setState({ pRarity: v }))),
+      pShowRarity: !s.pSecret,
+      pRarityTitle: "Starting rarity",
+      pRarityHelp: "Optional first guess. Once collectors log it, rarity updates on its own from how many own it. Secret pins work the same way, so they need no rarity.",
+      pRarityChips: [[1, "Common"], [1.5, "Rare"], [2, "Very rare"], [null, "Not sure"]].map(([v, l]) => chip(pRarity === v, l, () => this.setState({ pRarity: v }))),
       pTypeChips: [[false, "Official"], [true, "Secret"]].map(([v, l]) => chip(!!s.pSecret === v, l, () => this.setState({ pSecret: v }))),
       cancelPinEdit: () => this.setState(resetPin),
       savePin: () => {
@@ -4411,7 +4853,7 @@ class Component extends DCLogic {
       },
       ccPinCount: pins.length,
       ccPinRows: pins.slice().reverse().map(p => Object.assign({
-        title: p.name, sub: p.season + " · " + (p.secret ? "Secret" : "Official") + " · ✪ " + (typeof p.rarity === "number" ? p.rarity : "TBD") + (s.adm_pins ? (q => " · owned by " + q.owned + " · wanted by " + q.wanted + " · " + q.extras + " extra" + (q.extras === 1 ? "" : "s"))(Object.assign({ owned: 0, wanted: 0, extras: 0 }, (s.adm_pins.pins || {})[p.id] || {})) : ""),
+        title: p.name, sub: p.season + " · " + (p.secret ? "Secret" : "Official") + " · " + ((r => r ? r.tier.key + " (" + r.pts + " pts)" : "")(rarityTable(this.everyone())[p.id])) + (s.adm_pins ? (q => " · owned by " + q.owned + " · wanted by " + q.wanted + " · " + q.extras + " extra" + (q.extras === 1 ? "" : "s"))(Object.assign({ owned: 0, wanted: 0, extras: 0 }, (s.adm_pins.pins || {})[p.id] || {})) : ""),
         img: pinImg(p), hasImg: !!pinImg(p), canEdit: true, editLabel: "Edit",
         edit: () => this.setState({ pEdit: p.id, pName: p.name, pSeason: p.season, pSecret: !!p.secret, pRarity: typeof p.rarity === "number" ? p.rarity : null, pImg: null, ccError: "" }),
         remove: confirm("p" + p.id, () => this.ccSave(d => { d.pins = (d.pins || []).filter(x => x.id !== p.id); d.drops = (d.drops || []).filter(x => x.pin !== p.id); (d.awards || []).forEach(a => { if (a.rule && Array.isArray(a.rule.pins)) a.rule.pins = a.rule.pins.filter(x => x !== p.id); }); }, "Remove pin: " + p.name).catch(() => {}))
@@ -4638,10 +5080,10 @@ class Component extends DCLogic {
       pinStatusText: have ? "In your collection" : "Still missing", pinScanned: (s.scanned || []).indexOf(p.id) > -1,
       pinStatusBg: have ? "var(--gold)" : "var(--surface)",
       pinStatusFg: have ? "var(--on-gold)" : "var(--ink3)",
-      pinRarity: p.rarity === null ? "TBD" : String(p.rarity),
-      pinRarityLabel: p.rarity === null ? "Rarity pending" : p.rarity >= 2 ? "Very rare" : p.rarity >= 1.5 ? "Rare" : "Common",
+      ...(() => { const r = rarityTable(this.everyone())[p.id] || { tier: TIERS[2], pts: 3, share: 0 }; return {
+        pinRarity: r.pts + " pt" + (r.pts === 1 ? "" : "s"), pinRarityLabel: r.tier.key + (r.live ? "" : " · settling"),
+        pinHolderPct: Math.round(r.share * 100) }; })(),
       pinHolders: count, pinBoardCount: total,
-      pinHolderPct: Math.round((count / total) * 100),
       pinHasDrop: !!drop, pinNoDrop: !drop, pinDropKicker: dropKicker,
       pinDropDate: drop ? drop.date : "", pinDropTime: drop ? drop.time : "",
       pinDropPlace: drop ? drop.place : "", pinDropNote: drop ? drop.note : "",
@@ -4677,10 +5119,74 @@ class Component extends DCLogic {
         id: c.id, name: c.name, handle: c.handle, initial: c.name.charAt(0),
         open: () => this.setState({ pinId: null, viewId: c.id })
       })),
+      pinMissing: !have, pinOwned: have,
       pinBtnText: have ? "Remove from my board" : "Mark as collected",
       pinBtnBg: have ? "transparent" : "var(--gold)",
       pinBtnFg: have ? "var(--gold-deep)" : "var(--on-gold)",
       pinToggle: () => { this.toggle(p.id); }
+    };
+  }
+
+  tourVals() {
+    const s = this.state;
+    const STEPS = [
+      { tab: "home", kicker: "Welcome", title: "A quick tour", body: "Here's how to log your pins, find trades and climb the leaderboard. It takes under a minute, and you can skip it." },
+      { tab: "collection", kicker: "Collection", title: "Tap a pin to open it", body: "Every pin opens a card. Tap Mark as collected for the ones you own, and see its rarity, its drop and who has it." },
+      { tab: "collection", kicker: "Trading", title: "Extras and wants", body: "On a pin you own, tap I have an extra to trade to list your duplicate. On one you're missing, tap I'm looking for this so collectors with an extra can find you." },
+      { tab: "trade", trade: "matches", kicker: "Trade", title: "Find your swaps", body: "Find trades lists people who have pins you want and want pins you have. Send a swap request, message them, then accept when you meet up." },
+      { tab: "leaderboard", kicker: "Ranks", title: "Climb the leaderboard", body: "Every pin is worth points, and rarer pins are worth more. Secret pins count too. Tap anyone to see their board and offer a swap, or switch to Most pins for a straight count." },
+      { tab: "home", kicker: "Stay in the loop", title: "Alerts and badges", body: "Turn on notifications to hear about messages, swap requests and pins that match your list. Red badges show what's new, and drops appear on Home." },
+      { tab: "home", kicker: "All set", title: "Happy collecting", body: "You can replay this tour any time from Profile → Settings → App tour." }
+    ];
+    const on = s.stage === "app" && s.tourSeen === false;
+    const i = Math.min(Math.max(0, s.tourStep || 0), STEPS.length - 1);
+    const st = STEPS[i];
+    const show = k => { const x = STEPS[k]; const patch = { tourStep: k, tab: x.tab, viewId: null, pinId: null, threadId: null, notifOpen: false, settingsOpen: false, settingsSec: null }; if (x.trade) patch.tradeTab = x.trade; this.setState(patch); };
+    const end = () => this.setState({ tourSeen: true, tourStep: 0, tab: "home" }, () => this.persist());
+    return {
+      tourOn: on, tourKicker: st.kicker, tourTitle: st.title, tourBody: st.body,
+      tourCount: (i + 1) + " of " + STEPS.length,
+      tourDots: STEPS.map((x, k) => ({ w: k === i ? "18px" : "6px", bg: k === i ? "var(--gold)" : "var(--line)" })),
+      tourHasBack: i > 0, tourNextLabel: i === STEPS.length - 1 ? "Start collecting" : "Next",
+      tourNotLast: i < STEPS.length - 1,
+      tourNext: () => i === STEPS.length - 1 ? end() : show(i + 1),
+      tourBack: () => show(Math.max(0, i - 1)),
+      tourSkip: end,
+      tourReplay: () => this.setState({ tourSeen: false, tourStep: 0, tab: "home", settingsOpen: false, settingsSec: null })
+    };
+  }
+
+  changePwVals() {
+    const s = this.state;
+    const close = { cpOpen: false, cpOld: "", cpNew: "", cpNew2: "", cpMsg: "", cpBusy: false };
+    return {
+      canChangePw: !!(this.online() && s.hasAccount), cpOpen: !!s.cpOpen, cpClosed: !s.cpOpen,
+      cpOld: s.cpOld || "", cpNew: s.cpNew || "", cpNew2: s.cpNew2 || "", cpMsg: s.cpMsg || "",
+      cpBtnLabel: s.cpBusy ? "Saving…" : "Save new password",
+      onCpOld: e => this.setState({ cpOld: e.target.value, cpMsg: "" }),
+      onCpNew: e => this.setState({ cpNew: e.target.value, cpMsg: "" }),
+      onCpNew2: e => this.setState({ cpNew2: e.target.value, cpMsg: "" }),
+      openChangePw: () => this.setState(Object.assign({}, close, { cpOpen: true })),
+      closeChangePw: () => this.setState(close),
+      saveChangePw: () => {
+        if (s.cpBusy) return;
+        const oldPw = s.cpOld || "", pw = s.cpNew || "";
+        if (!oldPw) return this.setState({ cpMsg: "Enter your current password." });
+        if (pw.length < 8) return this.setState({ cpMsg: "Use at least 8 characters." });
+        if (pw !== (s.cpNew2 || "")) return this.setState({ cpMsg: "The new passwords don't match." });
+        if (pw === oldPw) return this.setState({ cpMsg: "Pick a password you haven't used here." });
+        const email = s.acctEmail || s.email;
+        this.setState({ cpBusy: true, cpMsg: "" });
+        Promise.all([deriveKey(email, oldPw), deriveKey(email, pw)])
+          .then(([oldKey, pwKey]) => apiCall("POST", "/me/password", { oldKey, pwKey }))
+          .then(r => {
+            if (r.status === 401 && r.data && r.data.field !== "old") return this.sessionEnded();
+            if (!r.ok) return this.setState({ cpBusy: false, cpMsg: (r.data && r.data.error) || "Couldn't change it. Try again." });
+            setTok(r.data.token);
+            const salt = newSalt();
+            hashPw(pw, salt).then(h => this.setState(Object.assign({}, close, { pwSalt: salt, pwHash: h, toast: "Password changed" }), () => this.persist()));
+          }, () => this.setState({ cpBusy: false, cpMsg: "No connection. Try again." }));
+      }
     };
   }
 
@@ -4790,7 +5296,7 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    return Object.assign({}, this.modeVals(), this.extraVals(), this.settingsVals(), this.pinVals(), this.notifVals(), this.historyVals(), this.authVals(), this.appVals(), this.collVals(), this.leadVals(), this.tradeVals(), this.profileVals(), this.detailVals(), this.dropsVals(), this.swapVals(), this.dmVals(), this.wantVals(), this.compareVals(), this.shareVals(), this.ccVals(), this.backupVals(), this.pushVals(), this.netVals());
+    return Object.assign({}, this.modeVals(), this.extraVals(), this.settingsVals(), this.pinVals(), this.notifVals(), this.historyVals(), this.authVals(), this.appVals(), this.collVals(), this.leadVals(), this.tradeVals(), this.profileVals(), this.detailVals(), this.dropsVals(), this.swapVals(), this.dmVals(), this.wantVals(), this.compareVals(), this.shareVals(), this.ccVals(), this.backupVals(), this.pushVals(), this.netVals(), this.tourVals(), this.changePwVals(), { inviteFriends: () => this.inviteFriends(), fewMembers: OTHERS.length < 10 });
   }
 }
 </script>
