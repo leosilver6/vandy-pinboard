@@ -292,18 +292,18 @@ button:active,a:active{transform:scale(.965)}
 </sc-if>
 
 <sc-if value="{{ notFirstRun }}" hint-placeholder-val="{{ true }}">
-<div style="background:var(--card);border-radius:28px;padding:22px 20px;margin-bottom:14px;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div onClick="{{ goCollection }}" style="background:var(--navy);color:#ffffff;border-radius:28px;padding:22px 20px;margin-bottom:14px;cursor:pointer;box-shadow:0 6px 18px rgba(22,34,44,.18)">
 <div style="display:flex;align-items:center;gap:20px">
-<div style="width:126px;height:126px;flex:none;border-radius:999px;padding:11px;background:conic-gradient(var(--gold) {{ pctDeg }}, var(--surface) 0)">
-<div style="width:100%;height:100%;border-radius:999px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center">
+<div style="width:126px;height:126px;flex:none;border-radius:999px;padding:11px;background:conic-gradient(var(--gold) {{ pctDeg }}, rgba(255,255,255,.14) 0)">
+<div style="width:100%;height:100%;border-radius:999px;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center">
 <div style="font-family:'Caprasimo',serif;font-size:31px;line-height:1">{{ myOwned }}</div>
-<div style="font-size:12px;font-weight:600;color:var(--ink3);margin-top:2px">of {{ myTotal }}</div>
+<div style="font-size:12px;font-weight:600;color:rgba(255,255,255,.6);margin-top:2px">of {{ myTotal }}</div>
 </div>
 </div>
 <div style="flex:1;min-width:0">
 <div style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:{{ myRankBg }};color:{{ myRankFg }};font-size:12.5px;font-weight:800;margin-bottom:9px">{{ myRank }}</div>
 <div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1;margin-bottom:6px">{{ myPct }}%</div>
-<div style="font-size:13px;line-height:1.4;color:var(--ink2)">official pins collected</div>
+<div style="font-size:13px;line-height:1.4;color:rgba(255,255,255,.75)">official pins collected</div>
 </div>
 </div>
 </div>
@@ -330,10 +330,10 @@ button:active,a:active{transform:scale(.965)}
 </div>
 
 <div style="display:flex;gap:12px;margin-bottom:14px">
-<div style="flex:1;background:var(--navy);color:var(--blue-tint3);border-radius:24px;padding:17px 16px">
-<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-tint);margin-bottom:8px">Secret bonus</div>
-<div style="font-family:'Caprasimo',serif;font-size:30px;line-height:1">{{ mySecretOwned }}<span style="font-size:16px;color:var(--blue-l)">/{{ mySecretTotal }}</span></div>
-<div style="font-size:11.5px;line-height:1.35;color:var(--blue-tint);margin-top:6px">Outside the completion count</div>
+<div style="flex:1;background:var(--gold);color:var(--on-gold);border-radius:24px;padding:17px 16px">
+<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(22,24,28,.65);margin-bottom:8px">Secret bonus</div>
+<div style="font-family:'Caprasimo',serif;font-size:30px;line-height:1">{{ mySecretOwned }}<span style="font-size:16px;color:rgba(22,24,28,.55)">/{{ mySecretTotal }}</span></div>
+<div style="font-size:11.5px;line-height:1.35;color:rgba(22,24,28,.7);margin-top:6px">Outside the completion count</div>
 </div>
 <div onClick="{{ goCollection }}" style="flex:1;background:var(--surface);border-radius:24px;padding:17px 16px;cursor:pointer">
 <div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px">Still missing</div>
@@ -524,15 +524,26 @@ button:active,a:active{transform:scale(.965)}
 <sc-if value="{{ onLead }}" hint-placeholder-val="{{ false }}">
 <div style="padding:0 20px;animation:vpFade .26s cubic-bezier(.2,.8,.3,1) both">
 <div style="font-family:'Caprasimo',serif;font-size:29px;line-height:1.05;margin-bottom:16px;text-align:center">Leaderboard</div>
-<div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:10px">
+<div style="background:var(--navy);color:#ffffff;border-radius:26px;padding:16px 18px 16px;margin-bottom:12px;box-shadow:0 6px 18px rgba(22,34,44,.18)">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px">
+<div style="position:relative;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:12.5px;font-weight:800;color:#ffffff">{{ yearLabel }}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+<select value="{{ yearVal }}" onChange="{{ onYear }}" aria-label="Season" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer">
+<sc-for list="{{ yearOpts }}" as="yo" hint-placeholder-count="3"><option value="{{ yo.v }}">{{ yo.label }}</option></sc-for>
+</select>
+</div>
+<div style="display:flex;gap:3px;padding:3px;border-radius:999px;background:rgba(255,255,255,.12)">
 <sc-for list="{{ leadModes }}" as="chip" hint-placeholder-count="2">
-<button onClick="{{ chip.pick }}" style="flex:1;height:36px;border:none;border-radius:999px;background:{{ chip.bg }};color:{{ chip.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:700;cursor:pointer">{{ chip.label }}</button>
+<button onClick="{{ chip.pick }}" style="height:26px;padding:0 11px;border:none;border-radius:999px;background:{{ chip.heroBg }};color:{{ chip.heroFg }};font-family:'Figtree',system-ui,sans-serif;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap">{{ chip.label }}</button>
 </sc-for>
 </div>
-<div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:12px">
-<sc-for list="{{ yearChips }}" as="chip" hint-placeholder-count="3">
-<button onClick="{{ chip.pick }}" style="flex:1;height:38px;border:none;border-radius:999px;background:{{ chip.bg }};color:{{ chip.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer">{{ chip.label }}</button>
-</sc-for>
+</div>
+<div style="display:flex;align-items:center;gap:14px">
+<div style="width:58px;height:58px;flex:none;border-radius:999px;background:{{ leadMeMedalBg }};color:{{ leadMeMedalFg }};display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:22px">#{{ leadMePlace }}</div>
+<div style="flex:1;min-width:0">
+<div style="font-family:'Caprasimo',serif;font-size:20px;line-height:1.1">{{ leadMeTitle }}</div>
+<div style="font-size:12.5px;line-height:1.4;color:rgba(255,255,255,.75);margin-top:4px">{{ leadMeSub }}</div>
+</div>
+</div>
 </div>
 <div style="position:relative;margin-bottom:16px">
 <div style="position:absolute;left:16px;top:0;bottom:0;display:flex;align-items:center;pointer-events:none;color:var(--ink4)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.3-4.3"></path></svg></div>
@@ -543,7 +554,7 @@ button:active,a:active{transform:scale(.965)}
 <div style="display:flex;flex-direction:column;gap:9px">
 <sc-for list="{{ leadRows }}" as="row" hint-placeholder-count="8">
 <div onClick="{{ row.open }}" style="display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:22px;background:{{ row.bg }};border:1.5px solid {{ row.border }};cursor:pointer;box-shadow:0 2px 8px rgba(22,24,28,.05)">
-<div style="width:26px;flex:none;text-align:center;font-family:'Caprasimo',serif;font-size:16px;color:{{ row.placeColor }}">{{ row.place }}</div>
+<div style="width:30px;height:30px;flex:none;border-radius:999px;background:{{ row.medalBg }};color:{{ row.placeColor }};display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:{{ row.placeSize }}">{{ row.place }}</div>
 <div style="width:40px;height:40px;flex:none;border-radius:999px;overflow:hidden;background:{{ row.avatarBg }};color:{{ row.avatarFg }};display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px"><sc-if value="{{ row.hasFav }}" hint-placeholder-val="{{ false }}"><img src="{{ row.favImg }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ row.noFav }}" hint-placeholder-val="{{ true }}">{{ row.initial }}</sc-if></div>
 <div style="flex:1;min-width:0">
 <div style="display:flex;align-items:center;gap:7px">
@@ -2661,6 +2672,7 @@ function deriveKey(email, pw) {
     .then(b => { let s = ""; new Uint8Array(b).forEach(x => { s += String.fromCharCode(x); }); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); });
 }
 const ROLES = [["undergrad", "Undergrad"], ["grad", "Grad student"], ["postdoc", "Postdoc"], ["faculty", "Faculty"], ["staff", "Staff"]];
+const MEDAL = { 1: { bg: "#e0a91b", fg: "#16181c" }, 2: { bg: "#c9d2db", fg: "#23384a" }, 3: { bg: "#d39360", fg: "#16181c" } };
 const SORT_DEFAULT = { date: "desc", az: "asc", rare: "desc" };
 const SORT_LABEL = { date: { name: "Date", desc: "Newest", asc: "Oldest" }, az: { name: "Name", asc: "A–Z", desc: "Z–A" }, rare: { name: "Rarity", desc: "Rarest", asc: "Most common" } };
 function classLabel(v) {
@@ -3805,14 +3817,26 @@ class Component extends DCLogic {
     const leadQ = (s.leadQuery || "").trim().toLowerCase().replace(/^@/, "");
     const leadHits = !leadQ ? leadBoard : leadBoard.filter(r => (r.person.name || "").toLowerCase().indexOf(leadQ) > -1 || (r.person.handle || "").toLowerCase().replace(/^@/, "").indexOf(leadQ) > -1);
     return {
-      leadModes: [["score", "Top score"], ["pins", "Most pins"]].map(([k, l]) => ({ label: l, bg: (s.leadMode || "score") === k ? "var(--card)" : "transparent", fg: (s.leadMode || "score") === k ? "var(--ink)" : "var(--ink3)", pick: () => this.setState({ leadMode: k }) })),
+      ...(() => {
+        const mine = leadBoard.find(r => r.person.isMe), i = mine ? leadBoard.indexOf(mine) : -1;
+        const ahead = mine ? leadBoard.filter(r => r.place < mine.place).slice(-1)[0] : null;
+        const unit = n => byScore ? n + " pt" + (n === 1 ? "" : "s") : n + " pin" + (n === 1 ? "" : "s");
+        const val = r => byScore ? r.s.score : r.s.owned;
+        const md = mine && mine.place <= 3 ? MEDAL[mine.place] : { bg: "rgba(255,255,255,.14)", fg: "#ffffff" };
+        return {
+          leadMePlace: mine ? mine.place : "–", leadMeMedalBg: md.bg, leadMeMedalFg: md.fg,
+          leadMeTitle: !mine ? "Collect pins to join" : mine.place === 1 ? "You're in first!" : "You're #" + mine.place + " of " + leadBoard.length,
+          leadMeSub: !mine ? "" : (byScore ? unit(val(mine)) : val(mine) + "/" + mine.s.total + " official") + (ahead ? " · " + unit(Math.max(0, val(ahead) - val(mine))) + " behind " + ahead.person.name : mine.place === 1 && leadBoard.length > 1 ? " · leading " + leadBoard.length + " collectors" : "")
+        };
+      })(),
+      leadModes: [["score", "Top score"], ["pins", "Most pins"]].map(([k, l]) => ({ label: l, heroBg: (s.leadMode || "score") === k ? "#ffffff" : "transparent", heroFg: (s.leadMode || "score") === k ? "var(--navy)" : "rgba(255,255,255,.8)", bg: (s.leadMode || "score") === k ? "var(--card)" : "transparent", fg: (s.leadMode || "score") === k ? "var(--ink)" : "var(--ink3)", pick: () => this.setState({ leadMode: k }) })),
       leadQuery: s.leadQuery || "", hasLeadQuery: !!(s.leadQuery || "").trim(),
       onLeadQuery: e => this.setState({ leadQuery: e.target.value }), clearLeadQuery: () => this.setState({ leadQuery: "" }),
       leadNoHits: !!leadQ && !leadHits.length,
       leadRows: leadHits.map(r => ({
         line: byScore ? r.s.score + " pt" + (r.s.score === 1 ? "" : "s") : r.s.owned + "/" + r.s.total + " official · " + r.s.secretOwned + " secret",
-        place: "#" + r.place,
-        placeColor: r.place <= 3 ? "var(--gold)" : "var(--ink4)",
+        place: r.place <= 3 ? String(r.place) : "#" + r.place,
+        placeColor: r.place <= 3 ? MEDAL[r.place].fg : "var(--ink4)", medalBg: r.place <= 3 ? MEDAL[r.place].bg : "transparent", placeSize: r.place <= 3 ? "15px" : "14px",
         initial: r.person.name.charAt(0),
         favImg: this.favImg(r.person), hasFav: !!this.favImg(r.person), noFav: !this.favImg(r.person),
         name: r.person.name, isMe: !!r.person.isMe, isOfficer: !!r.person.officer,
