@@ -735,7 +735,7 @@ button:active,a:active{transform:scale(.965)}
 <div style="flex:1;min-width:0">
 <div style="font-family:'Caprasimo',serif;font-size:24px;line-height:1.05">{{ profName }}</div>
 <sc-if value="{{ profOfficer }}" hint-placeholder-val="{{ false }}"><div style="margin-top:6px;display:flex"><span style="flex:none;padding:1px 7px;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase">Admin</span></div></sc-if>
-<div style="font-size:13px;color:var(--ink4);margin-top:3px">{{ profHandle }} · Class of {{ profClass }}</div>
+<div style="font-size:13px;color:var(--ink4);margin-top:3px">{{ profHandle }} · {{ profClass }}</div>
 <div style="font-size:12.5px;color:var(--gold-deep);font-weight:700;margin-top:2px">{{ profInstagram }}</div>
 <sc-if value="{{ profHasAvatar }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:var(--ink3);margin-top:2px">Favorite pin: <strong style="color:var(--ink2)">{{ profFavName }}</strong></div></sc-if>
 </div>
@@ -750,12 +750,18 @@ button:active,a:active{transform:scale(.965)}
 <div style="min-height:18px;padding:5px 6px 0;margin-bottom:9px;font-size:12px;line-height:1.35;font-weight:600;color:{{ nameNoteColor }}">{{ nameNote }}</div>
 <label style="display:block;font-size:11.5px;font-weight:700;color:var(--ink3);margin-bottom:6px">Instagram</label>
 <input value="{{ profInstagram }}" onInput="{{ onInstagram }}" placeholder="@yourhandle" style="width:100%;height:46px;margin-bottom:14px;padding:0 16px;font:inherit;font-size:15px;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;outline:none">
-<label style="display:block;font-size:11.5px;font-weight:700;color:var(--ink3);margin-bottom:6px">Grade level</label>
-<div style="display:flex;gap:8px;margin-bottom:14px">
-<sc-for list="{{ classYears }}" as="cy" hint-placeholder-count="4">
-<button onClick="{{ cy.pick }}" style="flex:1;height:42px;border-radius:999px;border:1.5px solid {{ cy.border }};background:{{ cy.bg }};color:{{ cy.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer">{{ cy.label }}</button>
+<label style="display:block;font-size:11.5px;font-weight:700;color:var(--ink3);margin-bottom:6px">I'm a</label>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ roleOpts }}" as="ro" hint-placeholder-count="5">
+<button onClick="{{ ro.pick }}" style="flex:1 1 auto;height:40px;padding:0 14px;border-radius:999px;border:1.5px solid {{ ro.border }};background:{{ ro.bg }};color:{{ ro.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer">{{ ro.label }}</button>
 </sc-for>
 </div>
+<sc-if value="{{ isUndergrad }}" hint-placeholder-val="{{ true }}">
+<select value="{{ classYearVal }}" onChange="{{ onClassYear }}" aria-label="Class year" style="width:100%;height:46px;box-sizing:border-box;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-top:9px">
+<sc-for list="{{ yearOpts }}" as="yo" hint-placeholder-count="6"><option value="{{ yo.v }}">{{ yo.label }}</option></sc-for>
+</select>
+</sc-if>
+<div style="height:14px"></div>
 <label style="display:block;font-size:11.5px;font-weight:700;color:var(--ink3);margin-bottom:6px">Favorite pin</label>
 <button onClick="{{ openFavPicker }}" style="display:flex;align-items:center;gap:11px;width:100%;padding:9px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;text-align:left">
 <span style="width:34px;height:34px;flex:none;border-radius:999px;overflow:hidden;background:var(--surface);display:block">
@@ -2343,12 +2349,18 @@ Only you see this
 <label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Confirm password</label>
 <input type="password" value="{{ pw2 }}" onInput="{{ onPw2 }}" placeholder="Type it again" autocomplete="new-password" style="width:100%;height:52px;padding:0 18px;font:inherit;font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
 <div style="min-height:19px;padding:6px 6px 0;margin-bottom:11px;font-size:12.5px;line-height:1.35;font-weight:600;color:{{ pwNoteColor }}">{{ pwNote }}</div>
-<label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Class year</label>
-<div style="display:flex;gap:9px">
-<sc-for list="{{ classYears }}" as="cy" hint-placeholder-count="4">
-<button onClick="{{ cy.pick }}" style="flex:1;height:48px;border-radius:999px;border:1.5px solid {{ cy.border }};background:{{ cy.bg }};color:{{ cy.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:700;cursor:pointer">{{ cy.label }}</button>
+<label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">I'm a</label>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ roleOpts }}" as="ro" hint-placeholder-count="5">
+<button onClick="{{ ro.pick }}" style="flex:1 1 auto;height:44px;padding:0 14px;border-radius:999px;border:1.5px solid {{ ro.border }};background:{{ ro.bg }};color:{{ ro.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">{{ ro.label }}</button>
 </sc-for>
 </div>
+<sc-if value="{{ isUndergrad }}" hint-placeholder-val="{{ true }}">
+<select value="{{ classYearVal }}" onChange="{{ onClassYear }}" aria-label="Class year" style="width:100%;height:52px;box-sizing:border-box;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-top:9px">
+<sc-for list="{{ yearOpts }}" as="yo" hint-placeholder-count="6"><option value="{{ yo.v }}">{{ yo.label }}</option></sc-for>
+</select>
+</sc-if>
+<div style="height:0px"></div>
 <div style="flex:1;min-height:24px"></div>
 <button onClick="{{ finishSetup }}" style="width:100%;height:54px;border:none;border-radius:999px;background:{{ setupBtnBg }};color:{{ setupBtnFg }};font-family:'Caprasimo',serif;font-size:17px;cursor:pointer" style-active="transform:scale(.98)">{{ setupBtnLabel }}</button>
 <div style="min-height:18px;padding:8px 4px 0;font-size:13px;line-height:1.4;font-weight:600;color:var(--gold-2);text-align:center">{{ setupError }}</div>
@@ -2561,6 +2573,18 @@ function deriveKey(email, pw) {
   return crypto.subtle.importKey("raw", e.encode(pw), "PBKDF2", false, ["deriveBits"])
     .then(k => crypto.subtle.deriveBits({ name: "PBKDF2", salt: e.encode("vandy-pinboard:" + String(email).trim().toLowerCase()), iterations: 150000, hash: "SHA-256" }, k, 256))
     .then(b => { let s = ""; new Uint8Array(b).forEach(x => { s += String.fromCharCode(x); }); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); });
+}
+const ROLES = [["undergrad", "Undergrad"], ["grad", "Grad student"], ["postdoc", "Postdoc"], ["faculty", "Faculty"], ["staff", "Staff"]];
+function classLabel(v) {
+  if (typeof v === "number" || /^\d{4}$/.test(String(v || ""))) return "Class of " + v;
+  const r = ROLES.find(x => x[0] === v); return r ? r[1] : "";
+}
+// graduating classes still on campus: from this year's seniors through six years out (updates itself each summer)
+function classYearList(cur) {
+  const d = new Date(), first = d.getFullYear() + (d.getMonth() >= 5 ? 1 : 0);
+  const ys = []; for (let y = first; y <= first + 5; y++) ys.push(y);
+  if (typeof cur === "number" && ys.indexOf(cur) < 0) { ys.push(cur); ys.sort((a, b) => a - b); }
+  return ys;
 }
 function memberFrom(u) {
   return { id: u.id, name: u.name || "Collector", handle: u.handle || "", classYear: u.classYear || "", instagram: u.instagram || "", favoritePin: u.favoritePin || null,
@@ -3029,13 +3053,14 @@ class Component extends DCLogic {
           }
         }
       })),
-      classYears: [2027,2028,2029,2030].map(y => ({
-        label: "’" + String(y).slice(-2),
-        bg: s.classYear === y ? "var(--gold)" : "var(--card)",
-        fg: s.classYear === y ? "var(--on-gold)" : "var(--ink)",
-        border: s.classYear === y ? "var(--gold)" : "var(--line)",
-        pick: () => this.setState({ classYear: y })
-      })),
+      roleOpts: ROLES.map(([k, l]) => { const on = k === "undergrad" ? typeof s.classYear === "number" : s.classYear === k; return {
+        label: l, bg: on ? "var(--gold)" : "var(--card)", fg: on ? "var(--on-gold)" : "var(--ink)", border: on ? "var(--gold)" : "var(--line)",
+        pick: () => this.setState({ classYear: k === "undergrad" ? (typeof s.classYear === "number" ? s.classYear : classYearList()[3]) : k })
+      }; }),
+      isUndergrad: typeof s.classYear === "number",
+      classYearVal: String(s.classYear),
+      yearOpts: classYearList(s.classYear).map(y => ({ v: String(y), label: "Class of " + y })),
+      onClassYear: e => this.setState({ classYear: Number(e.target.value) }),
       setupError: s.setupError || "", setupBtnLabel: s.authBusy ? "Creating your account…" : "Start collecting",
       finishSetup: () => {
         if (s.authBusy) return;
@@ -3521,7 +3546,7 @@ class Component extends DCLogic {
     const awards = this.awards();
     return {
       profScore: this.statsFor(me, "Overall").score,
-      profName: me.name, profOfficer: !!s.officer, profHandle: me.handle, profClass: String(me.classYear),
+      profName: me.name, profOfficer: !!s.officer, profHandle: me.handle, profClass: classLabel(me.classYear) || "Collector",
       profInstagram: s.instagram,
       profInitial: me.name.charAt(0).toUpperCase(),
       profAvatar: fav ? fav.img : "", profHasAvatar: !!fav, profNoAvatar: !fav,
@@ -3592,7 +3617,7 @@ class Component extends DCLogic {
     return {
       detailName: person.name, detailHandle: person.handle, detailHasFav: !!(person.favoritePin && BY_ID[person.favoritePin]), detailFav: person.favoritePin && BY_ID[person.favoritePin] ? BY_ID[person.favoritePin].name : "", detailOfficer: !!person.officer,
       detailInitial: person.name.charAt(0),
-      detailClass: person.classYear ? " · Class of " + person.classYear : "",
+      detailClass: classLabel(person.classYear) ? " · " + classLabel(person.classYear) : "",
       detailOwned: st.owned, detailTotal: st.total, detailPct: st.pct.toFixed(0),
       detailPctW: st.pct.toFixed(1) + "%",
       detailRank: st.rank, detailRankBg: RANK_BG[st.rank], detailRankFg: RANK_COLOR[st.rank],
@@ -3979,7 +4004,7 @@ class Component extends DCLogic {
       c.fillStyle = "#16181c"; c.font = "76px Caprasimo, Georgia, serif"; c.textBaseline = "alphabetic";
       c.fillText(s.displayName || "Collector", 104, 316);
       c.fillStyle = "#57534a"; c.font = "600 34px Figtree, system-ui, sans-serif";
-      c.fillText((s.handle || "") + " · Class of " + s.classYear, 104, 368);
+      c.fillText((s.handle || "") + " · " + classLabel(s.classYear), 104, 368);
       c.fillStyle = "#16181c"; c.font = "150px Caprasimo, Georgia, serif";
       const big = st.owned + "/" + st.total; c.fillText(big, 104, 540);
       const bw = c.measureText(big).width;
@@ -4634,7 +4659,7 @@ class Component extends DCLogic {
           this.setState({ adm_members: (this.state.adm_members || []).map(x => x.id === m.id ? Object.assign({}, x, { officer: !m.officer }) : x),
             toast: (m.name || "Member") + (m.officer ? " no longer shows the Admin badge" : " now shows the Admin badge") });
         }),
-        sub: m.email + (m.verified ? " ✓ verified" : " · not verified") + " · " + (m.classYear ? "Class of " + m.classYear + " · " : "") + m.pins + " pins · joined " + new Date(m.created).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
+        sub: m.email + (m.verified ? " ✓ verified" : " · not verified") + " · " + (classLabel(m.classYear) ? classLabel(m.classYear) + " · " : "") + m.pins + " pins · joined " + new Date(m.created).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
         hasNote: !!(s.admCodes || {})[m.id], note: (s.admCodes || {})[m.id] ? "Reset code: " + s.admCodes[m.id] + "  ·  works for 48 hours. Send it to " + (m.name || "them") + " privately." : "",
         canEdit: true, editLabel: "Reset code", canRemove: true,
         edit: () => this.admCall("POST", "/admin/members/" + m.id + "/reset", {}).then(r => r.ok ? this.setState({ admCodes: Object.assign({}, this.state.admCodes || {}, { [m.id]: r.data.code }) }) : this.setState({ ccError: r.data.error || "Couldn't make a code." })),

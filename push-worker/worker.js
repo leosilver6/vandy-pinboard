@@ -320,7 +320,8 @@ export class Club {
     if (RESERVED.indexOf(handle.slice(1)) > -1 || RESERVED.indexOf(name.toLowerCase().replace(/[^a-z]/g, "")) > -1) fail(400, "That name is reserved for club officers.");
     const taken = this.row("SELECT id FROM users WHERE handle = ? AND deleted = 0 AND id != ?", handle, selfId || "");
     if (taken) fail(409, "That handle is taken. Try another.", { field: "handle" });
-    const cy = Number(b.classYear); return { name, handle, classYear: cy >= 2020 && cy <= 2040 ? cy : null };
+    const cy = Number(b.classYear), role = ["grad", "postdoc", "faculty", "staff"].indexOf(b.classYear) > -1 ? b.classYear : null;
+    return { name, handle, classYear: role || (cy >= 2020 && cy <= 2050 ? cy : null) };
   }
   boardFields(b) {
     const counts = {}; if (b.extraCounts && typeof b.extraCounts === "object") for (const k of Object.keys(b.extraCounts).slice(0, 400)) { const n = Math.round(Number(b.extraCounts[k])); if (n >= 1 && n <= 9) counts[str(k, 64)] = n; }
