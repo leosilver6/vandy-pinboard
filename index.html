@@ -429,59 +429,63 @@ button:active,a:active{transform:scale(.965)}
 <sc-if value="{{ onColl }}" hint-placeholder-val="{{ false }}">
 <div style="padding:0 20px;animation:vpFade .26s cubic-bezier(.2,.8,.3,1) both">
 <div style="font-family:'Caprasimo',serif;font-size:29px;line-height:1.05;margin-bottom:16px;text-align:center">My collection</div>
-<div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:10px">
-<sc-for list="{{ yearChips }}" as="chip" hint-placeholder-count="3">
-<button onClick="{{ chip.pick }}" style="flex:1;height:38px;border:none;border-radius:999px;background:{{ chip.bg }};color:{{ chip.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer">{{ chip.label }}</button>
-</sc-for>
+<div style="background:var(--navy);color:#ffffff;border-radius:26px;padding:16px 20px 18px;margin-bottom:14px;box-shadow:0 6px 18px rgba(22,34,44,.18)">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+<div style="position:relative;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:12.5px;font-weight:800;color:#ffffff">{{ yearLabel }}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+<select value="{{ yearVal }}" onChange="{{ onYear }}" aria-label="Season" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer">
+<sc-for list="{{ yearOpts }}" as="yo" hint-placeholder-count="3"><option value="{{ yo.v }}">{{ yo.label }}</option></sc-for>
+</select>
+</div>
+<div style="padding:5px 12px;border-radius:999px;background:{{ collRankBg }};color:{{ collRankFg }};font-size:12px;font-weight:800">{{ collRank }}</div>
+</div>
+<div style="display:flex;align-items:baseline;gap:10px;margin-bottom:12px">
+<div style="font-family:'Caprasimo',serif;font-size:30px;line-height:1">{{ collOwned }} <span style="font-size:17px;color:rgba(255,255,255,.55)">/ {{ collTotal }}</span></div>
+<div style="font-size:12.5px;color:rgba(255,255,255,.75)">official pins · {{ collPct }}%</div>
+</div>
+<div style="height:9px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden"><div style="height:100%;border-radius:999px;background:var(--gold);width:{{ collPctW }}"></div></div>
+<div style="display:flex;align-items:center;gap:8px;margin-top:13px;font-size:12.5px;color:rgba(255,255,255,.75)">
+<div style="width:8px;height:8px;border-radius:2px;background:var(--blue-l)"></div>
+<div style="flex:1">Secret pins <strong style="color:#ffffff">{{ collSecretOwned }}/{{ collSecretTotal }}</strong></div>
+<div style="font-size:11.5px;color:rgba(255,255,255,.55)">bonus only</div>
+</div>
 </div>
 
-<div style="display:flex;gap:8px;margin-bottom:10px">
-<div style="position:relative;flex:1;min-width:0">
+<div style="position:relative;margin-bottom:10px">
 <div style="position:absolute;left:16px;top:0;bottom:0;display:flex;align-items:center;pointer-events:none;color:var(--ink4)">
 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.3-4.3"></path></svg>
 </div>
-<input value="{{ query }}" onChange="{{ setQuery }}" placeholder="Search pins" style="width:100%;height:44px;box-sizing:border-box;padding:0 42px 0 42px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;outline:none">
+<input value="{{ query }}" onChange="{{ setQuery }}" placeholder="Search pins" style="width:100%;height:44px;box-sizing:border-box;padding:0 42px 0 42px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;outline:none">
 <sc-if value="{{ hasQuery }}" hint-placeholder-val="{{ false }}">
 <button onClick="{{ clearQuery }}" aria-label="Clear search" style="position:absolute;right:8px;top:7px;width:30px;height:30px;border:none;border-radius:999px;background:var(--surface);color:var(--ink3);font-size:14px;cursor:pointer">✕</button>
 </sc-if>
 </div>
-</div>
 
-<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-<div style="flex:none;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink4);padding-left:4px">Sort</div>
-<div style="flex:1;display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface)">
-<sc-for list="{{ sortChips }}" as="sc" hint-placeholder-count="3">
-<button onClick="{{ sc.pick }}" aria-label="{{ sc.aria }}" style="flex:1;height:30px;border:none;border-radius:999px;background:{{ sc.bg }};color:{{ sc.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap">{{ sc.label }}</button>
-</sc-for>
-</div>
-</div>
-<div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:16px">
+<div style="position:relative;display:flex;align-items:center;gap:8px;margin-bottom:14px">
+<div style="flex:1;min-width:0;display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--surface)">
 <sc-for list="{{ ownChips }}" as="chip" hint-placeholder-count="3">
-<button onClick="{{ chip.pick }}" style="flex:1;height:34px;border:none;border-radius:999px;background:{{ chip.bg }};color:{{ chip.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:700;cursor:pointer">{{ chip.label }}</button>
+<button onClick="{{ chip.pick }}" style="flex:1;height:32px;border:none;border-radius:999px;background:{{ chip.bg }};color:{{ chip.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:700;cursor:pointer">{{ chip.label }}</button>
 </sc-for>
+</div>
+<button onClick="{{ toggleSortMenu }}" aria-label="Sort pins" style="flex:none;height:40px;padding:0 13px;border:1.5px solid var(--gold);border-radius:999px;background:var(--gold-tint3);color:var(--gold-deep);display:inline-flex;align-items:center;gap:6px;font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"></path></svg>{{ sortNow }}</button>
+<sc-if value="{{ sortMenuOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ toggleSortMenu }}" style="position:fixed;inset:0;z-index:6"></div>
+<div style="position:absolute;right:0;top:46px;z-index:7;width:236px;padding:6px;border-radius:20px;background:var(--card);box-shadow:0 12px 30px rgba(22,24,28,.2);animation:vpFade .16s ease both">
+<div style="padding:8px 12px 6px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink4)">Sort by</div>
+<sc-for list="{{ sortChips }}" as="sc" hint-placeholder-count="3">
+<button onClick="{{ sc.pick }}" aria-label="{{ sc.aria }}" style="display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:none;border-radius:14px;background:{{ sc.bg }};color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:800">{{ sc.name }}</span><span style="display:block;font-size:11.5px;color:var(--ink3);margin-top:1px">{{ sc.sub }}</span></span>
+<sc-if value="{{ sc.on }}" hint-placeholder-val="{{ false }}"><span style="flex:none;font-size:15px;font-weight:800;color:var(--gold-deep)">⇅</span></sc-if>
+</button>
+</sc-for>
+</div>
+</sc-if>
 </div>
 <sc-if value="{{ showHoldHint }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;align-items:center;gap:10px;margin:-6px 0 14px;padding:10px 12px 10px 14px;border-radius:18px;background:var(--card);font-size:12.5px;line-height:1.4;color:var(--ink2)">
+<div style="display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:10px 12px 10px 14px;border-radius:18px;background:var(--card);font-size:12.5px;line-height:1.4;color:var(--ink2)">
 <div style="flex:1;min-width:0"><strong style="color:var(--ink)">Tap any pin</strong> to mark it collected, see who has it, put an extra up for trade or add it to your looking-for list.</div>
 <button onClick="{{ hideHoldHint }}" aria-label="Got it" style="flex:none;height:30px;padding:0 12px;border:none;border-radius:999px;background:var(--surface);color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:12px;font-weight:800;cursor:pointer">Got it</button>
 </div>
 </sc-if>
-
-<div style="background:var(--card);border-radius:26px;padding:18px 20px;margin-bottom:20px;box-shadow:0 2px 10px rgba(22,24,28,.05)">
-<div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:12px">
-<div>
-<div style="font-family:'Caprasimo',serif;font-size:27px;line-height:1">{{ collOwned }} <span style="font-size:16px;color:var(--ink4)">/ {{ collTotal }}</span></div>
-<div style="font-size:12.5px;color:var(--ink2);margin-top:4px">official pins · {{ collPct }}%</div>
-</div>
-<div style="padding:5px 12px;border-radius:999px;background:{{ collRankBg }};color:{{ collRankFg }};font-size:12px;font-weight:800">{{ collRank }}</div>
-</div>
-<div style="height:9px;border-radius:999px;background:var(--surface);overflow:hidden"><div style="height:100%;border-radius:999px;background:var(--gold);width:{{ collPctW }}"></div></div>
-<div style="display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:13px;border-top:1px solid rgba(22,24,28,.1)">
-<div style="width:8px;height:8px;border-radius:2px;background:var(--blue)"></div>
-<div style="font-size:12.5px;color:var(--ink2);flex:1">Secret pins <strong style="color:var(--ink)">{{ collSecretOwned }}/{{ collSecretTotal }}</strong></div>
-<div style="font-size:11.5px;color:var(--ink4)">bonus only</div>
-</div>
-</div>
 
 <div style="display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 2px 12px;font-size:11.5px;font-weight:700;color:var(--ink3)">
 <sc-for list="{{ rarityKey }}" as="rk" hint-placeholder-count="5"><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;border:3px solid {{ rk.color }};box-sizing:border-box"></span>{{ rk.label }}</span></sc-for>
@@ -2658,7 +2662,7 @@ function deriveKey(email, pw) {
 }
 const ROLES = [["undergrad", "Undergrad"], ["grad", "Grad student"], ["postdoc", "Postdoc"], ["faculty", "Faculty"], ["staff", "Staff"]];
 const SORT_DEFAULT = { date: "desc", az: "asc", rare: "desc" };
-const SORT_LABEL = { date: { name: "Date", desc: "Newest", asc: "Oldest" }, az: { name: "A–Z", asc: "A–Z", desc: "Z–A" }, rare: { name: "Rarity", desc: "Rarest", asc: "Common" } };
+const SORT_LABEL = { date: { name: "Date", desc: "Newest", asc: "Oldest" }, az: { name: "Name", asc: "A–Z", desc: "Z–A" }, rare: { name: "Rarity", desc: "Rarest", asc: "Most common" } };
 function classLabel(v) {
   if (typeof v === "number" || /^\d{4}$/.test(String(v || ""))) return "Class of " + v;
   const r = ROLES.find(x => x[0] === v); return r ? r[1] : "";
@@ -3218,13 +3222,16 @@ class Component extends DCLogic {
       return true;
     }), sortKey, sortDir);
     return {
+      sortNow: SORT_LABEL[sortKey][sortDir], sortMenuOpen: !!s.sortMenu,
+      toggleSortMenu: () => this.setState({ sortMenu: !s.sortMenu }),
       sortChips: ["date", "az", "rare"].map(k => {
-        const on = k === sortKey;
+        const on = k === sortKey, next = on ? (sortDir === "asc" ? "desc" : "asc") : SORT_DEFAULT[k];
         return {
-          label: on ? SORT_LABEL[k][sortDir] + " ⇅" : SORT_LABEL[k].name,
-          aria: on ? "Sorted " + SORT_LABEL[k][sortDir] + ". Tap to reverse" : "Sort by " + SORT_LABEL[k].name,
-          bg: on ? "var(--card)" : "transparent", fg: on ? "var(--ink)" : "var(--ink3)",
-          pick: () => this.setState(on ? { sortKey: k, sortDir: sortDir === "asc" ? "desc" : "asc" } : { sortKey: k, sortDir: SORT_DEFAULT[k] })
+          name: SORT_LABEL[k].name, on,
+          sub: (on ? SORT_LABEL[k][sortDir] : SORT_LABEL[k][SORT_DEFAULT[k]]) + (k === "az" ? "" : " first") + (on ? " · tap to reverse" : ""),
+          aria: on ? "Sorted " + SORT_LABEL[k][sortDir] + " first. Tap to reverse" : "Sort by " + SORT_LABEL[k].name,
+          bg: on ? "var(--gold-tint3)" : "transparent",
+          pick: () => this.setState({ sortKey: k, sortDir: next, sortMenu: false })
         };
       }),
       query: s.query || "",
@@ -3234,12 +3241,15 @@ class Component extends DCLogic {
       showHoldHint: !s.holdHintSeen,
       hideHoldHint: () => this.setState({ holdHintSeen: true }, () => this.persist()),
       ownChips: ["All", "Owned", "Missing"].map(f => ({
-        label: f === "All" ? "All pins" : f,
+        label: f,
         bg: own === f ? "var(--card)" : "transparent",
         fg: own === f ? "var(--ink)" : "var(--ink3)",
         pick: () => this.setState({ ownFilter: f })
       })),
       collEmpty: pool.length === 0,
+      yearLabel: s.year === "Overall" ? "All years" : s.year + " season", yearVal: s.year,
+      yearOpts: YEARS.map(y => ({ v: y, label: y === "Overall" ? "All years" : y + " season" })),
+      onYear: e => this.setState({ year: e.target.value }),
       yearChips: YEARS.map(y => ({
         label: y === "Overall" ? "All years" : y,
         bg: s.year === y ? "var(--card)" : "transparent",
