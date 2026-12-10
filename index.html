@@ -1625,10 +1625,10 @@ Only you see this
 <div style="width:36px;height:36px;flex:none;border-radius:999px;background:var(--blue-tint);color:var(--navy-fg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">{{ threadInitial }}</div>
 <div onClick="{{ openThreadProfile }}" style="flex:1;min-width:0;cursor:pointer">
 <div style="display:flex;align-items:center;gap:7px"><div style="font-size:15px;font-weight:800">{{ threadName }}</div><sc-if value="{{ threadOfficer }}" hint-placeholder-val="{{ false }}"><span style="flex:none;padding:1px 7px;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase">Admin</span></sc-if></div>
-<div style="font-size:11.5px;color:var(--gold-deep);font-weight:700">{{ threadAbout }}</div>
 </div>
 <button onClick="{{ openSafety }}" aria-label="Report or block" style="flex:none;width:34px;height:34px;border:none;border-radius:999px;background:var(--surface);color:var(--ink3);font-size:15px;font-weight:800;line-height:1;cursor:pointer">⋯</button>
 </div>
+<div style="flex:none;padding:8px 18px;border-bottom:1px solid var(--line2)"><button onClick="{{ openSubjPick }}" style="max-width:100%;height:30px;padding:0 13px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ threadAbout }}<sc-if value="{{ threadHasSubject }}" hint-placeholder-val="{{ false }}"><span style="color:var(--ink4);font-weight:700"> · change</span></sc-if></button></div>
 <div id="vp-thread-scroll" style="flex:1;min-height:0;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:9px">
 <div style="align-self:center;max-width:280px;text-align:center;font-size:11px;line-height:1.45;color:var(--ink4);padding:9px 13px;border-radius:14px;background:var(--surface3);margin-bottom:4px">Be kind and specific. Profanity, insults, and unkind language are blocked before they send.</div>
 <sc-for list="{{ threadMsgs }}" as="m" hint-placeholder-count="2">
@@ -1649,7 +1649,7 @@ Only you see this
 <div style="padding:9px 12px;margin-bottom:9px;border-radius:14px;background:var(--gold-tint2);color:var(--gold-deep);font-size:12px;line-height:1.4;font-weight:600">{{ draftError }}</div>
 </sc-if>
 <div style="display:flex;gap:9px;align-items:center">
-<input value="{{ draft }}" onInput="{{ onDraft }}" onKeyDown="{{ draftKey }}" enterkeyhint="send" placeholder="Message about this pin…" style="flex:1;min-width:0;height:46px;padding:0 16px;font:inherit;font-size:14.5px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
+<input value="{{ draft }}" onInput="{{ onDraft }}" onKeyDown="{{ draftKey }}" enterkeyhint="send" placeholder="{{ draftHint }}" aria-label="Message" style="flex:1;min-width:0;height:46px;padding:0 16px;font:inherit;font-size:14.5px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
 <button onClick="{{ sendMsg }}" aria-label="Send message" style="flex:none;width:46px;height:46px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:17px;font-weight:800;cursor:pointer">↑</button>
 </div>
 </div>
@@ -1715,6 +1715,28 @@ Only you see this
 </sc-if>
 </div>
 </sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ subjPickOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;top:0;left:0;right:0;bottom:0;background:var(--bg);overflow-y:auto;padding:56px 20px 30px;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
+<button onClick="{{ closeSubjPick }}" style="display:inline-flex;align-items:center;gap:6px;border:none;background:none;padding:0 0 14px;font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Chat</button>
+<div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1.05;margin-bottom:6px">What pin is this about?</div>
+<p style="margin:0 0 14px;font-size:13px;line-height:1.5;color:var(--ink2)">Optional. It shows at the top of the chat for both of you.</p>
+<input value="{{ subjQuery }}" onInput="{{ onSubjQuery }}" placeholder="Search pins" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:100%;height:44px;box-sizing:border-box;padding:0 18px;margin-bottom:12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:16px;outline:none">
+<sc-if value="{{ subjCanClear }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearSubj }}" style="width:100%;height:44px;margin-bottom:16px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">No specific pin</button></sc-if>
+<sc-if value="{{ subjNone }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:var(--ink3);padding:10px 2px">No pins match.</div></sc-if>
+<sc-for list="{{ subjGroups }}" as="g" hint-placeholder-count="2">
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:6px 0 10px">{{ g.title }}</div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px">
+<sc-for list="{{ g.pins }}" as="sp" hint-placeholder-count="4">
+<div onClick="{{ sp.pick }}" style="cursor:pointer;min-width:0">
+<div style="width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--surface);border:2.5px solid {{ sp.ring }};box-sizing:border-box"><sc-if value="{{ sp.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ sp.img }}" alt="{{ sp.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
+<div style="font-size:10.5px;font-weight:700;line-height:1.2;margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ sp.name }}</div>
+</div>
+</sc-for>
+</div>
+</sc-for>
 </div>
 </sc-if>
 
@@ -3398,7 +3420,11 @@ class Component extends DCLogic {
       threadInitial: thread ? nameOf(thread.with).charAt(0) : "",
       threadSubject: thread && BY_ID[thread.subject] ? BY_ID[thread.subject].name : "",
       openThreadProfile: () => { if (thread && OTHERS.some(c => c.id === thread.with)) this.setState({ viewId: thread.with, threadId: null }); },
-      threadAbout: thread && BY_ID[thread.subject] ? "About: " + BY_ID[thread.subject].name : "Chat",
+      threadAbout: thread && BY_ID[thread.subject] ? "About: " + BY_ID[thread.subject].name : "＋ Pick a pin to talk about",
+      threadHasSubject: !!(thread && BY_ID[thread.subject]),
+      draftHint: thread && BY_ID[thread.subject] ? "Message about " + BY_ID[thread.subject].name + "…" : "Write a message…",
+      openSubjPick: () => this.setState({ subjPick: true, subjQuery: "" }),
+      ...this.subjPickVals(thread, net),
       threadMsgs: thread ? thread.msgs.map((m, i, all) => {
         const prev = all[i - 1], next = all[i + 1];
         const dayOf = t => t ? new Date(t).toDateString() : "";
@@ -3455,7 +3481,7 @@ class Component extends DCLogic {
         if (net && thread && e.target.value.trim() && Date.now() - (this._typingSent || 0) > 4000) { this._typingSent = Date.now(); apiCall("POST", "/typing", { to: thread.with }); }
       },
       threadTyping: !!(thread && s.peerTyping === thread.with), typingName: thread ? nameOf(thread.with).split(" ")[0] : "",
-      closeThread: () => this.setState({ threadId: null, draft: "", draftError: "" }),
+      closeThread: () => this.setState({ threadId: null, draft: "", draftError: "", subjPick: false }),
       sendMsg: () => {
         const text = s.draft.trim();
         if (!text) return;
@@ -3466,7 +3492,8 @@ class Component extends DCLogic {
           apiCall("POST", "/messages", { to: thread.with, pin: thread.subject, text }).then(r => {
             if (!r.ok) return this.setState({ draft: text, draftError: r.data.error || "Not sent. Try again." });
             const m = r.data.message;
-            this.setState({ netMsgs: Object.assign({}, this.state.netMsgs || {}, { [m.id]: m }), threads: (this.state.threads || []).filter(t => t.with !== thread.with) });
+            const picks = Object.assign({}, this.state.subjects || {}); delete picks[thread.with];
+            this.setState({ netMsgs: Object.assign({}, this.state.netMsgs || {}, { [m.id]: m }), threads: (this.state.threads || []).filter(t => t.with !== thread.with), subjects: picks });
           });
           return;
         }
@@ -3480,10 +3507,41 @@ class Component extends DCLogic {
         const existing = threads.find(t => t.with === id);
         if (existing) return this.setState({ tab: "trade", tradeTab: "messages", viewId: null, pinId: null, threadId: existing.id });
         if (!other) return;
-        const subjectPin = PINS.find(p => (other.extras || []).indexOf(p.id) > -1 && !s.owned.has(p.id)) || PINS.find(p => other.owned.has(p.id) && !s.owned.has(p.id)) || PINS.find(p => other.owned.has(p.id)) || null;
-        const t = { id: net ? "t-" + id : "t" + Date.now(), with: id, subject: subjectPin ? subjectPin.id : null, msgs: [] };
-        this.setState({ threads: (s.threads || []).filter(x => x.with !== id).concat(t), tab: "trade", tradeTab: "messages", viewId: null, pinId: null, threadId: t.id, toast: subjectPin ? "Started a message about " + subjectPin.name : "Started a message" });
+        const t = { id: net ? "t-" + id : "t" + Date.now(), with: id, subject: null, msgs: [] };
+        const picks = Object.assign({}, s.subjects || {}); delete picks[id];
+        this.setState({ threads: (s.threads || []).filter(x => x.with !== id).concat(t), subjects: picks, tab: "trade", tradeTab: "messages", viewId: null, pinId: null, threadId: t.id });
       }
+    };
+  }
+
+  subjPickVals(thread, net) {
+    const s = this.state;
+    if (!thread || !s.subjPick) return { subjPickOpen: false, subjGroups: [] };
+    const other = OTHERS.find(c => c.id === thread.with) || { owned: new Set(), extras: [], wants: [] };
+    const setSubj = pid => {
+      if (net) this.setState({ subjects: Object.assign({}, s.subjects || {}, { [thread.with]: pid }), subjPick: false });
+      else this.setState({ threads: (s.threads || []).map(t => t.id === thread.id ? Object.assign({}, t, { subject: pid }) : t), subjPick: false });
+    };
+    const q = (s.subjQuery || "").trim().toLowerCase();
+    const used = new Set();
+    const group = (title, list) => {
+      const pins = list.filter(p => p && !used.has(p.id) && (!q || p.name.toLowerCase().indexOf(q) > -1));
+      pins.forEach(p => used.add(p.id));
+      return { title, has: pins.length > 0, pins: pins.map(p => ({ id: p.id, name: p.name, img: p.img || "", hasImg: !!p.img,
+        ring: thread.subject === p.id ? "var(--gold)" : "transparent", pick: () => setSubj(p.id) })) };
+    };
+    const theirExtras = (other.extras || []).map(id => BY_ID[id]).filter(Boolean);
+    const groups = [
+      group("Their extras you need", theirExtras.filter(p => !s.owned.has(p.id))),
+      group("Your extras they want", (other.wants || []).filter(id => (s.extras || []).indexOf(id) > -1).map(id => BY_ID[id])),
+      group("They have, you don't", PINS.filter(p => other.owned.has(p.id) && !s.owned.has(p.id))),
+      group("All pins", PINS)
+    ];
+    return {
+      subjPickOpen: true, subjGroups: groups.filter(g => g.has), subjNone: groups.every(g => !g.has),
+      subjQuery: s.subjQuery || "", onSubjQuery: e => this.setState({ subjQuery: e.target.value }),
+      closeSubjPick: () => this.setState({ subjPick: false }),
+      clearSubj: () => setSubj(""), subjCanClear: !!BY_ID[thread.subject]
     };
   }
 
@@ -4449,10 +4507,11 @@ class Component extends DCLogic {
     Object.values(s.netMsgs || {}).sort((a, b) => a.id - b.id).forEach(m => {
       const other = m.from === me ? m.to : m.from;
       const t = by[other] || (by[other] = { id: "t-" + other, with: other, subject: m.pin || null, msgs: [], last: 0 });
-      if (m.pin) t.subject = m.pin;
+      t.subject = m.pin || null;
       t.msgs.push({ id: m.id, me: m.from === me, text: m.text, deleted: !!m.deleted, at: m.at }); t.last = m.at;
     });
     (s.threads || []).forEach(t => { if (!by[t.with]) by[t.with] = Object.assign({}, t, { id: "t-" + t.with, msgs: t.msgs || [], last: Date.now() }); });
+    const picks = s.subjects || {}; Object.values(by).forEach(t => { if (Object.prototype.hasOwnProperty.call(picks, t.with)) t.subject = picks[t.with] || null; });
     Object.values(by).forEach(t => { t.lastId = t.msgs.reduce((n, m) => Math.max(n, m.id || 0), 0); t.lastInId = t.msgs.reduce((n, m) => !m.me && !m.deleted ? Math.max(n, m.id || 0) : n, 0); });
     return Object.values(by).sort((a, b) => b.last - a.last);
   }
