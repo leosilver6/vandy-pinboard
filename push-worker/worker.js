@@ -243,6 +243,7 @@ export class Club {
     q(`CREATE TABLE IF NOT EXISTS swaps (id INTEGER PRIMARY KEY AUTOINCREMENT, from_id TEXT, to_id TEXT, give TEXT, get TEXT, note TEXT, status TEXT, created INTEGER, updated INTEGER)`);
     q(`CREATE INDEX IF NOT EXISTS swaps_to ON swaps(to_id, updated)`);
     q(`CREATE INDEX IF NOT EXISTS swaps_from ON swaps(from_id, updated)`);
+    q(`CREATE TABLE IF NOT EXISTS topics (a TEXT, b TEXT, pin TEXT, updated INTEGER, PRIMARY KEY (a, b))`);  // the pin a chat is about, shared by both people
     q(`CREATE TABLE IF NOT EXISTS reports (id INTEGER PRIMARY KEY AUTOINCREMENT, by_id TEXT, about_id TEXT, reason TEXT, note TEXT, context TEXT, status TEXT DEFAULT 'open', created INTEGER)`);
     q(`CREATE TABLE IF NOT EXISTS help (id INTEGER PRIMARY KEY AUTOINCREMENT, by_id TEXT, kind TEXT, body TEXT, reply TEXT, created INTEGER, replied INTEGER)`);
     q(`CREATE TABLE IF NOT EXISTS blocks (uid TEXT, bid TEXT, PRIMARY KEY (uid, bid))`);
@@ -339,6 +340,10 @@ export class Club {
     return v;
   }
 
+  setTopic(x, y, pin, t) {
+    const [a, b] = x < y ? [x, y] : [y, x];
+    this.run("INSERT OR REPLACE INTO topics (a, b, pin, updated) VALUES (?, ?, ?, ?)", a, b, pin, t);
+  }
   emailOn() { return !!(this.env.EMAIL_URL && this.env.EMAIL_SECRET); }
   async sendCode(email, purpose) {
     const a = new Uint32Array(1); crypto.getRandomValues(a);
@@ -583,7 +588,19 @@ export class Club {
         const swaps = this.rows("SELECT * FROM swaps WHERE (to_id = ? OR from_id = ?) AND updated >= ? ORDER BY id LIMIT 500", u.id, u.id, since)
           .map(x => ({ id: x.id, from: x.from_id, to: x.to_id, give: parse(x.give, []), get: parse(x.get, []), note: x.note || "", status: x.status, at: x.created, updated: x.updated }));
         const help = this.rows("SELECT id, kind, body, reply, created, replied FROM help WHERE by_id = ? AND (created >= ? OR replied >= ?) ORDER BY id", u.id, since, since);
-        return json({ messages, swaps, help, now: Date.now() });
+        const topics = this.rows("SELECT * FROM topics WHERE (a = ? OR b = ?) AND updated >= ?", u.id, u.id, since)
+          .map(x => ({ with: x.a === u.id ? x.b : x.a, pin: x.pin || null, at: x.updated }));
+        return json({ messages, swaps, help, topics, now: Date.now() });
+      }
+      if (path === "/topic" && m === "POST") {
+        const u = await this.auth(req);
+        this.limit("topic:" + u.id, 120, HOUR);
+        const to = this.row("SELECT id FROM users WHERE id = ? AND deleted = 0", str(body.with, 32));
+        if (!to || to.id === u.id) fail(404, "That collector isn't on Pinboard anymore.");
+        if (this.blockedEither(u.id, to.id)) fail(403, "You can't message this collector.");
+        const pin = str(body.pin, 64) || null, t = this.now();
+        this.setTopic(u.id, to.id, pin, t);
+        return json({ topic: { with: to.id, pin, at: t } });
       }
       if (path === "/messages" && m === "POST") {
         const u = await this.auth(req);
@@ -596,6 +613,7 @@ export class Club {
         const t = this.now();
         this.run("INSERT INTO messages (from_id, to_id, pin, body, created) VALUES (?, ?, ?, ?, ?)", u.id, to.id, str(body.pin, 64) || null, text, t);
         const id = this.row("SELECT last_insert_rowid() AS id").id;
+        this.setTopic(u.id, to.id, str(body.pin, 64) || null, t);
         if (this.typing) this.typing.delete(u.id + ">" + to.id);
         if (!this.row("SELECT 1 AS x FROM mutes WHERE uid = ? AND mid = ?", to.id, u.id))
           await this.pushTo(to.id, { title: "Message from " + u.name, body: text.slice(0, 120), tag: "msg-" + u.id, url: "./" });

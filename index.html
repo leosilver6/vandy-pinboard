@@ -2638,7 +2638,7 @@ function freshUser() {
     threads: [], threadId: null, notifs: [], notifPrefs: { drops: true, reminders: true, swaps: true, messages: true, news: true },
     helpText: "", draft: "", instagram: "", favoritePin: null, rateFor: null,
     backupCode: "", backupDone: false, restoreOpen: false, restoreText: "", restoreArmed: false,
-    uid: null, netMsgs: {}, netSwaps: {}, netHelp: {}, appliedSwaps: [], migrateNeedsHandle: false, archived: {}, lastRead: {}, msgSel: null, showArchived: false, verified: false, verifySent: false, verifyCode: "",
+    uid: null, netMsgs: {}, netSwaps: {}, netHelp: {}, netTopics: {}, appliedSwaps: [], migrateNeedsHandle: false, archived: {}, lastRead: {}, msgSel: null, showArchived: false, verified: false, verifySent: false, verifyCode: "",
     ccOpen: false, ccClub: null, ccTokenInput: "", ccMsg: "", ccDirty: false, cmpOpen: false, cmpOther: null, cmpQr: "", picker: null, pinId: null, viewId: null, swapWith: null
   };
 }
@@ -3547,8 +3547,8 @@ class Component extends DCLogic {
           apiCall("POST", "/messages", { to: thread.with, pin: thread.subject, text }).then(r => {
             if (!r.ok) return this.setState({ draft: text, draftError: r.data.error || "Not sent. Try again." });
             const m = r.data.message;
-            const picks = Object.assign({}, this.state.subjects || {}); delete picks[thread.with];
-            this.setState({ netMsgs: Object.assign({}, this.state.netMsgs || {}, { [m.id]: m }), threads: (this.state.threads || []).filter(t => t.with !== thread.with), subjects: picks });
+            const tops = Object.assign({}, this.state.netTopics || {}, { [thread.with]: { pin: m.pin || null, at: m.at } });
+            this.setState({ netMsgs: Object.assign({}, this.state.netMsgs || {}, { [m.id]: m }), threads: (this.state.threads || []).filter(t => t.with !== thread.with), netTopics: tops });
           });
           return;
         }
@@ -3563,8 +3563,7 @@ class Component extends DCLogic {
         if (existing) return this.setState({ tab: "trade", tradeTab: "messages", viewId: null, pinId: null, threadId: existing.id });
         if (!other) return;
         const t = { id: net ? "t-" + id : "t" + Date.now(), with: id, subject: null, msgs: [] };
-        const picks = Object.assign({}, s.subjects || {}); delete picks[id];
-        this.setState({ threads: (s.threads || []).filter(x => x.with !== id).concat(t), subjects: picks, tab: "trade", tradeTab: "messages", viewId: null, pinId: null, threadId: t.id });
+        this.setState({ threads: (s.threads || []).filter(x => x.with !== id).concat(t), tab: "trade", tradeTab: "messages", viewId: null, pinId: null, threadId: t.id });
       }
     };
   }
@@ -3574,7 +3573,16 @@ class Component extends DCLogic {
     if (!thread || !s.subjPick) return { subjPickOpen: false, subjGroups: [] };
     const other = OTHERS.find(c => c.id === thread.with) || { owned: new Set(), extras: [], wants: [] };
     const setSubj = pid => {
-      if (net) this.setState({ subjects: Object.assign({}, s.subjects || {}, { [thread.with]: pid }), subjPick: false });
+      if (net) {
+        const before = (s.netTopics || {})[thread.with];
+        const save = (tp) => { const all = Object.assign({}, this.state.netTopics || {}); if (tp) all[thread.with] = tp; else delete all[thread.with]; this.setState({ netTopics: all });
+          try { const ib = JSON.parse(localStorage.getItem("vp-inbox") || "null"); if (ib) { ib.topics = all; localStorage.setItem("vp-inbox", JSON.stringify(ib)); } } catch (e) {} };
+        save({ pin: pid || null, at: Date.now() + 1 }); this.setState({ subjPick: false });
+        apiCall("POST", "/topic", { with: thread.with, pin: pid || "" }).then(r => {
+          if (r.ok) save({ pin: r.data.topic.pin, at: r.data.topic.at });
+          else { save(before); this.setState({ toast: r.data.error || "Couldn't save the pin. Check your signal." }); }
+        });
+      }
       else this.setState({ threads: (s.threads || []).map(t => t.id === thread.id ? Object.assign({}, t, { subject: pid }) : t), subjPick: false });
     };
     const q = (s.subjQuery || "").trim().toLowerCase();
@@ -4262,7 +4270,7 @@ class Component extends DCLogic {
       try { ["vp-members", "vp-inbox", "vp-dirty"].forEach(k => localStorage.removeItem(k)); } catch (e) {}
       this._membersSince = 0; this._inboxSince = 0; this._memberRaw = []; this._boardSig = null;
       this.setState(Object.assign(freshUser(), { stage: "email", hasAccount: false, email: "", acctEmail: "", pwHash: "", pwSalt: "", pw: "", pw2: "", uid: null,
-        netMsgs: {}, netSwaps: {}, netHelp: {}, appliedSwaps: [], settingsOpen: false, settingsSec: null, displayName: "", handle: "", toast: "Signed out" }), () => this.persist());
+        netMsgs: {}, netSwaps: {}, netHelp: {}, netTopics: {}, appliedSwaps: [], settingsOpen: false, settingsSec: null, displayName: "", handle: "", toast: "Signed out" }), () => this.persist());
     };
     const go = ep => apiCall("POST", "/logout", ep ? { endpoint: ep } : {}).then(done, done);
     const swSub = "serviceWorker" in navigator ? navigator.serviceWorker.ready.then(r => r.pushManager && r.pushManager.getSubscription()) : Promise.resolve(null);
@@ -4366,7 +4374,7 @@ class Component extends DCLogic {
         deriveKey(v, s.pw).then(k => apiCall("POST", "/reset", { email: v, code: s.resetCode, pwKey: k })).then(r => {
           if (!r.ok) return this.setState({ resetting: false, resetError: r.data.error || "Couldn't reset. Try again." });
           setTok(r.data.token); OTHERS.length = 0;
-          this.setState(Object.assign(freshUser(), { resetting: false, netMsgs: {}, netSwaps: {}, netHelp: {}, appliedSwaps: [] }),
+          this.setState(Object.assign(freshUser(), { resetting: false, netMsgs: {}, netSwaps: {}, netHelp: {}, netTopics: {}, appliedSwaps: [] }),
             () => this.applyUser(r.data.user, { pw: "", pw2: "", resetCode: "", tab: "home", toast: "Password changed · you're signed in" }));
         });
       },
@@ -4450,7 +4458,7 @@ class Component extends DCLogic {
       const m = JSON.parse(localStorage.getItem("vp-members") || "null");
       if (m && Array.isArray(m.list)) { OTHERS.length = 0; m.list.forEach(u => { if (!u.deleted) OTHERS.push(memberFrom(u)); }); this._membersSince = m.since || 0; this._memberRaw = m.list; }
       const ib = JSON.parse(localStorage.getItem("vp-inbox") || "null");
-      if (ib) { this._inboxSince = ib.since || 0; this.setState({ netMsgs: ib.messages || {}, netSwaps: ib.swaps || {}, netHelp: ib.help || {} }); }
+      if (ib) { this._inboxSince = ib.since || 0; this.setState({ netMsgs: ib.messages || {}, netSwaps: ib.swaps || {}, netHelp: ib.help || {}, netTopics: ib.topics || {} }); }
     } catch (e) {}
   }
   syncAll(full) {
@@ -4474,13 +4482,14 @@ class Component extends DCLogic {
         patch.netTick = Date.now();
       }
       if (ir.ok) {
-        const msgs = Object.assign({}, isince ? this.state.netMsgs || {} : {}), swaps = Object.assign({}, isince ? this.state.netSwaps || {} : {}), help = Object.assign({}, isince ? this.state.netHelp || {} : {});
+        const msgs = Object.assign({}, isince ? this.state.netMsgs || {} : {}), swaps = Object.assign({}, isince ? this.state.netSwaps || {} : {}), help = Object.assign({}, isince ? this.state.netHelp || {} : {}), topics = Object.assign({}, isince ? this.state.netTopics || {} : {});
+        (ir.data.topics || []).forEach(t => { if (!topics[t.with] || topics[t.with].at <= t.at) topics[t.with] = { pin: t.pin, at: t.at }; });
         ir.data.messages.forEach(m => { msgs[m.id] = m; });
         ir.data.swaps.forEach(w => { swaps[w.id] = w; });
         ir.data.help.forEach(h => { help[h.id] = h; });
         this._inboxSince = Math.max(0, (ir.data.now || Date.now()) - 120000);
-        Object.assign(patch, { netMsgs: msgs, netSwaps: swaps, netHelp: help });
-        try { localStorage.setItem("vp-inbox", JSON.stringify({ since: this._inboxSince, messages: msgs, swaps, help })); } catch (e) {}
+        Object.assign(patch, { netMsgs: msgs, netSwaps: swaps, netHelp: help, netTopics: topics });
+        try { localStorage.setItem("vp-inbox", JSON.stringify({ since: this._inboxSince, messages: msgs, swaps, help, topics })); } catch (e) {}
       }
       this.setState(patch, () => this.applyCompletedSwaps());
     }).catch(() => { this._syncing = false; });
@@ -4578,7 +4587,8 @@ class Component extends DCLogic {
       t.msgs.push({ id: m.id, me: m.from === me, text: m.text, deleted: !!m.deleted, at: m.at }); t.last = m.at;
     });
     (s.threads || []).forEach(t => { if (!by[t.with]) by[t.with] = Object.assign({}, t, { id: "t-" + t.with, msgs: t.msgs || [], last: Date.now() }); });
-    const picks = s.subjects || {}; Object.values(by).forEach(t => { if (Object.prototype.hasOwnProperty.call(picks, t.with)) t.subject = picks[t.with] || null; });
+    const tops = s.netTopics || {};
+    Object.values(by).forEach(t => { const tp = tops[t.with]; const lastAt = t.msgs.length ? (t.msgs[t.msgs.length - 1].at || 0) : 0; if (tp && tp.at >= lastAt) t.subject = tp.pin || null; });
     Object.values(by).forEach(t => { t.lastId = t.msgs.reduce((n, m) => Math.max(n, m.id || 0), 0); t.lastInId = t.msgs.reduce((n, m) => !m.me && !m.deleted ? Math.max(n, m.id || 0) : n, 0); });
     return Object.values(by).sort((a, b) => b.last - a.last);
   }
