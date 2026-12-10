@@ -435,10 +435,13 @@ button:active,a:active{transform:scale(.965)}
 </div>
 </div>
 
+<div style="display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 2px 12px;font-size:11.5px;font-weight:700;color:var(--ink3)">
+<sc-for list="{{ rarityKey }}" as="rk" hint-placeholder-count="5"><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;border:3px solid {{ rk.color }};box-sizing:border-box"></span>{{ rk.label }}</span></sc-for>
+</div>
 <div style="display:grid;grid-template-columns:{{ gridCols }};gap:{{ gridGap }}">
 <sc-for list="{{ collPins }}" as="pin" hint-placeholder-count="12">
 <div onPointerDown="{{ pin.down }}" onContextMenu="{{ pin.ctx }}" onClick="{{ pin.click }}" style="min-width:0;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation">
-<div style="position:relative;width:100%;aspect-ratio:1;border-radius:{{ tileRadius }};overflow:hidden;background:var(--surface);border:2px solid {{ pin.ring }};box-shadow:0 2px 8px rgba(22,24,28,.07);">
+<div style="position:relative;width:100%;aspect-ratio:1;border-radius:{{ tileRadius }};overflow:hidden;background:var(--surface);border:3px solid {{ pin.ring }};box-shadow:0 2px 8px rgba(22,24,28,.07);">
 <sc-if value="{{ pin.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ pin.img }}" alt="{{ pin.name }}" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;filter:{{ pin.filter }};pointer-events:none"></sc-if>
 <sc-if value="{{ pin.noImg }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4px;text-align:center;background:var(--surface);font-size:{{ soonSize }};line-height:1.2;font-weight:700;color:var(--ink3);filter:{{ pin.filter }}">Image coming soon</div>
@@ -446,12 +449,14 @@ button:active,a:active{transform:scale(.965)}
 <sc-if value="{{ pin.secret }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;top:{{ badgeInset }};left:{{ badgeInset }};padding:{{ secretPad }};border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-size:{{ secretSize }};font-weight:800;letter-spacing:.06em;text-transform:uppercase;pointer-events:none">{{ secretLabel }}</div>
 </sc-if>
+<sc-if value="{{ pin.hasSpare }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:{{ badgeInset }};bottom:{{ badgeInset }};padding:{{ sparePad }};border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:{{ spareSize }};font-weight:800;pointer-events:none">{{ pin.spareLabel }}</div>
+</sc-if>
 <sc-if value="{{ pin.have }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;right:{{ badgeInset }};bottom:{{ badgeInset }};width:{{ checkSize }};height:{{ checkSize }};border-radius:999px;background:var(--gold);color:var(--on-gold);display:flex;align-items:center;justify-content:center;font-size:{{ checkFont }};font-weight:800;pointer-events:none">✓</div>
 </sc-if>
 </div>
 <div style="font-size:{{ nameSize }};font-weight:700;line-height:1.2;margin-top:6px;color:{{ pin.nameColor }};display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere">{{ pin.name }}</div>
-<sc-if value="{{ showRarity }}" hint-placeholder-val="{{ true }}"><div style="font-size:10.5px;color:var(--ink4);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ pin.rarity }}</div></sc-if>
 </div>
 </sc-for>
 </div>
@@ -1269,7 +1274,7 @@ Only you see this
 <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin:0 -20px;padding-left:20px;padding-right:20px">
 <sc-for list="{{ detailExtras }}" as="t" hint-placeholder-count="4">
 <div onClick="{{ t.open }}" style="width:76px;flex:none;cursor:pointer">
-<div style="width:76px;height:76px;border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:0 2px 8px rgba(22,24,28,.08)"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
+<div style="position:relative;width:76px;height:76px;border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:0 2px 8px rgba(22,24,28,.08)"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ t.multi }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:4px;bottom:4px;padding:1px 6px;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:10.5px;font-weight:800">×{{ t.count }}</div></sc-if></div>
 <div style="font-size:11px;font-weight:700;line-height:1.25;margin-top:6px">{{ t.name }}</div>
 </div>
 </sc-for>
@@ -1280,19 +1285,28 @@ Only you see this
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Their board</div>
 <div style="font-size:11.5px;color:var(--ink4)">{{ detailBoardCount }} pins owned</div>
 </div>
-<div style="display:grid;grid-template-columns:{{ gridCols }};gap:10px">
-<sc-for list="{{ detailTiles }}" as="tile" hint-placeholder-count="12">
-<div>
-<div style="position:relative;width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--surface);border:2px solid {{ tile.ring }}">
-<sc-if value="{{ tile.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ tile.img }}" alt="{{ tile.name }}" style="width:100%;height:100%;object-fit:cover;display:block;filter:{{ tile.filter }}"></sc-if>
-<sc-if value="{{ tile.noImg }}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:6px;text-align:center;background:var(--surface);font-size:9.5px;font-weight:700;color:var(--ink3);filter:{{ tile.filter }}">Image coming soon</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 2px 12px;font-size:11.5px;font-weight:700;color:var(--ink3)">
+<sc-for list="{{ rarityKey }}" as="rk" hint-placeholder-count="5"><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;border:3px solid {{ rk.color }};box-sizing:border-box"></span>{{ rk.label }}</span></sc-for>
+</div>
+<div style="display:grid;grid-template-columns:{{ gridCols }};gap:{{ gridGap }}">
+<sc-for list="{{ detailTiles }}" as="pin" hint-placeholder-count="12">
+<div onPointerDown="{{ pin.down }}" onContextMenu="{{ pin.ctx }}" onClick="{{ pin.click }}" style="min-width:0;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation">
+<div style="position:relative;width:100%;aspect-ratio:1;border-radius:{{ tileRadius }};overflow:hidden;background:var(--surface);border:3px solid {{ pin.ring }};box-shadow:0 2px 8px rgba(22,24,28,.07);">
+<sc-if value="{{ pin.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ pin.img }}" alt="{{ pin.name }}" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;filter:{{ pin.filter }};pointer-events:none"></sc-if>
+<sc-if value="{{ pin.noImg }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4px;text-align:center;background:var(--surface);font-size:{{ soonSize }};line-height:1.2;font-weight:700;color:var(--ink3);filter:{{ pin.filter }}">Image coming soon</div>
 </sc-if>
-<sc-if value="{{ tile.secret }}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;top:5px;left:5px;padding:1px 6px;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-size:8.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase">Secret</div>
+<sc-if value="{{ pin.secret }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;top:{{ badgeInset }};left:{{ badgeInset }};padding:{{ secretPad }};border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-size:{{ secretSize }};font-weight:800;letter-spacing:.06em;text-transform:uppercase;pointer-events:none">{{ secretLabel }}</div>
+</sc-if>
+<sc-if value="{{ pin.hasSpare }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:{{ badgeInset }};bottom:{{ badgeInset }};padding:{{ sparePad }};border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:{{ spareSize }};font-weight:800;pointer-events:none">{{ pin.spareLabel }}</div>
+</sc-if>
+<sc-if value="{{ pin.have }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;right:{{ badgeInset }};bottom:{{ badgeInset }};width:{{ checkSize }};height:{{ checkSize }};border-radius:999px;background:var(--gold);color:var(--on-gold);display:flex;align-items:center;justify-content:center;font-size:{{ checkFont }};font-weight:800;pointer-events:none">✓</div>
 </sc-if>
 </div>
-<div style="font-size:10.5px;font-weight:700;line-height:1.25;margin-top:6px;color:{{ tile.nameColor }}">{{ tile.name }}</div>
+<div style="font-size:{{ nameSize }};font-weight:700;line-height:1.2;margin-top:6px;color:{{ pin.nameColor }};display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere">{{ pin.name }}</div>
 </div>
 </sc-for>
 </div>
@@ -2609,11 +2623,11 @@ function dayLabel(t) {
 // Every pin (official and secret): tier from the share of active collectors who own it, blended with a starting
 // guess while the club is small. Each tier is worth points; score = points owned.
 const TIERS = [
-  { key: "Legendary", max: 0.04, pts: 8, color: "var(--navy-deep)", bg: "var(--blue-l)" },
-  { key: "Epic", max: 0.10, pts: 5, color: "var(--gold-3)", bg: "var(--gold-soft)" },
-  { key: "Rare", max: 0.25, pts: 3, color: "var(--navy-fg)", bg: "var(--blue-tint)" },
-  { key: "Uncommon", max: 0.50, pts: 2, color: "var(--gold-deep)", bg: "var(--gold-tint2)" },
-  { key: "Common", max: 1.01, pts: 1, color: "var(--ink2)", bg: "var(--line2)" }
+  { key: "Legendary", max: 0.04, pts: 8, color: "var(--navy-deep)", bg: "var(--blue-l)", ring: "#e0a91b" },
+  { key: "Epic", max: 0.10, pts: 5, color: "var(--gold-3)", bg: "var(--gold-soft)", ring: "#8b5cc4" },
+  { key: "Rare", max: 0.25, pts: 3, color: "var(--navy-fg)", bg: "var(--blue-tint)", ring: "#3b82d6" },
+  { key: "Uncommon", max: 0.50, pts: 2, color: "var(--gold-deep)", bg: "var(--gold-tint2)", ring: "#3f9d5f" },
+  { key: "Common", max: 1.01, pts: 1, color: "var(--ink2)", bg: "var(--line2)", ring: "#b4ada0" }
 ];
 const START_SHARE = { 1: 0.6, 1.5: 0.3, 2: 0.12 };  // officers' optional starting guess for official pins
 const SECRET_START = 0.15;                           // secret pins weren't advertised, so they start out Rare
@@ -3143,22 +3157,28 @@ class Component extends DCLogic {
       collPctW: st.pct.toFixed(1) + "%",
       collRank: st.rank, collRankBg: RANK_BG[st.rank], collRankFg: RANK_COLOR[st.rank],
       collSecretOwned: st.secretOwned, collSecretTotal: st.secretTotal,
-      collPins: pool.map(p => {
-        const have = s.owned.has(p.id);
-        return {
-          id: p.id, name: p.name, img: p.img || "", noImg: !p.img, hasImg: !!p.img,
-          have, secret: p.secret && (this.props.showSecretBadges ?? true),
-          filter: have ? "none" : this.missingFilter(),
-          ring: have ? "var(--gold)" : "transparent",
-          nameColor: have ? "var(--ink)" : "var(--ink3)",
-          rarity: (() => { const r = rarityTable(this.everyone())[p.id]; return r ? r.tier.key + " · " + r.pts : "—"; })(),
-          down: e => { this._tapXY = e && e.clientX != null ? [e.clientX, e.clientY] : null; },
-          ctx: e => { e.preventDefault(); },
-          click: e => this.tapPin(p.id, e)
-        };
-      })
+      collPins: (rt => pool.map(p => this.pinTile(Object.assign(this.me(), { extras: s.extras || [], extraCounts: s.extraCounts || {} }), p, rt)))(rarityTable(this.everyone())),
+      rarityKey: this.rarityLegend()
     };
   }
+
+  // one grid tile: border color = live rarity tier, ×N = spare copies up for trade
+  pinTile(person, p, rt) {
+    const have = person.owned.has(p.id), tier = (rt[p.id] || {}).tier || TIERS[4];
+    const spare = have && (person.extras || []).indexOf(p.id) > -1 ? ((person.extraCounts || {})[p.id] || 1) : 0;
+    return {
+      id: p.id, name: p.name, img: p.img || "", noImg: !p.img, hasImg: !!p.img,
+      have, secret: p.secret && (this.props.showSecretBadges ?? true),
+      filter: have ? "none" : this.missingFilter(),
+      ring: tier.ring + (have ? "" : "8c"), tierName: tier.key,
+      hasSpare: spare > 0, spareLabel: "×" + spare,
+      nameColor: have ? "var(--ink)" : "var(--ink3)",
+      down: e => { this._tapXY = e && e.clientX != null ? [e.clientX, e.clientY] : null; },
+      ctx: e => { e.preventDefault(); },
+      click: e => this.tapPin(p.id, e)
+    };
+  }
+  rarityLegend() { return TIERS.slice().reverse().map(t => ({ label: t.key, color: t.ring })); }
 
   tiles(person, year) {
     const pool = year === "Overall" ? PINS : PINS.filter(p => p.year === year);
@@ -3613,7 +3633,7 @@ class Component extends DCLogic {
     const place = this.board("Overall").find(r => r.person.id === id).place;
     const theyHave = (person.extras || []).filter(pid => BY_ID[pid] && !this.state.owned.has(pid)).length;
     const theyNeed = (person.wants || []).filter(pid => (this.state.extras || []).indexOf(pid) > -1).length;
-    const pthumbs = ids => (ids || []).filter(pid => BY_ID[pid]).map(pid => ({ id: pid, name: BY_ID[pid].name, img: BY_ID[pid].img || "", hasImg: !!BY_ID[pid].img, open: () => this.setState({ pinId: pid }) }));
+    const pthumbs = (ids, counts) => (ids || []).filter(pid => BY_ID[pid]).map(pid => ({ id: pid, name: BY_ID[pid].name, img: BY_ID[pid].img || "", hasImg: !!BY_ID[pid].img, multi: ((counts || {})[pid] || 1) > 1, count: (counts || {})[pid] || 1, open: () => this.setState({ pinId: pid }) }));
     return {
       detailName: person.name, detailHandle: person.handle, detailHasFav: !!(person.favoritePin && BY_ID[person.favoritePin]), detailFav: person.favoritePin && BY_ID[person.favoritePin] ? BY_ID[person.favoritePin].name : "", detailOfficer: !!person.officer,
       detailInitial: person.name.charAt(0),
@@ -3624,7 +3644,7 @@ class Component extends DCLogic {
       detailSecret: st.secretOwned, detailSecretTotal: st.secretTotal,
       detailPlace: place, detailIsMe: !!person.isMe, detailNotMe: !person.isMe,
       detailTheyHave: theyHave, detailTheyNeed: theyNeed,
-      detailWants: pthumbs(person.wants), detailExtras: pthumbs(person.extras),
+      detailWants: pthumbs(person.wants), detailExtras: pthumbs(person.extras, person.extraCounts || {}),
       detailHasWants: !person.isMe && (person.wants || []).length > 0, detailHasExtras: !person.isMe && (person.extras || []).length > 0,
       detailRequested: this.state.requested.indexOf(id) > -1,
       detailBtnLabel: this.state.requested.indexOf(id) > -1 ? "Swap requested" : "Build a swap",
@@ -3632,7 +3652,7 @@ class Component extends DCLogic {
       detailBtnFg: this.state.requested.indexOf(id) > -1 ? "var(--ink2)" : "var(--on-gold)",
       detailRequest: () => this.setState({ swapWith: id, swapGive: [], swapGet: [] }),
       detailMessage: () => this.dmVals().startThread(id),
-      detailTiles: this.tiles(person, "Overall").filter(t => t.have),
+      detailTiles: (rt => PINS.map(p => this.pinTile(person, p, rt)))(rarityTable(this.everyone())),
       detailBoardCount: PINS.filter(p => person.owned.has(p.id)).length,
       closeDetail: () => this.setState({ viewId: null })
     };
@@ -3695,7 +3715,7 @@ class Component extends DCLogic {
       checkSize: size >= 5 ? "16px" : size === 4 ? "20px" : "24px", checkFont: size >= 5 ? "10px" : size === 4 ? "11.5px" : "13px",
       secretLabel: size >= 5 ? "S" : "Secret", secretPad: size >= 5 ? "1px 5px" : "2px 7px", secretSize: size >= 5 ? "8.5px" : "9px",
       nameSize: size >= 5 ? "9.5px" : size === 4 ? "10.5px" : "11.5px", soonSize: size >= 5 ? "8px" : "10.5px",
-      showRarity: size < 5,
+      spareSize: size >= 5 ? "8.5px" : size === 4 ? "9.5px" : "10.5px", sparePad: size >= 5 ? "0 4px" : "1px 6px",
       hasAccount: s.hasAccount, noAccount: !s.hasAccount,
       startSignUp: () => this.setState({ stage: "email", email: "", code: "", emailError: "", codeError: "" }),
       onHome: !s.viewId && s.tab === "home",
