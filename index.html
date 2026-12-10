@@ -104,17 +104,19 @@ html.vp-gate #vp-install{color:#f2efe6}
 <script>
 (function () {
   var t0 = Date.now(), done = false;
-  window.__vpReady = function () {
+  window.__vpReady = function (imgs) {
     if (done) return; done = true;
     var fonts = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
-    var cap = new Promise(function (r) { setTimeout(r, 1500); });
-    Promise.race([fonts, cap]).then(function () {
+    // warm up the pin art so tiles appear complete, not one by one
+    var art = Promise.all((imgs || []).slice(0, 80).map(function (src) { return new Promise(function (r) { var im = new Image(); im.onload = im.onerror = r; im.src = src; }); }));
+    var cap = new Promise(function (r) { setTimeout(r, 2000); });
+    Promise.race([Promise.all([fonts, art]), cap]).then(function () {
       setTimeout(function () {
         requestAnimationFrame(function () { requestAnimationFrame(function () {
           var el = document.getElementById("vp-splash"); if (!el) return;
           el.className = "vp-out"; setTimeout(function () { el.parentNode && el.parentNode.removeChild(el); }, 320);
         }); });
-      }, Math.max(0, 700 - (Date.now() - t0)));
+      }, Math.max(0, 1500 - (Date.now() - t0)));
     });
   };
   setTimeout(function () { window.__vpReady(); }, 8000); // never stuck on the launch screen
@@ -443,14 +445,16 @@ button:active,a:active{transform:scale(.965)}
 <button onClick="{{ clearQuery }}" aria-label="Clear search" style="position:absolute;right:8px;top:7px;width:30px;height:30px;border:none;border-radius:999px;background:var(--surface);color:var(--ink3);font-size:14px;cursor:pointer">✕</button>
 </sc-if>
 </div>
-<div style="position:relative;flex:none;height:44px;padding:0 14px 0 12px;box-sizing:border-box;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink2);display:flex;align-items:center;gap:6px;font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:800">
-<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"></path></svg>{{ sortShort }}
-<select value="{{ sortPref }}" onChange="{{ onSort }}" aria-label="Sort pins" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer">
-<sc-for list="{{ sortOpts }}" as="so" hint-placeholder-count="4"><option value="{{ so.v }}">{{ so.label }}</option></sc-for>
-</select>
-</div>
 </div>
 
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+<div style="flex:none;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink4);padding-left:4px">Sort</div>
+<div style="flex:1;display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface)">
+<sc-for list="{{ sortChips }}" as="sc" hint-placeholder-count="3">
+<button onClick="{{ sc.pick }}" aria-label="{{ sc.aria }}" style="flex:1;height:30px;border:none;border-radius:999px;background:{{ sc.bg }};color:{{ sc.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap">{{ sc.label }}</button>
+</sc-for>
+</div>
+</div>
 <div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:16px">
 <sc-for list="{{ ownChips }}" as="chip" hint-placeholder-count="3">
 <button onClick="{{ chip.pick }}" style="flex:1;height:34px;border:none;border-radius:999px;background:{{ chip.bg }};color:{{ chip.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:700;cursor:pointer">{{ chip.label }}</button>
@@ -879,8 +883,6 @@ button:active,a:active{transform:scale(.965)}
 </sc-for>
 </div>
 
-<button onClick="{{ shareBoard }}" style="width:100%;height:46px;margin-top:22px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">{{ shareLabel }}</button>
-<button onClick="{{ inviteFriends }}" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Invite friends to Pinboard</button>
 <div style="display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 10px">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Looking for</div>
 <button onClick="{{ editWants }}" style="border:none;background:none;padding:0;font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;color:var(--gold-deep);cursor:pointer">{{ wantEditLabel }}</button>
@@ -946,6 +948,8 @@ Only you see this
 <div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Swaps you finish in person will be logged here.</div>
 </sc-if>
 
+<button onClick="{{ shareBoard }}" style="width:100%;height:46px;margin-top:22px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">{{ shareLabel }}</button>
+<button onClick="{{ inviteFriends }}" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Invite friends to Pinboard</button>
 <div style="margin-top:26px;background:var(--card);border-radius:26px;overflow:hidden;box-shadow:0 2px 10px rgba(22,24,28,.05)">
 <button onClick="{{ toggleSettings }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
 <div style="width:36px;height:36px;flex:none;border-radius:999px;background:var(--surface);color:var(--ink2);display:flex;align-items:center;justify-content:center">
@@ -954,271 +958,7 @@ Only you see this
 <div style="flex:1;min-width:0;font-size:15.5px;font-weight:800">Settings</div>
 <div style="flex:none;color:var(--ink4);font-size:17px;font-weight:800;transform:rotate({{ settingsRot }}deg);transition:transform .2s ease">›</div>
 </button>
-<sc-if value="{{ settingsOpen }}" hint-placeholder-val="{{ false }}">
-<div style="animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
-<div style="height:6px;margin-top:6px;border-top:1px solid var(--line2)"></div>
-<sc-if value="{{ notifPrefsLive }}" hint-placeholder-val="{{ false }}">
-<button onClick="{{ sec_notifs.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
-<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--gold-tint2);color:var(--gold-deep);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
-<div style="flex:1;min-width:0">
-<div style="font-size:14.5px;font-weight:700">Notifications</div>
-<div style="font-size:12px;color:var(--ink3);margin-top:1px">Choose what alerts you get</div>
-</div>
-<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_notifs.rot }}deg);transition:transform .2s ease">›</div>
-</button>
-<sc-if value="{{ sec_notifs.open }}" hint-placeholder-val="{{ false }}">
-<div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
-<sc-for list="{{ notifPrefList }}" as="p" hint-placeholder-count="5">
-<div onClick="{{ p.toggle }}" style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid {{ p.rule }};cursor:pointer">
-<div style="flex:1;min-width:0">
-<div style="font-size:13.5px;font-weight:700">{{ p.label }}</div>
-<div style="font-size:12px;line-height:1.35;color:var(--ink3);margin-top:1px">{{ p.sub }}</div>
-</div>
-<div style="width:46px;height:28px;flex:none;border-radius:999px;background:{{ p.track }};padding:3px;box-sizing:border-box;display:flex;justify-content:{{ p.align }};transition:background-color .18s ease">
-<div style="width:22px;height:22px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(22,24,28,.25)"></div>
-</div>
-</div>
-</sc-for>
-</div>
-</sc-if>
-</sc-if>
-<sc-if value="{{ pushAvailable }}" hint-placeholder-val="{{ false }}">
-<button onClick="{{ sec_alerts.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
-<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--gold-tint2);color:var(--gold-deep);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
-<div style="flex:1;min-width:0">
-<div style="font-size:14.5px;font-weight:700">Lock-screen alerts</div>
-<div style="font-size:12px;color:var(--ink3);margin-top:1px">{{ pushSub }}</div>
-</div>
-<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_alerts.rot }}deg);transition:transform .2s ease">›</div>
-</button>
-<sc-if value="{{ sec_alerts.open }}" hint-placeholder-val="{{ false }}">
-<div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
-<sc-if value="{{ pushIsOn }}" hint-placeholder-val="{{ false }}">
-<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px">Alerts are on. You'll get pin drops 1 hour before and when they start, plus club announcements.</div>
-<button onClick="{{ pushTest }}" style="width:100%;height:46px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">{{ pushTestLabel }}</button>
-<button onClick="{{ pushOff }}" style="width:100%;height:44px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Turn off alerts</button>
-</sc-if>
-<sc-if value="{{ pushCanTurnOn }}" hint-placeholder-val="{{ true }}">
-<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px">Get pin drops (1 hour before and when they start) and club announcements on your lock screen, even when Pinboard is closed.</div>
-<button onClick="{{ pushOn }}" style="width:100%;height:46px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">{{ pushOnLabel }}</button>
-</sc-if>
-<sc-if value="{{ pushBlockedOrUnsupported }}" hint-placeholder-val="{{ false }}">
-<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px">{{ pushHelp }}</div>
-</sc-if>
-<div style="min-height:16px;font-size:12.5px;line-height:1.4;font-weight:600;color:var(--gold-2);margin-top:8px">{{ pushMsg }}</div>
-</div>
-</sc-if>
-</sc-if>
-<button onClick="{{ sec_look.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
-<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--blue-tint);color:var(--navy-fg);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1.2"/><circle cx="17.5" cy="10.5" r="1.2"/><circle cx="8.5" cy="7.5" r="1.2"/><circle cx="6.5" cy="12.5" r="1.2"/><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A5.7 5.7 0 0 0 22 9.8C22 5.5 17.5 2 12 2z"/></svg></div>
-<div style="flex:1;min-width:0">
-<div style="font-size:14.5px;font-weight:700">Appearance</div>
-<div style="font-size:12px;color:var(--ink3);margin-top:1px">Theme, grid size and missing pins</div>
-</div>
-<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_look.rot }}deg);transition:transform .2s ease">›</div>
-</button>
-<sc-if value="{{ sec_look.open }}" hint-placeholder-val="{{ false }}">
-<div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
-<div style="font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin:12px 0 7px">Theme</div>
-<div style="display:flex;gap:5px;padding:4px;border-radius:999px;background:var(--surface)">
-<sc-for list="{{ themeOpts }}" as="o" hint-placeholder-count="3">
-<button onClick="{{ o.pick }}" style="flex:1;height:34px;border:none;border-radius:999px;background:{{ o.bg }};color:{{ o.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:700;cursor:pointer">{{ o.label }}</button>
-</sc-for>
-</div>
-<div style="font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin:12px 0 7px">Collection grid</div>
-<div style="display:flex;gap:5px;padding:4px;border-radius:999px;background:var(--surface)">
-<sc-for list="{{ gridOpts }}" as="o" hint-placeholder-count="3">
-<button onClick="{{ o.pick }}" style="flex:1;height:34px;border:none;border-radius:999px;background:{{ o.bg }};color:{{ o.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:700;cursor:pointer">{{ o.label }}</button>
-</sc-for>
-</div>
-<div style="font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin:12px 0 7px">Missing pins</div>
-<div style="display:flex;gap:5px;padding:4px;border-radius:999px;background:var(--surface)">
-<sc-for list="{{ missOpts }}" as="o" hint-placeholder-count="3">
-<button onClick="{{ o.pick }}" style="flex:1;height:34px;border:none;border-radius:999px;background:{{ o.bg }};color:{{ o.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:700;cursor:pointer">{{ o.label }}</button>
-</sc-for>
-</div>
-</div>
-</sc-if>
-<div style="height:6px;margin-top:6px;border-top:1px solid var(--line2)"></div>
-<button onClick="{{ sec_blocked.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
-<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--surface);color:var(--ink2);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div>
-<div style="flex:1;min-width:0">
-<div style="font-size:14.5px;font-weight:700">Blocked collectors</div>
-<div style="font-size:12px;color:var(--ink3);margin-top:1px">{{ blockedSub }}</div>
-</div>
-<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_blocked.rot }}deg);transition:transform .2s ease">›</div>
-</button>
-<sc-if value="{{ sec_blocked.open }}" hint-placeholder-val="{{ false }}">
-<div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
-<sc-if value="{{ hasBlocked }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;flex-direction:column;gap:8px">
-<sc-for list="{{ blockedList }}" as="b" hint-placeholder-count="1">
-<div style="display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:18px;background:var(--bg)">
-<div style="width:32px;height:32px;flex:none;border-radius:999px;background:var(--surface);color:var(--ink3);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px">{{ b.initial }}</div>
-<div style="flex:1;min-width:0;font-size:14px;font-weight:700">{{ b.name }}</div>
-<button onClick="{{ b.unblock }}" style="flex:none;height:32px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:700;cursor:pointer">Unblock</button>
-</div>
-</sc-for>
-</div>
-</sc-if>
-<sc-if value="{{ noBlocked }}" hint-placeholder-val="{{ true }}">
-<div style="font-size:13px;line-height:1.5;color:var(--ink2)">You haven't blocked anyone. You can block someone from the ⋯ menu in a conversation.</div>
-</sc-if>
-</div>
-</sc-if>
-<sc-if value="{{ backendLive }}" hint-placeholder-val="{{ false }}">
-<button onClick="{{ sec_help.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
-<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--blue-tint);color:var(--navy-fg);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></div>
-<div style="flex:1;min-width:0">
-<div style="font-size:14.5px;font-weight:700">Questions & help</div>
-<div style="font-size:12px;color:var(--ink3);margin-top:1px">Message the officers</div>
-</div>
-<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_help.rot }}deg);transition:transform .2s ease">›</div>
-</button>
-<sc-if value="{{ sec_help.open }}" hint-placeholder-val="{{ false }}">
-<div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
-<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px;text-wrap:pretty">Ask an officer anything, suggest a pin, or flag a problem with the app.</div>
-<div style="display:flex;gap:7px;margin-bottom:12px">
-<sc-for list="{{ helpKinds }}" as="k" hint-placeholder-count="3">
-<button onClick="{{ k.pick }}" style="flex:1;height:36px;border-radius:999px;border:1.5px solid {{ k.border }};background:{{ k.bg }};color:{{ k.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:700;cursor:pointer">{{ k.label }}</button>
-</sc-for>
-</div>
-<textarea value="{{ helpText }}" onChange="{{ onHelpText }}" rows="3" placeholder="{{ helpPlaceholder }}" style="width:100%;box-sizing:border-box;padding:12px 15px;font:inherit;font-size:14px;line-height:1.45;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:20px;outline:none;resize:none"></textarea>
-<button onClick="{{ sendHelp }}" style="width:100%;height:44px;margin-top:10px;border:none;border-radius:999px;background:{{ helpBtnBg }};color:{{ helpBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Send to officers</button>
-</div>
-</sc-if>
-</sc-if>
-<button onClick="{{ sec_group.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
-<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--gold-tint2);color:var(--gold-deep);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg></div>
-<div style="flex:1;min-width:0">
-<div style="font-size:14.5px;font-weight:700">Club GroupMe</div>
-<div style="font-size:12px;color:var(--ink3);margin-top:1px">Drop announcements, questions and chat</div>
-</div>
-<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_group.rot }}deg);transition:transform .2s ease">›</div>
-</button>
-<sc-if value="{{ sec_group.open }}" hint-placeholder-val="{{ false }}">
-<div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
-<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px;text-wrap:pretty">Pin drops are announced here first, often on short notice. It's also the place to ask an officer a question, suggest a pin, or report a problem with the app.</div>
-<a href="https://groupme.com/join_group/113953985/wTyqZvW5" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;box-sizing:border-box;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;text-decoration:none">Join the GroupMe <span style="font-size:15px">↗</span></a>
-</div>
-</sc-if>
-<div style="height:6px;margin-top:6px;border-top:1px solid var(--line2)"></div>
-<button onClick="{{ tourReplay }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
-<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--gold-tint2);color:var(--gold-deep);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg></div>
-<div style="flex:1;min-width:0">
-<div style="font-size:14.5px;font-weight:700">App tour</div>
-<div style="font-size:12px;color:var(--ink3);margin-top:1px">How to log pins, trade and climb the ranks</div>
-</div>
-<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800">›</div>
-</button>
-<button onClick="{{ sec_about.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
-<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--blue-tint);color:var(--navy-fg);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-<div style="flex:1;min-width:0">
-<div style="font-size:14.5px;font-weight:700">Privacy & about</div>
-<div style="font-size:12px;color:var(--ink3);margin-top:1px">What we store and who sees it</div>
-</div>
-<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_about.rot }}deg);transition:transform .2s ease">›</div>
-</button>
-<sc-if value="{{ sec_about.open }}" hint-placeholder-val="{{ false }}">
-<div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
-<div style="display:flex;flex-direction:column;gap:12px;padding:6px 0 14px">
-<div>
-<div style="font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin-bottom:3px">Club members see</div>
-<div style="font-size:13px;line-height:1.45;color:var(--ink2)">Your display name, handle, class year, Instagram if you add it, and your board.</div>
-</div>
-<div>
-<div style="font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin-bottom:3px">Only you see</div>
-<div style="font-size:13px;line-height:1.45;color:var(--ink2)">Your swap history and the swap ratings you leave.</div>
-</div>
-<div>
-<div style="font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin-bottom:3px">Officers see</div>
-<div style="font-size:13px;line-height:1.45;color:var(--ink2)">Your Vanderbilt email, reports you send or receive, and help messages.</div>
-</div>
-<div style="font-size:13px;line-height:1.45;color:var(--ink2)">VPCC never sells your data or shows ads.</div>
-</div>
-<button onClick="{{ openPolicy }}" style="width:100%;height:46px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">Privacy policy & community rules</button>
-<div style="font-size:11.5px;color:var(--ink4);text-align:center;margin-top:12px">Vandy Pinboard · Version {{ appVersion }}</div>
-</div>
-</sc-if>
-<button onClick="{{ sec_officer.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
-<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--navy);color:var(--blue-tint3);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2"/><path d="M16 7l3 3"/></svg></div>
-<div style="flex:1;min-width:0">
-<div style="font-size:14.5px;font-weight:700">Admin tools</div>
-<div style="font-size:12px;color:var(--ink3);margin-top:1px">{{ officerSub }}</div>
-</div>
-<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_officer.rot }}deg);transition:transform .2s ease">›</div>
-</button>
-<sc-if value="{{ sec_officer.open }}" hint-placeholder-val="{{ false }}">
-<div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
-<sc-if value="{{ ccSignedIn }}" hint-placeholder-val="{{ false }}">
-<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px">Signed in as <strong style="color:var(--ink)">{{ ccUser }}</strong>. Changes you make update every collector's app.</div>
-<button onClick="{{ openCC }}" style="width:100%;height:46px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">Open Control Center</button>
-<button onClick="{{ ccSignOut }}" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Sign out of Admin tools</button>
-</sc-if>
-<sc-if value="{{ ccSignedOut }}" hint-placeholder-val="{{ true }}">
-<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px">For club officers. Sign in with a GitHub access key from an account that can edit the club's app. Members don't need this.</div>
-<input type="password" value="{{ ccTokenInput }}" onInput="{{ onCcToken }}" placeholder="Paste GitHub access key" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%;height:50px;box-sizing:border-box;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px">
-<div style="min-height:18px;margin:-6px 4px 8px;font-size:12.5px;line-height:1.4;font-weight:600;color:var(--gold-2)">{{ ccMsg }}</div>
-<button onClick="{{ ccSignIn }}" style="width:100%;height:46px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">{{ ccSignInLabel }}</button>
-<a href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=Pinboard%20officer" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;box-sizing:border-box;margin-top:9px;border-radius:999px;border:1.5px solid var(--line);color:var(--gold-deep);text-decoration:none;font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800">Get a key on GitHub ↗</a>
-<div style="font-size:12px;line-height:1.5;color:var(--ink3);margin-top:12px"><strong style="color:var(--ink2)">Getting a key (once a year):</strong> tap the button above and sign in to GitHub. Set an expiration, tap <strong style="color:var(--ink2)">Generate token</strong> at the bottom, copy the key (it starts with ghp_) and paste it here. Your GitHub account must be an owner or officer on the club's app.</div>
-</sc-if>
-</div>
-</sc-if>
-<div style="height:6px;margin-top:6px;border-top:1px solid var(--line2)"></div>
-<button onClick="{{ sec_acct.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
-<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--panel);color:var(--panel-fg);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
-<div style="flex:1;min-width:0">
-<div style="font-size:14.5px;font-weight:700">Account</div>
-<div style="font-size:12px;color:var(--ink3);margin-top:1px">{{ acctSub }}</div>
-</div>
-<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_acct.rot }}deg);transition:transform .2s ease">›</div>
-</button>
-<sc-if value="{{ sec_acct.open }}" hint-placeholder-val="{{ false }}">
-<div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
-<div style="font-size:13px;font-weight:800;margin-bottom:4px">Back up my board</div>
-<div style="font-size:12.5px;line-height:1.45;color:var(--ink2);margin-bottom:10px">Your board lives on this phone. Save a backup code in Notes so you can bring your pins, lists and profile to a new phone.</div>
-<button onClick="{{ saveBackup }}" style="width:100%;height:46px;margin-bottom:9px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">{{ backupLabel }}</button>
-<sc-if value="{{ showBackupText }}" hint-placeholder-val="{{ false }}">
-<textarea readonly value="{{ backupCode }}" rows="3" onFocus="{{ selectAll }}" style="width:100%;box-sizing:border-box;padding:10px 14px;margin-bottom:9px;font:inherit;font-size:12px;line-height:1.35;color:var(--ink2);background:var(--card);border:1.5px solid var(--line);border-radius:18px;outline:none;resize:none;word-break:break-all"></textarea>
-</sc-if>
-<sc-if value="{{ restoreClosed }}" hint-placeholder-val="{{ true }}">
-<button onClick="{{ openRestore }}" style="width:100%;height:40px;margin-bottom:12px;border:none;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer">Restore from a backup code</button>
-</sc-if>
-<sc-if value="{{ restoreOpen }}" hint-placeholder-val="{{ false }}">
-<textarea value="{{ restoreText }}" onInput="{{ onRestoreText }}" rows="3" placeholder="Paste your backup code" autocapitalize="off" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box;padding:10px 14px;margin-bottom:6px;font:inherit;font-size:16px;line-height:1.35;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:18px;outline:none;resize:none"></textarea>
-<div style="min-height:18px;margin:0 4px 6px;font-size:12.5px;line-height:1.4;font-weight:600;color:{{ restoreNoteColor }}">{{ restoreNote }}</div>
-<button onClick="{{ doRestore }}" style="width:100%;height:46px;margin-bottom:12px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">{{ restoreLabel }}</button>
-</sc-if>
-<sc-if value="{{ canChangePw }}" hint-placeholder-val="{{ false }}">
-<sc-if value="{{ cpClosed }}" hint-placeholder-val="{{ true }}">
-<button onClick="{{ openChangePw }}" style="width:100%;height:46px;margin-bottom:12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Change password</button>
-</sc-if>
-<sc-if value="{{ cpOpen }}" hint-placeholder-val="{{ false }}">
-<div style="font-size:13px;font-weight:800;margin:6px 0 8px">Change password</div>
-<input type="password" value="{{ cpOld }}" onInput="{{ onCpOld }}" placeholder="Current password" autocomplete="current-password" style="width:100%;box-sizing:border-box;height:46px;padding:0 16px;margin-bottom:8px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;outline:none">
-<input type="password" value="{{ cpNew }}" onInput="{{ onCpNew }}" placeholder="New password (at least 8 characters)" autocomplete="new-password" style="width:100%;box-sizing:border-box;height:46px;padding:0 16px;margin-bottom:8px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;outline:none">
-<input type="password" value="{{ cpNew2 }}" onInput="{{ onCpNew2 }}" placeholder="Type the new password again" autocomplete="new-password" style="width:100%;box-sizing:border-box;height:46px;padding:0 16px;margin-bottom:8px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;outline:none">
-<div style="min-height:18px;margin:0 4px 6px;font-size:12.5px;line-height:1.4;font-weight:600;color:var(--gold-2)">{{ cpMsg }}</div>
-<button onClick="{{ saveChangePw }}" style="width:100%;height:46px;margin-bottom:6px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">{{ cpBtnLabel }}</button>
-<button onClick="{{ closeChangePw }}" style="width:100%;height:40px;margin-bottom:12px;border:none;background:transparent;color:var(--ink3);font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer">Cancel</button>
-<div style="font-size:12px;line-height:1.45;color:var(--ink3);margin:-4px 4px 12px">Your other phones will be signed out.</div>
-</sc-if>
-</sc-if>
-<div style="height:1px;background:var(--line2);margin:2px 0 14px"></div>
-<button onClick="{{ resetDemo }}" style="width:100%;height:46px;margin-bottom:9px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">{{ resetLabel }}</button>
-<sc-if value="{{ hasAccount }}" hint-placeholder-val="{{ false }}">
-<button onClick="{{ signOut }}" style="width:100%;height:46px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">{{ signOutLabel }}</button>
-<button onClick="{{ openDelete }}" style="width:100%;height:44px;margin-top:6px;border:none;background:transparent;color:var(--ink3);font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer">Delete account</button>
-</sc-if>
-<sc-if value="{{ noAccount }}" hint-placeholder-val="{{ true }}">
-<div style="font-size:12.5px;line-height:1.45;color:var(--ink3);text-align:center">Your board is saved on this phone.</div>
-</sc-if>
-</div>
-</sc-if><div style="height:8px"></div>
 
-</div>
-</sc-if>
 </div>
 </div>
 </sc-if>
@@ -1412,10 +1152,6 @@ Only you see this
 <div style="font-size:11px;color:var(--ink4);margin-top:5px">{{ pinRarityLabel }}</div>
 </div>
 <div style="flex:1;background:var(--card);border-radius:22px;padding:15px 14px;text-align:center">
-<div style="font-family:'Caprasimo',serif;font-size:22px;line-height:1">{{ pinHolders }}</div>
-<div style="font-size:11px;color:var(--ink4);margin-top:5px">of {{ pinBoardCount }} have it</div>
-</div>
-<div style="flex:1;background:var(--card);border-radius:22px;padding:15px 14px;text-align:center">
 <div style="font-family:'Caprasimo',serif;font-size:22px;line-height:1">{{ pinHolderPct }}%</div>
 <div style="font-size:11px;color:var(--ink4);margin-top:5px">of collectors own it</div>
 </div>
@@ -1430,9 +1166,6 @@ Only you see this
 </div>
 </sc-if>
 
-<sc-if value="{{ pinNoDrop }}" hint-placeholder-val="{{ false }}">
-<div style="font-size:12.5px;line-height:1.45;color:var(--ink3);padding:0 2px 4px">No drop on the schedule for this pin.</div>
-</sc-if>
 
 <sc-if value="{{ pinTradeable }}" hint-placeholder-val="{{ false }}">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:18px 0 10px">Who has an extra</div>
@@ -1743,6 +1476,275 @@ Only you see this
 </sc-for>
 </div>
 </sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ settingsOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:8;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:56px 20px 40px;box-sizing:border-box;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
+<button onClick="{{ toggleSettings }}" style="display:inline-flex;align-items:center;gap:6px;border:none;background:none;padding:0 0 14px;font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Profile</button>
+<div style="font-family:'Caprasimo',serif;font-size:30px;line-height:1.05;margin-bottom:16px">Settings</div>
+<div style="background:var(--card);border-radius:26px;overflow:hidden;box-shadow:0 2px 10px rgba(22,24,28,.05);padding-top:4px">
+<sc-if value="{{ notifPrefsLive }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ sec_notifs.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--gold-tint2);color:var(--gold-deep);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
+<div style="flex:1;min-width:0">
+<div style="font-size:14.5px;font-weight:700">Notifications</div>
+<div style="font-size:12px;color:var(--ink3);margin-top:1px">Choose what alerts you get</div>
+</div>
+<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_notifs.rot }}deg);transition:transform .2s ease">›</div>
+</button>
+<sc-if value="{{ sec_notifs.open }}" hint-placeholder-val="{{ false }}">
+<div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<sc-for list="{{ notifPrefList }}" as="p" hint-placeholder-count="5">
+<div onClick="{{ p.toggle }}" style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid {{ p.rule }};cursor:pointer">
+<div style="flex:1;min-width:0">
+<div style="font-size:13.5px;font-weight:700">{{ p.label }}</div>
+<div style="font-size:12px;line-height:1.35;color:var(--ink3);margin-top:1px">{{ p.sub }}</div>
+</div>
+<div style="width:46px;height:28px;flex:none;border-radius:999px;background:{{ p.track }};padding:3px;box-sizing:border-box;display:flex;justify-content:{{ p.align }};transition:background-color .18s ease">
+<div style="width:22px;height:22px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(22,24,28,.25)"></div>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</sc-if>
+<sc-if value="{{ pushAvailable }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ sec_alerts.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--gold-tint2);color:var(--gold-deep);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
+<div style="flex:1;min-width:0">
+<div style="font-size:14.5px;font-weight:700">Lock-screen alerts</div>
+<div style="font-size:12px;color:var(--ink3);margin-top:1px">{{ pushSub }}</div>
+</div>
+<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_alerts.rot }}deg);transition:transform .2s ease">›</div>
+</button>
+<sc-if value="{{ sec_alerts.open }}" hint-placeholder-val="{{ false }}">
+<div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<sc-if value="{{ pushIsOn }}" hint-placeholder-val="{{ false }}">
+<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px">Alerts are on. You'll get pin drops 1 hour before and when they start, plus club announcements.</div>
+<button onClick="{{ pushTest }}" style="width:100%;height:46px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">{{ pushTestLabel }}</button>
+<button onClick="{{ pushOff }}" style="width:100%;height:44px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Turn off alerts</button>
+</sc-if>
+<sc-if value="{{ pushCanTurnOn }}" hint-placeholder-val="{{ true }}">
+<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px">Get pin drops (1 hour before and when they start) and club announcements on your lock screen, even when Pinboard is closed.</div>
+<button onClick="{{ pushOn }}" style="width:100%;height:46px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">{{ pushOnLabel }}</button>
+</sc-if>
+<sc-if value="{{ pushBlockedOrUnsupported }}" hint-placeholder-val="{{ false }}">
+<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px">{{ pushHelp }}</div>
+</sc-if>
+<div style="min-height:16px;font-size:12.5px;line-height:1.4;font-weight:600;color:var(--gold-2);margin-top:8px">{{ pushMsg }}</div>
+</div>
+</sc-if>
+</sc-if>
+<button onClick="{{ sec_look.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--blue-tint);color:var(--navy-fg);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1.2"/><circle cx="17.5" cy="10.5" r="1.2"/><circle cx="8.5" cy="7.5" r="1.2"/><circle cx="6.5" cy="12.5" r="1.2"/><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A5.7 5.7 0 0 0 22 9.8C22 5.5 17.5 2 12 2z"/></svg></div>
+<div style="flex:1;min-width:0">
+<div style="font-size:14.5px;font-weight:700">Appearance</div>
+<div style="font-size:12px;color:var(--ink3);margin-top:1px">Theme, grid size and missing pins</div>
+</div>
+<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_look.rot }}deg);transition:transform .2s ease">›</div>
+</button>
+<sc-if value="{{ sec_look.open }}" hint-placeholder-val="{{ false }}">
+<div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin:12px 0 7px">Theme</div>
+<div style="display:flex;gap:5px;padding:4px;border-radius:999px;background:var(--surface)">
+<sc-for list="{{ themeOpts }}" as="o" hint-placeholder-count="3">
+<button onClick="{{ o.pick }}" style="flex:1;height:34px;border:none;border-radius:999px;background:{{ o.bg }};color:{{ o.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:700;cursor:pointer">{{ o.label }}</button>
+</sc-for>
+</div>
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin:12px 0 7px">Collection grid</div>
+<div style="display:flex;gap:5px;padding:4px;border-radius:999px;background:var(--surface)">
+<sc-for list="{{ gridOpts }}" as="o" hint-placeholder-count="3">
+<button onClick="{{ o.pick }}" style="flex:1;height:34px;border:none;border-radius:999px;background:{{ o.bg }};color:{{ o.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:700;cursor:pointer">{{ o.label }}</button>
+</sc-for>
+</div>
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin:12px 0 7px">Missing pins</div>
+<div style="display:flex;gap:5px;padding:4px;border-radius:999px;background:var(--surface)">
+<sc-for list="{{ missOpts }}" as="o" hint-placeholder-count="3">
+<button onClick="{{ o.pick }}" style="flex:1;height:34px;border:none;border-radius:999px;background:{{ o.bg }};color:{{ o.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:700;cursor:pointer">{{ o.label }}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<div style="height:6px;margin-top:6px;border-top:1px solid var(--line2)"></div>
+<button onClick="{{ sec_blocked.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--surface);color:var(--ink2);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div>
+<div style="flex:1;min-width:0">
+<div style="font-size:14.5px;font-weight:700">Blocked collectors</div>
+<div style="font-size:12px;color:var(--ink3);margin-top:1px">{{ blockedSub }}</div>
+</div>
+<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_blocked.rot }}deg);transition:transform .2s ease">›</div>
+</button>
+<sc-if value="{{ sec_blocked.open }}" hint-placeholder-val="{{ false }}">
+<div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<sc-if value="{{ hasBlocked }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ blockedList }}" as="b" hint-placeholder-count="1">
+<div style="display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:18px;background:var(--bg)">
+<div style="width:32px;height:32px;flex:none;border-radius:999px;background:var(--surface);color:var(--ink3);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px">{{ b.initial }}</div>
+<div style="flex:1;min-width:0;font-size:14px;font-weight:700">{{ b.name }}</div>
+<button onClick="{{ b.unblock }}" style="flex:none;height:32px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:700;cursor:pointer">Unblock</button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ noBlocked }}" hint-placeholder-val="{{ true }}">
+<div style="font-size:13px;line-height:1.5;color:var(--ink2)">You haven't blocked anyone. You can block someone from the ⋯ menu in a conversation.</div>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ backendLive }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ sec_help.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--blue-tint);color:var(--navy-fg);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></div>
+<div style="flex:1;min-width:0">
+<div style="font-size:14.5px;font-weight:700">Questions & help</div>
+<div style="font-size:12px;color:var(--ink3);margin-top:1px">Message the officers</div>
+</div>
+<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_help.rot }}deg);transition:transform .2s ease">›</div>
+</button>
+<sc-if value="{{ sec_help.open }}" hint-placeholder-val="{{ false }}">
+<div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px;text-wrap:pretty">Ask an officer anything, suggest a pin, or flag a problem with the app.</div>
+<div style="display:flex;gap:7px;margin-bottom:12px">
+<sc-for list="{{ helpKinds }}" as="k" hint-placeholder-count="3">
+<button onClick="{{ k.pick }}" style="flex:1;height:36px;border-radius:999px;border:1.5px solid {{ k.border }};background:{{ k.bg }};color:{{ k.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:700;cursor:pointer">{{ k.label }}</button>
+</sc-for>
+</div>
+<textarea value="{{ helpText }}" onChange="{{ onHelpText }}" rows="3" placeholder="{{ helpPlaceholder }}" style="width:100%;box-sizing:border-box;padding:12px 15px;font:inherit;font-size:14px;line-height:1.45;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:20px;outline:none;resize:none"></textarea>
+<button onClick="{{ sendHelp }}" style="width:100%;height:44px;margin-top:10px;border:none;border-radius:999px;background:{{ helpBtnBg }};color:{{ helpBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Send to officers</button>
+</div>
+</sc-if>
+</sc-if>
+<button onClick="{{ sec_group.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--gold-tint2);color:var(--gold-deep);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg></div>
+<div style="flex:1;min-width:0">
+<div style="font-size:14.5px;font-weight:700">Club GroupMe</div>
+<div style="font-size:12px;color:var(--ink3);margin-top:1px">Drop announcements, questions and chat</div>
+</div>
+<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_group.rot }}deg);transition:transform .2s ease">›</div>
+</button>
+<sc-if value="{{ sec_group.open }}" hint-placeholder-val="{{ false }}">
+<div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px;text-wrap:pretty">Pin drops are announced here first, often on short notice. It's also the place to ask an officer a question, suggest a pin, or report a problem with the app.</div>
+<a href="https://groupme.com/join_group/113953985/wTyqZvW5" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;box-sizing:border-box;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;text-decoration:none">Join the GroupMe <span style="font-size:15px">↗</span></a>
+</div>
+</sc-if>
+<div style="height:6px;margin-top:6px;border-top:1px solid var(--line2)"></div>
+<button onClick="{{ tourReplay }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--gold-tint2);color:var(--gold-deep);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg></div>
+<div style="flex:1;min-width:0">
+<div style="font-size:14.5px;font-weight:700">App tour</div>
+<div style="font-size:12px;color:var(--ink3);margin-top:1px">How to log pins, trade and climb the ranks</div>
+</div>
+<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800">›</div>
+</button>
+<button onClick="{{ sec_about.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--blue-tint);color:var(--navy-fg);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+<div style="flex:1;min-width:0">
+<div style="font-size:14.5px;font-weight:700">Privacy & about</div>
+<div style="font-size:12px;color:var(--ink3);margin-top:1px">What we store and who sees it</div>
+</div>
+<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_about.rot }}deg);transition:transform .2s ease">›</div>
+</button>
+<sc-if value="{{ sec_about.open }}" hint-placeholder-val="{{ false }}">
+<div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<div style="display:flex;flex-direction:column;gap:12px;padding:6px 0 14px">
+<div>
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin-bottom:3px">Club members see</div>
+<div style="font-size:13px;line-height:1.45;color:var(--ink2)">Your display name, handle, class year, Instagram if you add it, and your board.</div>
+</div>
+<div>
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin-bottom:3px">Only you see</div>
+<div style="font-size:13px;line-height:1.45;color:var(--ink2)">Your swap history and the swap ratings you leave.</div>
+</div>
+<div>
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin-bottom:3px">Officers see</div>
+<div style="font-size:13px;line-height:1.45;color:var(--ink2)">Your Vanderbilt email, reports you send or receive, and help messages.</div>
+</div>
+<div style="font-size:13px;line-height:1.45;color:var(--ink2)">VPCC never sells your data or shows ads.</div>
+</div>
+<button onClick="{{ openPolicy }}" style="width:100%;height:46px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">Privacy policy & community rules</button>
+<div style="font-size:11.5px;color:var(--ink4);text-align:center;margin-top:12px">Vandy Pinboard · Version {{ appVersion }}</div>
+</div>
+</sc-if>
+<button onClick="{{ sec_officer.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--navy);color:var(--blue-tint3);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2"/><path d="M16 7l3 3"/></svg></div>
+<div style="flex:1;min-width:0">
+<div style="font-size:14.5px;font-weight:700">Admin tools</div>
+<div style="font-size:12px;color:var(--ink3);margin-top:1px">{{ officerSub }}</div>
+</div>
+<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_officer.rot }}deg);transition:transform .2s ease">›</div>
+</button>
+<sc-if value="{{ sec_officer.open }}" hint-placeholder-val="{{ false }}">
+<div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<sc-if value="{{ ccSignedIn }}" hint-placeholder-val="{{ false }}">
+<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px">Signed in as <strong style="color:var(--ink)">{{ ccUser }}</strong>. Changes you make update every collector's app.</div>
+<button onClick="{{ openCC }}" style="width:100%;height:46px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">Open Control Center</button>
+<button onClick="{{ ccSignOut }}" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Sign out of Admin tools</button>
+</sc-if>
+<sc-if value="{{ ccSignedOut }}" hint-placeholder-val="{{ true }}">
+<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px">For club officers. Sign in with a GitHub access key from an account that can edit the club's app. Members don't need this.</div>
+<input type="password" value="{{ ccTokenInput }}" onInput="{{ onCcToken }}" placeholder="Paste GitHub access key" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%;height:50px;box-sizing:border-box;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px">
+<div style="min-height:18px;margin:-6px 4px 8px;font-size:12.5px;line-height:1.4;font-weight:600;color:var(--gold-2)">{{ ccMsg }}</div>
+<button onClick="{{ ccSignIn }}" style="width:100%;height:46px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">{{ ccSignInLabel }}</button>
+<a href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=Pinboard%20officer" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;box-sizing:border-box;margin-top:9px;border-radius:999px;border:1.5px solid var(--line);color:var(--gold-deep);text-decoration:none;font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800">Get a key on GitHub ↗</a>
+<div style="font-size:12px;line-height:1.5;color:var(--ink3);margin-top:12px"><strong style="color:var(--ink2)">Getting a key (once a year):</strong> tap the button above and sign in to GitHub. Set an expiration, tap <strong style="color:var(--ink2)">Generate token</strong> at the bottom, copy the key (it starts with ghp_) and paste it here. Your GitHub account must be an owner or officer on the club's app.</div>
+</sc-if>
+</div>
+</sc-if>
+<div style="height:6px;margin-top:6px;border-top:1px solid var(--line2)"></div>
+<button onClick="{{ sec_acct.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--panel);color:var(--panel-fg);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+<div style="flex:1;min-width:0">
+<div style="font-size:14.5px;font-weight:700">Account</div>
+<div style="font-size:12px;color:var(--ink3);margin-top:1px">{{ acctSub }}</div>
+</div>
+<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_acct.rot }}deg);transition:transform .2s ease">›</div>
+</button>
+<sc-if value="{{ sec_acct.open }}" hint-placeholder-val="{{ false }}">
+<div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<div style="font-size:13px;font-weight:800;margin-bottom:4px">Back up my board</div>
+<div style="font-size:12.5px;line-height:1.45;color:var(--ink2);margin-bottom:10px">Your board lives on this phone. Save a backup code in Notes so you can bring your pins, lists and profile to a new phone.</div>
+<button onClick="{{ saveBackup }}" style="width:100%;height:46px;margin-bottom:9px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">{{ backupLabel }}</button>
+<sc-if value="{{ showBackupText }}" hint-placeholder-val="{{ false }}">
+<textarea readonly value="{{ backupCode }}" rows="3" onFocus="{{ selectAll }}" style="width:100%;box-sizing:border-box;padding:10px 14px;margin-bottom:9px;font:inherit;font-size:12px;line-height:1.35;color:var(--ink2);background:var(--card);border:1.5px solid var(--line);border-radius:18px;outline:none;resize:none;word-break:break-all"></textarea>
+</sc-if>
+<sc-if value="{{ restoreClosed }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ openRestore }}" style="width:100%;height:40px;margin-bottom:12px;border:none;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer">Restore from a backup code</button>
+</sc-if>
+<sc-if value="{{ restoreOpen }}" hint-placeholder-val="{{ false }}">
+<textarea value="{{ restoreText }}" onInput="{{ onRestoreText }}" rows="3" placeholder="Paste your backup code" autocapitalize="off" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box;padding:10px 14px;margin-bottom:6px;font:inherit;font-size:16px;line-height:1.35;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:18px;outline:none;resize:none"></textarea>
+<div style="min-height:18px;margin:0 4px 6px;font-size:12.5px;line-height:1.4;font-weight:600;color:{{ restoreNoteColor }}">{{ restoreNote }}</div>
+<button onClick="{{ doRestore }}" style="width:100%;height:46px;margin-bottom:12px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">{{ restoreLabel }}</button>
+</sc-if>
+<sc-if value="{{ canChangePw }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ cpClosed }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ openChangePw }}" style="width:100%;height:46px;margin-bottom:12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Change password</button>
+</sc-if>
+<sc-if value="{{ cpOpen }}" hint-placeholder-val="{{ false }}">
+<div style="font-size:13px;font-weight:800;margin:6px 0 8px">Change password</div>
+<input type="password" value="{{ cpOld }}" onInput="{{ onCpOld }}" placeholder="Current password" autocomplete="current-password" style="width:100%;box-sizing:border-box;height:46px;padding:0 16px;margin-bottom:8px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;outline:none">
+<input type="password" value="{{ cpNew }}" onInput="{{ onCpNew }}" placeholder="New password (at least 8 characters)" autocomplete="new-password" style="width:100%;box-sizing:border-box;height:46px;padding:0 16px;margin-bottom:8px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;outline:none">
+<input type="password" value="{{ cpNew2 }}" onInput="{{ onCpNew2 }}" placeholder="Type the new password again" autocomplete="new-password" style="width:100%;box-sizing:border-box;height:46px;padding:0 16px;margin-bottom:8px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;outline:none">
+<div style="min-height:18px;margin:0 4px 6px;font-size:12.5px;line-height:1.4;font-weight:600;color:var(--gold-2)">{{ cpMsg }}</div>
+<button onClick="{{ saveChangePw }}" style="width:100%;height:46px;margin-bottom:6px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">{{ cpBtnLabel }}</button>
+<button onClick="{{ closeChangePw }}" style="width:100%;height:40px;margin-bottom:12px;border:none;background:transparent;color:var(--ink3);font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer">Cancel</button>
+<div style="font-size:12px;line-height:1.45;color:var(--ink3);margin:-4px 4px 12px">Your other phones will be signed out.</div>
+</sc-if>
+</sc-if>
+<div style="height:1px;background:var(--line2);margin:2px 0 14px"></div>
+<button onClick="{{ resetDemo }}" style="width:100%;height:46px;margin-bottom:9px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">{{ resetLabel }}</button>
+<sc-if value="{{ hasAccount }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ signOut }}" style="width:100%;height:46px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">{{ signOutLabel }}</button>
+<button onClick="{{ openDelete }}" style="width:100%;height:44px;margin-top:6px;border:none;background:transparent;color:var(--ink3);font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer">Delete account</button>
+</sc-if>
+<sc-if value="{{ noAccount }}" hint-placeholder-val="{{ true }}">
+<div style="font-size:12.5px;line-height:1.45;color:var(--ink3);text-align:center">Your board is saved on this phone.</div>
+</sc-if>
+</div>
+</sc-if><div style="height:8px"></div>
+
+</div>
 </div>
 </sc-if>
 
@@ -2655,7 +2657,8 @@ function deriveKey(email, pw) {
     .then(b => { let s = ""; new Uint8Array(b).forEach(x => { s += String.fromCharCode(x); }); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); });
 }
 const ROLES = [["undergrad", "Undergrad"], ["grad", "Grad student"], ["postdoc", "Postdoc"], ["faculty", "Faculty"], ["staff", "Staff"]];
-const SORTS = [["new", "Newest first", "Newest"], ["old", "Oldest first", "Oldest"], ["rare", "Rarest first", "Rarest"], ["az", "A to Z", "A–Z"]];
+const SORT_DEFAULT = { date: "desc", az: "asc", rare: "desc" };
+const SORT_LABEL = { date: { name: "Date", desc: "Newest", asc: "Oldest" }, az: { name: "A–Z", asc: "A–Z", desc: "Z–A" }, rare: { name: "Rarity", desc: "Rarest", asc: "Common" } };
 function classLabel(v) {
   if (typeof v === "number" || /^\d{4}$/.test(String(v || ""))) return "Class of " + v;
   const r = ROLES.find(x => x[0] === v); return r ? r[1] : "";
@@ -2898,18 +2901,18 @@ class Component extends DCLogic {
           patch.owned = new Set(d.owned.map(String)); // keep ids not in today's list so a missing/old club.json never erases boards
           ["displayName", "handle", "classYear", "instagram", "favoritePin"].forEach(k => { if (d[k] !== undefined && d[k] !== null && d[k] !== "") patch[k] = d[k]; });
         }
-        ["themePref", "gridPref", "sortPref", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "uid", "appliedSwaps", "archived", "lastRead", "verified", "emailOn", "bannerOff", "holdHintSeen", "tourSeen", "officer", "muted", "pushOnDevice", "pushInviteOff", "seenNews", "wants", "extras", "extraCounts", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
+        ["themePref", "gridPref", "sortKey", "sortDir", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "uid", "appliedSwaps", "archived", "lastRead", "verified", "emailOn", "bannerOff", "holdHintSeen", "tourSeen", "officer", "muted", "pushOnDevice", "pushInviteOff", "seenNews", "wants", "extras", "extraCounts", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
         if (d.hasAccount && d.pwHash) Object.assign(patch, { hasAccount: true, email: d.email || "", stage: "app" });
         
         this._lastSnap = raw;
         this.setState(patch);
       }
     } catch (e) {}
-    setTimeout(() => { this.netBoot(); setTimeout(() => window.__vpReady && window.__vpReady(), 60); }, 0);
+    setTimeout(() => { this.netBoot(); setTimeout(() => window.__vpReady && window.__vpReady(PINS.map(p => p.img).filter(Boolean)), 60); }, 0);
   }
   snapshot(owned) {
     const s = this.state;
-    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, sortPref: s.sortPref || "", missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, uid: s.uid || null, archived: s.archived || {}, lastRead: s.lastRead || {}, verified: !!s.verified, emailOn: !!s.emailOn, appliedSwaps: s.appliedSwaps || [], bannerOff: s.bannerOff || "", holdHintSeen: !!s.holdHintSeen, tourSeen: s.tourSeen !== false, officer: !!s.officer, muted: s.muted || [], pushOnDevice: !!s.pushOnDevice, pushInviteOff: !!s.pushInviteOff, seenNews: s.seenNews || [], wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {}, acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
+    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, sortKey: s.sortKey || "", sortDir: s.sortDir || "", missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, uid: s.uid || null, archived: s.archived || {}, lastRead: s.lastRead || {}, verified: !!s.verified, emailOn: !!s.emailOn, appliedSwaps: s.appliedSwaps || [], bannerOff: s.bannerOff || "", holdHintSeen: !!s.holdHintSeen, tourSeen: s.tourSeen !== false, officer: !!s.officer, muted: s.muted || [], pushOnDevice: !!s.pushOnDevice, pushInviteOff: !!s.pushInviteOff, seenNews: s.seenNews || [], wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {}, acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
   }
   persist(owned) {
     if (this.state.blank && !this.state.native) return;
@@ -3182,15 +3185,15 @@ class Component extends DCLogic {
   }
 
   // pins have no dates: club.json lists them oldest → newest, so list position is release order
-  sortPins(list, sort) {
-    const idx = p => PINS.indexOf(p);
-    if (sort === "old") return list.slice().sort((a, b) => idx(a) - idx(b));
-    if (sort === "az") return list.slice().sort((a, b) => a.name.localeCompare(b.name) || idx(b) - idx(a));
-    if (sort === "rare") {
+  // "desc" = newest / Z to A / rarest first; "asc" = oldest / A to Z / most common first
+  sortPins(list, key, dir) {
+    const idx = p => PINS.indexOf(p), flip = dir === "asc" ? -1 : 1;
+    if (key === "az") return list.slice().sort((a, b) => -flip * a.name.localeCompare(b.name) || idx(b) - idx(a));
+    if (key === "rare") {
       const rt = rarityTable(this.everyone()), pt = p => (rt[p.id] || {}).pts || 0, sh = p => (rt[p.id] || {}).share ?? 1;
-      return list.slice().sort((a, b) => pt(b) - pt(a) || sh(a) - sh(b) || idx(b) - idx(a));
+      return list.slice().sort((a, b) => flip * (pt(b) - pt(a) || sh(a) - sh(b)) || idx(b) - idx(a));
     }
-    return list.slice().sort((a, b) => idx(b) - idx(a));
+    return list.slice().sort((a, b) => flip * (idx(b) - idx(a)));
   }
 
   missingFilter() {
@@ -3206,17 +3209,24 @@ class Component extends DCLogic {
     const yearPool = s.year === "Overall" ? PINS : PINS.filter(p => p.year === s.year);
     const q = (s.query || "").trim().toLowerCase();
     const own = s.ownFilter || "All";
-    const sort = SORTS.some(x => x[0] === s.sortPref) ? s.sortPref : "new";
+    const sortKey = ["date", "az", "rare"].indexOf(s.sortKey) > -1 ? s.sortKey : "date";
+    const sortDir = s.sortDir === "asc" || s.sortDir === "desc" ? s.sortDir : SORT_DEFAULT[sortKey];
     const pool = this.sortPins(yearPool.filter(p => {
       if (q && p.name.toLowerCase().indexOf(q) === -1) return false;
       if (own === "Owned" && !s.owned.has(p.id)) return false;
       if (own === "Missing" && s.owned.has(p.id)) return false;
       return true;
-    }), sort);
+    }), sortKey, sortDir);
     return {
-      sortPref: sort, sortShort: SORTS.find(x => x[0] === sort)[2],
-      sortOpts: SORTS.map(x => ({ v: x[0], label: x[1] })),
-      onSort: e => this.setState({ sortPref: e.target.value }),
+      sortChips: ["date", "az", "rare"].map(k => {
+        const on = k === sortKey;
+        return {
+          label: on ? SORT_LABEL[k][sortDir] + " ⇅" : SORT_LABEL[k].name,
+          aria: on ? "Sorted " + SORT_LABEL[k][sortDir] + ". Tap to reverse" : "Sort by " + SORT_LABEL[k].name,
+          bg: on ? "var(--card)" : "transparent", fg: on ? "var(--ink)" : "var(--ink3)",
+          pick: () => this.setState(on ? { sortKey: k, sortDir: sortDir === "asc" ? "desc" : "asc" } : { sortKey: k, sortDir: SORT_DEFAULT[k] })
+        };
+      }),
       query: s.query || "",
       hasQuery: !!(s.query || "").length,
       setQuery: e => this.setState({ query: e.target.value }),
@@ -5322,7 +5332,7 @@ class Component extends DCLogic {
     const theme = s.themePref || "system";
     return {
       themeAttr: theme === "system" ? "" : theme,
-      settingsOpen: !!s.settingsOpen, settingsRot: s.settingsOpen ? 90 : 0,
+      settingsOpen: !!s.settingsOpen, settingsRot: 0,
       toggleSettings: () => this.setState({ settingsOpen: !s.settingsOpen }),
       sec_notifs: sec("notifs"), sec_look: sec("look"), sec_blocked: sec("blocked"),
       sec_help: sec("help"), sec_officer: sec("officer"), sec_alerts: sec("alerts"), sec_group: sec("group"), sec_acct: sec("acct"), sec_about: sec("about"),
