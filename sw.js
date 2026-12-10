@@ -1,7 +1,7 @@
 // Vandy Pinboard offline support.
 // Pages, code and styles: network first (so updates arrive right away), cached copy when offline.
 // Pin art, icons and fonts: cached after first view, served instantly.
-const CACHE = "pinboard-v4";
+const CACHE = "pinboard-v5";
 const CORE = [
   "./", "index.html", "privacy.html", "manifest.webmanifest", "club.json",
   "app/support.js", "app/ds-bundle.js", "app/styles.css", "app/ios-frame.js",
