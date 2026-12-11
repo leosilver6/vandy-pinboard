@@ -14,6 +14,8 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <script>window.__VP_NATIVE = true; window.__VP_WEB = true;
+["gesturestart", "gesturechange", "gestureend"].forEach(function (t) { document.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false }); });
+document.addEventListener("touchmove", function (e) { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
 (function () {
   var installed = window.navigator.standalone === true ||
     (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
@@ -50,6 +52,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 #vp-install{display:none}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;display:block}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left}
+html,body{overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-x pan-y}
+x-dc *{touch-action:pan-x pan-y}
 
 /* launch screen: shows until the app has drawn your saved board */
 #vp-splash{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:#ffffff;transition:opacity .28s ease}
@@ -621,7 +627,7 @@ button:active,a:active{transform:scale(.965)}
 </div>
 </sc-if>
 </sc-if>
-<div style="font-size:11.5px;line-height:1.45;color:var(--ink4);margin:16px 4px 0">No messages yet. Tap Message on any collector's profile to start one.</div>
+<div style="font-size:12px;line-height:1.45;color:var(--ink4);margin:16px 0 0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">No messages yet. Start one from any profile.</div>
 </sc-if>
 
 <sc-if value="{{ onInbox }}" hint-placeholder-val="{{ false }}">
@@ -692,7 +698,7 @@ button:active,a:active{transform:scale(.965)}
 </div>
 </sc-if>
 <sc-if value="{{ noMyWants }}" hint-placeholder-val="{{ true }}">
-<div style="font-size:12.5px;line-height:1.45;color:var(--ink2)">Tap <strong style="color:var(--ink)">+ Add</strong> to pick the pins you're missing and want.</div>
+<div style="font-size:12.5px;line-height:1.45;color:var(--ink2)">Tap <strong style="color:var(--ink)">+ Add</strong> to list pins you want.</div>
 </sc-if>
 <div style="display:flex;align-items:baseline;justify-content:space-between;margin:16px 0 10px;padding-top:14px;border-top:1px solid var(--line2)">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Up for trade</div>
@@ -706,7 +712,7 @@ button:active,a:active{transform:scale(.965)}
 </div>
 </sc-if>
 <sc-if value="{{ noMyExtras }}" hint-placeholder-val="{{ true }}">
-<div style="font-size:12.5px;line-height:1.45;color:var(--ink2)">Have duplicates? Tap <strong style="color:var(--ink)">+ Add</strong> to list them for trade.</div>
+<div style="font-size:12.5px;line-height:1.45;color:var(--ink2)">Tap <strong style="color:var(--ink)">+ Add</strong> to list your duplicates.</div>
 </sc-if>
 </div>
 
@@ -779,10 +785,10 @@ button:active,a:active{transform:scale(.965)}
 </sc-if>
 
 <sc-if value="{{ noMembers }}" hint-placeholder-val="{{ false }}">
-<div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-top:18px">No other members yet. Once members join, you'll see perfect swaps, who has extras you need, and what everyone is looking for.<button onClick="{{ inviteFriends }}" style="width:100%;height:46px;margin-top:12px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Invite friends</button></div>
+<div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-top:18px">No other members yet.</div>
 </sc-if>
 <sc-if value="{{ noTradesYet }}" hint-placeholder-val="{{ false }}">
-<div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-top:18px">No trades fit your lists yet. Add pins you're looking for and your extras, and matches will show up here. More collectors means more matches.<button onClick="{{ inviteFriends }}" style="width:100%;height:46px;margin-top:12px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Invite friends</button></div>
+<div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-top:18px">No matches yet. Add pins you want and your extras.</div>
 </sc-if>
 </sc-if>
 </div>
@@ -814,7 +820,6 @@ button:active,a:active{transform:scale(.965)}
 <div style="flex:1;height:8px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden"><div style="height:100%;border-radius:999px;background:var(--gold);width:{{ profPct }}%"></div></div>
 <div style="flex:none;font-size:12px;font-weight:800;color:rgba(255,255,255,.85)">{{ profPct }}%</div>
 </div>
-<sc-if value="{{ profHasAvatar }}" hint-placeholder-val="{{ false }}"><div style="font-size:11.5px;color:rgba(255,255,255,.6);margin-top:11px">Favorite pin · <strong style="color:#ffffff">{{ profFavName }}</strong></div></sc-if>
 </div>
 
 <sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}">
@@ -876,9 +881,9 @@ button:active,a:active{transform:scale(.965)}
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Awards</div>
 <div style="font-size:12px;font-weight:700;color:var(--gold-deep)">{{ awardsEarned }} of {{ awardsTotal }} earned</div>
 </div>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:20px">
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:9px;margin-bottom:20px">
 <sc-for list="{{ awardList }}" as="a" hint-placeholder-count="9">
-<div style="position:relative;background:{{ a.cardBg }};border:1.5px solid {{ a.ring }};border-radius:20px;padding:12px 9px 11px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;min-width:0;box-shadow:{{ a.shadow }}">
+<div style="position:relative;height:100%;box-sizing:border-box;background:{{ a.cardBg }};border:1.5px solid {{ a.ring }};border-radius:20px;padding:12px 9px 11px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;min-width:0;box-shadow:{{ a.shadow }}">
 <sc-if value="{{ a.earned }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;top:7px;right:7px;width:18px;height:18px;border-radius:999px;background:#16181c;color:#f3d98a;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800">✓</div></sc-if>
 <div style="width:40px;height:40px;border-radius:999px;background:{{ a.badgeBg }};color:{{ a.badgeFg }};display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:14px;box-shadow:{{ a.badgeShadow }}">{{ a.mark }}</div>
 <div style="font-size:12px;font-weight:800;line-height:1.2;color:{{ a.nameColor }}">{{ a.name }}</div>
@@ -922,7 +927,7 @@ button:active,a:active{transform:scale(.965)}
 </div>
 </sc-if>
 <sc-if value="{{ noMyExtras }}" hint-placeholder-val="{{ true }}">
-<div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Have duplicates? Tap <strong style="color:var(--ink)">+ Add</strong> to list them for trade.</div>
+<div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Tap <strong style="color:var(--ink)">+ Add</strong> to list your duplicates.</div>
 </sc-if>
 <div style="display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 10px">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Swap history</div>
@@ -1318,8 +1323,8 @@ Only you see this
 </sc-if>
 
 <sc-if value="{{ swapOpen }}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;top:0;left:0;right:0;bottom:0;background:var(--bg);overflow-y:auto;padding:56px 20px 24px;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
-<button onClick="{{ closeSwap }}" style="display:inline-flex;align-items:center;gap:6px;border:none;background:none;padding:0 0 14px;font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Cancel</button>
+<div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:8;background:var(--bg);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:56px 20px 24px;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
+<button onClick="{{ closeSwap }}" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:7px 14px 7px 12px;margin:-7px 0 7px -12px;box-shadow:0 2px 10px rgba(22,24,28,.12);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Cancel</button>
 <div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1.05;margin-bottom:6px">Swap with {{ swapName }}</div>
 <p style="margin:0 0 20px;font-size:13px;line-height:1.5;color:var(--ink2)">Pick what you'd bring and what you'd like back. Nothing moves on either board until you both confirm at the meetup.</p>
 
@@ -1463,8 +1468,8 @@ Only you see this
 </sc-if>
 
 <sc-if value="{{ subjPickOpen }}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;top:0;left:0;right:0;bottom:0;background:var(--bg);overflow-y:auto;padding:56px 20px 30px;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
-<button onClick="{{ closeSubjPick }}" style="display:inline-flex;align-items:center;gap:6px;border:none;background:none;padding:0 0 14px;font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Chat</button>
+<div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:8;background:var(--bg);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:56px 20px 30px;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
+<button onClick="{{ closeSubjPick }}" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:7px 14px 7px 12px;margin:-7px 0 7px -12px;box-shadow:0 2px 10px rgba(22,24,28,.12);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Chat</button>
 <div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1.05;margin-bottom:6px">What pin is this about?</div>
 <p style="margin:0 0 14px;font-size:13px;line-height:1.5;color:var(--ink2)">Optional. It shows at the top of the chat for both of you.</p>
 <input value="{{ subjQuery }}" onInput="{{ onSubjQuery }}" placeholder="Search pins" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:100%;height:44px;box-sizing:border-box;padding:0 18px;margin-bottom:12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:16px;outline:none">
@@ -1485,8 +1490,8 @@ Only you see this
 </sc-if>
 
 <sc-if value="{{ settingsOpen }}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:8;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:56px 20px 40px;box-sizing:border-box;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
-<button onClick="{{ toggleSettings }}" style="display:inline-flex;align-items:center;gap:6px;border:none;background:none;padding:0 0 14px;font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Profile</button>
+<div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:8;background:var(--bg);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:56px 20px 40px;box-sizing:border-box;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
+<button onClick="{{ toggleSettings }}" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:7px 14px 7px 12px;margin:-7px 0 7px -12px;box-shadow:0 2px 10px rgba(22,24,28,.12);font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Profile</button>
 <div style="font-family:'Caprasimo',serif;font-size:30px;line-height:1.05;margin-bottom:16px">Settings</div>
 <div style="background:var(--card);border-radius:26px;overflow:hidden;box-shadow:0 2px 10px rgba(22,24,28,.05);padding-top:4px">
 <sc-if value="{{ notifPrefsLive }}" hint-placeholder-val="{{ false }}">
@@ -1754,8 +1759,8 @@ Only you see this
 </sc-if>
 
 <sc-if value="{{ pickerOpen }}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;top:0;left:0;right:0;bottom:0;background:var(--bg);overflow-y:auto;padding:56px 20px 24px;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
-<button onClick="{{ closePicker }}" style="display:inline-flex;align-items:center;gap:6px;border:none;background:none;padding:0 0 14px;font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Profile</button>
+<div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:8;background:var(--bg);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:56px 20px 24px;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
+<button onClick="{{ closePicker }}" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:7px 14px 7px 12px;margin:-7px 0 7px -12px;box-shadow:0 2px 10px rgba(22,24,28,.12);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Profile</button>
 <div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1.05;margin-bottom:6px">Pick your favorite pin</div>
 <p style="margin:0 0 18px;font-size:13px;line-height:1.5;color:var(--ink2)">It shows as your picture on the leaderboard and Home. Choose from the pins you own.</p>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:11px">
@@ -1771,8 +1776,8 @@ Only you see this
 
 
 <sc-if value="{{ ccOpen }}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:25;background:var(--bg);overflow-y:auto;padding:56px 20px 30px;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
-<button onClick="{{ closeCC }}" style="display:inline-flex;align-items:center;gap:6px;border:none;background:none;padding:0 0 14px;font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Profile</button>
+<div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:25;background:var(--bg);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:56px 20px 30px;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
+<button onClick="{{ closeCC }}" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:7px 14px 7px 12px;margin:-7px 0 7px -12px;box-shadow:0 2px 10px rgba(22,24,28,.12);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Profile</button>
 <div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1.05;margin-bottom:6px">Control Center</div>
 <p style="margin:0 0 16px;font-size:13px;line-height:1.5;color:var(--ink2)">Officers only. Changes go live for every collector within a few minutes of saving.</p>
 <div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:18px">
@@ -1832,9 +1837,9 @@ Only you see this
 <div style="display:flex;gap:9px">
 <div style="flex:1.3;min-width:0"><label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Date</label><input type="date" value="{{ dDate }}" onInput="{{ onDDate }}" style="width:100%;height:50px;box-sizing:border-box;padding:0 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px"></div>
 </div>
-<div style="display:flex;gap:9px">
-<div style="flex:1;min-width:0"><label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Starts</label><input type="time" value="{{ dStart }}" onInput="{{ onDStart }}" style="width:100%;height:50px;box-sizing:border-box;padding:0 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px"></div>
-<div style="flex:1;min-width:0"><label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Ends</label><input type="time" value="{{ dEnd }}" onInput="{{ onDEnd }}" style="width:100%;height:50px;box-sizing:border-box;padding:0 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px"></div>
+<div style="display:flex;flex-wrap:wrap;gap:9px">
+<div style="flex:1 1 130px;min-width:0"><label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Starts</label><input type="time" value="{{ dStart }}" onInput="{{ onDStart }}" style="width:100%;height:50px;box-sizing:border-box;padding:0 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px"></div>
+<div style="flex:1 1 130px;min-width:0"><label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Ends</label><input type="time" value="{{ dEnd }}" onInput="{{ onDEnd }}" style="width:100%;height:50px;box-sizing:border-box;padding:0 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px"></div>
 </div>
 <label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Place</label>
 <input value="{{ dPlace }}" onInput="{{ onDPlace }}" placeholder="Alumni Lawn" style="width:100%;height:50px;box-sizing:border-box;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px">
@@ -2136,8 +2141,8 @@ Only you see this
 </sc-if>
 
 <sc-if value="{{ cmpOpen }}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;top:0;left:0;right:0;bottom:0;background:var(--bg);overflow-y:auto;padding:56px 20px 24px;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
-<button onClick="{{ closeCompare }}" style="display:inline-flex;align-items:center;gap:6px;border:none;background:none;padding:0 0 14px;font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Trade</button>
+<div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:8;background:var(--bg);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:56px 20px 24px;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
+<button onClick="{{ closeCompare }}" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:7px 14px 7px 12px;margin:-7px 0 7px -12px;box-shadow:0 2px 10px rgba(22,24,28,.12);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Trade</button>
 <div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1.05;margin-bottom:6px">{{ cmpTitle }}</div>
 
 <sc-if value="{{ cmpShow }}" hint-placeholder-val="{{ true }}">
@@ -2208,8 +2213,8 @@ Only you see this
 </sc-if>
 
 <sc-if value="{{ tradePickerOpen }}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;top:0;left:0;right:0;bottom:0;background:var(--bg);overflow-y:auto;padding:56px 20px 24px;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
-<button onClick="{{ closePicker }}" style="display:inline-flex;align-items:center;gap:6px;border:none;background:none;padding:0 0 14px;font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Done</button>
+<div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:8;background:var(--bg);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:56px 20px 24px;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
+<button onClick="{{ closePicker }}" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:7px 14px 7px 12px;margin:-7px 0 7px -12px;box-shadow:0 2px 10px rgba(22,24,28,.12);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Done</button>
 <div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1.05;margin-bottom:6px">{{ tradePickerTitle }}</div>
 <p style="margin:0 0 18px;font-size:13px;line-height:1.5;color:var(--ink2)">{{ tradePickerSub }}</p>
 <sc-if value="{{ tradePickerEmpty }}" hint-placeholder-val="{{ false }}">
