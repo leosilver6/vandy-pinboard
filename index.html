@@ -437,9 +437,9 @@ button:active,a:active{transform:scale(.965)}
 <div style="font-family:'Caprasimo',serif;font-size:29px;line-height:1.05;margin-bottom:16px;text-align:center">My Collection</div>
 <div style="background:var(--navy);color:#ffffff;border-radius:26px;padding:16px 20px 18px;margin-bottom:14px;box-shadow:0 6px 18px rgba(22,34,44,.18)">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
-<div style="position:relative;flex:none;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:12.5px;font-weight:800;color:#ffffff;white-space:nowrap">{{ yearLabel }}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
-<select value="{{ yearVal }}" onChange="{{ onYear }}" aria-label="Season" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer">
-<sc-for list="{{ yearOpts }}" as="yo" hint-placeholder-count="3"><option value="{{ yo.v }}">{{ yo.label }}</option></sc-for>
+<div style="position:relative;flex:none;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:12.5px;font-weight:800;color:#ffffff;white-space:nowrap">{{ seasonLabel }}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+<select value="{{ seasonVal }}" onChange="{{ onSeason }}" aria-label="Season" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer">
+<sc-for list="{{ seasonOpts }}" as="yo" hint-placeholder-count="3"><option value="{{ yo.v }}">{{ yo.label }}</option></sc-for>
 </select>
 </div>
 <div style="padding:5px 12px;border-radius:999px;background:{{ collRankBg }};color:{{ collRankFg }};font-size:12px;font-weight:800">{{ collRank }}</div>
@@ -532,9 +532,9 @@ button:active,a:active{transform:scale(.965)}
 <div style="font-family:'Caprasimo',serif;font-size:29px;line-height:1.05;margin-bottom:16px;text-align:center">Leaderboard</div>
 <div style="background:var(--navy);color:#ffffff;border-radius:26px;padding:16px 18px 16px;margin-bottom:12px;box-shadow:0 6px 18px rgba(22,34,44,.18)">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px">
-<div style="position:relative;flex:none;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:12.5px;font-weight:800;color:#ffffff;white-space:nowrap">{{ yearLabel }}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
-<select value="{{ yearVal }}" onChange="{{ onYear }}" aria-label="Season" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer">
-<sc-for list="{{ yearOpts }}" as="yo" hint-placeholder-count="3"><option value="{{ yo.v }}">{{ yo.label }}</option></sc-for>
+<div style="position:relative;flex:none;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:12.5px;font-weight:800;color:#ffffff;white-space:nowrap">{{ seasonLabel }}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+<select value="{{ seasonVal }}" onChange="{{ onSeason }}" aria-label="Season" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer">
+<sc-for list="{{ seasonOpts }}" as="yo" hint-placeholder-count="3"><option value="{{ yo.v }}">{{ yo.label }}</option></sc-for>
 </select>
 </div>
 <div style="display:flex;gap:3px;padding:3px;border-radius:999px;background:rgba(255,255,255,.12)">
@@ -3259,9 +3259,9 @@ class Component extends DCLogic {
         pick: () => this.setState({ ownFilter: f })
       })),
       collEmpty: pool.length === 0,
-      yearLabel: s.year === "Overall" ? "All years" : s.year + " season", yearVal: s.year,
-      yearOpts: YEARS.map(y => ({ v: y, label: y === "Overall" ? "All years" : y + " season" })),
-      onYear: e => this.setState({ year: e.target.value }),
+      seasonLabel: s.year === "Overall" ? "All years" : s.year + " season", seasonVal: s.year,
+      seasonOpts: YEARS.map(y => ({ v: y, label: y === "Overall" ? "All years" : y + " season" })),
+      onSeason: e => this.setState({ year: e.target.value }),
       yearChips: YEARS.map(y => ({
         label: y === "Overall" ? "All years" : y,
         bg: s.year === y ? "var(--card)" : "transparent",
