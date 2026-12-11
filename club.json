@@ -1,6 +1,6 @@
 {
   "_help": "Edit this file to update the app for everyone. Guide: see README.md, section 'Updating club content'.",
-  "updated": "2026-12-09T15:43:36.167Z",
+  "updated": "2026-12-11T07:59:20.000Z",
   "seasons": ["2026-27", "2025-26"],
   "pins": [
     {"id": "home-sweet-home", "name": "Home Sweet Home", "season": "2025-26", "secret": false, "rarity": 1},
@@ -57,7 +57,8 @@
     {"id": "a5", "mark": "’26", "name": "Year One, Done", "description": "Complete the 2025–26 official set", "rule": {"type": "season", "season": "2025-26"}},
     {"id": "a7", "mark": "↔", "name": "Dealmaker", "description": "Complete 3 swaps", "rule": {"type": "swaps", "value": 3}},
     {"id": "a9", "mark": "R", "name": "Rand Regular", "description": "Own the Rand Cookie, Randwich and Dare to Espresso pins", "rule": {"type": "pins", "pins": ["rand-cookie", "randwich", "dare-to-espresso"]}},
-    {"id": "a10", "mark": "L", "name": "Stacks Pass", "description": "Own both Southern Festival pins and the Writing Studio pin", "rule": {"type": "pins", "pins": ["writing-studio", "southern-festival-books-2025", "southern-festival-books-2026"]}}
+    {"id": "a11", "mark": "⇄", "name": "Bridge Builder", "description": "Trade with someone outside your group", "rule": {"type": "groups", "value": 1}},
+    {"id": "a12", "mark": "3", "name": "Across Campus", "description": "Trade with collectors from 3 other groups", "rule": {"type": "groups", "value": 3}}
   ],
   "drops": [],
   "announcements": [],

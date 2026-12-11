@@ -74,8 +74,9 @@ Add to `"awards"`. `mark` is the 1–3 characters on the badge. Pick one rule:
 - `{"type": "season", "season": "2026-27"}`: completed that season's official pins
 - `{"type": "pins", "pins": ["rand-cookie", "randwich"]}`: owns every pin listed
 - `{"type": "swaps", "value": 3}`: completed 3 swaps (counts once the backend is live)
+- `{"type": "groups", "value": 1}`: completed a swap with someone outside their own group (undergrad, grad, postdoc, faculty, staff). `3` means swaps with 3 other groups.
 ```
-{"id": "a11", "mark": "10", "name": "Double Digits", "description": "Own 10 official pins", "rule": {"type": "count", "value": 10}},
+{"id": "a13", "mark": "10", "name": "Double Digits", "description": "Own 10 official pins", "rule": {"type": "count", "value": 10}},
 ```
 To retire an award, delete its line.
 
