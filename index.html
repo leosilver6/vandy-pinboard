@@ -222,7 +222,7 @@ button:active,a:active{transform:scale(.965)}
 @media (prefers-reduced-motion: reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
 </style>
 </helmet>
-<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:28px 16px 36px;background:radial-gradient(120% 90% at 50% 0%, var(--surface2) 0%, var(--page2) 100%)">
+<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:28px 16px 36px;background:var(--shell, radial-gradient(120% 90% at 50% 0%, var(--surface2) 0%, var(--page2) 100%))">
 <x-import component-from-global-scope="IOSDevice" from="app/ios-frame.js" hint-size="402px,874px">
 <div data-vp-theme="{{ themeAttr }}" style="height:100%;display:flex;flex-direction:column;background:var(--bg);font-family:'Figtree',system-ui,sans-serif;color:var(--ink);position:relative;overflow:hidden">
 
@@ -1738,7 +1738,7 @@ Only you see this
 </sc-if>
 </sc-if>
 <div style="height:1px;background:var(--line2);margin:2px 0 14px"></div>
-<button onClick="{{ resetDemo }}" style="width:100%;height:46px;margin-bottom:9px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">{{ resetLabel }}</button>
+<sc-if value="{{ noAccount }}" hint-placeholder-val="{{ false }}"><button onClick="{{ resetDemo }}" style="width:100%;height:46px;margin-bottom:9px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">{{ clearBoardLabel }}</button></sc-if>
 <sc-if value="{{ hasAccount }}" hint-placeholder-val="{{ false }}">
 <button onClick="{{ signOut }}" style="width:100%;height:46px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">{{ signOutLabel }}</button>
 <button onClick="{{ openDelete }}" style="width:100%;height:44px;margin-top:6px;border:none;background:transparent;color:var(--ink3);font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer">Delete account</button>
@@ -2894,6 +2894,7 @@ class Component extends DCLogic {
     this._scrollPoll = setInterval(this._onScroll, 160);
     this.setupPullToRefresh();
     this.setupGestures();
+    this.syncShell();
     window.vpOnPushToken = token => this.setState({ pushToken: String(token || "") });
     nativePost("vpTheme", { theme: this.state.themePref || "system" });
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
@@ -3779,7 +3780,7 @@ class Component extends DCLogic {
       },
       onInstagram: e => this.setState({ instagram: e.target.value }),
       openFavPicker: () => this.setState({ picker: "favorite" }),
-      resetDemo: () => { const b = this.state.blank; const base = b ? new Set() : new Set(ME_START); this.persist(base); this.setState({ owned: base, requested: [], resolved: {}, swaps: [], wants: [], extras: [], extraCounts: {}, scanned: [], toast: b ? "Board cleared" : "Demo board reset" }); },
+      resetDemo: () => { if (!this.state.clearArmed) { this.setState({ clearArmed: true }); clearTimeout(this._clrT); this._clrT = setTimeout(() => this.setState({ clearArmed: false }), 4000); return; } this.setState({ clearArmed: false }); const b = this.state.blank; const base = b ? new Set() : new Set(ME_START); this.persist(base); this.setState({ owned: base, requested: [], resolved: {}, swaps: [], wants: [], extras: [], extraCounts: {}, scanned: [], toast: b ? "Board cleared" : "Demo board reset" }); },
       signOutLabel: s.signOutArmed ? "Tap again to sign out" : "Sign out",
       signOut: () => { if (!s.signOutArmed) { this.setState({ signOutArmed: true }); clearTimeout(this._soT); this._soT = setTimeout(() => this.setState({ signOutArmed: false }), 4000); return; } this.setState({ signOutArmed: false }); try { ["vp-gh-token", "vp-gh-user", "vp-gh-admin"].forEach(k => localStorage.removeItem(k)); } catch (e) {} this.stopCamera(); if (API && getTok()) { this.netSignOut(); return; } this.setState({ ccOpen: false, ccClub: null, cmpOpen: false, stage: "email", hasAccount: false, email: "", code: "", pw: "", pw2: "", settingsOpen: false, settingsSec: null }, () => this.persist()) },
       pickerOpen: s.picker === "favorite",
@@ -4079,6 +4080,13 @@ class Component extends DCLogic {
   }
 
   // Pull down at the top of any tab to fetch the latest members, matches, messages and swaps.
+  // installed app: the strip behind the status bar matches the app background (white / dark), not the desktop backdrop
+  syncShell() {
+    if (document.documentElement.classList.contains("vp-gate")) return;
+    const el = document.querySelector("[data-vp-theme]"); if (!el) return;
+    const bg = getComputedStyle(el).getPropertyValue("--bg").trim() || getComputedStyle(el).backgroundColor;
+    if (bg && bg !== this._shellBg) { this._shellBg = bg; document.documentElement.style.setProperty("--shell", bg); document.body.style.background = bg; }
+  }
   // iPhone-style gestures: swipe in from the left edge to go back; pull pin details down to close them
   backAction() {
     const s = this.state, v = () => this.renderVals();
@@ -4097,31 +4105,48 @@ class Component extends DCLogic {
     return null;
   }
   setupGestures() {
-    let sx = 0, sy = 0, mode = null, sheet = null, dx = 0, dy = 0;
-    const reset = () => { if (sheet) { sheet.style.transition = "transform .22s ease"; sheet.style.transform = ""; } mode = null; sheet = null; };
+    let sx = 0, sy = 0, t0 = 0, mode = null, el = null, dx = 0, dy = 0;
+    const W = () => window.innerWidth || 390;
+    const topPanel = () => {
+      for (const n of document.elementsFromPoint(W() / 2, (window.innerHeight || 800) / 2)) {
+        for (let e = n; e && e !== document.body; e = e.parentElement) if (/vpPanel/.test(getComputedStyle(e).animationName || "")) return e;
+      }
+      return null;
+    };
+    const settle = (node, transform, after) => {
+      node.style.transition = "transform .22s cubic-bezier(.2,.8,.3,1)"; node.style.transform = transform;
+      setTimeout(() => { if (after) after(); node.style.transition = ""; node.style.transform = ""; }, 230);
+    };
     document.addEventListener("touchstart", e => {
-      if (e.touches.length !== 1) { mode = null; return; }
-      const t = e.touches[0]; sx = t.clientX; sy = t.clientY; dx = dy = 0; mode = null; sheet = null;
+      mode = null; el = null;
+      if (e.touches.length !== 1) return;
+      const t = e.touches[0]; sx = t.clientX; sy = t.clientY; t0 = Date.now(); dx = dy = 0;
       const sh = e.target.closest && e.target.closest("#vp-pin-sheet");
-      if (sh && sh.scrollTop <= 0 && this.state.pinId) { mode = "sheet"; sheet = sh; }
-      else if (sx < 26 && this.backAction()) mode = "edge";
+      if (sh && sh.scrollTop <= 0 && this.state.pinId) { mode = "sheet"; el = sh; }
+      else if (sx < 26 && this.backAction()) { mode = "edge"; el = topPanel(); }
     }, { passive: true });
     document.addEventListener("touchmove", e => {
       if (!mode || e.touches.length !== 1) return;
       const t = e.touches[0]; dx = t.clientX - sx; dy = t.clientY - sy;
       if (mode === "sheet") {
-        if (dy > 0 && dy > Math.abs(dx)) { sheet.style.transition = "none"; sheet.style.transform = "translateY(" + dy + "px)"; if (e.cancelable) e.preventDefault(); }
-        else if (dy < -4) reset();
+        if (dy > 0 && dy > Math.abs(dx)) { el.style.animation = "none"; el.style.transition = "none"; el.style.transform = "translateY(" + dy + "px)"; if (e.cancelable) e.preventDefault(); }
+        else if (dy < -4) { el.style.transform = ""; mode = null; }
+      } else if (mode === "edge" && el) {
+        if (dx > 0 && Math.abs(dx) > Math.abs(dy)) { el.style.animation = "none"; el.style.transition = "none"; el.style.transform = "translateX(" + dx + "px)"; el.style.boxShadow = "-12px 0 28px rgba(22,24,28,.14)"; if (e.cancelable) e.preventDefault(); }
       }
     }, { passive: false });
     document.addEventListener("touchend", () => {
-      if (mode === "sheet") {
-        if (dy > 110) { const el = sheet; el.style.transition = "transform .2s ease"; el.style.transform = "translateY(100%)"; mode = null; sheet = null; setTimeout(() => { this.setState({ pinId: null }); el.style.transform = ""; el.style.transition = ""; }, 190); }
-        else reset();
+      const fast = Date.now() - t0 < 260;
+      if (mode === "sheet" && el) {
+        const node = el;
+        if (dy > 110 || (fast && dy > 50)) settle(node, "translateY(110%)", () => this.setState({ pinId: null }));
+        else settle(node, "translateY(0)");
       } else if (mode === "edge") {
-        const back = this.backAction(); mode = null;
-        if (back && dx > 70 && Math.abs(dy) < 60) back();
+        const back = this.backAction(), node = el, go = back && (dx > W() * 0.33 || (fast && dx > 60)) && Math.abs(dy) < 80;
+        if (node) { node.style.boxShadow = ""; if (go) settle(node, "translateX(105%)", back); else settle(node, "translateX(0)"); }
+        else if (go) back();
       }
+      mode = null; el = null;
     }, { passive: true });
   }
 
@@ -4181,6 +4206,7 @@ class Component extends DCLogic {
   }
 
   componentDidUpdate() {
+    this.syncShell();
     const s = this.state;
     this.syncAppBadge();
     if (s.threadId) {
@@ -5455,7 +5481,7 @@ class Component extends DCLogic {
     const b = this.state.blank;
     return {
       blankMode: b,
-      resetLabel: b ? "Clear my board" : "Reset demo board",
+      clearBoardLabel: this.state.clearArmed ? "Tap again to clear your board" : (b ? "Clear my board" : "Reset demo board"),
       barOpacity: this.state.scrolled ? 1 : 0,
       screenTitle: ({
         home: this.state.displayName ? this.state.displayName.split(" ")[0] : "Pinboard",
