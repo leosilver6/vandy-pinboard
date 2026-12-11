@@ -313,8 +313,8 @@ button:active,a:active{transform:scale(.965)}
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Leaderboard</div>
 <div style="font-size:13px;font-weight:700;color:var(--gold-deep)">See all →</div>
 </div>
-<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
-<div style="width:62px;height:62px;flex:none;border-radius:999px;background:{{ myMedalBg }};color:{{ myMedalFg }};display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:24px">#{{ myPlace }}</div>
+<div style="display:flex;align-items:baseline;gap:9px;margin-bottom:14px">
+<div style="font-family:'Caprasimo',serif;font-size:38px;line-height:1">#{{ myPlace }}</div>
 <div style="font-size:14px;color:var(--ink2)">of {{ boardCount }} collectors</div>
 </div>
 <sc-if value="{{ hasAhead }}" hint-placeholder-val="{{ true }}">
@@ -523,7 +523,7 @@ button:active,a:active{transform:scale(.965)}
 
 <sc-if value="{{ onLead }}" hint-placeholder-val="{{ false }}">
 <div style="padding:0 20px;animation:vpFade .26s cubic-bezier(.2,.8,.3,1) both">
-<div style="font-family:'Caprasimo',serif;font-size:32px;line-height:1.05;margin:4px 2px 14px;text-align:left">Leaderboard</div>
+<div style="font-family:'Caprasimo',serif;font-size:29px;line-height:1.05;margin-bottom:16px;text-align:center">Leaderboard</div>
 <div style="background:var(--navy);color:#ffffff;border-radius:26px;padding:16px 18px 16px;margin-bottom:12px;box-shadow:0 6px 18px rgba(22,34,44,.18)">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px">
 <div style="position:relative;flex:none;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:12.5px;font-weight:800;color:#ffffff;white-space:nowrap">{{ yearLabel }}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
@@ -576,7 +576,7 @@ button:active,a:active{transform:scale(.965)}
 
 <sc-if value="{{ onTrade }}" hint-placeholder-val="{{ false }}">
 <div style="padding:0 20px;animation:vpFade .26s cubic-bezier(.2,.8,.3,1) both">
-<div style="font-family:'Caprasimo',serif;font-size:32px;line-height:1.05;margin:4px 2px 14px;text-align:left">Trade</div>
+<div style="font-family:'Caprasimo',serif;font-size:29px;line-height:1.05;margin-bottom:16px;text-align:center">Trade</div>
 <div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:18px">
 <button onClick="{{ pickMessages }}" style="flex:1;height:38px;border:none;border-radius:999px;background:{{ msgBg }};color:{{ msgFg }};font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:700;cursor:pointer">Messages</button>
 <button onClick="{{ pickInbox }}" style="flex:1;height:38px;border:none;border-radius:999px;background:{{ inboxBg }};color:{{ inboxFg }};font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:700;cursor:pointer">Requests</button>
@@ -3921,7 +3921,6 @@ class Component extends DCLogic {
       myMissing: st.total - st.owned,
       mySecretOwned: st.secretOwned, mySecretTotal: st.secretTotal,
       myPlace: mine.place, boardCount: rows.length,
-      myMedalBg: mine.place <= 3 ? MEDAL[mine.place].bg : "var(--surface)", myMedalFg: mine.place <= 3 ? MEDAL[mine.place].fg : "var(--ink)",
       hasAhead: !!ahead,
       aheadName: ahead ? ahead.person.name : "",
       aheadInitial: ahead ? ahead.person.name.charAt(0) : "",
