@@ -313,8 +313,8 @@ button:active,a:active{transform:scale(.965)}
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Leaderboard</div>
 <div style="font-size:13px;font-weight:700;color:var(--gold-deep)">See all →</div>
 </div>
-<div style="display:flex;align-items:baseline;gap:9px;margin-bottom:14px">
-<div style="font-family:'Caprasimo',serif;font-size:38px;line-height:1">#{{ myPlace }}</div>
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+<div style="width:62px;height:62px;flex:none;border-radius:999px;background:{{ myMedalBg }};color:{{ myMedalFg }};display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:24px">#{{ myPlace }}</div>
 <div style="font-size:14px;color:var(--ink2)">of {{ boardCount }} collectors</div>
 </div>
 <sc-if value="{{ hasAhead }}" hint-placeholder-val="{{ true }}">
@@ -428,7 +428,7 @@ button:active,a:active{transform:scale(.965)}
 
 <sc-if value="{{ onColl }}" hint-placeholder-val="{{ false }}">
 <div style="padding:0 20px;animation:vpFade .26s cubic-bezier(.2,.8,.3,1) both">
-<div style="font-family:'Caprasimo',serif;font-size:29px;line-height:1.05;margin-bottom:16px;text-align:center">My collection</div>
+<div style="font-family:'Caprasimo',serif;font-size:32px;line-height:1.05;margin:4px 2px 14px;text-align:left">My collection</div>
 <div style="background:var(--navy);color:#ffffff;border-radius:26px;padding:16px 20px 18px;margin-bottom:14px;box-shadow:0 6px 18px rgba(22,34,44,.18)">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
 <div style="position:relative;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:12.5px;font-weight:800;color:#ffffff">{{ yearLabel }}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
@@ -523,7 +523,7 @@ button:active,a:active{transform:scale(.965)}
 
 <sc-if value="{{ onLead }}" hint-placeholder-val="{{ false }}">
 <div style="padding:0 20px;animation:vpFade .26s cubic-bezier(.2,.8,.3,1) both">
-<div style="font-family:'Caprasimo',serif;font-size:29px;line-height:1.05;margin-bottom:16px;text-align:center">Leaderboard</div>
+<div style="font-family:'Caprasimo',serif;font-size:32px;line-height:1.05;margin:4px 2px 14px;text-align:left">Leaderboard</div>
 <div style="background:var(--navy);color:#ffffff;border-radius:26px;padding:16px 18px 16px;margin-bottom:12px;box-shadow:0 6px 18px rgba(22,34,44,.18)">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px">
 <div style="position:relative;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:12.5px;font-weight:800;color:#ffffff">{{ yearLabel }}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
@@ -579,7 +579,7 @@ button:active,a:active{transform:scale(.965)}
 
 <sc-if value="{{ onTrade }}" hint-placeholder-val="{{ false }}">
 <div style="padding:0 20px;animation:vpFade .26s cubic-bezier(.2,.8,.3,1) both">
-<div style="font-family:'Caprasimo',serif;font-size:29px;line-height:1.05;margin-bottom:16px;text-align:center">Trade</div>
+<div style="font-family:'Caprasimo',serif;font-size:32px;line-height:1.05;margin:4px 2px 14px;text-align:left">Trade</div>
 <div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:18px">
 <button onClick="{{ pickMessages }}" style="flex:1;height:38px;border:none;border-radius:999px;background:{{ msgBg }};color:{{ msgFg }};font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:700;cursor:pointer">Messages</button>
 <button onClick="{{ pickInbox }}" style="flex:1;height:38px;border:none;border-radius:999px;background:{{ inboxBg }};color:{{ inboxFg }};font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:700;cursor:pointer">Requests</button>
@@ -587,10 +587,7 @@ button:active,a:active{transform:scale(.965)}
 </div>
 
 <sc-if value="{{ onMessages }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;align-items:flex-start;gap:10px;padding:13px 15px;margin-bottom:14px;border-radius:20px;background:var(--blue-tint2)">
-<div style="flex:none;width:22px;height:22px;border-radius:999px;background:var(--navy-fg);color:var(--blue-tint3);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800">!</div>
-<div style="font-size:11.5px;line-height:1.45;color:var(--navy-fg)">Keep it kind. Messages containing profanity, insults, or unkind language will not send — you'll be asked to reword them before they reach another collector.</div>
-</div>
+<div style="display:flex;align-items:center;gap:8px;padding:8px 13px;margin-bottom:12px;border-radius:999px;background:var(--blue-tint2);font-size:11.5px;font-weight:700;color:var(--navy-fg)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>Keep it kind. Unkind messages are blocked before they send.</div>
 <div style="display:flex;flex-direction:column;gap:10px">
 <sc-for list="{{ threadList }}" as="th" hint-placeholder-count="3">
 <div onClick="{{ th.open }}" style="display:flex;align-items:center;gap:12px;padding:14px 15px;border-radius:22px;background:var(--card);cursor:pointer;box-shadow:0 2px 8px rgba(22,24,28,.05)">
@@ -796,18 +793,31 @@ button:active,a:active{transform:scale(.965)}
 
 <sc-if value="{{ onProf }}" hint-placeholder-val="{{ false }}">
 <div style="padding:0 20px;animation:vpFade .26s cubic-bezier(.2,.8,.3,1) both">
+<div style="background:var(--navy);color:#ffffff;border-radius:28px;padding:18px 18px 16px;margin-bottom:16px;box-shadow:0 6px 18px rgba(22,34,44,.18)">
 <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
-<div style="position:relative;width:70px;height:70px;flex:none;border-radius:999px;overflow:hidden;background:var(--panel);color:var(--panel-fg);display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:26px;border:2.5px solid var(--gold)">
-<span>{{ profInitial }}</span>
+<div style="width:66px;height:66px;flex:none;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.12);color:#ffffff;display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:26px;box-shadow:0 0 0 3px var(--gold)">
+<sc-if value="{{ profHasAvatar }}" hint-placeholder-val="{{ false }}"><img src="{{ profAvatar }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+<sc-if value="{{ profNoAvatar }}" hint-placeholder-val="{{ true }}"><span>{{ profInitial }}</span></sc-if>
 </div>
 <div style="flex:1;min-width:0">
-<div style="font-family:'Caprasimo',serif;font-size:24px;line-height:1.05">{{ profName }}</div>
-<sc-if value="{{ profOfficer }}" hint-placeholder-val="{{ false }}"><div style="margin-top:6px;display:flex"><span style="flex:none;padding:1px 7px;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase">Admin</span></div></sc-if>
-<div style="font-size:13px;color:var(--ink4);margin-top:3px">{{ profHandle }} · {{ profClass }}</div>
-<div style="font-size:12.5px;color:var(--gold-deep);font-weight:700;margin-top:2px">{{ profInstagram }}</div>
-<sc-if value="{{ profHasAvatar }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:var(--ink3);margin-top:2px">Favorite pin: <strong style="color:var(--ink2)">{{ profFavName }}</strong></div></sc-if>
+<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><div style="font-family:'Caprasimo',serif;font-size:23px;line-height:1.05">{{ profName }}</div><sc-if value="{{ profOfficer }}" hint-placeholder-val="{{ false }}"><span style="flex:none;padding:1px 7px;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase">Admin</span></sc-if></div>
+<div style="font-size:12.5px;color:rgba(255,255,255,.7);margin-top:4px">{{ profHandle }} · {{ profClass }}</div>
+<div style="font-size:12px;color:var(--gold-soft);font-weight:700;margin-top:2px">{{ profInstagram }}</div>
 </div>
-<button onClick="{{ toggleEdit }}" style="flex:none;height:34px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">Edit</button>
+<button onClick="{{ toggleEdit }}" style="flex:none;align-self:flex-start;height:32px;padding:0 13px;border:none;border-radius:999px;background:rgba(255,255,255,.14);color:#ffffff;font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">Edit</button>
+</div>
+<div style="display:flex;gap:8px;margin-bottom:14px">
+<div style="flex:1;background:rgba(255,255,255,.1);border-radius:18px;padding:12px 8px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">#{{ profPlace }}</div><div style="font-size:10.5px;color:rgba(255,255,255,.65);margin-top:5px">Rank</div></div>
+<div style="flex:1;background:rgba(255,255,255,.1);border-radius:18px;padding:12px 8px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">{{ profOwned }}/{{ profTotal }}</div><div style="font-size:10.5px;color:rgba(255,255,255,.65);margin-top:5px">Official</div></div>
+<div style="flex:1;background:rgba(255,255,255,.1);border-radius:18px;padding:12px 8px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">{{ profSecret }}/{{ profSecretTotal }}</div><div style="font-size:10.5px;color:rgba(255,255,255,.65);margin-top:5px">Secret</div></div>
+<div style="flex:1;background:var(--gold);color:var(--on-gold);border-radius:18px;padding:12px 8px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">{{ profScore }}</div><div style="font-size:10.5px;color:rgba(22,24,28,.7);margin-top:5px">Points</div></div>
+</div>
+<div style="display:flex;align-items:center;gap:10px">
+<div style="flex:none;padding:4px 11px;border-radius:999px;background:{{ profRankBg }};color:{{ profRankFg }};font-size:11.5px;font-weight:800">{{ profRank }}</div>
+<div style="flex:1;height:8px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden"><div style="height:100%;border-radius:999px;background:var(--gold);width:{{ profPct }}%"></div></div>
+<div style="flex:none;font-size:12px;font-weight:800;color:rgba(255,255,255,.85)">{{ profPct }}%</div>
+</div>
+<sc-if value="{{ profHasAvatar }}" hint-placeholder-val="{{ false }}"><div style="font-size:11.5px;color:rgba(255,255,255,.6);margin-top:11px">Favorite pin · <strong style="color:#ffffff">{{ profFavName }}</strong></div></sc-if>
 </div>
 
 <sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}">
@@ -864,25 +874,6 @@ button:active,a:active{transform:scale(.965)}
 </div>
 </sc-if>
 
-<div style="display:flex;gap:10px;margin-bottom:18px">
-<div style="flex:1;background:var(--card);border-radius:22px;padding:15px 14px;text-align:center">
-<div style="font-family:'Caprasimo',serif;font-size:24px;line-height:1">#{{ profPlace }}</div>
-<div style="font-size:11px;color:var(--ink4);margin-top:5px">Rank</div>
-</div>
-<div style="flex:1;background:var(--card);border-radius:22px;padding:15px 14px;text-align:center">
-<div style="font-family:'Caprasimo',serif;font-size:24px;line-height:1">{{ profOwned }}/{{ profTotal }}</div>
-<div style="font-size:11px;color:var(--ink4);margin-top:5px">Official</div>
-</div>
-<div style="flex:1;background:var(--navy);color:var(--blue-tint3);border-radius:22px;padding:15px 14px;text-align:center">
-<div style="font-family:'Caprasimo',serif;font-size:24px;line-height:1">{{ profSecret }}/{{ profSecretTotal }}</div>
-<div style="font-size:11px;color:var(--blue-tint);margin-top:5px">Secret</div>
-</div>
-</div>
-
-<div style="display:flex;align-items:center;gap:9px;margin-bottom:14px">
-<div style="padding:5px 13px;border-radius:999px;background:{{ profRankBg }};color:{{ profRankFg }};font-size:12.5px;font-weight:800">{{ profRank }}</div>
-<div style="font-size:13px;color:var(--ink2)">{{ profPct }}% complete · <strong style="color:var(--ink)">{{ profScore }} pts</strong></div>
-</div>
 
 <div style="display:flex;align-items:baseline;justify-content:space-between;margin:22px 0 12px">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Awards</div>
@@ -890,10 +881,16 @@ button:active,a:active{transform:scale(.965)}
 </div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:20px">
 <sc-for list="{{ awardList }}" as="a" hint-placeholder-count="10">
-<div style="background:{{ a.cardBg }};border:1.5px solid {{ a.ring }};border-radius:22px;padding:15px 14px;display:flex;flex-direction:column;gap:9px">
-<div style="width:44px;height:44px;border-radius:999px;background:{{ a.badgeBg }};color:{{ a.badgeFg }};display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:15px">{{ a.mark }}</div>
+<div style="position:relative;background:{{ a.cardBg }};border:1.5px solid {{ a.ring }};border-radius:22px;padding:14px 14px 13px;display:flex;flex-direction:column;gap:8px;overflow:hidden;box-shadow:{{ a.shadow }}">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<div style="width:42px;height:42px;border-radius:999px;background:{{ a.badgeBg }};color:{{ a.badgeFg }};display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:14px;box-shadow:{{ a.badgeShadow }}">{{ a.mark }}</div>
+<div style="font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:{{ a.stateColor }}">{{ a.stateText }}</div>
+</div>
 <div style="font-size:13.5px;font-weight:800;line-height:1.2;color:{{ a.nameColor }}">{{ a.name }}</div>
 <div style="font-size:11px;line-height:1.35;color:{{ a.reqColor }}">{{ a.req }}</div>
+<sc-if value="{{ a.locked }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;align-items:center;gap:7px;margin-top:2px"><div style="flex:1;height:6px;border-radius:999px;background:var(--surface4);overflow:hidden"><div style="height:100%;border-radius:999px;background:var(--gold);width:{{ a.progW }}"></div></div><div style="flex:none;font-size:10.5px;font-weight:800;color:var(--ink4)">{{ a.progText }}</div></div>
+</sc-if>
 </div>
 </sc-for>
 </div>
@@ -982,26 +979,26 @@ Only you see this
 
 <div style="position:absolute;left:0;right:0;bottom:0;height:92px;padding:8px 8px 0;display:flex;background:var(--bar);backdrop-filter:blur(18px);border-top:1px solid rgba(22,24,28,.08)">
 <button onClick="{{ goCollection }}" style="flex:1;border:none;background:none;padding:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;color:{{ cColl }}">
-<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"></rect></svg>
+<span style="display:flex;align-items:center;justify-content:center;width:56px;height:30px;border-radius:999px;background:{{ pColl }};transition:background .2s ease"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"></rect></svg></span>
 <span style="font-size:10.5px;font-weight:700">Collection</span>
 </button>
 <button onClick="{{ goLeaderboard }}" style="flex:1;border:none;background:none;padding:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;color:{{ cLead }}">
-<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"></path><path d="M7 5H4v2a3 3 0 0 0 3 3"></path><path d="M17 5h3v2a3 3 0 0 1-3 3"></path><path d="M9.5 20h5"></path><path d="M12 14v6"></path></svg>
+<span style="display:flex;align-items:center;justify-content:center;width:56px;height:30px;border-radius:999px;background:{{ pLead }};transition:background .2s ease"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"></path><path d="M7 5H4v2a3 3 0 0 0 3 3"></path><path d="M17 5h3v2a3 3 0 0 1-3 3"></path><path d="M9.5 20h5"></path><path d="M12 14v6"></path></svg></span>
 <span style="font-size:10.5px;font-weight:700">Ranks</span>
 </button>
 <button onClick="{{ goHome }}" style="flex:1;border:none;background:none;padding:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;color:{{ cHome }}">
-<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5.5 9.5V20h13V9.5"></path></svg>
+<span style="display:flex;align-items:center;justify-content:center;width:56px;height:30px;border-radius:999px;background:{{ pHome }};transition:background .2s ease"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5.5 9.5V20h13V9.5"></path></svg></span>
 <span style="font-size:10.5px;font-weight:700">Home</span>
 </button>
 <button onClick="{{ goTrade }}" style="flex:1;border:none;background:none;padding:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;color:{{ cTrade }};position:relative">
-<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3.5-3.5"></path><path d="M20 16H7l3.5 3.5"></path></svg>
+<span style="display:flex;align-items:center;justify-content:center;width:56px;height:30px;border-radius:999px;background:{{ pTrade }};transition:background .2s ease"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3.5-3.5"></path><path d="M20 16H7l3.5 3.5"></path></svg></span>
 <span style="font-size:10.5px;font-weight:700">Trade</span>
 <sc-if value="{{ hasBadge }}" hint-placeholder-val="{{ true }}">
 <span style="position:absolute;top:2px;right:22px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:11px;font-weight:800;line-height:18px;text-align:center">{{ badgeCount }}</span>
 </sc-if>
 </button>
 <button onClick="{{ goProfile }}" style="flex:1;border:none;background:none;padding:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;color:{{ cProf }}">
-<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path></svg>
+<span style="display:flex;align-items:center;justify-content:center;width:56px;height:30px;border-radius:999px;background:{{ pProf }};transition:background .2s ease"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path></svg></span>
 <span style="font-size:10.5px;font-weight:700">Profile</span>
 </button>
 </div>
@@ -1136,7 +1133,7 @@ Only you see this
 <div style="position:absolute;left:0;right:0;bottom:0;max-height:84%;overflow-y:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 20px 26px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .3s cubic-bezier(.2,.85,.3,1) both">
 <div style="display:flex;justify-content:center;padding-bottom:12px"><div style="width:42px;height:4.5px;border-radius:999px;background:var(--line)"></div></div>
 <div style="display:flex;gap:16px;margin-bottom:18px">
-<div style="width:112px;height:112px;flex:none;border-radius:24px;overflow:hidden;background:var(--surface);border:2.5px solid {{ pinRing }}">
+<div style="width:112px;height:112px;flex:none;border-radius:24px;overflow:hidden;background:var(--surface);border:3.5px solid {{ pinRing }};box-shadow:0 6px 16px rgba(22,24,28,.12)">
 <sc-if value="{{ pinHasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ pinImg }}" alt="{{ pinName }}" style="width:100%;height:100%;object-fit:cover;display:block;filter:{{ pinFilter }}"></sc-if>
 <sc-if value="{{ pinNoImg }}" hint-placeholder-val="{{ false }}">
 <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;font-size:11px;font-weight:700;color:var(--ink3)">Image coming soon</div>
@@ -1162,9 +1159,9 @@ Only you see this
 </sc-if>
 
 <div style="display:flex;gap:10px;margin-bottom:14px">
-<div style="flex:1;background:var(--card);border-radius:22px;padding:15px 14px;text-align:center">
+<div style="flex:1;background:{{ pinTierBg }};border:2px solid {{ pinRing }};border-radius:22px;padding:13px 14px;text-align:center">
 <div style="font-family:'Caprasimo',serif;font-size:22px;line-height:1">{{ pinRarity }}</div>
-<div style="font-size:11px;color:var(--ink4);margin-top:5px">{{ pinRarityLabel }}</div>
+<div style="font-size:11px;font-weight:800;color:{{ pinTierFg }};margin-top:5px">{{ pinRarityLabel }}</div>
 </div>
 <div style="flex:1;background:var(--card);border-radius:22px;padding:15px 14px;text-align:center">
 <div style="font-family:'Caprasimo',serif;font-size:22px;line-height:1">{{ pinHolderPct }}%</div>
@@ -3703,16 +3700,29 @@ class Component extends DCLogic {
       else if (r.type === "swaps") earned = swapsDone >= Number(r.value || 1);
       else if (r.type === "pins") earned = (r.pins || []).length > 0 && (r.pins || []).every(id => s.owned.has(id));
       else if (r.type === "count") earned = PINS.filter(p => s.owned.has(p.id) && !p.secret).length >= Number(r.value || 1);
-      return { id: String(a.id || a.name), mark: String(a.mark || a.name.charAt(0)), name: String(a.name), req: String(a.description || ""), earned };
+      // progress toward the award, so locked ones show how close you are
+      let cur = 0, tgt = 1;
+      const official = PINS.filter(p => !p.secret).length;
+      if (r.type === "percent") { tgt = Math.ceil(official * Number(r.value || 100) / 100); cur = st.owned; }
+      else if (r.type === "secrets") { tgt = Number(r.value || 1); cur = st.secretOwned; }
+      else if (r.type === "season") { const ss = this.statsFor(this.me(), String(r.season)); tgt = ss.total || 1; cur = ss.owned; }
+      else if (r.type === "swaps") { tgt = Number(r.value || 1); cur = swapsDone; }
+      else if (r.type === "pins") { tgt = (r.pins || []).length || 1; cur = (r.pins || []).filter(id => s.owned.has(id)).length; }
+      else if (r.type === "count") { tgt = Number(r.value || 1); cur = PINS.filter(p => s.owned.has(p.id) && !p.secret).length; }
+      return { id: String(a.id || a.name), mark: String(a.mark || a.name.charAt(0)), name: String(a.name), req: String(a.description || ""), earned, cur: Math.min(cur, tgt), tgt };
     });
     return list.map(a => ({
-      id: a.id, mark: a.mark, name: a.name, req: a.req, earned: a.earned,
-      cardBg: a.earned ? "var(--card)" : "var(--surface3)",
-      badgeBg: a.earned ? "var(--gold)" : "var(--surface4)",
-      badgeFg: a.earned ? "var(--on-gold)" : "var(--ink5)",
-      nameColor: a.earned ? "var(--ink)" : "var(--ink6)",
-      reqColor: a.earned ? "var(--ink2)" : "var(--ink5)",
-      ring: a.earned ? "var(--gold-soft)" : "transparent"
+      id: a.id, mark: a.mark, name: a.name, req: a.req, earned: a.earned, locked: !a.earned,
+      progW: (100 * a.cur / Math.max(1, a.tgt)).toFixed(1) + "%", progText: a.cur + "/" + a.tgt,
+      stateText: a.earned ? "Earned" : "", stateColor: "var(--on-gold)",
+      cardBg: a.earned ? "linear-gradient(150deg, #f3d98a 0%, #d9b24a 100%)" : "var(--card)",
+      shadow: a.earned ? "0 6px 16px rgba(193,154,46,.28)" : "none",
+      badgeBg: a.earned ? "#16181c" : "var(--surface)",
+      badgeFg: a.earned ? "#f3d98a" : "var(--ink4)",
+      badgeShadow: a.earned ? "0 2px 6px rgba(22,24,28,.25)" : "none",
+      nameColor: a.earned ? "#16181c" : "var(--ink)",
+      reqColor: a.earned ? "rgba(22,24,28,.7)" : "var(--ink3)",
+      ring: a.earned ? "transparent" : "var(--line2)"
     }));
   }
 
@@ -3908,6 +3918,7 @@ class Component extends DCLogic {
       myMissing: st.total - st.owned,
       mySecretOwned: st.secretOwned, mySecretTotal: st.secretTotal,
       myPlace: mine.place, boardCount: rows.length,
+      myMedalBg: mine.place <= 3 ? MEDAL[mine.place].bg : "var(--surface)", myMedalFg: mine.place <= 3 ? MEDAL[mine.place].fg : "var(--ink)",
       hasAhead: !!ahead,
       aheadName: ahead ? ahead.person.name : "",
       aheadInitial: ahead ? ahead.person.name.charAt(0) : "",
@@ -3926,6 +3937,11 @@ class Component extends DCLogic {
       goTrade: () => { this.setState({ tab: "trade", viewId: null }); this.syncAll(); },
       goProfile: () => this.setState({ tab: "profile", viewId: null }),
       cHome: !s.viewId && s.tab === "home" ? "var(--gold-deep)" : "var(--ink3)",
+      pColl: !s.viewId && s.tab === "collection" ? "var(--gold-tint2)" : "transparent",
+      pLead: !s.viewId && s.tab === "leaderboard" ? "var(--gold-tint2)" : "transparent",
+      pHome: !s.viewId && s.tab === "home" ? "var(--gold-tint2)" : "transparent",
+      pTrade: !s.viewId && s.tab === "trade" ? "var(--gold-tint2)" : "transparent",
+      pProf: !s.viewId && s.tab === "profile" ? "var(--gold-tint2)" : "transparent",
       cColl: !s.viewId && s.tab === "collection" ? "var(--gold-deep)" : "var(--ink3)",
       cLead: !s.viewId && s.tab === "leaderboard" ? "var(--gold-deep)" : "var(--ink3)",
       cTrade: !s.viewId && s.tab === "trade" ? "var(--gold-deep)" : "var(--ink3)",
@@ -5250,12 +5266,13 @@ class Component extends DCLogic {
       pinImg: p.img || "", pinHasImg: !!p.img, pinNoImg: !p.img,
       pinSecret: p.secret,
       pinFilter: have ? "none" : this.missingFilter(),
-      pinRing: have ? "var(--gold)" : "var(--line)",
+      pinRing: ((rarityTable(this.everyone())[p.id] || {}).tier || TIERS[4]).ring,
       pinStatusText: have ? "In your collection" : "Still missing", pinScanned: (s.scanned || []).indexOf(p.id) > -1,
       pinStatusBg: have ? "var(--gold)" : "var(--surface)",
       pinStatusFg: have ? "var(--on-gold)" : "var(--ink3)",
       ...(() => { const r = rarityTable(this.everyone())[p.id] || { tier: TIERS[2], pts: 3, share: 0 }; return {
         pinRarity: r.pts + " pt" + (r.pts === 1 ? "" : "s"), pinRarityLabel: r.tier.key + (r.live ? "" : " · settling"),
+        pinTierBg: r.tier.ring + "1f", pinTierFg: r.tier.key === "Common" ? "var(--ink3)" : r.tier.ring,
         pinHolderPct: Math.round(r.share * 100) }; })(),
       pinHolders: count, pinBoardCount: total,
       pinHasDrop: !!drop, pinNoDrop: !drop, pinDropKicker: dropKicker,
