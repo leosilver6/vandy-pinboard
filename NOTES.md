@@ -37,3 +37,17 @@
 
 ## Before launch
 - Clear test accounts, messages and swaps from the live server (confirm with Leo first).
+
+## Design decisions (keep consistent)
+- Fonts: Caprasimo (headings) + Figtree (text). Don't change fonts.
+- Everything free; everything in the app. Sign-in is Vanderbilt email only (no Google/Apple). One account per email.
+- iPhone layout is the reference; iPad gets a centered column (don't change iPhone when adjusting iPad).
+- Show screenshots/mockups before changing the look; push only after approval.
+- No "Join anyway" option for sign-up codes.
+- Profile pictures: favorite pin (or initial). No uploaded photos. Initials-only elsewhere.
+- Ranking: "Top score" is the default. Rank names: Bronze, Silver, Gold, Diamond, Master, Pin Warrior. Officer badge says "Admin".
+- Secret pins: bonus points, not part of completion %; rarity is live (not set by admins).
+- No read receipts; typing indicator yes. Settings sections have no subheadings. Grid size lives only in Settings → Appearance.
+- Avoid a "Claude-made" look: fewer pills/badges/generic icons, less helper text, real collector conventions.
+- Not wanted: Home widgets, trade ratings, meetup board, set badges, first-to-own credit, activity feed.
+- In preview (not live): rank emblems / rarity bars (first try), metal rank rings + card rarity symbols + foil (second try).
