@@ -2100,12 +2100,25 @@ Only you see this
 </div>
 </div>
 <sc-if value="{{ r.hasNote }}" hint-placeholder-val="{{ false }}"><div style="margin-top:8px;padding:9px 12px;border-radius:14px;background:var(--surface);font-size:12.5px;line-height:1.45;color:var(--ink);white-space:pre-wrap">{{ r.note }}</div></sc-if>
-<div style="display:flex;gap:7px;justify-content:flex-end;margin-top:10px">
+<div style="display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end;margin-top:10px">
+<sc-if value="{{ r.canHistory }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.toggleHistory }}" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:{{ r.histBg }};color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">Board history</button></sc-if>
 <sc-if value="{{ r.canVerify }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.verifyMember }}" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">Verify</button></sc-if>
 <sc-if value="{{ r.canOfficer }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.officerToggle }}" style="flex:none;height:32px;padding:0 12px;border:1.5px solid {{ r.offBorder }};border-radius:999px;background:{{ r.offBg }};color:{{ r.offFg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.officerLabel }}</button></sc-if>
 <sc-if value="{{ r.canEdit }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.edit }}" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.editLabel }}</button></sc-if>
 <sc-if value="{{ r.canRemove }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.remove }}" style="flex:none;height:32px;padding:0 12px;border:none;border-radius:999px;background:{{ r.rmBg }};color:{{ r.rmFg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.rmLabel }}</button></sc-if>
 </div>
+<sc-if value="{{ r.histOpen }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--surface)">
+<div style="font-size:12.5px;font-weight:800;margin-bottom:6px">{{ r.histNow }}</div>
+<sc-if value="{{ r.histEmpty }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;color:var(--ink3)">No earlier versions saved yet. One is kept automatically before the board changes.</div></sc-if>
+<sc-for list="{{ r.histRows }}" as="hv" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line2)">
+<div style="flex:1;min-width:0;font-size:12.5px;line-height:1.35"><strong>{{ hv.when }}</strong><br><span style="color:var(--ink3)">{{ hv.what }}</span></div>
+<button onClick="{{ hv.restore }}" style="flex:none;height:30px;padding:0 12px;border:none;border-radius:999px;background:{{ hv.bg }};color:{{ hv.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:12px;font-weight:800;cursor:pointer">{{ hv.label }}</button>
+</div>
+</sc-for>
+</div>
+</sc-if>
 </div>
 </sc-for>
 </div>
@@ -5137,12 +5150,34 @@ class Component extends DCLogic {
         s.adm_stats.openReports ? s.adm_stats.openReports + " open report" + (s.adm_stats.openReports === 1 ? "" : "s") + " (Reports tab)" : "",
         s.adm_stats.helpWaiting ? s.adm_stats.helpWaiting + " help message" + (s.adm_stats.helpWaiting === 1 ? "" : "s") + " waiting (Help tab)" : "",
         s.emailOn && s.adm_stats.members - s.adm_stats.verified ? (s.adm_stats.members - s.adm_stats.verified) + " not verified yet" : "",
-        "Active today: " + s.adm_stats.activeToday + " · open swaps: " + s.adm_stats.swapsOpen
+        "Active today: " + s.adm_stats.activeToday + " · open swaps: " + s.adm_stats.swapsOpen,
+        s.adm_stats.lastBackup ? "Last backup: " + s.adm_stats.lastBackup : "Backups: first one runs tonight"
       ].filter(Boolean).join(" · ") : "",
       admQuery: s.admQuery || "", onAdmQuery: e => this.setState({ admQuery: e.target.value }),
       admNoMembers: !s.admLoading && (s.adm_members || []).length === 0,
       admMemberRows: (s.adm_members || []).filter(m => { const q = (s.admQuery || "").trim().toLowerCase(); return !q || [m.name, m.handle, m.email].some(x => String(x || "").toLowerCase().indexOf(q) > -1); }).map(m => Object.assign({
         title: (m.name || "Collector") + " " + (m.handle || "") + (m.officer ? " · Admin" : ""),
+        ...(() => {
+          const h = (s.admHist || {})[m.id], open = s.admHistOpen === m.id;
+          const fmt = t => new Date(t).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+          const load = () => this.admCall("GET", "/admin/members/" + m.id + "/history").then(r => r.ok ? this.setState({ admHist: Object.assign({}, this.state.admHist || {}, { [m.id]: r.data }) }) : this.setState({ ccError: r.data.error || "Couldn't load the history." }));
+          return {
+            canHistory: true, histOpen: open, histBg: open ? "var(--gold-tint3)" : "transparent",
+            toggleHistory: () => { if (open) return this.setState({ admHistOpen: null }); this.setState({ admHistOpen: m.id }); load(); },
+            histNow: h ? "Now: " + h.now.pins + " pins · " + h.now.wants + " looking for · " + h.now.extras + " extras" : "Loading…",
+            histEmpty: !!h && !h.versions.length,
+            histRows: (h ? h.versions : []).map(v => { const key = "h" + m.id + v.at, armed = s.ccConfirm === key; return {
+              when: fmt(v.at), what: v.pins + " pins · " + v.wants + " looking for · " + v.extras + " extras",
+              label: armed ? "Tap to confirm" : "Restore", bg: armed ? "var(--gold)" : "var(--card)", fg: armed ? "var(--on-gold)" : "var(--gold-deep)",
+              restore: () => {
+                if (!armed) return this.setState({ ccConfirm: key });
+                this.admCall("POST", "/admin/members/" + m.id + "/restore", { at: v.at }).then(r => {
+                  this.setState({ ccConfirm: null, toast: r.ok ? (m.name || "Member") + "'s board is back to " + r.data.pins + " pins" : (r.data.error || "Couldn't restore.") });
+                  if (r.ok) { load(); this.setState({ adm_members: (this.state.adm_members || []).map(x => x.id === m.id ? Object.assign({}, x, { pins: r.data.pins }) : x) }); }
+                });
+              } }; })
+          };
+        })(),
         canVerify: !m.verified, verifyMember: () => this.admCall("POST", "/admin/members/" + m.id + "/verify", {}).then(r => {
           if (!r.ok) return this.setState({ ccError: r.data.error || "Couldn't verify." });
           this.setState({ adm_members: (this.state.adm_members || []).map(x => x.id === m.id ? Object.assign({}, x, { verified: true }) : x), toast: (m.name || "Member") + " is verified" });

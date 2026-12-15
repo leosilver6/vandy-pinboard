@@ -146,10 +146,23 @@ async function tick(env) {
     }
   }
   await weekly(env);
+  try { await nightlyBackup(env); } catch (e) {}
   return sendBatch(env);
 }
 
 // Sundays at 6 PM Nashville time, once: nudge quiet members who have trades waiting.
+// Nightly backup: once a day around 3 AM Nashville time, keep a full copy for 30 days.
+async function nightlyBackup(env, force) {
+  const now = new Date(), ct = new Date(now.toLocaleString("en-US", { timeZone: "America/Chicago" }));
+  const day = ct.getFullYear() + "-" + String(ct.getMonth() + 1).padStart(2, "0") + "-" + String(ct.getDate()).padStart(2, "0");
+  if (!force && (ct.getHours() < 3 || (await env.PUSH.get("backup:last")) === day)) return null;
+  const stub = env.CLUB.get(env.CLUB.idFromName("club"));
+  const dump = await (await stub.fetch("https://club/internal/backup")).text();
+  await env.PUSH.put("backup:" + day, dump, { expirationTtl: 31 * 86400 });
+  await env.PUSH.put("backup:last", day);
+  return { day, bytes: dump.length };
+}
+
 async function weekly(env, force) {
   if (!env.CLUB) return null;
   const p = {}; new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", weekday: "short", hour: "numeric", hour12: false, year: "numeric", month: "2-digit", day: "2-digit" })
@@ -251,6 +264,7 @@ export class Club {
     q(`CREATE TABLE IF NOT EXISTS pushlinks (sub TEXT PRIMARY KEY, uid TEXT)`);
     q(`CREATE TABLE IF NOT EXISTS resets (uid TEXT PRIMARY KEY, code TEXT, expires INTEGER)`);
     q(`CREATE TABLE IF NOT EXISTS hits (k TEXT, t INTEGER)`);
+    q(`CREATE TABLE IF NOT EXISTS board_history (uid TEXT, at INTEGER, owned TEXT, wants TEXT, extras TEXT, counts TEXT)`);  // earlier versions of each board, for restores
     q(`CREATE TABLE IF NOT EXISTS codes (email TEXT, purpose TEXT, code TEXT, expires INTEGER, tries INTEGER DEFAULT 0, PRIMARY KEY (email, purpose))`);
     try { q(`ALTER TABLE users ADD COLUMN verified INTEGER DEFAULT 0`); } catch (e) {}
     try { q(`ALTER TABLE messages ADD COLUMN deleted INTEGER DEFAULT 0`); } catch (e) {}
@@ -340,6 +354,23 @@ export class Club {
     return v;
   }
 
+  // Before a board changes, keep the previous version: at most one per 15 minutes, but always before a big drop in pins.
+  keepBoardVersion(u, bf) {
+    const before = parse(u.owned, []), after = parse(bf.owned, []);
+    if (u.owned === bf.owned && u.wants === bf.wants && u.extras === bf.extras && u.counts === bf.counts) return;
+    if (!before.length && !parse(u.wants, []).length) return;
+    const last = this.row("SELECT at FROM board_history WHERE uid = ? ORDER BY at DESC LIMIT 1", u.id);
+    const bigDrop = after.length < before.length - 2;
+    if (!bigDrop && last && Date.now() - last.at < 15 * 60e3) return;
+    this.run("INSERT INTO board_history (uid, at, owned, wants, extras, counts) VALUES (?, ?, ?, ?, ?, ?)", u.id, Date.now(), u.owned || "[]", u.wants || "[]", u.extras || "[]", u.counts || "{}");
+    this.run("DELETE FROM board_history WHERE uid = ? AND at NOT IN (SELECT at FROM board_history WHERE uid = ? ORDER BY at DESC LIMIT 20)", u.id, u.id);
+  }
+  // Everything needed to rebuild the club, for the nightly backup (no sessions, codes or push addresses).
+  backupDump() {
+    const t = name => this.rows("SELECT * FROM " + name);
+    return { at: Date.now(), users: t("users"), messages: t("messages"), swaps: t("swaps"), topics: t("topics"), reports: t("reports"),
+      help: t("help"), blocks: t("blocks"), mutes: t("mutes"), board_history: t("board_history") };
+  }
   setTopic(x, y, pin, t) {
     const [a, b] = x < y ? [x, y] : [y, x];
     this.run("INSERT OR REPLACE INTO topics (a, b, pin, updated) VALUES (?, ?, ?, ?)", a, b, pin, t);
@@ -459,6 +490,7 @@ export class Club {
       const url = new URL(req.url);
       // Only the scheduled tick can reach this: public requests are forwarded here only under /api/.
       if (url.pathname === "/internal/weekly") return json(await this.weeklyDigest());
+      if (url.pathname === "/internal/backup") return json(this.backupDump());
       const path = url.pathname.replace(/^\/api/, "");
       const m = req.method;
       const body = ["POST", "PUT", "DELETE"].includes(m) ? await req.json().catch(() => ({})) : {};
@@ -551,6 +583,7 @@ export class Club {
         const u = await this.auth(req);
         const p = (body.name !== undefined || body.handle !== undefined) ? this.checkProfile({ name: body.name ?? u.name, handle: body.handle ?? u.handle, classYear: body.classYear ?? u.class_year }, u.id) : { name: u.name, handle: u.handle, classYear: u.class_year };
         const bf = this.boardFields(Object.assign({ owned: parse(u.owned, []), wants: parse(u.wants, []), extras: parse(u.extras, []), extraCounts: parse(u.counts, {}), history: parse(u.history, []), instagram: u.instagram, favoritePin: u.fav }, body));
+        this.keepBoardVersion(u, bf);
         this.run(`UPDATE users SET name = ?, handle = ?, class_year = ?, instagram = ?, fav = ?, owned = ?, wants = ?, extras = ?, counts = ?, history = ?, updated = ? WHERE id = ?`,
           p.name, p.handle, p.classYear, bf.instagram, bf.fav, bf.owned, bf.wants, bf.extras, bf.counts, bf.history, this.now(), u.id);
         if (!(this.emailOn() && !u.verified)) {
@@ -737,6 +770,7 @@ export class Club {
             messagesWeek: n("SELECT COUNT(*) AS n FROM messages WHERE created > ?", now - 7 * day),
             openReports: n("SELECT COUNT(*) AS n FROM reports WHERE status = 'open'"),
             helpWaiting: n("SELECT COUNT(*) AS n FROM help WHERE reply IS NULL"),
+            lastBackup: await this.env.PUSH.get("backup:last"),
             alerts
           } });
         }
@@ -750,6 +784,18 @@ export class Club {
           const u = this.row("SELECT id FROM users WHERE id = ? AND deleted = 0", mm[1]); if (!u) fail(404, "Member not found.");
           this.run("UPDATE users SET officer = ?, updated = ? WHERE id = ?", body.on ? 1 : 0, this.now(), u.id);  // updated: members' apps pick it up
           return json({ ok: true, officer: !!body.on });
+        }
+        if ((mm = /^\/admin\/members\/([\w-]+)\/history$/.exec(path)) && m === "GET") {
+          const u = this.row("SELECT * FROM users WHERE id = ? AND deleted = 0", mm[1]); if (!u) fail(404, "Member not found.");
+          return json({ now: { pins: parse(u.owned, []).length, wants: parse(u.wants, []).length, extras: parse(u.extras, []).length },
+            versions: this.rows("SELECT * FROM board_history WHERE uid = ? ORDER BY at DESC", u.id).map(v => ({ at: v.at, pins: parse(v.owned, []).length, wants: parse(v.wants, []).length, extras: parse(v.extras, []).length })) });
+        }
+        if ((mm = /^\/admin\/members\/([\w-]+)\/restore$/.exec(path)) && m === "POST") {
+          const u = this.row("SELECT * FROM users WHERE id = ? AND deleted = 0", mm[1]); if (!u) fail(404, "Member not found.");
+          const v = this.row("SELECT * FROM board_history WHERE uid = ? AND at = ?", u.id, Number(body.at)); if (!v) fail(404, "That version is gone.");
+          this.run("INSERT INTO board_history (uid, at, owned, wants, extras, counts) VALUES (?, ?, ?, ?, ?, ?)", u.id, Date.now(), u.owned || "[]", u.wants || "[]", u.extras || "[]", u.counts || "{}");  // so a restore can be undone
+          this.run("UPDATE users SET owned = ?, wants = ?, extras = ?, counts = ?, updated = ? WHERE id = ?", v.owned, v.wants, v.extras, v.counts, this.now(), u.id);
+          return json({ ok: true, pins: parse(v.owned, []).length });
         }
         if ((mm = /^\/admin\/members\/([\w-]+)\/reset$/.exec(path)) && m === "POST") {
           const u = this.row("SELECT id FROM users WHERE id = ? AND deleted = 0", mm[1]); if (!u) fail(404, "Member not found.");
