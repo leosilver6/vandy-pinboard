@@ -1772,7 +1772,7 @@ Only you see this
 <sc-if value="{{ awardSheet }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0;z-index:40">
 <div onClick="{{ closeAward }}" style="position:absolute;inset:0;background:rgba(22,24,28,.44);backdrop-filter:blur(2px);animation:vpVeil .22s ease both"></div>
-<div style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 24px 30px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .3s cubic-bezier(.2,.85,.3,1) both;display:flex;flex-direction:column;align-items:center;text-align:center">
+<div id="vp-award-sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 24px 30px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .3s cubic-bezier(.2,.85,.3,1) both;display:flex;flex-direction:column;align-items:center;text-align:center">
 <div style="width:42px;height:4.5px;border-radius:999px;background:var(--line);margin-bottom:18px"></div>
 <div style="position:relative;width:150px;height:150px;flex:none">
 <svg viewBox="-8 -8 116 116" width="150" height="150" aria-hidden="true" style="display:block;overflow:visible;filter:{{ ad.drop }}">
@@ -4220,8 +4220,8 @@ class Component extends DCLogic {
       mode = null; el = null;
       if (e.touches.length !== 1) return;
       const t = e.touches[0]; sx = t.clientX; sy = t.clientY; t0 = Date.now(); dx = dy = 0;
-      const sh = e.target.closest && e.target.closest("#vp-pin-sheet");
-      if (sh && sh.scrollTop <= 0 && this.state.pinId) { mode = "sheet"; el = sh; }
+      const sh = e.target.closest && e.target.closest("#vp-pin-sheet, #vp-award-sheet");
+      if (sh && sh.scrollTop <= 0 && (sh.id === "vp-award-sheet" ? this.state.awardOpen : this.state.pinId)) { mode = "sheet"; el = sh; }
       else if (sx < 26 && this.backAction()) { mode = "edge"; el = topPanel(); }
     }, { passive: true });
     document.addEventListener("touchmove", e => {
@@ -4238,7 +4238,7 @@ class Component extends DCLogic {
       const fast = Date.now() - t0 < 260;
       if (mode === "sheet" && el) {
         const node = el;
-        if (dy > 110 || (fast && dy > 50)) settle(node, "translateY(110%)", () => this.setState({ pinId: null }));
+        if (dy > 110 || (fast && dy > 50)) settle(node, "translateY(110%)", () => this.setState(node.id === "vp-award-sheet" ? { awardOpen: null } : { pinId: null }));
         else settle(node, "translateY(0)");
       } else if (mode === "edge") {
         const back = this.backAction(), node = el, go = back && (dx > W() * 0.33 || (fast && dx > 60)) && Math.abs(dy) < 80;
