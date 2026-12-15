@@ -5151,7 +5151,7 @@ class Component extends DCLogic {
         s.adm_stats.helpWaiting ? s.adm_stats.helpWaiting + " help message" + (s.adm_stats.helpWaiting === 1 ? "" : "s") + " waiting (Help tab)" : "",
         s.emailOn && s.adm_stats.members - s.adm_stats.verified ? (s.adm_stats.members - s.adm_stats.verified) + " not verified yet" : "",
         "Active today: " + s.adm_stats.activeToday + " · open swaps: " + s.adm_stats.swapsOpen,
-        s.adm_stats.lastBackup ? "Last backup: " + s.adm_stats.lastBackup : "Backups: first one runs tonight"
+        !("lastBackup" in s.adm_stats) ? "" : s.adm_stats.lastBackup ? "Last backup: " + s.adm_stats.lastBackup : "Backups: first one runs tonight"
       ].filter(Boolean).join(" · ") : "",
       admQuery: s.admQuery || "", onAdmQuery: e => this.setState({ admQuery: e.target.value }),
       admNoMembers: !s.admLoading && (s.adm_members || []).length === 0,
@@ -5162,7 +5162,7 @@ class Component extends DCLogic {
           const fmt = t => new Date(t).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
           const load = () => this.admCall("GET", "/admin/members/" + m.id + "/history").then(r => r.ok ? this.setState({ admHist: Object.assign({}, this.state.admHist || {}, { [m.id]: r.data }) }) : this.setState({ ccError: r.data.error || "Couldn't load the history." }));
           return {
-            canHistory: true, histOpen: open, histBg: open ? "var(--gold-tint3)" : "transparent",
+            canHistory: !!s.adm_stats && ("lastBackup" in s.adm_stats), histOpen: open, histBg: open ? "var(--gold-tint3)" : "transparent",
             toggleHistory: () => { if (open) return this.setState({ admHistOpen: null }); this.setState({ admHistOpen: m.id }); load(); },
             histNow: h ? "Now: " + h.now.pins + " pins · " + h.now.wants + " looking for · " + h.now.extras + " extras" : "Loading…",
             histEmpty: !!h && !h.versions.length,
