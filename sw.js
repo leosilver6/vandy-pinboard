@@ -1,7 +1,7 @@
 // Vandy Pinboard offline support.
 // Pages, code and styles: network first (so updates arrive right away), cached copy when offline.
 // Pin art, icons and fonts: cached after first view, served instantly.
-const CACHE = "pinboard-v5";
+const CACHE = "pinboard-v6";
 const CORE = [
   "./", "index.html", "privacy.html", "manifest.webmanifest", "club.json",
   "app/support.js", "app/ds-bundle.js", "app/styles.css", "app/ios-frame.js",
@@ -27,12 +27,23 @@ function cacheFirst(req) {
   }));
 }
 
+// Network first, but never hang on a weak signal: if the network hasn't answered in 3.5 s and we have a saved
+// copy, open that copy now (the network answer still refreshes the cache for next time).
+const NET_WAIT = 3500;
+let slowUntil = 0;   // after one timeout, don't make every other file wait too: use saved copies for 30 s
 function networkFirst(req) {
-  return fetch(req).then(res => {
-    if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
-    return res;
-  }).catch(() => caches.match(req, { ignoreSearch: req.mode === "navigate" })
-    .then(hit => hit || (req.mode === "navigate" ? caches.match("index.html") : Response.error())));
+  const saved = () => caches.match(req, { ignoreSearch: req.mode === "navigate" })
+    .then(hit => hit || (req.mode === "navigate" ? caches.match("index.html") : undefined));
+  return new Promise(resolve => {
+    let done = false;
+    const finish = r => { if (!done && r) { done = true; clearTimeout(timer); resolve(r); } };
+    const wait = Date.now() < slowUntil ? 0 : NET_WAIT;
+    const timer = setTimeout(() => saved().then(hit => { if (hit && !done) slowUntil = Date.now() + 30000; finish(hit); }), wait);
+    fetch(req).then(res => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+      finish(res);
+    }).catch(() => saved().then(hit => { if (!done) { done = true; clearTimeout(timer); resolve(hit || Response.error()); } }));
+  });
 }
 
 self.addEventListener("fetch", e => {
