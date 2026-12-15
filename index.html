@@ -1132,6 +1132,7 @@ Only you see this
 <div onClick="{{ closePin }}" style="position:absolute;inset:0;background:rgba(22,24,28,.44);backdrop-filter:blur(2px);animation:vpVeil .22s ease both"></div>
 <div id="vp-pin-sheet" style="position:absolute;left:0;right:0;bottom:0;max-height:84%;overflow-y:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 20px 26px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .3s cubic-bezier(.2,.85,.3,1) both">
 <div style="display:flex;justify-content:center;padding-bottom:12px"><div style="width:42px;height:4.5px;border-radius:999px;background:var(--line)"></div></div>
+<button onClick="{{ pinShare }}" aria-label="Share this pin" style="position:absolute;top:16px;right:16px;z-index:2;width:38px;height:38px;border:none;border-radius:999px;background:var(--surface);color:var(--ink2);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:{{ pinShareOp }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"></path><path d="M7.5 7.5 12 3l4.5 4.5"></path><path d="M6 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"></path></svg></button>
 <div style="display:flex;gap:16px;margin-bottom:18px">
 <div style="width:112px;height:112px;flex:none;border-radius:24px;overflow:hidden;background:var(--surface);border:2.5px solid {{ pinImgRing }}">
 <sc-if value="{{ pinHasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ pinImg }}" alt="{{ pinName }}" style="width:100%;height:100%;object-fit:cover;display:block;filter:{{ pinFilter }}"></sc-if>
@@ -1139,7 +1140,7 @@ Only you see this
 <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;font-size:11px;font-weight:700;color:var(--ink3)">Image coming soon</div>
 </sc-if>
 </div>
-<div style="flex:1;min-width:0;padding-top:2px">
+<div style="flex:1;min-width:0;padding-top:2px;padding-right:34px">
 <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px">
 <div style="padding:4px 11px;border-radius:999px;background:{{ pinStatusBg }};color:{{ pinStatusFg }};font-size:11.5px;font-weight:800">{{ pinStatusText }}</div>
 <sc-if value="{{ pinSecret }}" hint-placeholder-val="{{ false }}">
@@ -4255,6 +4256,65 @@ class Component extends DCLogic {
       shareBoard: () => { if (!this.state.sharing) this.makeShareImage(); }
     };
   }
+  // one pin, as a picture to send a friend: the pin, its rarity color, and whether you have it
+  makePinShareImage(id) {
+    const s = this.state, p = BY_ID[id]; if (!p) return;
+    const have = s.owned.has(id), r = rarityTable(this.everyone())[id] || { tier: TIERS[4] };
+    const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const c = cv.getContext("2d");
+    const rr = (x, y, w, h, rad) => { c.beginPath(); c.moveTo(x + rad, y); c.arcTo(x + w, y, x + w, y + h, rad); c.arcTo(x + w, y + h, x, y + h, rad); c.arcTo(x, y + h, x, y, rad); c.arcTo(x, y, x + w, y, rad); c.closePath(); };
+    this.setState({ pinSharing: true });
+    const fonts = document.fonts ? Promise.all([document.fonts.load("80px Caprasimo"), document.fonts.load("700 36px Figtree"), document.fonts.load("800 36px Figtree")]).catch(() => {}) : Promise.resolve();
+    const pic = new Promise(res => { if (!p.img) return res(null); const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = p.img; });
+    Promise.all([fonts, pic]).then(([, im]) => {
+      c.fillStyle = "#23384a"; c.fillRect(0, 0, W, H);
+      rr(48, 48, W - 96, H - 96, 64); c.fillStyle = "#faf1de"; c.fill();
+      // app mark + name
+      c.save(); c.translate(104, 100); c.scale(1.1, 1.1);
+      rr(0, 0, 64, 64, 19); c.fillStyle = "#16181c"; c.fill();
+      const ring = (x, y, rad, fill, r2, stroke, lw) => { if (fill) { c.beginPath(); c.arc(x, y, rad, 0, 7); c.fillStyle = fill; c.fill(); } c.beginPath(); c.arc(x, y, r2, 0, 7); c.strokeStyle = stroke; c.lineWidth = lw; c.stroke(); };
+      ring(24, 26, 12, "#d2ab48", 6.8, "#ffffff", 2.6); ring(45, 22, 8.5, "#7fa3bf", 4.4, "#eef6fb", 2.1);
+      ring(39, 45, 10, "#f4e8cd", 5.4, "#c19a2e", 2.3); ring(17, 47, 0, null, 6, "#57534a", 2.3);
+      c.restore();
+      c.fillStyle = "#16181c"; c.font = "44px Caprasimo, Georgia, serif"; c.textBaseline = "middle"; c.fillText("Vandy Pinboard", 196, 136);
+      // the pin, framed in its rarity color
+      const S = 600, x = (W - S) / 2, y = 222;
+      rr(x - 16, y - 16, S + 32, S + 32, 76); c.fillStyle = r.tier.ring; c.fill();
+      c.save(); rr(x, y, S, S, 62); c.clip();
+      if (im) { const k = Math.max(S / im.width, S / im.height); c.drawImage(im, x + (S - im.width * k) / 2, y + (S - im.height * k) / 2, im.width * k, im.height * k); }
+      else { c.fillStyle = "#f2e6c8"; c.fillRect(x, y, S, S); }
+      c.restore();
+      // status pill
+      const label = have ? "In my collection" : "Looking for this one";
+      c.font = "800 34px Figtree, system-ui, sans-serif"; const lw = c.measureText(label).width + 64, ly = y + S + 56;
+      rr((W - lw) / 2, ly, lw, 64, 32); c.fillStyle = have ? "#c19a2e" : "#23384a"; c.fill();
+      c.fillStyle = have ? "#16181c" : "#ffffff"; c.textAlign = "center"; c.fillText(label, W / 2, ly + 33);
+      // name (up to two lines)
+      c.fillStyle = "#16181c"; c.font = "70px Caprasimo, Georgia, serif";
+      const words = p.name.split(" "), lines = []; let cur = "";
+      words.forEach(w => { const t = cur ? cur + " " + w : w; if (c.measureText(t).width > W - 220 && cur) { lines.push(cur); cur = w; } else cur = t; });
+      if (cur) lines.push(cur);
+      if (lines.length > 2) { lines.length = 2; lines[1] = lines[1].replace(/\s*\S*$/, "") + "…"; }
+      let ny = ly + 140; lines.forEach(l => { c.fillText(l, W / 2, ny); ny += 80; });
+      c.fillStyle = "#57534a"; c.font = "700 32px Figtree, system-ui, sans-serif";
+      c.fillText(p.year + " season · " + r.tier.key + (p.secret ? " · Secret pin" : ""), W / 2, ny - 4);
+      // footer
+      c.textAlign = "left"; c.fillStyle = "#16181c"; c.font = "800 32px Figtree, system-ui, sans-serif";
+      c.fillText((s.displayName || "A collector") + (s.handle ? "  " + s.handle : ""), 104, H - 106);
+      c.fillStyle = "#7f7869"; c.font = "600 26px Figtree, system-ui, sans-serif"; c.textAlign = "right";
+      c.fillText((location.host + location.pathname).replace(/index\.html$/, "").replace(/\/$/, ""), W - 104, H - 106); c.textAlign = "left";
+      cv.toBlob(blob => {
+        const done = () => this.setState({ pinSharing: false });
+        if (!blob) return done();
+        const file = new File([blob], p.id + ".png", { type: "image/png" });
+        const text = have ? "I have " + p.name + " on Vandy Pinboard!" : "I'm looking for " + p.name + ". Anyone have an extra?";
+        if (navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], text }).catch(() => {}).then(done);
+        else if (navigator.share) navigator.share({ text, url: location.href.split("#")[0] }).catch(() => {}).then(done);
+        else { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = p.id + ".png"; a.click(); done(); }
+      }, "image/png");
+    }).catch(() => this.setState({ pinSharing: false }));
+  }
+
   makeShareImage() {
     const s = this.state;
     const st = this.statsFor(this.me(), "Overall");
@@ -5331,6 +5391,7 @@ class Component extends DCLogic {
     return {
       pinOpen: true,
       closePin: () => this.setState({ pinId: null }),
+      pinShare: () => { if (!this.state.pinSharing) this.makePinShareImage(p.id); }, pinShareOp: s.pinSharing ? ".5" : "1",
       pinName: p.name, pinYear: p.year,
       pinImg: p.img || "", pinHasImg: !!p.img, pinNoImg: !p.img,
       pinSecret: p.secret,
