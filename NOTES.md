@@ -18,8 +18,8 @@
   2. **Club logo and color palette.** Used for the app icon, loading screen, welcome screen and share images.
      Ask for the logo as SVG (or a large transparent PNG) and exact color codes.
   3. **App icon.** A square version of the logo that reads well at tiny sizes on a phone's Home Screen.
-  4. **Rank emblems.** Bronze, Silver, Gold and Pin Warrior could get their own badge art (like the awards)
-     instead of plain colored labels.
+  4. **Rank emblems.** Bronze, Silver, Gold, Diamond, Master and Pin Warrior could get their own badge art
+     (like the awards) instead of plain colored labels. (Two app-drawn tries were turned down, so this is theirs.)
   5. **Share image templates.** The pictures members post when they share a pin or their board: ask for
      a branded frame/background so shares look official on Instagram and in texts.
   6. **Drop announcements.** A reusable graphic template for new pin drops (used in the app and the GroupMe).
@@ -50,4 +50,4 @@
 - No read receipts; typing indicator yes. Settings sections have no subheadings. Grid size lives only in Settings → Appearance.
 - Avoid a "Claude-made" look: fewer pills/badges/generic icons, less helper text, real collector conventions.
 - Not wanted: Home widgets, trade ratings, meetup board, set badges, first-to-own credit, activity feed.
-- In preview (not live): rank emblems / rarity bars (first try), metal rank rings + card rarity symbols + foil (second try).
+- Turned down: app-drawn rank emblems, rarity bars, metal rank rings, card rarity symbols, foil.
