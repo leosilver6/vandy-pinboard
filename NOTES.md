@@ -1,11 +1,48 @@
 # Vandy Pinboard: working notes
 
+## Thursday, Dec 17: what to say
+
+### What's new since last Thursday (read-off list)
+**Looks and feel**
+1. New welcome screen with drifting rows of pins, and a launch screen while the app loads.
+2. Award badges redesigned to look like enamel pins: shapes by type, bronze/silver/gold rims for tiers, a color for each season.
+3. Tap any award to see what's left: which pins you still need, or which groups you still need to trade with.
+4. A celebration plays the first time you earn an award.
+5. Top three on the leaderboard get gold, silver and bronze coins.
+6. Pin tiles have rarity-colored borders and show ×2, ×3 for spares.
+7. Your favorite pin is your profile picture everywhere: leaderboard, Home, profiles, messages and trades.
+8. Easier-to-read text, cleaner screens with less helper text, and an iPad layout.
+
+**Collecting and trading**
+9. 15 new 2026–27 pins added (temporary photos until official art).
+10. Sort your collection by date, A–Z or rarity.
+11. Share a single pin as a picture.
+12. Member profiles show their full board (missing pins in gray), Instagram, and trade lists.
+13. Sign-up supports undergrads (class year), grad students, postdocs, faculty and staff.
+14. 15 awards, including new themed sets (Game Day, Bookworm, Snack Pack, I Heart VU) and Across Campus.
+
+**Reliability**
+15. Opens fast on weak signal, and updates reach phones right away.
+16. Every board is backed up nightly and can be restored by an officer.
+17. Fixed a button that could clear a board by mistake.
+
+**For officers (Control Center)**
+18. New award form: live badge preview, choose an icon, upload badge art, write your own description.
+19. Cleaner drop scheduling.
+
+### Ideas to pitch
+1. **Semester seasons (like Fortnite seasons).** Each semester is a new season with its own leaderboard that resets, so freshmen and veterans start even. Season names and launch dates double as marketing moments.
+2. **Seasonal challenges.** Officers post limited-time challenges in the app (e.g., "Trade with a staff member before spring break"). Earn a badge for that season only.
+3. **Trading counts toward your score.** Home shows how many pins you've traded, profiles show it too, and each pin you give in a swap adds a point.
+4. **"How points work" page** in the app so members can see how scoring works.
+
 ## Upcoming
 - **Thu, Dec 17, 2026: meeting with the pin marketing team.** Offer them the chance to redesign the art for the
   award badges (Profile → Awards). The current badges are app-drawn placeholders in an enamel-pin style:
   - Collecting (Double Digits, Quarter Century, Half Century): black and gold hexagon
   - Secret pins (Secret Keeper, Secret Society): navy shield
-  - Season sets (2025–26 Collector, 2026–27 Collector): green starburst
+  - Season sets (2025–26 Collector, 2026–27 Collector): starburst, a new color each year, with the year on it
+  - Tiers in the same line get bronze, silver and gold rims
   - Trading (Bridge Builder, Dealmaker, Trade Pro, Across Campus): blue scalloped coin
   - Pin sets (Snack Pack, Bookworm, I Heart VU, Game Day): purple diamond
 
