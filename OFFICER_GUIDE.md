@@ -10,6 +10,7 @@ This is for whoever runs the Vanderbilt Pin Collecting Club's app. You don't nee
 - **Members have real accounts** (email + password) on the club's free **Cloudflare** server: the leaderboard, Find trades, profiles, messages and swap requests all work between members, and people can sign in on any phone.
 - **Club content** (pins, seasons, awards, drops, announcements) lives in `club.json`, changed from the **Control Center** in the app.
 - **Lock-screen alerts** come from the same Cloudflare server (section 6).
+- **Points:** each pin is worth 1–8 points by live rarity (Common to Legendary). Each completed swap or gift a member gives adds 1 point, counted by the server with anti-farming rules (no passing pins back and forth, one point per pin per person, at most one trade point between the same two people per week). Members can read this in Settings → How points work.
 - Everything is free. Nothing needs a credit card.
 
 ## 2. First-time setup (once, by the president)
