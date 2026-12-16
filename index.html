@@ -79,8 +79,9 @@ document.addEventListener("touchmove", function (e) { if (e.touches && e.touches
 @keyframes vpDriftR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @media (prefers-reduced-motion: reduce){[style*="vpDrift"]{animation:none!important}}
 input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;display:block}
-input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left;margin:0;line-height:1.2}
-input[type=date],input[type=time]{line-height:46px}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left;margin:0}
+/* iPhone draws the date/time at the top of the box: pad it into the middle instead */
+input[type=date],input[type=time]{line-height:20px;padding-top:13px!important;padding-bottom:13px!important}
 html,body{overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-x pan-y}
 x-dc *{touch-action:pan-x pan-y}
 x-dc button{transition:transform .12s ease, opacity .12s ease}
