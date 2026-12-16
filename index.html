@@ -4614,49 +4614,95 @@ class Component extends DCLogic {
 
   setupPullToRefresh() {
     const PULL = 70;
-    let y0 = null, dy = 0, busy = false, el = null;
+    // Arrow: a straight arrow inside a ring that fills as you pull; it turns to point up once a release will refresh.
+    const ARROW = '<path d="M12 7.6v8.6"></path><path d="M8.4 12.7l3.6 3.6 3.6-3.6"></path>';
+    let y0 = null, dy = 0, busy = false, el = null, raf = 0, armed = false, drawn = 0;
+    const ease = "cubic-bezier(.32,.72,0,1)";
+    const parts = t => ({ arc: t.querySelector(".vp-ptr-arc"), spin: t.querySelector(".vp-ptr-spin"), arrow: t.querySelector(".vp-ptr-arrow"), check: t.querySelector(".vp-ptr-check") });
     const tip = () => {
       const sc = document.getElementById("appscroll"); if (!sc || !sc.parentElement) return null;
       let t = sc.parentElement.querySelector(".vp-ptr");
       if (!t) {
         t = document.createElement("div"); t.className = "vp-ptr"; t.setAttribute("aria-live", "polite");
         const ios = document.documentElement.classList.contains("vp-ios");
-        t.style.cssText = "position:absolute;left:50%;top:" + (ios ? 66 : 52) + "px;z-index:4;width:38px;height:38px;margin-left:-19px;border-radius:999px;display:flex;align-items:center;justify-content:center;transform:translate3d(0,-44px,0) scale(.5);opacity:0;pointer-events:none;background:var(--bg);color:var(--gold-deep);box-shadow:0 0 0 1px var(--line2),0 4px 14px rgba(22,24,28,.12);will-change:transform,opacity";
-        t.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><path d="M21 3v6h-6"></path></svg>';
+        t.style.cssText = "position:absolute;left:50%;top:" + (ios ? 66 : 52) + "px;z-index:4;width:40px;height:40px;margin-left:-20px;border-radius:999px;display:flex;align-items:center;justify-content:center;transform:translate3d(0,-46px,0) scale(.5);opacity:0;pointer-events:none;background:var(--bg);color:var(--gold-deep);box-shadow:0 0 0 1px var(--line2),0 4px 14px rgba(22,24,28,.10);will-change:transform,opacity;backface-visibility:hidden";
+        t.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="overflow:visible">'
+          + '<circle cx="12" cy="12" r="10" stroke-width="1.8" opacity=".14"></circle>'
+          + '<g class="vp-ptr-spin" style="transform-origin:12px 12px"><circle class="vp-ptr-arc" cx="12" cy="12" r="10" stroke-width="2.2" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100" transform="rotate(-90 12 12)"></circle></g>'
+          + '<g class="vp-ptr-arrow" stroke-width="2.2" style="transform-origin:12px 12px">' + ARROW + '</g>'
+          + '<path class="vp-ptr-check" d="M7.9 12.3l2.8 2.8 5.4-5.5" stroke-width="2.4" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100"></path>'
+          + '</svg>';
         sc.parentElement.appendChild(t);
       }
       return t;
     };
-    // state: "pull" (arrow turns with the pull), "spin" (refreshing), "done" (check), "" (hidden)
-    const show = (state, d, anim) => {
-      const t = tip(); if (!t) return;
-      const k = Math.min(1, d / PULL), y = state === "" ? -44 : state === "pull" ? Math.round(-44 + k * 68) : 18, sc = state === "" ? .5 : state === "pull" ? .5 + k * .5 : 1;
-      t.setAttribute("aria-label", state === "spin" ? "Refreshing" : state === "done" ? "Up to date" : "Pull to refresh");
-      if (state === "done") t.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>';
-      const svg = t.querySelector("svg");
-      t.style.transition = anim ? "transform .34s cubic-bezier(.32,.72,0,1),opacity .22s ease" : "none";
-      t.style.transform = "translate3d(0," + y + "px,0) scale(" + sc.toFixed(3) + ")"; t.style.opacity = state === "" ? "0" : String(Math.min(1, k * 1.6).toFixed(2) === "0.00" ? 0 : state === "pull" ? Math.min(1, k * 1.6).toFixed(2) : 1);
-      if (svg) { svg.style.transition = anim ? "transform .3s ease" : "none"; svg.style.animation = state === "spin" ? "vpSpin .75s linear infinite" : "none"; svg.style.transform = state === "pull" ? "rotate(" + Math.round(k * 270) + "deg)" : ""; }
+    const place = (t, y, sc, op, anim) => {
+      t.style.transition = anim ? "transform .38s " + ease + ",opacity .24s ease" : "none";
+      t.style.transform = "translate3d(0," + y.toFixed(1) + "px,0) scale(" + sc.toFixed(3) + ")";
+      t.style.opacity = op.toFixed(3);
     };
-    const hide = () => { show("", 0, true); const t = tip(); if (t) setTimeout(() => { if (t.style.opacity === "0") t.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><path d="M21 3v6h-6"></path></svg>'; }, 300); };
+    const reset = t => {
+      const q = parts(t);
+      [q.arc, q.spin, q.arrow, q.check].forEach(x => { x.style.transition = "none"; x.style.animation = "none"; });
+      q.arc.style.strokeDashoffset = "100"; q.spin.style.transform = ""; q.check.style.strokeDashoffset = "100";
+      q.arrow.style.opacity = "1"; q.arrow.style.transform = ""; armed = false;
+    };
+    // Follows the finger, one update per frame.
+    const pull = d => {
+      const t = tip(); if (!t) return; const q = parts(t), k = Math.min(1, d / PULL);
+      t.setAttribute("aria-label", "Pull to refresh");
+      place(t, -46 + k * 70, .5 + k * .5, Math.min(1, k * 1.8), false);
+      q.arc.style.strokeDashoffset = (100 - k * 100).toFixed(2);
+      if ((k >= 1) !== armed) { armed = k >= 1; q.arrow.style.transition = "transform .26s " + ease; q.arrow.style.transform = armed ? "rotate(180deg)" : ""; }
+    };
+    const hide = () => {
+      const t = tip(); if (!t) return;
+      place(t, -46, .5, 0, true);
+      setTimeout(() => { if (t.style.opacity === "0") { reset(t); busy = false; } }, 400);
+    };
+    const spin = () => {
+      const t = tip(); if (!t) return; const q = parts(t);
+      t.setAttribute("aria-label", "Refreshing");
+      place(t, 20, 1, 1, true);
+      q.arrow.style.transition = "opacity .18s ease,transform .26s " + ease; q.arrow.style.opacity = "0"; q.arrow.style.transform = "rotate(180deg) scale(.6)";
+      q.arc.style.transition = "stroke-dashoffset .5s " + ease; q.arc.style.strokeDashoffset = "72";
+      q.spin.style.animation = "vpSpin .8s linear infinite";
+    };
+    const done = () => {
+      const t = tip(); if (!t) return; const q = parts(t);
+      t.setAttribute("aria-label", "Up to date");
+      // Freeze the spinner where it is, then close the ring from there (no snap back to the top).
+      const m = new DOMMatrix(getComputedStyle(q.spin).transform);
+      q.spin.style.animation = "none"; q.spin.style.transform = "rotate(" + (Math.atan2(m.b, m.a) * 180 / Math.PI).toFixed(1) + "deg)";
+      q.arc.style.transition = "stroke-dashoffset .36s " + ease; q.arc.style.strokeDashoffset = "0";
+      q.check.style.transition = "stroke-dashoffset .34s ease .14s"; q.check.style.strokeDashoffset = "0";
+    };
+    const schedule = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (y0 != null) pull(drawn); }); };
     this._ptrStart = e => {
       el = e.target && e.target.closest ? e.target.closest("#appscroll") : null;
       if (!el || busy || el.scrollTop > 0 || this.state.stage !== "app" || !e.touches || e.touches.length !== 1) { y0 = null; return; }
-      y0 = e.touches[0].clientY; dy = 0;
+      y0 = e.touches[0].clientY; dy = 0; drawn = 0;
     };
     this._ptrMove = e => {
       if (y0 == null || !el) return;
-      if (el.scrollTop > 0) { y0 = null; hide(); return; }
+      if (el.scrollTop > 0) { y0 = null; if (dy > 6) hide(); return; }
       dy = Math.max(0, e.touches[0].clientY - y0);
-      const d = Math.min(PULL + 20, dy * 0.6);
-      if (dy > 6) show("pull", d, false);
+      drawn = Math.min(PULL + 24, dy * 0.6);
+      if (dy > 6) schedule();
     };
     this._ptrEnd = () => {
       if (y0 == null) return; y0 = null;
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      if (dy <= 6) return;
       if (dy * 0.6 < PULL) { hide(); return; }
-      busy = true; show("spin", PULL, true);
-      if (this.online()) { this.syncAll(); apiCall("GET", "/me").then(r => { if (r.ok) this.setState({ verified: !!r.data.user.verified, officer: !!r.data.user.officer, tradedNet: Number(r.data.user.traded || 0) }, () => this.persist()); }); }
-      setTimeout(() => { busy = false; show("done", PULL, true); setTimeout(hide, 600); }, 800);
+      busy = true; pull(PULL); spin();
+      const t0 = Date.now(); let fin = false;
+      const finish = () => { if (fin) return; fin = true; setTimeout(() => { done(); setTimeout(hide, 760); }, Math.max(0, 900 - (Date.now() - t0))); };
+      if (this.online()) {
+        this.syncAll();
+        apiCall("GET", "/me").then(r => { if (r.ok) this.setState({ verified: !!r.data.user.verified, officer: !!r.data.user.officer, tradedNet: Number(r.data.user.traded || 0) }, () => this.persist()); }).then(finish, finish);
+        setTimeout(finish, 4000);
+      } else finish();
     };
     document.addEventListener("touchstart", this._ptrStart, { passive: true });
     document.addEventListener("touchmove", this._ptrMove, { passive: true });
