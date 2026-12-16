@@ -3512,7 +3512,7 @@ class Component extends DCLogic {
       hideHoldHint: () => this.setState({ holdHintSeen: true }, () => this.persist()),
       ownChips: ["All", "Owned", "Missing"].map(f => ({
         label: f,
-        bg: own === f ? "var(--card)" : "transparent",
+        bg: own === f ? "var(--bg)" : "transparent",
         fg: own === f ? "var(--ink)" : "var(--ink3)",
         pick: () => this.setState({ ownFilter: f })
       })),
@@ -4451,6 +4451,19 @@ class Component extends DCLogic {
   }
 
   // installed app: the strip behind the status bar matches the app background (white / dark), not the desktop backdrop
+  // While a card's dark background is up, darken the strip under the clock to match (and back after).
+  shellDim(veil) {
+    const live = veil || [...document.querySelectorAll('[data-vp-in="vpVeil"]')].find(v => !v.closest("[data-vp-ghost]"));
+    const base = this._shellBg || getComputedStyle(document.body).backgroundColor;
+    let col = base;
+    if (live) {
+      const m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/.exec(getComputedStyle(live).backgroundColor), b = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)/.exec(getComputedStyle(document.documentElement).getPropertyValue("--shell-rgb") || "") ;
+      const probe = document.createElement("div"); probe.style.color = base; document.body.appendChild(probe); const bm = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)/.exec(getComputedStyle(probe).color); probe.remove();
+      if (m && bm) { const a = m[4] === undefined ? 1 : +m[4]; col = "rgb(" + [1, 2, 3].map(i => Math.round(+bm[i] * (1 - a) + +m[i] * a)).join(",") + ")"; void b; }
+    }
+    document.body.style.transition = "background-color .3s ease"; document.body.style.backgroundColor = col;
+    document.querySelectorAll('meta[name="theme-color"]').forEach(x => { if (!x.dataset.orig) x.dataset.orig = x.getAttribute("content"); x.setAttribute("content", live ? col : x.dataset.orig); });
+  }
   syncShell() {
     if (document.documentElement.classList.contains("vp-gate")) return;
     const el = document.querySelector("[data-vp-theme]"); if (!el) return;
@@ -4509,7 +4522,7 @@ class Component extends DCLogic {
   setupExitMotion() {
     if (!window.MutationObserver) return;
     const OUT = { vpPanel: "vpPanelOut .3s cubic-bezier(.32,.72,0,1) both", vpSheet: "vpSheetOut .32s cubic-bezier(.4,0,.2,1) both", vpVeil: "vpVeilOut .32s cubic-bezier(.4,0,.2,1) both" };
-    document.addEventListener("animationstart", e => { const n = e.animationName; if (OUT[n] && e.target && e.target.dataset && !e.target.closest("[data-vp-ghost]")) e.target.dataset.vpIn = n; }, true);
+    document.addEventListener("animationstart", e => { const n = e.animationName; if (OUT[n] && e.target && e.target.dataset && !e.target.closest("[data-vp-ghost]")) { e.target.dataset.vpIn = n; if (n === "vpVeil") this.shellDim(e.target); } }, true);
     const mo = new MutationObserver(muts => {
       if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       for (const m of muts) for (const node of m.removedNodes) {
@@ -4520,6 +4533,7 @@ class Component extends DCLogic {
         ghost.dataset.vpGhost = "1"; ghost.setAttribute("aria-hidden", "true"); ghost.style.pointerEvents = "none";
         [ghost, ...ghost.querySelectorAll("*")].forEach(x => { if (x.id) x.removeAttribute("id"); x.style.transition = "none"; x.style.animation = x.dataset && x.dataset.vpIn ? OUT[x.dataset.vpIn] : "none"; });
         try { m.target.insertBefore(ghost, m.nextSibling && m.nextSibling.parentNode === m.target ? m.nextSibling : null); } catch (e) { continue; }
+        if (marked.some(x => x.dataset.vpIn === "vpVeil")) setTimeout(() => this.shellDim(null), 0);
         setTimeout(() => ghost.remove(), 340);
       }
     });
@@ -4593,13 +4607,23 @@ class Component extends DCLogic {
       let t = sc.parentElement.querySelector(".vp-ptr");
       if (!t) {
         t = document.createElement("div"); t.className = "vp-ptr"; t.setAttribute("aria-live", "polite");
-        t.style.cssText = "position:absolute;left:50%;top:62px;z-index:40;transform:translate(-50%,-60px);opacity:0;pointer-events:none;padding:8px 14px;border-radius:999px;background:var(--card);color:var(--ink2);box-shadow:0 4px 16px rgba(22,24,28,.14);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;white-space:nowrap;transition:transform .2s ease,opacity .2s ease";
+        t.style.cssText = "position:absolute;left:50%;top:58px;z-index:6;width:38px;height:38px;margin-left:-19px;border-radius:999px;display:flex;align-items:center;justify-content:center;transform:translate3d(0,-50px,0);opacity:0;pointer-events:none;background:var(--bg);color:var(--gold-deep);box-shadow:0 0 0 1px var(--line2),0 4px 14px rgba(22,24,28,.12)";
+        t.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><path d="M21 3v6h-6"></path></svg>';
         sc.parentElement.appendChild(t);
       }
       return t;
     };
-    const show = (text, d, anim) => { const t = tip(); if (!t) return; t.textContent = text; t.style.transition = anim ? "transform .2s ease,opacity .2s ease" : "none"; t.style.transform = "translate(-50%," + (d - 60) + "px)"; t.style.opacity = d > 8 ? "1" : "0"; };
-    const hide = () => show("", 0, true);
+    // state: "pull" (arrow turns with the pull), "spin" (refreshing), "done" (check), "" (hidden)
+    const show = (state, d, anim) => {
+      const t = tip(); if (!t) return; const y = Math.round(d * 0.75 - 50);
+      t.setAttribute("aria-label", state === "spin" ? "Refreshing" : state === "done" ? "Up to date" : "Pull to refresh");
+      if (state === "done") t.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>';
+      const svg = t.querySelector("svg");
+      t.style.transition = anim ? "transform .25s cubic-bezier(.32,.72,0,1),opacity .2s ease" : "none";
+      t.style.transform = "translate3d(0," + y + "px,0)"; t.style.opacity = d > 10 ? "1" : "0";
+      if (svg) { svg.style.transition = anim ? "transform .25s ease" : "none"; svg.style.animation = state === "spin" ? "vpSpin .8s linear infinite" : "none"; svg.style.transform = state === "pull" ? "rotate(" + Math.round(Math.min(1, d / PULL) * 300) + "deg)" : ""; }
+    };
+    const hide = () => { show("", 0, true); const t = tip(); if (t) setTimeout(() => { if (t.style.opacity === "0") t.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><path d="M21 3v6h-6"></path></svg>'; }, 300); };
     this._ptrStart = e => {
       el = e.target && e.target.closest ? e.target.closest("#appscroll") : null;
       if (!el || busy || el.scrollTop > 0 || this.state.stage !== "app" || !e.touches || e.touches.length !== 1) { y0 = null; return; }
@@ -4610,14 +4634,14 @@ class Component extends DCLogic {
       if (el.scrollTop > 0) { y0 = null; hide(); return; }
       dy = Math.max(0, e.touches[0].clientY - y0);
       const d = Math.min(PULL + 20, dy * 0.6);
-      if (dy > 6) show(dy * 0.6 >= PULL ? "↻ Release to refresh" : "↓ Pull to refresh", d, false);
+      if (dy > 6) show("pull", d, false);
     };
     this._ptrEnd = () => {
       if (y0 == null) return; y0 = null;
       if (dy * 0.6 < PULL) { hide(); return; }
-      busy = true; show("Refreshing…", PULL, true);
+      busy = true; show("spin", PULL, true);
       if (this.online()) { this.syncAll(); apiCall("GET", "/me").then(r => { if (r.ok) this.setState({ verified: !!r.data.user.verified, officer: !!r.data.user.officer, tradedNet: Number(r.data.user.traded || 0) }, () => this.persist()); }); }
-      setTimeout(() => { busy = false; show("✓ Up to date", PULL, true); setTimeout(hide, 700); }, 900);
+      setTimeout(() => { busy = false; show("done", PULL, true); setTimeout(hide, 550); }, 800);
     };
     document.addEventListener("touchstart", this._ptrStart, { passive: true });
     document.addEventListener("touchmove", this._ptrMove, { passive: true });
@@ -6147,7 +6171,7 @@ class Component extends DCLogic {
   function scan(){
     var groups=new Set();
     document.querySelectorAll("button").forEach(function(b){
-      var cs=getComputedStyle(b); if(Math.round(parseFloat(cs.height))!==38||parseFloat(cs.flexGrow)!==1||parseFloat(cs.borderTopLeftRadius)<19)return;
+      var cs=getComputedStyle(b), hh=Math.round(parseFloat(cs.height)); if(hh<30||hh>40||parseFloat(cs.flexGrow)!==1||parseFloat(cs.borderTopLeftRadius)<hh/2-1)return;
       var par=b.parentElement; if(!par)return; var bs=[].filter.call(par.children,function(c){return c.tagName==="BUTTON";});
       if(bs.length>=2&&bs.length<=4)groups.add(par);
     });
