@@ -1,21 +1,21 @@
 # Vandy Pinboard: working notes
 
 ## Meeting prep (Dec 17) — start here
-- **Slide deck:** "Vandy Pinboard: Comms meeting" (19 slides, private link sent to Leo). Recap (~8 min), questions (~18 min), next steps (~4 min). Every question slide shows side-by-side mockups and ends with one plain question. Clean test account only; fill in the member count on slide 5 before presenting.
+- **Slide deck:** "Vandy Pinboard: Comms meeting" (19 slides, private link sent to Leo). Recap (~8 min), questions (~18 min), next steps (~4 min). Every question slide shows side-by-side mockups and ends with one plain question. Clean test account only. Screenshots retaken Dec 16 with the current design; member count filled in (10 members, 9 active this week, as of Dec 16).
 - **The questions, in order:**
   1. Art and branding: official art for every pin, the logo and an app icon (and by when)? Will they design the 15 award badges?
   2. Look and feel: today's navy/gold colors vs colors pulled from the pins, or an official palette? Keep Liquid Glass on iPhone, or one clean look for every phone?
   3. Ranking: rank by points or by pin count? Progress bar: pins collected or points to the next rank? Do the rank names fit?
   4. Posting and promoting: who posts new pins, drops and announcements, app or GroupMe first? How to promote the launch; will they design a share frame and launch poster?
   5. Ideas: semester seasons with a fresh leaderboard? Seasonal challenges, and who writes them?
-  - Smaller: drop announcement graphic, who sends new art each semester (format), rank emblems.
+  - Smaller: drop announcement graphic, who sends new art each semester (format), rank emblems, and redesigning the app's icons (tab bar and award icons) to match the new art.
 - **Not raising yet:** rights and credit for the art.
 - **Last slide:** owner / by-when table to fill in live.
 
 ### On hold until after the meeting (Leo's call, Dec 16)
 - Ranking, rank cutoffs and what the progress bars show: no changes until comms weighs in.
 - Busy screens: Profile and My Collection feel busy; revisit layout after the meeting.
-- iPhone Liquid Glass: kept, but toned down (calm glide, no stretch/bounce, no edge-light outlines). Open cards dim the background with no blur.
+- iPhone Liquid Glass: kept, but toned down (calm glide, no stretch/bounce, no edge-light outlines). Open cards dim the background with no blur. Dec 16: one rule, glass only on floating controls (frosted tab bar, back and share buttons, switch pill); everything on the page is flat with a thin edge and a tiny shadow.
 
 ## Thursday, Dec 17: what to say
 
@@ -68,9 +68,17 @@
 35. Cleaner drop scheduling.
 36. Weekly activity at a glance: members active, pins logged and swaps this week.
 
+**Added Dec 16**
+37. Calmer iPhone tab bar: frosted glass with a thin edge and a flat gold highlight (no shine or heavy shadow).
+38. One consistent look on iPhone: glass only on the parts that float (tab bar, back and share buttons, switch highlight). Cards, rows, buttons and badges on the page are all flat with the same thin edge and tiny shadow.
+39. New pull to refresh: a ring fills as you pull, the arrow flips up when letting go will refresh, then a spinner and a check.
+40. Ranks renamed: Bronze, Silver, Gold, Platinum, Diamond, Pin Warrior ("Master" is gone).
+41. Leaderboard header just says "You're #4" (no "of 4").
+
 ### Ask the comms / marketing team
 - Would they like to **redesign the award badges**? (We can upload their art straight into the app.)
 - Would they like to **redesign the app icon** (the picture on the phone's Home Screen)?
+- Would they like to **redesign the in-app icons** (tab bar, award icons) to match the new art?
 - **How should ranking and the leaderboard work?** Get their input before we lock it in. Today: the leaderboard ranks by points (rarer pins are worth more, plus 1 point per trade), and rank (Bronze → Pin Warrior) is your share of all points on offer. Options to discuss:
   - Keep points (rewards rare pins and trading), or rank by pin count (simplest to explain).
   - One all-time leaderboard, or one that resets each semester (ties into the "semester seasons" idea).
@@ -133,6 +141,7 @@
 - Not wanted: Home widgets, trade ratings, meetup board, set badges, first-to-own credit, activity feed.
 - Award badges: shape and color stay automatic by rule kind so badges match. Officers may only pick the icon or upload art.
 - Liquid Glass look on iPhone/iPad only (html.vp-ios); Android and computers keep the flat look. Test with ?look=glass or ?look=flat.
+- One surface rule on iPhone: glass (frosted, thin edge, small shadow) only on floating controls; page content flat with a thin edge and tiny shadow. Shadows come from --sh-card/--sh-row/--sh-tile/--sh-badge/--sh-hero/--sh-float, set only under .vp-ios, so Android is untouched.
 - Rank follows points; rarity stays live (not locked per semester). Swaps need both people to confirm.
 - One leaderboard ranking (points). No "Most pins" view; pin counts show on each row.
 - Feels like an app, not a website: no text highlighting or long-press image saving (inputs still work); nothing presses while scrolling.
