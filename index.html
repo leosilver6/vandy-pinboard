@@ -1218,19 +1218,19 @@ Only you see this
 <div style="position:absolute;inset:0;z-index:60"></div>
 <div id="vp-tour-spot" aria-hidden="true" style="position:fixed;z-index:60;left:50%;top:50%;width:0;height:0;border-radius:20px;box-shadow:0 0 0 2.5px rgba(193,154,46,0),0 0 0 200vmax rgba(22,24,28,.48);pointer-events:none;transition:left .38s cubic-bezier(.32,.72,0,1),top .38s cubic-bezier(.32,.72,0,1),width .38s cubic-bezier(.32,.72,0,1),height .38s cubic-bezier(.32,.72,0,1),border-radius .38s ease,box-shadow .3s ease"></div>
 <div id="vp-tour-arrow" aria-hidden="true" style="position:fixed;left:0;top:0;z-index:61;width:30px;height:34px;margin-left:-15px;pointer-events:none;opacity:0;transition:opacity .25s ease"><svg viewBox="0 0 30 34" width="30" height="34" style="display:block;overflow:visible;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));animation:vpTourBob 1.1s ease-in-out infinite"><path d="M15 33 L28 17 H20 V3 Q20 1 18 1 H12 Q10 1 10 3 V17 H2 Z" fill="#e6c86a" stroke="#c19a2e" stroke-width="1.5" stroke-linejoin="round"></path></svg></div>
-<div id="vp-tour-card" role="dialog" aria-label="App tour" style="position:fixed;left:14px;right:14px;bottom:calc(110px + env(safe-area-inset-bottom, 0px));z-index:62;max-width:520px;margin:0 auto;background:var(--bg);border-radius:26px;padding:18px 18px 16px;box-shadow:0 10px 36px rgba(22,24,28,.3);transition:top .38s cubic-bezier(.32,.72,0,1),bottom .38s cubic-bezier(.32,.72,0,1)">
+<div id="vp-tour-card" role="dialog" aria-label="App tour" style="position:fixed;left:14px;right:14px;bottom:calc(160px + env(safe-area-inset-bottom, 0px));z-index:62;max-width:520px;margin:0 auto;background:var(--bg);border-radius:26px;padding:18px 18px 16px;box-shadow:0 10px 36px rgba(22,24,28,.3);transition:top .38s cubic-bezier(.32,.72,0,1),bottom .38s cubic-bezier(.32,.72,0,1)">
 <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
 <div style="font-family:'Caprasimo',serif;font-size:22px;line-height:1.12;text-wrap:pretty">{{ tourTitle }}</div>
 <sc-if value="{{ tourNotLast }}" hint-placeholder-val="{{ true }}"><button onClick="{{ tourSkip }}" style="flex:none;height:30px;padding:0 12px;border:none;border-radius:999px;background:var(--surface);color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:12px;font-weight:800;cursor:pointer">Skip</button></sc-if>
 </div>
 <sc-if value="{{ tourHasBody }}" hint-placeholder-val="{{ true }}"><div style="font-size:14px;line-height:1.4;color:var(--ink2);margin-top:6px">{{ tourBody }}</div></sc-if>
-<div style="display:flex;align-items:center;gap:10px;margin-top:16px">
-<div style="display:flex;gap:5px;flex:1;align-items:center" aria-label="{{ tourCount }}">
+<div style="display:flex;gap:5px;align-items:center;margin-top:12px" aria-label="{{ tourCount }}">
 <sc-for list="{{ tourDots }}" as="d" hint-placeholder-count="7"><div style="width:{{ d.w }};height:6px;border-radius:999px;background:{{ d.bg }};transition:width .2s ease"></div></sc-for>
 </div>
-<sc-if value="{{ tourHasBack }}" hint-placeholder-val="{{ false }}"><button onClick="{{ tourBack }}" data-g="glassbtn" style="height:42px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">Back</button></sc-if>
-<button onClick="{{ tourNext }}" style="height:42px;padding:0 20px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">{{ tourNextLabel }}</button>
 </div>
+<div id="vp-tour-ctrl" style="position:fixed;z-index:62;right:16px;justify-content:flex-end;bottom:calc(100px + env(safe-area-inset-bottom, 0px));display:flex;align-items:center;gap:10px;max-width:520px;margin:0 auto">
+<sc-if value="{{ tourHasBack }}" hint-placeholder-val="{{ false }}"><button onClick="{{ tourBack }}" style="height:42px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">Back</button></sc-if>
+<button onClick="{{ tourNext }}" style="margin-left:auto;box-shadow:0 4px 14px rgba(0,0,0,.25);height:42px;padding:0 20px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">{{ tourNextLabel }}</button>
 </div>
 </sc-if>
 
@@ -4741,14 +4741,14 @@ class Component extends DCLogic {
     else if (t.indexOf("tab:") === 0) el = [...document.querySelectorAll('[data-g="tabbtn"]')].find(b => b.textContent.trim() === t.slice(4));
     if (!el || !vis(el)) {
       Object.assign(spot.style, { left: "50%", top: "50%", width: "0px", height: "0px", boxShadow: "0 0 0 2.5px rgba(193,154,46,0),0 0 0 200vmax rgba(22,24,28,.48)" });
-      card.style.top = ""; card.style.bottom = "calc(110px + env(safe-area-inset-bottom, 0px))"; svg.style.opacity = "0"; return;
+      card.style.top = ""; card.style.bottom = "calc(160px + env(safe-area-inset-bottom, 0px))"; svg.style.opacity = "0"; return;
     }
     const r = el.getBoundingClientRect(), pad = 6, round = Math.abs(r.width - r.height) < 6 && r.width < 70;
     const rad = round ? (r.width / 2 + pad) : Math.min(24, parseFloat(getComputedStyle(el).borderTopLeftRadius) + pad || 18);
     Object.assign(spot.style, { left: (r.left - pad) + "px", top: (r.top - pad) + "px", width: (r.width + pad * 2) + "px", height: (r.height + pad * 2) + "px", borderRadius: rad + "px", boxShadow: "0 0 0 2.5px #e6c86a,0 0 0 200vmax rgba(22,24,28,.48)" });
     const low = r.top + r.height / 2 > innerHeight * 0.5;
     const ch = card.offsetHeight || 150, gap = 54;
-    const top = low ? Math.max(70, r.top - pad - ch - gap) : Math.min(innerHeight - ch - 110, r.bottom + pad + gap);
+    const top = Math.min(innerHeight - ch - 168, low ? Math.max(70, r.top - pad - ch - gap) : r.bottom + pad + gap);
     card.style.bottom = ""; card.style.top = top + "px";
     // A short bold arrow just outside the ring, pointing at it (down when the card is above, up when below).
     const tx = r.left + r.width / 2, ay = low ? r.top - pad - 40 : r.bottom + pad + 6;
@@ -6068,13 +6068,13 @@ class Component extends DCLogic {
     const s = this.state;
     // Each step can spotlight a real control: `target` finds it once the screen has rendered.
     const STEPS = [
-      { tab: "home", title: "Welcome to Pinboard", body: "Log pins. Trade. Climb." },
-      { tab: "collection", title: "Tap a pin to collect it", target: "pin" },
-      { tab: "trade", trade: "matches", title: "Add wants and extras", body: "We'll find your swaps.", target: "addwant" },
-      { tab: "leaderboard", title: "Ranked by points", target: "tab:Ranks" },
-      { tab: "profile", title: "Rare pins and trades earn points", target: "points" },
-      { tab: "home", title: "Turn on alerts", target: "bell" },
-      { tab: "home", title: "Happy collecting!" }
+      { tab: "home", title: "Welcome to Pinboard", body: "Track every pin you own, trade your extras and see how you stack up against the club." },
+      { tab: "collection", title: "Your collection", body: "Tap any pin to mark it as yours. Gray ones are still missing.", target: "pin" },
+      { tab: "trade", trade: "matches", title: "Trading made easy", body: "List the pins you want and your extras. We'll match you with people who can swap.", target: "addwant" },
+      { tab: "leaderboard", title: "The leaderboard", body: "Rarer pins and trades earn more. Tap anyone to see their board.", target: "tab:Ranks" },
+      { tab: "profile", title: "Your score", body: "Tap here to see how your points add up and how close you are to the next rank.", target: "points" },
+      { tab: "home", title: "Never miss a drop", body: "Get a heads-up for new pins, messages and swap offers.", target: "bell" },
+      { tab: "home", title: "You're all set", body: "Start by logging the pins you already have. Replay this tour any time in Settings." }
     ];
     this._tourTarget = s.stage === "app" && s.tourSeen === false ? (STEPS[Math.min(Math.max(0, s.tourStep || 0), STEPS.length - 1)].target || "") : null;
     const on = s.stage === "app" && s.tourSeen === false;
