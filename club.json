@@ -1,6 +1,6 @@
 {
   "_help": "Edit this file to update the app for everyone. Guide: see README.md, section 'Updating club content'.",
-  "updated": "2026-12-16T01:38:50.000Z",
+  "updated": "2026-12-16T23:49:17.126Z",
   "seasons": ["2026-27", "2025-26"],
   "pins": [
     {"id": "home-sweet-home", "name": "Home Sweet Home", "season": "2025-26", "secret": false, "rarity": 1},
@@ -11,7 +11,7 @@
     {"id": "immersion-vanderbilt", "name": "Immersion Vanderbilt", "season": "2025-26", "secret": false, "rarity": 1},
     {"id": "randwich", "name": "Randwich", "season": "2025-26", "secret": false, "rarity": 1},
     {"id": "vu-4-life", "name": "VU 4 Life", "season": "2025-26", "secret": false, "rarity": 1.5},
-    {"id": "homecoming-2025", "name": "Homecoming", "season": "2025-26", "secret": true, "rarity": 2},
+    {"id": "homecoming-2025", "name": "Homecoming 2025", "season": "2025-26", "secret": true, "rarity": 2},
     {"id": "institute-national-security", "name": "Institute of National Security", "season": "2025-26", "secret": false, "rarity": 1},
     {"id": "parking-services", "name": "Parking Services", "season": "2025-26", "secret": false, "rarity": 1},
     {"id": "holiday-gift-guide", "name": "Holiday Gift Guide", "season": "2025-26", "secret": false, "rarity": 1},
