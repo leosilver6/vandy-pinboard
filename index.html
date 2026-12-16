@@ -23,6 +23,25 @@ document.addEventListener("touchmove", function (e) { if (e.touches && e.touches
     /[?&]app=1\b/.test(window.location.search);
   window.__VP_GATE = !installed;
   if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+  // Home Screen apps resume instead of relaunching, so check for a newer version whenever the app comes back.
+  (function () {
+    var tag = null, hiddenAt = 0;
+    var check = function (reloadIfNew) {
+      return fetch("index.html", { method: "HEAD", cache: "no-store" }).then(function (r) {
+        var t = r.headers.get("etag") || r.headers.get("last-modified"); if (!t) return;
+        if (tag && t !== tag && reloadIfNew) { location.reload(); return; }
+        tag = t;
+      }).catch(function () {});
+    };
+    window.addEventListener("load", function () { check(false); });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) { hiddenAt = Date.now(); return; }
+      if (hiddenAt && Date.now() - hiddenAt > 60000) {
+        if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) navigator.serviceWorker.getRegistration().then(function (g) { if (g) g.update(); }).catch(function () {});
+        check(true);
+      }
+    });
+  })();
   if (!installed) document.documentElement.className += " vp-gate";
   else {
     // Club content (pins, seasons, awards, drops, announcements) lives in club.json.

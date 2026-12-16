@@ -1,7 +1,7 @@
 // Vandy Pinboard offline support.
 // Pages, code and styles: network first (so updates arrive right away), cached copy when offline.
 // Pin art, icons and fonts: cached after first view, served instantly.
-const CACHE = "pinboard-v6";
+const CACHE = "pinboard-v7";
 const CORE = [
   "./", "index.html", "privacy.html", "manifest.webmanifest", "club.json",
   "app/support.js", "app/ds-bundle.js", "app/styles.css", "app/ios-frame.js",
@@ -39,7 +39,8 @@ function networkFirst(req) {
     const finish = r => { if (!done && r) { done = true; clearTimeout(timer); resolve(r); } };
     const wait = Date.now() < slowUntil ? 0 : NET_WAIT;
     const timer = setTimeout(() => saved().then(hit => { if (hit && !done) slowUntil = Date.now() + 30000; finish(hit); }), wait);
-    fetch(req).then(res => {
+    // Ask the server every time (no-cache): the phone's own web cache can otherwise keep an old copy for 10 minutes.
+    fetch(new Request(req.url, { cache: "no-cache", credentials: "same-origin" })).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
       finish(res);
     }).catch(() => saved().then(hit => { if (!done) { done = true; clearTimeout(timer); resolve(hit || Response.error()); } }));
