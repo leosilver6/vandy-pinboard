@@ -40,11 +40,14 @@
 26. iPhone users get an Apple-style "Liquid Glass" look (floating tab bar, gliding highlights). Android keeps a clean flat look.
 27. Smoother motion everywhere: pages slide in and out, cards drop away when swiped, tabs dissolve, and everything presses in when tapped.
 28. Simpler Settings and shorter wording across the whole app.
+29. One ranking: the leaderboard ranks by points and shows each person's pin count (the separate "Most pins" view is gone).
+30. Cleaner profile and Collection cards: secret pins get a lock icon, points sit next to them.
+31. Smoother animations (GPU-only, no blurry double titles when switching tabs).
 
 **For officers (Control Center)**
-29. New award form: live badge preview, choose an icon, upload badge art, write your own description.
-30. Cleaner drop scheduling.
-31. Weekly activity at a glance: members active, pins logged and swaps this week.
+32. New award form: live badge preview, choose an icon, upload badge art, write your own description.
+33. Cleaner drop scheduling.
+34. Weekly activity at a glance: members active, pins logged and swaps this week.
 
 ### Ask the comms / marketing team
 - Would they like to **redesign the award badges**? (We can upload their art straight into the app.)
@@ -108,5 +111,6 @@
 - Award badges: shape and color stay automatic by rule kind so badges match. Officers may only pick the icon or upload art.
 - Liquid Glass look on iPhone/iPad only (html.vp-ios); Android and computers keep the flat look. Test with ?look=glass or ?look=flat.
 - Rank follows points; rarity stays live (not locked per semester). Swaps need both people to confirm.
+- One leaderboard ranking (points). No "Most pins" view; pin counts show on each row.
 - Turned down: app-drawn rank emblems, rarity bars, metal rank rings, card rarity symbols, foil.
 - Palette mockup (not live): drawn pins boil down to black #0A0A0A, gold #D4AE62, sage blue #A3B5B5, brown #6E5238, cream #F5EFE0. App with warm-black cards, softer gold and sage blues was mocked up and held until the official club palette arrives.
