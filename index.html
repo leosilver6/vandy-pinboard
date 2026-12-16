@@ -285,16 +285,17 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 .vp-ios [data-vp-tabbar]::before,.vp-ios [data-g="tabbub"]::before,.vp-ios [data-g="back"]::before,.vp-ios [data-g="circle"]::before,.vp-ios .vp-seg-bub::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
   background:linear-gradient(155deg,var(--rim-a) 0%,var(--rim-b) 32%,transparent 52%,var(--rim-c) 100%);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.vp-ios{--rim-a:rgba(255,255,255,.95);--rim-b:rgba(255,255,255,.35);--rim-c:rgba(255,255,255,.55)}
+.vp-ios{--rim-a:rgba(255,255,255,.7);--rim-b:rgba(255,255,255,.2);--rim-c:rgba(255,255,255,.35)}
 .vp-ios [data-vp-theme="dark"]{--rim-a:rgba(255,255,255,.35);--rim-b:rgba(255,255,255,.08);--rim-c:rgba(255,255,255,.18)}
 @media (prefers-color-scheme: dark){.vp-ios [data-vp-theme]:not([data-vp-theme="light"]){--rim-a:rgba(255,255,255,.35);--rim-b:rgba(255,255,255,.08);--rim-c:rgba(255,255,255,.18)}}
-.vp-ios [data-vp-tabbar]{-webkit-backdrop-filter:blur(26px) saturate(190%) brightness(1.04)!important;backdrop-filter:blur(26px) saturate(190%) brightness(1.04)!important;box-shadow:inset 0 -10px 18px rgba(255,255,255,.10),0 0 0 .5px var(--edge),0 8px 24px rgba(0,0,0,.10)!important}
+.vp-ios [data-vp-tabbar]{-webkit-backdrop-filter:blur(24px) saturate(150%)!important;backdrop-filter:blur(24px) saturate(150%)!important;box-shadow:0 0 0 .5px var(--edge),0 8px 24px rgba(0,0,0,.10)!important}
 .vp-ios [data-g="tabbub"]{background:radial-gradient(120% 90% at 50% 0%,rgba(255,244,205,.95),rgba(240,210,120,.62) 55%,rgba(225,190,90,.5))!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -6px 10px rgba(190,140,30,.14),0 2px 8px rgba(150,115,20,.16)!important}
 .vp-ios [data-vp-theme="dark"] [data-g="tabbub"]{background:radial-gradient(120% 90% at 50% 0%,rgba(230,195,95,.55),rgba(193,154,46,.28))!important}
 .vp-ios [data-g="tabbtn"].vp-pressed-sm,.vp-ios [data-g="tabbtn"].vp-pressed{transform:scale(.9)!important}
 
 .vp-ios [data-g="tabbub"]{display:block;position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px) / 5);border-radius:28px;background:var(--bubble);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 4px rgba(150,115,20,.18);transition:transform .5s cubic-bezier(.34,1.18,.5,1),opacity .2s ease;pointer-events:none}
 .vp-ios [data-g="back"]{background:var(--glass-btn)!important;-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:0!important;box-shadow:inset 0 1px 0 var(--hl),0 0 0 1px var(--edge),0 3px 10px rgba(22,24,28,.07)!important}
+.vp-ios [data-g="glassbtn"]{background:var(--glass-btn)!important;border-color:transparent!important;box-shadow:inset 0 1px 0 var(--hl),0 0 0 1px var(--edge),0 2px 8px rgba(22,24,28,.06)!important}
 .vp-ios [data-g="circle"]{background:var(--glass-btn)!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 var(--hl),0 0 0 1px var(--edge),0 3px 10px rgba(22,24,28,.07)!important}
 .vp-ios [data-g="avatar"]{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px var(--edge),0 3px 10px rgba(22,24,28,.1)!important}
 .vp-ios .vp-seg-btn{background:transparent!important;box-shadow:none!important;position:relative;z-index:1}
@@ -463,7 +464,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </sc-if>
 <div style="min-height:16px;padding:6px 4px 0;font-size:12.5px;font-weight:600;color:var(--gold-2)">{{ verifyError }}</div>
 <sc-if value="{{ verifySent }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;line-height:1.45;color:var(--ink3);margin:-2px 4px 10px">Not there? Check your Vanderbilt email quarantine.</div></sc-if>
-<button onClick="{{ sendVerify }}" style="height:38px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:800;cursor:pointer">{{ verifyBtnLabel }}</button>
+<button onClick="{{ sendVerify }}" data-g="glassbtn" style="height:38px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:800;cursor:pointer">{{ verifyBtnLabel }}</button>
 </div>
 </sc-if>
 <sc-if value="{{ pushInvite }}" hint-placeholder-val="{{ false }}">
@@ -701,7 +702,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="font-size:13.5px;font-weight:700;color:var(--ink2)">{{ th.name }}</div>
 <div style="font-size:12.5px;color:var(--ink4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ th.preview }}</div>
 </div>
-<button onClick="{{ th.unarchive }}" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">Unarchive</button>
+<button onClick="{{ th.unarchive }}" data-g="glassbtn" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">Unarchive</button>
 </div>
 </sc-for>
 </div>
@@ -723,7 +724,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </div>
 <div style="font-size:12px;line-height:1.5;color:var(--ink2)"><strong style="color:var(--ink)">You bring:</strong> {{ sw.giveLine }}</div>
 <div style="font-size:12px;line-height:1.5;color:var(--ink2)"><strong style="color:var(--ink)">You want:</strong> {{ sw.getLine }}</div>
-<button onClick="{{ sw.complete }}" style="width:100%;height:40px;margin-top:12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:800;cursor:pointer">{{ sw.btnLabel }}</button>
+<button onClick="{{ sw.complete }}" data-g="glassbtn" style="width:100%;height:40px;margin-top:12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:800;cursor:pointer">{{ sw.btnLabel }}</button>
 </div>
 </sc-for>
 </div>
@@ -744,14 +745,14 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <sc-if value="{{ req.open }}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;gap:9px">
 <button onClick="{{ req.accept }}" style="flex:1;height:44px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Accept</button>
-<button onClick="{{ req.decline }}" style="flex:1;height:44px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">Decline</button>
+<button onClick="{{ req.decline }}" data-g="glassbtn" style="flex:1;height:44px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">Decline</button>
 </div>
 </sc-if>
 <sc-if value="{{ req.done }}" hint-placeholder-val="{{ false }}">
 <div style="padding:11px;border-radius:16px;background:{{ req.statusBg }};color:{{ req.statusFg }};font-size:13px;font-weight:700;text-align:center">{{ req.statusText }}</div>
 </sc-if>
 <sc-if value="{{ req.canComplete }}" hint-placeholder-val="{{ false }}">
-<button onClick="{{ req.complete }}" style="width:100%;height:40px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:800;cursor:pointer">We met and swapped</button>
+<button onClick="{{ req.complete }}" data-g="glassbtn" style="width:100%;height:40px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:800;cursor:pointer">We met and swapped</button>
 </sc-if>
 </div>
 </sc-for>
@@ -795,7 +796,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </sc-if>
 </div>
 
-<button onClick="{{ openCompare }}" style="width:100%;height:46px;margin-top:12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">Swap in person · scan codes</button>
+<button onClick="{{ openCompare }}" data-g="glassbtn" style="width:100%;height:46px;margin-top:12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">Swap in person · scan codes</button>
 
 <sc-if value="{{ hasPerfect }}" hint-placeholder-val="{{ false }}">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 10px">Perfect swaps</div>
@@ -1054,8 +1055,8 @@ Only you see this
 <div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">No swaps yet.</div>
 </sc-if>
 
-<button onClick="{{ shareBoard }}" style="width:100%;height:46px;margin-top:22px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">{{ shareLabel }}</button>
-<button onClick="{{ inviteFriends }}" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Invite friends to Pinboard</button>
+<button onClick="{{ shareBoard }}" data-g="glassbtn" style="width:100%;height:46px;margin-top:22px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">{{ shareLabel }}</button>
+<button onClick="{{ inviteFriends }}" data-g="glassbtn" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Invite friends to Pinboard</button>
 <div data-g="card" style="margin-top:26px;background:var(--card);border-radius:26px;overflow:hidden;box-shadow:0 2px 10px rgba(22,24,28,.05)">
 <button onClick="{{ toggleSettings }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
 <div style="width:36px;height:36px;flex:none;border-radius:999px;background:var(--surface);color:var(--ink2);display:flex;align-items:center;justify-content:center">
@@ -1146,7 +1147,7 @@ Only you see this
 </div>
 <div style="display:flex;gap:10px;margin-bottom:22px">
 <button onClick="{{ detailRequest }}" style="flex:1;height:48px;border:none;border-radius:999px;background:{{ detailBtnBg }};color:{{ detailBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">{{ detailBtnLabel }}</button>
-<button onClick="{{ detailMessage }}" style="flex:none;height:48px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Message</button>
+<button onClick="{{ detailMessage }}" data-g="glassbtn" style="flex:none;height:48px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Message</button>
 </div>
 </sc-if>
 
@@ -1219,7 +1220,7 @@ Only you see this
 <div style="display:flex;gap:5px;flex:1;align-items:center" aria-label="{{ tourCount }}">
 <sc-for list="{{ tourDots }}" as="d" hint-placeholder-count="7"><div style="width:{{ d.w }};height:6px;border-radius:999px;background:{{ d.bg }};transition:width .2s ease"></div></sc-for>
 </div>
-<sc-if value="{{ tourHasBack }}" hint-placeholder-val="{{ false }}"><button onClick="{{ tourBack }}" style="height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">Back</button></sc-if>
+<sc-if value="{{ tourHasBack }}" hint-placeholder-val="{{ false }}"><button onClick="{{ tourBack }}" data-g="glassbtn" style="height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">Back</button></sc-if>
 <button onClick="{{ tourNext }}" style="height:44px;padding:0 20px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">{{ tourNextLabel }}</button>
 </div>
 </div>
@@ -1323,7 +1324,7 @@ Only you see this
 <sc-if value="{{ pinOwned }}" hint-placeholder-val="{{ false }}">
 <button onClick="{{ pinToggle }}" style="width:100%;height:50px;margin-top:18px;border:none;border-radius:999px;background:{{ pinBtnBg }};color:{{ pinBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">{{ pinBtnText }}</button>
 </sc-if>
-<button onClick="{{ closePin }}" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Close</button>
+<button onClick="{{ closePin }}" data-g="glassbtn" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Close</button>
 </div>
 </sc-if>
 
@@ -1576,7 +1577,7 @@ Only you see this
 <div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1.05;margin-bottom:6px">What pin is this about?</div>
 <p style="margin:0 0 14px;font-size:13px;line-height:1.5;color:var(--ink2)">Shown at the top of the chat.</p>
 <input value="{{ subjQuery }}" onInput="{{ onSubjQuery }}" placeholder="Search pins" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:100%;height:44px;box-sizing:border-box;padding:0 18px;margin-bottom:12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:16px;outline:none">
-<sc-if value="{{ subjCanClear }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearSubj }}" style="width:100%;height:44px;margin-bottom:16px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">No specific pin</button></sc-if>
+<sc-if value="{{ subjCanClear }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearSubj }}" data-g="glassbtn" style="width:100%;height:44px;margin-bottom:16px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">No specific pin</button></sc-if>
 <sc-if value="{{ subjNone }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:var(--ink3);padding:10px 2px">No pins match.</div></sc-if>
 <sc-for list="{{ subjGroups }}" as="g" hint-placeholder-count="2">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:6px 0 10px">{{ g.title }}</div>
@@ -1635,7 +1636,7 @@ Only you see this
 <sc-if value="{{ pushIsOn }}" hint-placeholder-val="{{ false }}">
 <div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px">Alerts are on.</div>
 <button onClick="{{ pushTest }}" style="width:100%;height:46px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">{{ pushTestLabel }}</button>
-<button onClick="{{ pushOff }}" style="width:100%;height:44px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Turn off alerts</button>
+<button onClick="{{ pushOff }}" data-g="glassbtn" style="width:100%;height:44px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Turn off alerts</button>
 </sc-if>
 <sc-if value="{{ pushCanTurnOn }}" hint-placeholder-val="{{ true }}">
 <div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px">Drop reminders and club news on your lock screen.</div>
@@ -1694,7 +1695,7 @@ Only you see this
 <div style="display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:18px;background:var(--bg)">
 <div style="width:32px;height:32px;flex:none;border-radius:999px;overflow:hidden;background:var(--surface);color:var(--ink3);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px"><sc-if value="{{ b.hasAv }}" hint-placeholder-val="{{ false }}"><img src="{{ b.av }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ b.noAv }}" hint-placeholder-val="{{ true }}"><span>{{ b.initial }}</span></sc-if></div>
 <div style="flex:1;min-width:0;font-size:14px;font-weight:700">{{ b.name }}</div>
-<button onClick="{{ b.unblock }}" style="flex:none;height:32px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:700;cursor:pointer">Unblock</button>
+<button onClick="{{ b.unblock }}" data-g="glassbtn" style="flex:none;height:32px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:700;cursor:pointer">Unblock</button>
 </div>
 </sc-for>
 </div>
@@ -1757,7 +1758,7 @@ Only you see this
 <div style="display:flex;gap:10px;font-size:13px;line-height:1.4"><div style="flex:none;width:74px;font-weight:800;color:var(--ink)">Officers</div><div style="flex:1;color:var(--ink2)">Email, reports, help messages</div></div>
 <div style="display:flex;gap:10px;font-size:13px;line-height:1.4"><div style="flex:none;width:74px;font-weight:800;color:var(--ink)">Never</div><div style="flex:1;color:var(--ink2)">Ads or selling your data</div></div>
 </div>
-<button onClick="{{ openPolicy }}" style="width:100%;height:46px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">Privacy policy & community rules</button>
+<button onClick="{{ openPolicy }}" data-g="glassbtn" style="width:100%;height:46px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">Privacy policy & community rules</button>
 <div style="font-size:12.5px;color:var(--ink4);text-align:center;margin-top:12px">Vandy Pinboard · Version {{ appVersion }}</div>
 </div>
 </sc-if>
@@ -1774,7 +1775,7 @@ Only you see this
 <sc-if value="{{ ccSignedIn }}" hint-placeholder-val="{{ false }}">
 <div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px">Signed in as <strong style="color:var(--ink)">{{ ccUser }}</strong>. Changes you make update every collector's app.</div>
 <button onClick="{{ openCC }}" style="width:100%;height:46px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">Open Control Center</button>
-<button onClick="{{ ccSignOut }}" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Sign out of Admin tools</button>
+<button onClick="{{ ccSignOut }}" data-g="glassbtn" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Sign out of Admin tools</button>
 </sc-if>
 <sc-if value="{{ ccSignedOut }}" hint-placeholder-val="{{ true }}">
 <div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px">For club officers. Sign in with a GitHub access key.</div>
@@ -1800,7 +1801,7 @@ Only you see this
 <sc-if value="{{ needsBackupCode }}" hint-placeholder-val="{{ false }}">
 <div style="font-size:13px;font-weight:800;margin-bottom:4px">Back up my board</div>
 <div style="font-size:12.5px;line-height:1.45;color:var(--ink2);margin-bottom:10px">Save a code in Notes to move your board to a new phone.</div>
-<button onClick="{{ saveBackup }}" style="width:100%;height:46px;margin-bottom:9px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">{{ backupLabel }}</button>
+<button onClick="{{ saveBackup }}" data-g="glassbtn" style="width:100%;height:46px;margin-bottom:9px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">{{ backupLabel }}</button>
 <sc-if value="{{ showBackupText }}" hint-placeholder-val="{{ false }}">
 <textarea readonly value="{{ backupCode }}" rows="3" onFocus="{{ selectAll }}" style="width:100%;box-sizing:border-box;padding:10px 14px;margin-bottom:9px;font:inherit;font-size:12px;line-height:1.35;color:var(--ink2);background:var(--card);border:1.5px solid var(--line);border-radius:18px;outline:none;resize:none;word-break:break-all"></textarea>
 </sc-if>
@@ -1815,7 +1816,7 @@ Only you see this
 </sc-if>
 <sc-if value="{{ canChangePw }}" hint-placeholder-val="{{ false }}">
 <sc-if value="{{ cpClosed }}" hint-placeholder-val="{{ true }}">
-<button onClick="{{ openChangePw }}" style="width:100%;height:46px;margin-bottom:12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Change password</button>
+<button onClick="{{ openChangePw }}" data-g="glassbtn" style="width:100%;height:46px;margin-bottom:12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Change password</button>
 </sc-if>
 <sc-if value="{{ cpOpen }}" hint-placeholder-val="{{ false }}">
 <div style="font-size:13px;font-weight:800;margin:6px 0 8px">Change password</div>
@@ -1829,9 +1830,9 @@ Only you see this
 </sc-if>
 </sc-if>
 <div style="height:1px;background:var(--line2);margin:2px 0 14px"></div>
-<sc-if value="{{ noAccount }}" hint-placeholder-val="{{ false }}"><button onClick="{{ resetDemo }}" style="width:100%;height:46px;margin-bottom:9px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">{{ clearBoardLabel }}</button></sc-if>
+<sc-if value="{{ noAccount }}" hint-placeholder-val="{{ false }}"><button onClick="{{ resetDemo }}" data-g="glassbtn" style="width:100%;height:46px;margin-bottom:9px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">{{ clearBoardLabel }}</button></sc-if>
 <sc-if value="{{ hasAccount }}" hint-placeholder-val="{{ false }}">
-<button onClick="{{ signOut }}" style="width:100%;height:46px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">{{ signOutLabel }}</button>
+<button onClick="{{ signOut }}" data-g="glassbtn" style="width:100%;height:46px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">{{ signOutLabel }}</button>
 <button onClick="{{ openDelete }}" style="width:100%;height:44px;margin-top:6px;border:none;background:transparent;color:var(--ink3);font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer">Delete account</button>
 </sc-if>
 <sc-if value="{{ noAccount }}" hint-placeholder-val="{{ true }}">
@@ -1878,7 +1879,7 @@ Only you see this
 </div></div></sc-if>
 <sc-if value="{{ adLocked }}" hint-placeholder-val="{{ true }}"><div style="width:100%;max-width:300px;margin-top:16px"><div style="height:8px;border-radius:999px;background:var(--surface4);overflow:hidden"><div style="height:100%;border-radius:999px;background:{{ ad.ringColor }};width:{{ adProgW }}"></div></div><div style="font-size:13px;font-weight:800;color:var(--ink3);margin-top:7px">{{ ad.status }}</div></div></sc-if>
 <sc-if value="{{ adEarned }}" hint-placeholder-val="{{ false }}"><div style="margin-top:16px;padding:6px 14px;border-radius:999px;background:{{ ad.ringColor }};color:#ffffff;font-size:13px;font-weight:800">Earned</div></sc-if>
-<button onClick="{{ closeAward }}" style="width:100%;height:48px;margin-top:22px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Close</button>
+<button onClick="{{ closeAward }}" data-g="glassbtn" style="width:100%;height:48px;margin-top:22px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Close</button>
 </div>
 </div>
 </sc-if>
@@ -1904,7 +1905,7 @@ Only you see this
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">Trading</div>
 <div style="background:var(--blue-tint2);border-radius:20px;padding:13px 16px;margin-bottom:18px;display:flex;align-items:center;gap:10px"><div style="flex:1;font-size:14.5px;font-weight:700;color:var(--navy-fg)">Each trade or gift you give</div><div style="font-family:'Caprasimo',serif;font-size:17px;color:var(--navy-fg)">+{{ ptsPerTrade }}</div></div>
 <div style="font-size:13px;line-height:1.45;color:var(--ink3);margin:0 0 20px 4px">Passing a pin back and forth doesn't count. Your rank is your share of all the points on offer. Ties go to whoever has more official pins.</div>
-<button onClick="{{ closePoints }}" style="width:100%;height:48px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Close</button>
+<button onClick="{{ closePoints }}" data-g="glassbtn" style="width:100%;height:48px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Close</button>
 </div>
 </div>
 </sc-if>
@@ -1994,7 +1995,7 @@ Only you see this
 </div>
 </sc-if>
 <button onClick="{{ postNews }}" style="width:100%;height:50px;border:none;border-radius:999px;background:{{ ccBtnBg }};color:{{ ccBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">{{ ccSaveLabel }}</button>
-<sc-if value="{{ nEditing }}" hint-placeholder-val="{{ false }}"><button onClick="{{ cancelNewsEdit }}" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Cancel</button></sc-if>
+<sc-if value="{{ nEditing }}" hint-placeholder-val="{{ false }}"><button onClick="{{ cancelNewsEdit }}" data-g="glassbtn" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Cancel</button></sc-if>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:24px 0 10px">Posted</div>
 <sc-if value="{{ ccNoNews }}" hint-placeholder-val="{{ false }}"><div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">No announcements yet.</div></sc-if>
 <div style="display:flex;flex-direction:column;gap:8px">
@@ -2004,7 +2005,7 @@ Only you see this
 <div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.title }}</div>
 <div style="font-size:12px;line-height:1.35;color:var(--ink2)">{{ r.sub }}</div>
 </div>
-<div style="flex:none;display:flex;gap:7px;margin-left:auto"><sc-if value="{{ r.canEdit }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.edit }}" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.editLabel }}</button></sc-if>
+<div style="flex:none;display:flex;gap:7px;margin-left:auto"><sc-if value="{{ r.canEdit }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.edit }}" data-g="glassbtn" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.editLabel }}</button></sc-if>
 <button onClick="{{ r.remove }}" style="flex:none;height:32px;padding:0 12px;border:none;border-radius:999px;background:{{ r.rmBg }};color:{{ r.rmFg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.rmLabel }}</button></div>
 </div>
 </sc-for>
@@ -2029,7 +2030,7 @@ Only you see this
 <label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Note (optional)</label>
 <input value="{{ dNote }}" onInput="{{ onDNote }}" placeholder="First 200 people" style="width:100%;height:50px;box-sizing:border-box;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px">
 <button onClick="{{ saveDrop }}" style="width:100%;height:50px;border:none;border-radius:999px;background:{{ ccBtnBg }};color:{{ ccBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">{{ ccSaveLabel }}</button>
-<sc-if value="{{ dEditing }}" hint-placeholder-val="{{ false }}"><button onClick="{{ cancelDropEdit }}" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Cancel</button></sc-if>
+<sc-if value="{{ dEditing }}" hint-placeholder-val="{{ false }}"><button onClick="{{ cancelDropEdit }}" data-g="glassbtn" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Cancel</button></sc-if>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:24px 0 10px">Scheduled</div>
 <sc-if value="{{ ccNoDrops }}" hint-placeholder-val="{{ false }}"><div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">No drops scheduled.</div></sc-if>
 <div style="display:flex;flex-direction:column;gap:8px">
@@ -2040,7 +2041,7 @@ Only you see this
 <div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.title }}</div>
 <div style="font-size:12px;line-height:1.35;color:var(--ink2)">{{ r.sub }}</div>
 </div>
-<div style="flex:none;display:flex;gap:7px;margin-left:auto"><sc-if value="{{ r.canEdit }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.edit }}" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.editLabel }}</button></sc-if>
+<div style="flex:none;display:flex;gap:7px;margin-left:auto"><sc-if value="{{ r.canEdit }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.edit }}" data-g="glassbtn" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.editLabel }}</button></sc-if>
 <button onClick="{{ r.remove }}" style="flex:none;height:32px;padding:0 12px;border:none;border-radius:999px;background:{{ r.rmBg }};color:{{ r.rmFg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.rmLabel }}</button></div>
 </div>
 </sc-for>
@@ -2083,7 +2084,7 @@ Only you see this
 </sc-for>
 </div>
 <button onClick="{{ savePin }}" style="width:100%;height:50px;border:none;border-radius:999px;background:{{ ccBtnBg }};color:{{ ccBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">{{ ccSaveLabel }}</button>
-<sc-if value="{{ pEditing }}" hint-placeholder-val="{{ false }}"><button onClick="{{ cancelPinEdit }}" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Cancel</button></sc-if>
+<sc-if value="{{ pEditing }}" hint-placeholder-val="{{ false }}"><button onClick="{{ cancelPinEdit }}" data-g="glassbtn" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Cancel</button></sc-if>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:24px 0 10px">Catalog · {{ ccPinCount }} pins</div>
 <div style="display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{ ccPinRows }}" as="r" hint-placeholder-count="3">
@@ -2093,7 +2094,7 @@ Only you see this
 <div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.title }}</div>
 <div style="font-size:12px;line-height:1.35;color:var(--ink2)">{{ r.sub }}</div>
 </div>
-<div style="flex:none;display:flex;gap:7px;margin-left:auto"><sc-if value="{{ r.canEdit }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.edit }}" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.editLabel }}</button></sc-if>
+<div style="flex:none;display:flex;gap:7px;margin-left:auto"><sc-if value="{{ r.canEdit }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.edit }}" data-g="glassbtn" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.editLabel }}</button></sc-if>
 <button onClick="{{ r.remove }}" style="flex:none;height:32px;padding:0 12px;border:none;border-radius:999px;background:{{ r.rmBg }};color:{{ r.rmFg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.rmLabel }}</button></div>
 </div>
 </sc-for>
@@ -2162,7 +2163,7 @@ Only you see this
 <div style="flex:1;min-width:0">
 <div style="font-size:14px;font-weight:800;color:var(--ink)">{{ aPreviewName }}</div>
 <div style="font-size:12.5px;line-height:1.4;color:var(--ink3);margin-top:3px">{{ aPreviewKind }}</div>
-<div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:10px"><label style="display:inline-flex;align-items:center;height:34px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line);color:var(--gold-deep);font-size:13px;font-weight:800;cursor:pointer">{{ aArtLabel }}<input type="file" accept="image/*" onChange="{{ onAArt }}" style="display:none"></label><sc-if value="{{ aHasArt }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearAArt }}" style="height:34px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink3);font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:800;cursor:pointer">Remove art</button></sc-if></div>
+<div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:10px"><label style="display:inline-flex;align-items:center;height:34px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line);color:var(--gold-deep);font-size:13px;font-weight:800;cursor:pointer">{{ aArtLabel }}<input type="file" accept="image/*" onChange="{{ onAArt }}" style="display:none"></label><sc-if value="{{ aHasArt }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearAArt }}" data-g="glassbtn" style="height:34px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink3);font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:800;cursor:pointer">Remove art</button></sc-if></div>
 </div>
 </div>
 <sc-if value="{{ aNoArt }}" hint-placeholder-val="{{ true }}"><div style="font-size:12.5px;color:var(--ink4);margin:0 0 8px">Icon</div>
@@ -2172,7 +2173,7 @@ Only you see this
 </sc-for>
 </div></sc-if>
 <button onClick="{{ saveAward }}" style="width:100%;height:50px;border:none;border-radius:999px;background:{{ ccBtnBg }};color:{{ ccBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">{{ ccSaveLabel }}</button>
-<sc-if value="{{ aEditing }}" hint-placeholder-val="{{ false }}"><button onClick="{{ cancelAwardEdit }}" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Cancel</button></sc-if>
+<sc-if value="{{ aEditing }}" hint-placeholder-val="{{ false }}"><button onClick="{{ cancelAwardEdit }}" data-g="glassbtn" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Cancel</button></sc-if>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:24px 0 10px">Awards</div>
 <div style="display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{ ccAwardRows }}" as="r" hint-placeholder-count="3">
@@ -2181,7 +2182,7 @@ Only you see this
 <div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.title }}</div>
 <div style="font-size:12px;line-height:1.35;color:var(--ink2)">{{ r.sub }}</div>
 </div>
-<div style="flex:none;display:flex;gap:7px;margin-left:auto"><sc-if value="{{ r.canEdit }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.edit }}" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.editLabel }}</button></sc-if>
+<div style="flex:none;display:flex;gap:7px;margin-left:auto"><sc-if value="{{ r.canEdit }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.edit }}" data-g="glassbtn" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.editLabel }}</button></sc-if>
 <button onClick="{{ r.remove }}" style="flex:none;height:32px;padding:0 12px;border:none;border-radius:999px;background:{{ r.rmBg }};color:{{ r.rmFg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.rmLabel }}</button></div>
 </div>
 </sc-for>
@@ -2240,9 +2241,9 @@ Only you see this
 <sc-if value="{{ r.hasNote }}" hint-placeholder-val="{{ false }}"><div style="margin-top:8px;padding:9px 12px;border-radius:14px;background:var(--surface);font-size:12.5px;line-height:1.45;color:var(--ink);white-space:pre-wrap">{{ r.note }}</div></sc-if>
 <div style="display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end;margin-top:10px">
 <sc-if value="{{ r.canHistory }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.toggleHistory }}" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:{{ r.histBg }};color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">Board history</button></sc-if>
-<sc-if value="{{ r.canVerify }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.verifyMember }}" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">Verify</button></sc-if>
+<sc-if value="{{ r.canVerify }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.verifyMember }}" data-g="glassbtn" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">Verify</button></sc-if>
 <sc-if value="{{ r.canOfficer }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.officerToggle }}" style="flex:none;height:32px;padding:0 12px;border:1.5px solid {{ r.offBorder }};border-radius:999px;background:{{ r.offBg }};color:{{ r.offFg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.officerLabel }}</button></sc-if>
-<sc-if value="{{ r.canEdit }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.edit }}" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.editLabel }}</button></sc-if>
+<sc-if value="{{ r.canEdit }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.edit }}" data-g="glassbtn" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.editLabel }}</button></sc-if>
 <sc-if value="{{ r.canRemove }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.remove }}" style="flex:none;height:32px;padding:0 12px;border:none;border-radius:999px;background:{{ r.rmBg }};color:{{ r.rmFg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.rmLabel }}</button></sc-if>
 </div>
 <sc-if value="{{ r.histOpen }}" hint-placeholder-val="{{ false }}">
@@ -2278,7 +2279,7 @@ Only you see this
 </div>
 <sc-if value="{{ r.hasNote }}" hint-placeholder-val="{{ false }}"><div style="margin-top:8px;padding:9px 12px;border-radius:14px;background:var(--surface);font-size:12.5px;line-height:1.45;color:var(--ink);white-space:pre-wrap">{{ r.note }}</div></sc-if>
 <div style="display:flex;gap:7px;justify-content:flex-end;margin-top:10px">
-<sc-if value="{{ r.canEdit }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.edit }}" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.editLabel }}</button></sc-if>
+<sc-if value="{{ r.canEdit }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.edit }}" data-g="glassbtn" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.editLabel }}</button></sc-if>
 <sc-if value="{{ r.canRemove }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.remove }}" style="flex:none;height:32px;padding:0 12px;border:none;border-radius:999px;background:{{ r.rmBg }};color:{{ r.rmFg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.rmLabel }}</button></sc-if>
 </div>
 </div>
@@ -2294,7 +2295,7 @@ Only you see this
 <div style="font-size:13px;line-height:1.45;color:var(--ink2);margin-bottom:10px">Replying to <strong style="color:var(--ink)">{{ admReplyTo }}</strong>: “{{ admReplyQuote }}”</div>
 <textarea value="{{ admReplyText }}" onInput="{{ onAdmReplyText }}" rows="3" placeholder="Write your reply" style="width:100%;box-sizing:border-box;padding:12px 16px;font:inherit;font-size:16px;line-height:1.4;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:22px;outline:none;resize:none;margin-bottom:10px"></textarea>
 <div style="display:flex;gap:8px">
-<button onClick="{{ admCancelReply }}" style="flex:1;height:44px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">Cancel</button>
+<button onClick="{{ admCancelReply }}" data-g="glassbtn" style="flex:1;height:44px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">Cancel</button>
 <button onClick="{{ admSendReply }}" style="flex:1;height:44px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">{{ admReplyLabel }}</button>
 </div>
 </div>
@@ -2312,7 +2313,7 @@ Only you see this
 </div>
 <sc-if value="{{ r.hasNote }}" hint-placeholder-val="{{ false }}"><div style="margin-top:8px;padding:9px 12px;border-radius:14px;background:var(--surface);font-size:12.5px;line-height:1.45;color:var(--ink);white-space:pre-wrap">{{ r.note }}</div></sc-if>
 <div style="display:flex;gap:7px;justify-content:flex-end;margin-top:10px">
-<sc-if value="{{ r.canEdit }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.edit }}" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.editLabel }}</button></sc-if>
+<sc-if value="{{ r.canEdit }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.edit }}" data-g="glassbtn" style="flex:none;height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.editLabel }}</button></sc-if>
 <sc-if value="{{ r.canRemove }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.remove }}" style="flex:none;height:32px;padding:0 12px;border:none;border-radius:999px;background:{{ r.rmBg }};color:{{ r.rmFg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ r.rmLabel }}</button></sc-if>
 </div>
 </div>
@@ -2391,7 +2392,7 @@ Only you see this
 <div style="position:absolute;inset:18%;border:3px solid var(--gold);border-radius:22px;pointer-events:none"></div>
 </div>
 <div style="min-height:22px;padding:9px 4px 0;font-size:13px;line-height:1.4;font-weight:600;color:var(--gold-2);text-align:center">{{ cmpErr }}</div>
-<button onClick="{{ backToMyCode }}" style="width:100%;height:46px;margin-top:10px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Show my code instead</button>
+<button onClick="{{ backToMyCode }}" data-g="glassbtn" style="width:100%;height:46px;margin-top:10px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Show my code instead</button>
 </sc-if>
 
 <sc-if value="{{ cmpResult }}" hint-placeholder-val="{{ false }}">
@@ -2431,7 +2432,7 @@ Only you see this
 </div>
 
 <div style="font-size:12px;line-height:1.4;color:var(--ink4);margin:-8px 0 16px">After swapping, mark your new pin and update your extras.</div>
-<button onClick="{{ startScan }}" style="width:100%;height:46px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">Scan someone else</button>
+<button onClick="{{ startScan }}" data-g="glassbtn" style="width:100%;height:46px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">Scan someone else</button>
 <button onClick="{{ closeCompare }}" style="width:100%;height:50px;margin-top:9px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">Done</button>
 </sc-if>
 </div>
@@ -2584,7 +2585,7 @@ Only you see this
 <div style="height:14px"></div>
 <label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">Reset code</label>
 <input value="{{ resetCode }}" onInput="{{ onResetCode }}" placeholder="{{ resetCodeHint }}" autocapitalize="characters" autocomplete="off" spellcheck="false" style="width:100%;height:52px;padding:0 18px;font:inherit;font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
-<sc-if value="{{ resetCanEmail }}" hint-placeholder-val="{{ false }}"><button onClick="{{ emailResetCode }}" style="align-self:flex-start;height:36px;margin:8px 0 0;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:800;cursor:pointer">{{ resetEmailLabel }}</button></sc-if>
+<sc-if value="{{ resetCanEmail }}" hint-placeholder-val="{{ false }}"><button onClick="{{ emailResetCode }}" data-g="glassbtn" style="align-self:flex-start;height:36px;margin:8px 0 0;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:800;cursor:pointer">{{ resetEmailLabel }}</button></sc-if>
 <sc-if value="{{ resetSent }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;line-height:1.45;color:var(--ink3);margin-top:8px">Not there? Check your Vanderbilt email quarantine.</div></sc-if>
 <div style="height:14px"></div>
 <label style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px">New password</label>
@@ -4292,7 +4293,7 @@ class Component extends DCLogic {
       goTrade: () => { this.setState({ tab: "trade", viewId: null }); this.syncAll(); },
       goProfile: () => this.setState({ tab: "profile", viewId: null }),
       cHome: !s.viewId && s.tab === "home" ? "var(--gold-deep)" : "var(--ink3)",
-      ...(i => ({ bubbleX: (i < 0 ? 0 : i * 100) + "%", bubbleOp: i < 0 ? "0" : "1" }))(s.viewId ? -1 : ["collection", "leaderboard", "home", "trade", "profile"].indexOf(s.tab)),
+      ...(i => ({ bubbleX: (i < 0 ? 0 : i * 100) + "%", bubbleOp: i < 0 ? "0" : "1" }))(["collection", "leaderboard", "home", "trade", "profile"].indexOf(s.tab)),
       pColl: !s.viewId && s.tab === "collection" ? "var(--gold-tint2)" : "transparent",
       pLead: !s.viewId && s.tab === "leaderboard" ? "var(--gold-tint2)" : "transparent",
       pHome: !s.viewId && s.tab === "home" ? "var(--gold-tint2)" : "transparent",
