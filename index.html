@@ -1521,27 +1521,12 @@ Only you see this
 <div style="display:flex;justify-content:center;padding-bottom:14px"><div style="width:42px;height:4.5px;border-radius:999px;background:var(--line)"></div></div>
 
 <sc-if value="{{ safetyMenu }}" hint-placeholder-val="{{ true }}">
-<div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1.12;margin-bottom:6px">{{ threadName }}</div>
-<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:18px;text-wrap:pretty">Reports and blocks are private.</div>
-<div style="display:flex;flex-direction:column;gap:9px">
-<sc-if value="{{ canMute }}" hint-placeholder-val="{{ false }}">
-<button onClick="{{ muteThread }}" data-g="card" style="width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);text-align:left;cursor:pointer;font-family:'Figtree',system-ui,sans-serif;color:var(--ink)">
-<div style="flex:1;min-width:0"><div style="font-size:14.5px;font-weight:800">{{ muteLabel }}</div><div style="font-size:12px;color:var(--ink3);margin-top:2px">{{ muteSub }}</div></div>
-</button>
-</sc-if>
-<sc-if value="{{ canArchive }}" hint-placeholder-val="{{ false }}">
-<button onClick="{{ archiveThread }}" data-g="card" style="width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;margin-bottom:9px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);text-align:left;cursor:pointer;font-family:'Figtree',system-ui,sans-serif;color:var(--ink)">
-<div style="flex:1;min-width:0"><div style="font-size:14.5px;font-weight:800">{{ archiveLabel }}</div><div style="font-size:12px;color:var(--ink3);margin-top:2px">{{ archiveSub }}</div></div>
-</button>
-</sc-if>
-<button onClick="{{ goReport }}" data-g="card" style="width:100%;padding:15px 17px;text-align:left;border:1.5px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;cursor:pointer">
-<div style="font-size:14.5px;font-weight:800">Report this conversation</div>
-<div style="font-size:12.5px;line-height:1.4;color:var(--ink2);margin-top:3px">A moderator reviews the chat.</div>
-</button>
-<button onClick="{{ goBlock }}" data-g="card" style="width:100%;padding:15px 17px;text-align:left;border:1.5px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;cursor:pointer">
-<div style="font-size:14.5px;font-weight:800">Block {{ threadName }}</div>
-<div style="font-size:12.5px;line-height:1.4;color:var(--ink2);margin-top:3px">Stops messages and swap offers.</div>
-</button>
+<div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1.12;margin-bottom:16px">{{ threadName }}</div>
+<div data-g="card" style="border-radius:22px;background:var(--card);overflow:hidden">
+<sc-if value="{{ canMute }}" hint-placeholder-val="{{ false }}"><button onClick="{{ muteThread }}" style="width:100%;display:flex;align-items:center;height:52px;padding:0 18px;border:none;background:transparent;text-align:left;cursor:pointer;font-family:'Figtree',system-ui,sans-serif;font-size:15.5px;font-weight:700;color:var(--ink)">{{ muteLabel }}</button><div style="height:1px;background:var(--line2);margin:0 18px"></div></sc-if>
+<sc-if value="{{ canArchive }}" hint-placeholder-val="{{ false }}"><button onClick="{{ archiveThread }}" style="width:100%;display:flex;align-items:center;height:52px;padding:0 18px;border:none;background:transparent;text-align:left;cursor:pointer;font-family:'Figtree',system-ui,sans-serif;font-size:15.5px;font-weight:700;color:var(--ink)">{{ archiveLabel }}</button><div style="height:1px;background:var(--line2);margin:0 18px"></div></sc-if>
+<button onClick="{{ goReport }}" style="width:100%;display:flex;align-items:center;height:52px;padding:0 18px;border:none;background:transparent;text-align:left;cursor:pointer;font-family:'Figtree',system-ui,sans-serif;font-size:15.5px;font-weight:700;color:var(--ink)">Report</button><div style="height:1px;background:var(--line2);margin:0 18px"></div>
+<button onClick="{{ goBlock }}" style="width:100%;display:flex;align-items:center;height:52px;padding:0 18px;border:none;background:transparent;text-align:left;cursor:pointer;font-family:'Figtree',system-ui,sans-serif;font-size:15.5px;font-weight:700;color:#b4372b">Block</button>
 </div>
 <button onClick="{{ closeSafety }}" style="width:100%;height:46px;margin-top:12px;border:none;border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Cancel</button>
 </sc-if>
@@ -3792,8 +3777,7 @@ class Component extends DCLogic {
         open: () => this.setState({ threadId: t.id, draft: "" }, () => this.markRead()),
         unarchive: () => { const a = Object.assign({}, s.archived || {}); delete a[t.with]; this.setState({ archived: a, toast: "Moved back to Messages" }, () => this.persist()); } }; }),
       canMute: net && !!thread,
-      muteLabel: thread && (s.muted || []).indexOf(thread.with) > -1 ? "Unmute conversation" : "Mute conversation",
-      muteSub: thread && (s.muted || []).indexOf(thread.with) > -1 ? "Get lock-screen alerts for their messages again." : "No lock-screen alerts for their messages. You'll still see them here.",
+      muteLabel: thread && (s.muted || []).indexOf(thread.with) > -1 ? "Unmute" : "Mute",
       muteThread: () => {
         if (!thread) return;
         const who = thread.with, on = (s.muted || []).indexOf(who) === -1;
@@ -3802,8 +3786,7 @@ class Component extends DCLogic {
         apiCall("POST", "/mute", { id: who, on }).then(r => { if (!r.ok) this.setState({ muted: s.muted || [], toast: "Couldn't change that. Try again." }); });
       },
       canArchive: net && !!thread && thread.msgs.length > 0,
-      archiveLabel: thread && isArchived(thread) ? "Unarchive conversation" : "Archive conversation",
-      archiveSub: thread && isArchived(thread) ? "Move it back to your Messages list." : "Hide it from Messages. It comes back if they message you again.",
+      archiveLabel: thread && isArchived(thread) ? "Unarchive" : "Archive",
       archiveThread: () => {
         if (!thread) return;
         const a = Object.assign({}, s.archived || {});
