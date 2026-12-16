@@ -366,10 +366,6 @@ button:active,a:active{transform:scale(.965)}
 </div>
 
 <div style="display:flex;gap:10px;margin-bottom:14px">
-<div onClick="{{ goAwards }}" style="flex:1;min-width:0;background:var(--gold);color:var(--on-gold);border-radius:24px;padding:16px 14px;cursor:pointer">
-<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;color:rgba(22,24,28,.65)">Awards</div>
-<div style="font-family:'Caprasimo',serif;font-size:28px;line-height:1">{{ myAwardsEarned }}<span style="font-size:15px;color:rgba(22,24,28,.55)">/{{ myAwardsTotal }}</span></div>
-</div>
 <div onClick="{{ goCollection }}" style="flex:1;min-width:0;background:var(--surface);border-radius:24px;padding:16px 14px;cursor:pointer">
 <div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;color:var(--ink3)">Missing</div>
 <div style="font-family:'Caprasimo',serif;font-size:28px;line-height:1">{{ myMissing }}</div>
@@ -377,6 +373,10 @@ button:active,a:active{transform:scale(.965)}
 <div onClick="{{ goTrade }}" style="flex:1;min-width:0;background:var(--blue-tint2);border-radius:24px;padding:16px 14px;cursor:pointer">
 <div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;color:var(--navy-fg)">Traded</div>
 <div style="font-family:'Caprasimo',serif;font-size:28px;line-height:1;color:var(--navy)">{{ myTraded }}</div>
+</div>
+<div onClick="{{ goAwards }}" style="flex:1;min-width:0;background:var(--gold);color:var(--on-gold);border-radius:24px;padding:16px 14px;cursor:pointer">
+<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;color:rgba(22,24,28,.65)">Awards</div>
+<div style="font-family:'Caprasimo',serif;font-size:28px;line-height:1">{{ myAwardsEarned }}<span style="font-size:15px;color:rgba(22,24,28,.55)">/{{ myAwardsTotal }}</span></div>
 </div>
 </div>
 
