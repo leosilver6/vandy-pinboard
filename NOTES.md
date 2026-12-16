@@ -54,6 +54,10 @@
 ### Ask the comms / marketing team
 - Would they like to **redesign the award badges**? (We can upload their art straight into the app.)
 - Would they like to **redesign the app icon** (the picture on the phone's Home Screen)?
+- **How should ranking and the leaderboard work?** Get their input before we lock it in. Today: the leaderboard ranks by points (rarer pins are worth more, plus 1 point per trade), and rank (Bronze → Pin Warrior) is your share of all points on offer. Options to discuss:
+  - Keep points (rewards rare pins and trading), or rank by pin count (simplest to explain).
+  - One all-time leaderboard, or one that resets each semester (ties into the "semester seasons" idea).
+  - Whether rank names and cutoffs (Silver 20%, Gold 50%, Diamond 70%, Master 85%, Pin Warrior 95%) feel right, and whether comms wants to brand them.
 
 ### Ideas to pitch (not built yet)
 1. **Semester seasons (like Fortnite seasons).** Each semester is a new season with its own leaderboard that resets, so freshmen and veterans start even. Season names and launch dates double as marketing moments.

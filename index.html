@@ -264,9 +264,9 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 [data-vp-in],[data-vp-ghost],[data-g="tabbub"],.vp-seg-bub{will-change:transform,opacity;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 
 /* ---- Liquid Glass (Apple devices only: html.vp-ios) ---- */
-.vp-ios{--hl:rgba(255,255,255,.8);--edge:rgba(22,24,28,.06);--sheet-glass:rgba(255,255,255,.94);--island:rgba(255,255,255,.62);--island-edge:rgba(255,255,255,.8);--glass-btn:rgba(255,255,255,.72);--bubble:linear-gradient(180deg,rgba(246,224,150,.85),rgba(232,203,110,.55))}
-@media (prefers-color-scheme: dark){.vp-ios [data-vp-theme]:not([data-vp-theme="light"]){--hl:rgba(255,255,255,.06);--edge:rgba(255,255,255,.07);--sheet-glass:rgba(24,27,33,.94);--island:rgba(36,40,48,.62);--island-edge:rgba(255,255,255,.1);--glass-btn:rgba(44,49,58,.7);--bubble:linear-gradient(180deg,rgba(214,176,72,.45),rgba(193,154,46,.25))}}
-.vp-ios [data-vp-theme="dark"]{--hl:rgba(255,255,255,.06);--edge:rgba(255,255,255,.07);--sheet-glass:rgba(24,27,33,.94);--island:rgba(36,40,48,.62);--island-edge:rgba(255,255,255,.1);--glass-btn:rgba(44,49,58,.7);--bubble:linear-gradient(180deg,rgba(214,176,72,.45),rgba(193,154,46,.25))}
+.vp-ios{--hl:rgba(255,255,255,.8);--edge:rgba(22,24,28,.06);--sheet-glass:var(--bg);--island:rgba(255,255,255,.62);--island-edge:rgba(255,255,255,.8);--glass-btn:rgba(255,255,255,.72);--bubble:linear-gradient(180deg,rgba(246,224,150,.85),rgba(232,203,110,.55))}
+@media (prefers-color-scheme: dark){.vp-ios [data-vp-theme]:not([data-vp-theme="light"]){--hl:rgba(255,255,255,.06);--edge:rgba(255,255,255,.07);--sheet-glass:var(--bg);--island:rgba(36,40,48,.62);--island-edge:rgba(255,255,255,.1);--glass-btn:rgba(44,49,58,.7);--bubble:linear-gradient(180deg,rgba(214,176,72,.45),rgba(193,154,46,.25))}}
+.vp-ios [data-vp-theme="dark"]{--hl:rgba(255,255,255,.06);--edge:rgba(255,255,255,.07);--sheet-glass:var(--bg);--island:rgba(36,40,48,.62);--island-edge:rgba(255,255,255,.1);--glass-btn:rgba(44,49,58,.7);--bubble:linear-gradient(180deg,rgba(214,176,72,.45),rgba(193,154,46,.25))}
 .vp-ios [data-g="hero"]{background:linear-gradient(155deg,#2f485d 0%,#203142 55%,#19252f 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 8px 20px rgba(23,36,48,.14)!important}
 .vp-ios [data-g="card"]{box-shadow:inset 0 1px 0 var(--hl),0 0 0 1px var(--edge),0 3px 10px rgba(22,24,28,.035)!important}
 .vp-ios [data-g="sheet"]{background:var(--sheet-glass)!important;box-shadow:inset 0 1px 0 var(--hl),0 -6px 26px rgba(22,24,28,.12)!important}
