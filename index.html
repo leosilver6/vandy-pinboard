@@ -366,9 +366,9 @@ button:active,a:active{transform:scale(.965)}
 </div>
 
 <div style="display:flex;gap:10px;margin-bottom:14px">
-<div style="flex:1;min-width:0;background:var(--gold);color:var(--on-gold);border-radius:24px;padding:16px 14px">
-<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;color:rgba(22,24,28,.65)">Secret</div>
-<div style="font-family:'Caprasimo',serif;font-size:28px;line-height:1">{{ mySecretOwned }}<span style="font-size:15px;color:rgba(22,24,28,.55)">/{{ mySecretTotal }}</span></div>
+<div onClick="{{ goAwards }}" style="flex:1;min-width:0;background:var(--gold);color:var(--on-gold);border-radius:24px;padding:16px 14px;cursor:pointer">
+<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;color:rgba(22,24,28,.65)">Awards</div>
+<div style="font-family:'Caprasimo',serif;font-size:28px;line-height:1">{{ myAwardsEarned }}<span style="font-size:15px;color:rgba(22,24,28,.55)">/{{ myAwardsTotal }}</span></div>
 </div>
 <div onClick="{{ goCollection }}" style="flex:1;min-width:0;background:var(--surface);border-radius:24px;padding:16px 14px;cursor:pointer">
 <div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;color:var(--ink3)">Missing</div>
@@ -909,7 +909,7 @@ button:active,a:active{transform:scale(.965)}
 
 
 <div style="display:flex;align-items:baseline;justify-content:space-between;margin:22px 0 12px">
-<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Awards</div>
+<div id="vp-awards" style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);scroll-margin-top:120px">Awards</div>
 <div style="font-size:12px;font-weight:700;color:var(--gold-deep)">{{ awardsEarned }} of {{ awardsTotal }} earned</div>
 </div>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px;margin:4px 0 22px">
@@ -4222,7 +4222,9 @@ class Component extends DCLogic {
       pctDeg: st.pct.toFixed(1) + "%",
       myOwned: st.owned, myTotal: st.total, myPct: st.pct.toFixed(0),
       myRank: st.rank, myRankBg: RANK_BG[st.rank], myRankFg: RANK_COLOR[st.rank],
-      myMissing: st.total - st.owned,
+      myMissing: (st.total - st.owned) + (st.secretTotal - st.secretOwned),
+      ...(aw => ({ myAwardsEarned: aw.filter(a => a.earned).length, myAwardsTotal: aw.length }))(this.awards()),
+      goAwards: () => this.setState({ tab: "profile", viewId: null }, () => setTimeout(() => { const e = document.getElementById("vp-awards"); if (e) e.scrollIntoView({ block: "start", behavior: "smooth" }); }, 80)),
       mySecretOwned: st.secretOwned, mySecretTotal: st.secretTotal, myTraded: st.traded, goTrade: () => this.setState({ tab: "trade" }),
       myPlace: mine.place, boardCount: rows.length,
       hasAhead: !!ahead,
