@@ -540,7 +540,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 
 </div>
 <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:12px">
-<div style="font-family:'Caprasimo',serif;font-size:30px;line-height:1">{{ collOwned }} <span style="font-size:17px;color:rgba(255,255,255,.55)">/ {{ collTotal }}</span></div>
+<div style="font-family:'Caprasimo',serif;font-size:30px;line-height:1">{{ collOwned }}<span style="font-size:17px;color:rgba(255,255,255,.55)">/{{ collTotal }}</span> <span style="font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;color:rgba(255,255,255,.62)">official pins</span></div>
 </div>
 <div style="height:9px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden"><div style="height:100%;border-radius:999px;background:var(--gold);width:{{ collPctW }}"></div></div>
 <div style="display:flex;align-items:center;gap:8px;margin-top:13px;font-size:12.5px;color:rgba(255,255,255,.75)">
@@ -678,7 +678,9 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </div>
 
 <sc-if value="{{ onMessages }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;align-items:center;gap:7px;padding:7px 13px;margin-bottom:12px;border-radius:999px;background:var(--blue-tint2);font-size:11.5px;font-weight:700;color:var(--navy-fg);white-space:nowrap;overflow:hidden"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg><span style="overflow:hidden;text-overflow:ellipsis">Keep it kind. Unkind messages won't send.</span></div>
+<sc-if value="{{ showKind }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;align-items:center;gap:7px;padding:7px 6px 7px 13px;margin-bottom:12px;border-radius:999px;background:var(--blue-tint2);font-size:11.5px;font-weight:700;color:var(--navy-fg);white-space:nowrap;overflow:hidden"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis">Keep it kind. Unkind messages won't send.</span><button onClick="{{ hideKind }}" aria-label="Close" style="flex:none;width:24px;height:24px;margin:-4px 0;border:none;border-radius:999px;background:transparent;color:var(--navy-fg);cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+</sc-if>
 <div style="display:flex;flex-direction:column;gap:10px">
 <sc-for list="{{ threadList }}" as="th" hint-placeholder-count="3">
 <div onClick="{{ th.open }}" data-g="card" style="display:flex;align-items:center;gap:12px;padding:14px 15px;border-radius:22px;background:var(--card);cursor:pointer;box-shadow:var(--sh-card, 0 2px 8px rgba(22,24,28,.05))">
@@ -698,7 +700,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </div>
 </sc-for>
 </div>
-<sc-if value="{{ noThreads }}" hint-placeholder-val="{{ false }}"><div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">No conversations yet.</div></sc-if>
+<sc-if value="{{ noThreads }}" hint-placeholder-val="{{ false }}"><div data-g="card" style="background:var(--card);border-radius:24px;padding:26px 20px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:19px;line-height:1.15">No messages yet</div></div></sc-if>
 <sc-if value="{{ hasArchived }}" hint-placeholder-val="{{ false }}">
 <button onClick="{{ toggleArchived }}" style="width:100%;height:40px;margin-top:12px;border:none;background:none;font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:700;color:var(--gold-deep);cursor:pointer">{{ archivedLabel }}</button>
 <sc-if value="{{ showArchived }}" hint-placeholder-val="{{ false }}">
@@ -715,7 +717,6 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </div>
 </sc-if>
 </sc-if>
-<div style="font-size:12px;line-height:1.45;color:var(--ink4);margin:16px 0 0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">No messages yet. Start one from any profile.</div>
 </sc-if>
 
 <sc-if value="{{ onInbox }}" hint-placeholder-val="{{ false }}">
@@ -765,7 +766,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </sc-for>
 <sc-if value="{{ requestsEmpty }}" hint-placeholder-val="{{ false }}">
 <div data-g="card" style="background:var(--card);border-radius:24px;padding:26px 20px;text-align:center">
-<div style="font-family:'Caprasimo',serif;font-size:19px;line-height:1.15">No swap requests yet</div>
+<div style="font-family:'Caprasimo',serif;font-size:19px;line-height:1.15">No requests yet</div>
 </div>
 </sc-if>
 </div>
@@ -785,7 +786,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </div>
 </sc-if>
 <sc-if value="{{ noMyWants }}" hint-placeholder-val="{{ true }}">
-<div style="font-size:12.5px;line-height:1.45;color:var(--ink2)">Tap <strong style="color:var(--ink)">+ Add</strong> to list pins you want.</div>
+<div style="font-size:12.5px;line-height:1.45;color:var(--ink2)">None yet</div>
 </sc-if>
 <div style="display:flex;align-items:baseline;justify-content:space-between;margin:16px 0 10px;padding-top:14px;border-top:1px solid var(--line2)">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Up for trade</div>
@@ -799,11 +800,11 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </div>
 </sc-if>
 <sc-if value="{{ noMyExtras }}" hint-placeholder-val="{{ true }}">
-<div style="font-size:12.5px;line-height:1.45;color:var(--ink2)">Tap <strong style="color:var(--ink)">+ Add</strong> to list your duplicates.</div>
+<div style="font-size:12.5px;line-height:1.45;color:var(--ink2)">None yet</div>
 </sc-if>
 </div>
 
-<button onClick="{{ openCompare }}" data-g="glassbtn" style="width:100%;height:46px;margin-top:12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">Swap in person · scan codes</button>
+<button onClick="{{ openCompare }}" data-g="glassbtn" style="width:100%;height:46px;margin-top:12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">Swap in person</button>
 
 <sc-if value="{{ hasPerfect }}" hint-placeholder-val="{{ false }}">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 10px">Perfect swaps</div>
@@ -872,10 +873,10 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </sc-if>
 
 <sc-if value="{{ noMembers }}" hint-placeholder-val="{{ false }}">
-<div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-top:18px">No other members yet.</div>
+<div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-top:18px">No other members yet</div>
 </sc-if>
 <sc-if value="{{ noTradesYet }}" hint-placeholder-val="{{ false }}">
-<div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-top:18px">No matches yet. Add pins you want and your extras.</div>
+<div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-top:18px">No matches yet</div>
 </sc-if>
 </sc-if>
 </div>
@@ -1012,7 +1013,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </div>
 </sc-if>
 <sc-if value="{{ noMyWants }}" hint-placeholder-val="{{ true }}">
-<div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Tap <strong style="color:var(--ink)">+ Add</strong> to list pins you want.</div>
+<div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">None yet</div>
 </sc-if>
 <div style="display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 10px">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Up for trade</div>
@@ -1029,7 +1030,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </div>
 </sc-if>
 <sc-if value="{{ noMyExtras }}" hint-placeholder-val="{{ true }}">
-<div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Tap <strong style="color:var(--ink)">+ Add</strong> to list your duplicates.</div>
+<div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">None yet</div>
 </sc-if>
 <div style="display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 10px">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Swap history</div>
@@ -3181,7 +3182,7 @@ class Component extends DCLogic {
           patch.owned = new Set(d.owned.map(String)); // keep ids not in today's list so a missing/old club.json never erases boards
           ["displayName", "handle", "classYear", "instagram", "favoritePin"].forEach(k => { if (d[k] !== undefined && d[k] !== null && d[k] !== "") patch[k] = d[k]; });
         }
-        ["themePref", "gridPref", "sortKey", "sortDir", "seenAwards", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "uid", "appliedSwaps", "archived", "lastRead", "verified", "emailOn", "bannerOff", "holdHintSeen", "tourSeen", "officer", "muted", "pushOnDevice", "pushInviteOff", "seenNews", "wants", "extras", "extraCounts", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
+        ["themePref", "gridPref", "sortKey", "sortDir", "seenAwards", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "uid", "appliedSwaps", "archived", "lastRead", "verified", "emailOn", "bannerOff", "holdHintSeen", "kindSeen", "tourSeen", "officer", "muted", "pushOnDevice", "pushInviteOff", "seenNews", "wants", "extras", "extraCounts", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
         if (d.hasAccount && d.pwHash) Object.assign(patch, { hasAccount: true, email: d.email || "", stage: "app" });
         
         this._lastSnap = raw;
@@ -3192,7 +3193,7 @@ class Component extends DCLogic {
   }
   snapshot(owned) {
     const s = this.state;
-    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, sortKey: s.sortKey || "", sortDir: s.sortDir || "", missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, uid: s.uid || null, archived: s.archived || {}, lastRead: s.lastRead || {}, verified: !!s.verified, emailOn: !!s.emailOn, appliedSwaps: s.appliedSwaps || [], bannerOff: s.bannerOff || "", holdHintSeen: !!s.holdHintSeen, tourSeen: s.tourSeen !== false, seenAwards: Array.isArray(s.seenAwards) ? s.seenAwards : null, officer: !!s.officer, muted: s.muted || [], pushOnDevice: !!s.pushOnDevice, pushInviteOff: !!s.pushInviteOff, seenNews: s.seenNews || [], wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {}, acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
+    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, sortKey: s.sortKey || "", sortDir: s.sortDir || "", missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, uid: s.uid || null, archived: s.archived || {}, lastRead: s.lastRead || {}, verified: !!s.verified, emailOn: !!s.emailOn, appliedSwaps: s.appliedSwaps || [], bannerOff: s.bannerOff || "", holdHintSeen: !!s.holdHintSeen, kindSeen: !!s.kindSeen, tourSeen: s.tourSeen !== false, seenAwards: Array.isArray(s.seenAwards) ? s.seenAwards : null, officer: !!s.officer, muted: s.muted || [], pushOnDevice: !!s.pushOnDevice, pushInviteOff: !!s.pushInviteOff, seenNews: s.seenNews || [], wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {}, acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
   }
   persist(owned) {
     if (this.state.blank && !this.state.native) return;
@@ -3524,6 +3525,7 @@ class Component extends DCLogic {
       setQuery: e => this.setState({ query: e.target.value }),
       clearQuery: () => this.setState({ query: "" }),
       showHoldHint: !s.holdHintSeen,
+      showKind: !s.kindSeen, hideKind: () => this.setState({ kindSeen: true }, () => this.persist()),
       hideHoldHint: () => this.setState({ holdHintSeen: true }, () => this.persist()),
       ownChips: ["All", "Owned", "Missing"].map(f => ({
         label: f,
@@ -3782,7 +3784,7 @@ class Component extends DCLogic {
         };
       }) : [],
       draftKey: e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); this.dmVals().sendMsg(); } },
-      noThreads: net && !threads.some(t => blocked.indexOf(t.with) === -1 && t.msgs.length && !isArchived(t)),
+      noThreads: !threads.some(t => blocked.indexOf(t.with) === -1 && t.msgs.length && !isArchived(t)),
       hasArchived: archivedThreads.length > 0, showArchived: !!s.showArchived,
       archivedLabel: (s.showArchived ? "Hide archived" : "Archived") + " (" + archivedThreads.length + ")",
       toggleArchived: () => this.setState({ showArchived: !s.showArchived }),
@@ -4616,8 +4618,8 @@ class Component extends DCLogic {
 
   setupPullToRefresh() {
     const PULL = 70;
-    // Arrow: a straight arrow inside a ring that fills as you pull; it turns to point up once a release will refresh.
-    const ARROW = '<path d="M12 7.6v8.6"></path><path d="M8.4 12.7l3.6 3.6 3.6-3.6"></path>';
+    // Anchor inside a ring that fills as you pull; it settles down a touch once a release will refresh.
+    const ARROW = '<circle cx="12" cy="6.6" r="1.5"></circle><path d="M12 8.1v9.3"></path><path d="M9.4 10.2h5.2"></path><path d="M7.2 13.6c.5 2.4 2.4 3.8 4.8 3.8s4.3-1.4 4.8-3.8"></path><path d="M6.2 14.6l1-1.2 1.4.8"></path><path d="M17.8 14.6l-1-1.2-1.4.8"></path>';
     let y0 = null, dy = 0, busy = false, el = null, raf = 0, armed = false, drawn = 0;
     const ease = "cubic-bezier(.32,.72,0,1)";
     const parts = t => ({ arc: t.querySelector(".vp-ptr-arc"), spin: t.querySelector(".vp-ptr-spin"), arrow: t.querySelector(".vp-ptr-arrow"), check: t.querySelector(".vp-ptr-check") });
@@ -4631,7 +4633,7 @@ class Component extends DCLogic {
         t.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="overflow:visible">'
           + '<circle cx="12" cy="12" r="10" stroke-width="1.8" opacity=".14"></circle>'
           + '<g class="vp-ptr-spin" style="transform-origin:12px 12px"><circle class="vp-ptr-arc" cx="12" cy="12" r="10" stroke-width="2.2" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100" transform="rotate(-90 12 12)" style="opacity:0"></circle></g>'
-          + '<g class="vp-ptr-arrow" stroke-width="2.2" style="transform-origin:12px 12px">' + ARROW + '</g>'
+          + '<g class="vp-ptr-arrow" stroke-width="1.8" style="transform-origin:12px 12px">' + ARROW + '</g>'
           + '<path class="vp-ptr-check" d="M7.9 12.3l2.8 2.8 5.4-5.5" stroke-width="2.4" style="opacity:0;transform:scale(.5);transform-origin:12px 12px"></path>'
           + '</svg>';
         sc.parentElement.appendChild(t);
@@ -4655,7 +4657,7 @@ class Component extends DCLogic {
       t.setAttribute("aria-label", "Pull to refresh");
       place(t, -46 + k * 70, .5 + k * .5, Math.min(1, k * 1.8), false);
       q.arc.style.strokeDashoffset = (100 - k * 100).toFixed(2); q.arc.style.opacity = k > .03 ? "1" : "0";
-      if ((k >= 1) !== armed) { armed = k >= 1; q.arrow.style.transition = "transform .26s " + ease; q.arrow.style.transform = armed ? "rotate(180deg)" : ""; }
+      if ((k >= 1) !== armed) { armed = k >= 1; q.arrow.style.transition = "transform .26s " + ease; q.arrow.style.transform = armed ? "translateY(1.2px) scale(1.08)" : ""; }
     };
     const hide = () => {
       const t = tip(); if (!t) return;
@@ -4666,7 +4668,7 @@ class Component extends DCLogic {
       const t = tip(); if (!t) return; const q = parts(t);
       t.setAttribute("aria-label", "Refreshing");
       place(t, 20, 1, 1, true);
-      q.arrow.style.transition = "opacity .18s ease,transform .26s " + ease; q.arrow.style.opacity = "0"; q.arrow.style.transform = "rotate(180deg) scale(.6)";
+      q.arrow.style.transition = "opacity .18s ease,transform .26s " + ease; q.arrow.style.opacity = "0"; q.arrow.style.transform = "translateY(1.2px) scale(.6)";
       q.arc.style.transition = "stroke-dashoffset .5s " + ease; q.arc.style.strokeDashoffset = "72";
       q.spin.style.animation = "vpSpin .8s linear infinite";
     };
