@@ -4142,7 +4142,7 @@ class Component extends DCLogic {
         const md = mine && mine.place <= 3 ? MEDAL[mine.place] : { bg: "rgba(255,255,255,.14)", fg: "#ffffff" };
         return {
           leadMePlace: mine ? mine.place : "–", leadMeMedalBg: md.bg, leadMeMedalFg: md.fg,
-          leadMeTitle: !mine ? "Collect pins to join" : mine.place === 1 ? "You're in first!" : "You're #" + mine.place + " of " + leadBoard.length,
+          leadMeTitle: !mine ? "Collect pins to join" : mine.place === 1 ? "You're in first!" : "You're #" + mine.place,
           leadMeSub: !mine ? "" : (byScore ? unit(val(mine)) : val(mine) + "/" + mine.s.total + " official") + (ahead ? " · " + unit(Math.max(0, val(ahead) - val(mine))) + " behind " + ahead.person.name : "")
         };
       })(),
