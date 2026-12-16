@@ -1,6 +1,6 @@
 {
   "_help": "Edit this file to update the app for everyone. Guide: see README.md, section 'Updating club content'.",
-  "updated": "2026-12-16T01:31:52.000Z",
+  "updated": "2026-12-16T01:33:43.000Z",
   "seasons": ["2026-27", "2025-26"],
   "pins": [
     {"id": "home-sweet-home", "name": "Home Sweet Home", "season": "2025-26", "secret": false, "rarity": 1},
@@ -71,8 +71,8 @@
     {"id": "g4", "mark": "4", "name": "Across Campus", "description": "Trade with every group but your own", "rule": {"type": "groups", "value": 4}, "customDescription": true},
     {"id": "a4", "mark": "S", "name": "Secret Keeper", "description": "Find 3 secret pins", "rule": {"type": "secrets", "value": 3}},
     {"id": "s8", "mark": "S", "name": "Secret Society", "description": "Find 8 secret pins", "rule": {"type": "secrets", "value": 8}},
-    {"id": "a5", "mark": "’26", "name": "Year One, Done", "description": "Collect every official pin from 2025–26", "rule": {"type": "season", "season": "2025-26"}, "customDescription": true},
-    {"id": "y27", "mark": "’27", "name": "Year Two, Done", "description": "Collect every official pin from 2026–27", "rule": {"type": "season", "season": "2026-27"}, "customDescription": true},
+    {"id": "a5", "mark": "’26", "name": "2025–26 Complete", "description": "Collect every official pin from 2025–26", "rule": {"type": "season", "season": "2025-26"}, "customDescription": true},
+    {"id": "y27", "mark": "’27", "name": "2026–27 Complete", "description": "Collect every official pin from 2026–27", "rule": {"type": "season", "season": "2026-27"}, "customDescription": true},
     {"id": "a9", "mark": "F", "name": "Snack Pack", "description": "Collect the food and drink pins", "rule": {"type": "pins", "pins": ["rand-cookie", "randwich", "dare-to-espresso"]}, "icon": "food", "customDescription": true},
     {"id": "a1797383079639", "mark": "I", "name": "I Heart VU", "description": "Collect all pins with hearts", "rule": {"type": "pins", "pins": ["home-sweet-home", "vandy-cares", "housing", "nyc-launch-party", "dare-to-espresso", "get-connected", "reunion-homecoming-2026"]}, "customDescription": true, "icon": "heart"},
     {"id": "a1797383577957", "mark": "G", "name": "Game Day", "description": "Collect the Commodore sports pins", "rule": {"type": "pins", "pins": ["vanderbilt-athletics-baseball", "soccer", "volleyball-anchor-down-midtown", "family-weekend-tailgate", "homecoming-2025", "homecoming-2026", "mr-c"]}, "icon": "flag", "customDescription": true},
