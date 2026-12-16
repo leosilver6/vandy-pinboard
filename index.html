@@ -340,7 +340,7 @@ button:active,a:active{transform:scale(.965)}
 </div>
 </div>
 <div style="flex:1;min-width:0">
-<div style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:{{ myRankBg }};color:{{ myRankFg }};font-size:12.5px;font-weight:800;margin-bottom:9px">{{ myRank }}</div>
+<div style="display:flex;align-items:center;gap:7px;margin-bottom:9px"><div style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:{{ myRankBg }};color:{{ myRankFg }};font-size:12.5px;font-weight:800">{{ myRank }}</div><div onClick="{{ openPoints }}" style="padding:4px 11px;border-radius:999px;border:1.5px solid rgba(243,217,138,.55);color:#f3d98a;font-size:12.5px;font-weight:800;cursor:pointer">{{ myScore }} pts</div></div>
 <div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1;margin-bottom:6px">{{ myPct }}%</div>
 <div style="font-size:13px;line-height:1.4;color:rgba(255,255,255,.75)">official pins collected</div>
 </div>
@@ -487,6 +487,7 @@ button:active,a:active{transform:scale(.965)}
 <div style="display:flex;align-items:center;gap:8px;margin-top:13px;font-size:12.5px;color:rgba(255,255,255,.75)">
 <div style="width:8px;height:8px;border-radius:2px;background:var(--blue-l)"></div>
 <div style="flex:1">Secret pins <strong style="color:#ffffff">{{ collSecretOwned }}/{{ collSecretTotal }}</strong></div>
+<div onClick="{{ openPoints }}" style="cursor:pointer"><strong style="color:#f3d98a">{{ collScore }}</strong> pts</div>
 </div>
 </div>
 
@@ -1075,7 +1076,7 @@ Only you see this
 </div>
 <div style="text-align:right">
 <div style="font-family:'Caprasimo',serif;font-size:27px;line-height:1">#{{ detailPlace }}</div>
-<div style="font-size:12.5px;color:var(--ink2);margin-top:4px">overall</div>
+<div style="font-size:12.5px;color:var(--ink2);margin-top:4px">overall · <strong style="color:var(--gold-deep)">{{ detailScore }} pts</strong></div>
 </div>
 </div>
 <div style="height:9px;border-radius:999px;background:var(--surface);overflow:hidden"><div style="height:100%;border-radius:999px;background:var(--blue-l);width:{{ detailPctW }}"></div></div>
@@ -3478,7 +3479,7 @@ class Component extends DCLogic {
         fg: s.year === y ? "var(--ink)" : "var(--ink3)",
         pick: () => this.setState({ year: y })
       })),
-      collOwned: st.owned, collTotal: st.total, collPct: st.pct.toFixed(0),
+      collOwned: st.owned, collTotal: st.total, collPct: st.pct.toFixed(0), collScore: st.score,
       collPctW: st.pct.toFixed(1) + "%",
       collRank: st.rank, collRankBg: RANK_BG[st.rank], collRankFg: RANK_COLOR[st.rank],
       collSecretOwned: st.secretOwned, collSecretTotal: st.secretTotal,
@@ -4102,7 +4103,7 @@ class Component extends DCLogic {
       ...(ig => ({ detailHasInsta: !!ig, detailInsta: "@" + ig, detailInstaUrl: "https://instagram.com/" + encodeURIComponent(ig) }))(String(person.instagram || "").trim().replace(/^@/, "").replace(/[^A-Za-z0-9._]/g, "")),
       detailBoardLabel: person.isMe ? "Your board" : "Their board",
       detailClass: classLabel(person.classYear) ? " · " + classLabel(person.classYear) : "",
-      detailOwned: st.owned, detailTotal: st.total, detailPct: st.pct.toFixed(0),
+      detailOwned: st.owned, detailTotal: st.total, detailScore: st.score, detailPct: st.pct.toFixed(0),
       detailPctW: st.pct.toFixed(1) + "%",
       detailRank: st.rank, detailRankBg: RANK_BG[st.rank], detailRankFg: RANK_COLOR[st.rank],
       detailSecret: st.secretOwned, detailSecretTotal: st.secretTotal,
@@ -4218,7 +4219,7 @@ class Component extends DCLogic {
       newestImg: newest.img, newestHasImg: !!newest.img, newestName: newest.name,
       pctDeg: st.pct.toFixed(1) + "%",
       myOwned: st.owned, myTotal: st.total, myPct: st.pct.toFixed(0),
-      myRank: st.rank, myRankBg: RANK_BG[st.rank], myRankFg: RANK_COLOR[st.rank],
+      myRank: st.rank, myRankBg: RANK_BG[st.rank], myRankFg: RANK_COLOR[st.rank], myScore: st.score,
       myMissing: (st.total - st.owned) + (st.secretTotal - st.secretOwned),
       ...(aw => ({ myAwardsEarned: aw.filter(a => a.earned).length, myAwardsTotal: aw.length }))(this.awards()),
       goAwards: () => this.setState({ tab: "profile", viewId: null }, () => setTimeout(() => { const e = document.getElementById("vp-awards"); if (e) e.scrollIntoView({ block: "start", behavior: "smooth" }); }, 80)),
