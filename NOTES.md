@@ -1,5 +1,16 @@
 # Vandy Pinboard: working notes
 
+## Meeting prep (Dec 17) — start here
+- **Slide deck:** "Vandy Pinboard: Comms meeting" (14 slides, private link sent to Leo). Recap of the app (~10 min), the questions (~15 min), next steps (~5 min). Uses a clean test account; no real members shown. Fill in the member count on slide 5 before presenting.
+- **Questions with their own slides:** art and branding (pin art, logo + palette, app icon, award badges); ranking and leaderboard (points vs pin count, all-time vs per semester, rank names/cutoffs, what progress bars show); ideas to pitch (semester seasons, seasonal challenges).
+- **"Also on our list" slide:** share templates, drop graphics, launch poster + QR, who sends new art, rights and credit, rank emblems.
+- **Last slide:** owner / by-when table to fill in live.
+
+### On hold until after the meeting (Leo's call, Dec 16)
+- Ranking, rank cutoffs and what the progress bars show: no changes until comms weighs in.
+- Busy screens: Profile and My Collection feel busy; revisit layout after the meeting.
+- iPhone Liquid Glass: kept, but toned down (calm glide, no stretch/bounce, no edge-light outlines). Open cards dim the background with no blur.
+
 ## Thursday, Dec 17: what to say
 
 ### What's new since last Thursday (read-off list)
@@ -37,7 +48,7 @@
 **Home and navigation**
 24. Home shows Missing, Traded and Awards at a glance, each one tappable.
 25. Points shown on Home, Collection and every member profile.
-26. iPhone users get an Apple-style "Liquid Glass" look (floating tab bar, gliding highlights). Android keeps a clean flat look.
+26. iPhone users get an Apple-style "Liquid Glass" look (floating tab bar, a highlight that glides calmly between tabs). Android keeps a clean flat look.
 27. Smoother motion everywhere: pages slide in and out, cards drop away when swiped, tabs dissolve, and everything presses in when tapped.
 28. Simpler Settings and shorter wording across the whole app.
 29. One ranking: the leaderboard ranks by points and shows each person's pin count (the separate "Most pins" view is gone).
