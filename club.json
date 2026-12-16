@@ -1,6 +1,6 @@
 {
   "_help": "Edit this file to update the app for everyone. Guide: see README.md, section 'Updating club content'.",
-  "updated": "2026-12-16T01:12:57.000Z",
+  "updated": "2026-12-16T01:24:55.000Z",
   "seasons": ["2026-27", "2025-26"],
   "pins": [
     {"id": "home-sweet-home", "name": "Home Sweet Home", "season": "2025-26", "secret": false, "rarity": 1},
@@ -65,18 +65,21 @@
     {"id": "reunion-homecoming-2026", "name": "Reunion and Homecoming 2026", "season": "2026-27", "secret": false, "rarity": null}
   ],
   "awards": [
-    {"id": "a1", "mark": "25", "name": "Quarter Board", "description": "Collect 25% of the official catalog", "rule": {"type": "percent", "value": 25}},
-    {"id": "a2", "mark": "50", "name": "Halfway There", "description": "Collect 50% of the official catalog", "rule": {"type": "percent", "value": 50}},
+    {"id": "c10", "mark": "10", "name": "Double Digits", "description": "Collect 10 official pins", "rule": {"type": "count", "value": 10}, "customDescription": true},
+    {"id": "c25", "mark": "25", "name": "Quarter Century", "description": "Collect 25 official pins", "rule": {"type": "count", "value": 25}, "customDescription": true},
+    {"id": "c50", "mark": "50", "name": "Half Century", "description": "Collect 50 official pins", "rule": {"type": "count", "value": 50}, "customDescription": true},
     {"id": "a3", "mark": "100", "name": "The Full Set", "description": "Collect every official pin", "rule": {"type": "percent", "value": 100}},
     {"id": "a4", "mark": "S", "name": "Secret Keeper", "description": "Find 3 secret pins", "rule": {"type": "secrets", "value": 3}},
-    {"id": "a5", "mark": "’26", "name": "Year One, Done", "description": "Complete the 2025–26 official set", "rule": {"type": "season", "season": "2025-26"}},
-    {"id": "a7", "mark": "↔", "name": "Dealmaker", "description": "Complete 3 swaps", "rule": {"type": "swaps", "value": 3}},
-    {"id": "a9", "mark": "R", "name": "Rand Regular", "description": "Own the Rand Cookie, Randwich and Dare to Espresso pins", "rule": {"type": "pins", "pins": ["rand-cookie", "randwich", "dare-to-espresso"]}},
-    {"id": "a11", "mark": "⇄", "name": "Bridge Builder", "description": "Trade with someone outside your group", "rule": {"type": "groups", "value": 1}},
-    {"id": "a12", "mark": "3", "name": "Across Campus", "description": "Trade with collectors from 3 other groups", "rule": {"type": "groups", "value": 3}},
+    {"id": "s8", "mark": "S", "name": "Secret Society", "description": "Find 8 secret pins", "rule": {"type": "secrets", "value": 8}},
+    {"id": "a5", "mark": "’26", "name": "Year One, Done", "description": "Collect every official pin from 2025–26", "rule": {"type": "season", "season": "2025-26"}, "customDescription": true},
+    {"id": "y27", "mark": "’27", "name": "Year Two, Done", "description": "Collect every official pin from 2026–27", "rule": {"type": "season", "season": "2026-27"}, "customDescription": true},
+    {"id": "a9", "mark": "F", "name": "Snack Pack", "description": "Collect the food and drink pins", "rule": {"type": "pins", "pins": ["rand-cookie", "randwich", "dare-to-espresso"]}, "icon": "food", "customDescription": true},
     {"id": "a1797383079639", "mark": "I", "name": "I Heart VU", "description": "Collect all pins with hearts", "rule": {"type": "pins", "pins": ["home-sweet-home", "vandy-cares", "housing", "nyc-launch-party", "dare-to-espresso", "get-connected", "reunion-homecoming-2026"]}, "customDescription": true, "icon": "heart"},
     {"id": "a1797383577957", "mark": "G", "name": "Game Day", "description": "Collect the Commodore sports pins", "rule": {"type": "pins", "pins": ["vanderbilt-athletics-baseball", "soccer", "volleyball-anchor-down-midtown", "family-weekend-tailgate", "homecoming-2025", "homecoming-2026", "mr-c"]}, "icon": "flag", "customDescription": true},
-    {"id": "a1797383577958", "mark": "B", "name": "Bookworm", "description": "For the readers and writers", "rule": {"type": "pins", "pins": ["southern-festival-books-2025", "southern-festival-books-2026", "writing-studio"]}, "icon": "book", "customDescription": true}
+    {"id": "a1797383577958", "mark": "B", "name": "Bookworm", "description": "For the readers and writers", "rule": {"type": "pins", "pins": ["southern-festival-books-2025", "southern-festival-books-2026", "writing-studio"]}, "icon": "book", "customDescription": true},
+    {"id": "a11", "mark": "⇄", "name": "Bridge Builder", "description": "Trade with someone outside your group", "rule": {"type": "groups", "value": 1}},
+    {"id": "a7", "mark": "↔", "name": "Dealmaker", "description": "Complete 3 swaps", "rule": {"type": "swaps", "value": 3}},
+    {"id": "t10", "mark": "10", "name": "Trade Pro", "description": "Complete 10 swaps", "rule": {"type": "swaps", "value": 10}}
   ],
   "drops": [],
   "announcements": [

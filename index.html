@@ -3920,7 +3920,7 @@ class Component extends DCLogic {
       return { id: String(a.id || a.name), mark: String(a.mark || a.name.charAt(0)), name: String(a.name), req: String(a.description || ""), earned, cur: Math.min(cur, tgt), tgt, type: r.type, value: Number(r.value || 0), icon: a.icon || "", image: typeof a.image === "string" ? a.image : "" };
     });
     // group badges by kind (collecting, secrets, seasons, pin sets, trading), easiest first within each kind
-    const KORD = { percent: 0, count: 0, secrets: 1, season: 2, pins: 3, swaps: 4, groups: 4 };
+    const KORD = { count: 0, percent: 0.5, secrets: 1, season: 2, pins: 3, swaps: 4, groups: 4 };
     list.forEach((a, i) => { a._i = i; });
     list.sort((x, y) => ((KORD[x.type] ?? 5) - (KORD[y.type] ?? 5)) || (x.type === "season" && y.type === "season" ? 0 : x.tgt - y.tgt) || x._i - y._i);
     return list.map(a => Object.assign(this.badgeLook(a), {
