@@ -1026,12 +1026,12 @@ Only you see this
 <button onClick="{{ closeDetail }}" style="display:inline-flex;align-items:center;gap:6px;border:none;background:none;padding:0 0 16px;font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Leaderboard</button>
 
 <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
-<div style="width:60px;height:60px;flex:none;border-radius:999px;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:24px">{{ detailInitial }}</div>
+<div style="width:60px;height:60px;flex:none;border-radius:999px;overflow:hidden;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:24px"><sc-if value="{{ detailHasAvatar }}" hint-placeholder-val="{{ false }}"><img src="{{ detailAvatar }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ detailNoAvatar }}" hint-placeholder-val="{{ true }}"><span>{{ detailInitial }}</span></sc-if></div>
 <div style="flex:1;min-width:0">
 <div style="font-family:'Caprasimo',serif;font-size:25px;line-height:1.05">{{ detailName }}</div>
 <sc-if value="{{ detailOfficer }}" hint-placeholder-val="{{ false }}"><div style="margin-top:6px;display:flex"><span style="flex:none;padding:1px 7px;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase">Admin</span></div></sc-if>
 <div style="font-size:13px;color:var(--ink4);margin-top:3px">{{ detailHandle }}{{ detailClass }}</div>
-<sc-if value="{{ detailHasFav }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:var(--ink3);margin-top:2px">Favorite pin: <strong style="color:var(--ink2)">{{ detailFav }}</strong></div></sc-if>
+<sc-if value="{{ detailHasInsta }}" hint-placeholder-val="{{ false }}"><a href="{{ detailInstaUrl }}" target="_blank" rel="noopener" style="display:inline-block;font-size:13px;font-weight:700;color:var(--gold-deep);margin-top:3px;text-decoration:none">{{ detailInsta }} on Instagram</a></sc-if>
 </div>
 <div style="flex:none;padding:5px 12px;border-radius:999px;background:{{ detailRankBg }};color:{{ detailRankFg }};font-size:12px;font-weight:800">{{ detailRank }}</div>
 </div>
@@ -1096,7 +1096,7 @@ Only you see this
 <div style="height:18px"></div>
 </sc-if>
 <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px">
-<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Their board</div>
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">{{ detailBoardLabel }}</div>
 <div style="font-size:12.5px;color:var(--ink4)">{{ detailBoardCount }} pins owned</div>
 </div>
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 4px;margin:0 2px 12px;font-size:11px;font-weight:700;color:var(--ink3)">
@@ -3055,7 +3055,7 @@ class Component extends DCLogic {
     this.setState({ scanOpen: true, owned, scanned: prev.indexOf(id) > -1 ? prev : prev.concat(id), scan: { id, had }, scanError: "", scanCode: "" });
   }
 
-  me() { return { id:"me", name:this.state.displayName || "You", handle:this.state.handle || "@you", classYear:this.state.classYear, owned:this.state.owned, isMe:true, officer: !!this.state.officer, favoritePin: this.state.favoritePin || null }; }
+  me() { return { id:"me", name:this.state.displayName || "You", handle:this.state.handle || "@you", classYear:this.state.classYear, owned:this.state.owned, isMe:true, officer: !!this.state.officer, favoritePin: this.state.favoritePin || null, wants: this.state.wants || [], extras: this.state.extras || [], extraCounts: this.state.extraCounts || {}, instagram: this.state.instagram || "" }; }
   favImg(person) { const f = person && person.favoritePin && BY_ID[person.favoritePin]; return f && f.img && person.owned && person.owned.has(f.id) ? f.img : ""; }
   everyone() { return [this.me()].concat(OTHERS); }
 
@@ -3952,7 +3952,9 @@ class Component extends DCLogic {
     const pthumbs = (ids, counts) => (ids || []).filter(pid => BY_ID[pid]).map(pid => ({ id: pid, name: BY_ID[pid].name, img: BY_ID[pid].img || "", hasImg: !!BY_ID[pid].img, multi: ((counts || {})[pid] || 1) > 1, count: (counts || {})[pid] || 1, open: () => this.setState({ pinId: pid }) }));
     return {
       detailName: person.name, detailHandle: person.handle, detailHasFav: !!(person.favoritePin && BY_ID[person.favoritePin]), detailFav: person.favoritePin && BY_ID[person.favoritePin] ? BY_ID[person.favoritePin].name : "", detailOfficer: !!person.officer,
-      detailInitial: person.name.charAt(0),
+      detailInitial: person.name.charAt(0).toUpperCase(), detailAvatar: this.favImg(person), detailHasAvatar: !!this.favImg(person), detailNoAvatar: !this.favImg(person),
+      ...(ig => ({ detailHasInsta: !!ig, detailInsta: "@" + ig, detailInstaUrl: "https://instagram.com/" + encodeURIComponent(ig) }))(String(person.instagram || "").trim().replace(/^@/, "").replace(/[^A-Za-z0-9._]/g, "")),
+      detailBoardLabel: person.isMe ? "Your board" : "Their board",
       detailClass: classLabel(person.classYear) ? " · " + classLabel(person.classYear) : "",
       detailOwned: st.owned, detailTotal: st.total, detailPct: st.pct.toFixed(0),
       detailPctW: st.pct.toFixed(1) + "%",
@@ -3961,7 +3963,7 @@ class Component extends DCLogic {
       detailPlace: place, detailIsMe: !!person.isMe, detailNotMe: !person.isMe,
       detailTheyHave: theyHave, detailTheyNeed: theyNeed,
       detailWants: pthumbs(person.wants), detailExtras: pthumbs(person.extras, person.extraCounts || {}),
-      detailHasWants: !person.isMe && (person.wants || []).length > 0, detailHasExtras: !person.isMe && (person.extras || []).length > 0,
+      detailHasWants: (person.wants || []).length > 0, detailHasExtras: (person.extras || []).length > 0,
       detailRequested: this.state.requested.indexOf(id) > -1,
       detailBtnLabel: this.state.requested.indexOf(id) > -1 ? "Swap requested" : "Build a swap",
       detailBtnBg: this.state.requested.indexOf(id) > -1 ? "var(--surface)" : "var(--gold)",
