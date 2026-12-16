@@ -901,8 +901,8 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </div>
 <div style="display:flex;align-items:center;gap:10px">
 <div style="flex:none;padding:4px 11px;border-radius:999px;background:{{ profRankBg }};color:{{ profRankFg }};font-size:11.5px;font-weight:800">{{ profRank }}</div>
-<div style="flex:1;height:8px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden"><div style="height:100%;border-radius:999px;background:var(--gold);width:{{ profPct }}%"></div></div>
-<div style="flex:none;font-size:12px;font-weight:800;color:rgba(255,255,255,.85)">{{ profPct }}%</div>
+<div style="flex:1;min-width:0"><div style="height:8px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden"><div style="height:100%;border-radius:999px;background:var(--gold);width:{{ tierPct }}%"></div></div></div>
+<div style="flex:none;padding:4px 11px;border-radius:999px;border:1.5px solid rgba(255,255,255,.28);color:rgba(255,255,255,.8);font-size:11.5px;font-weight:800">{{ tierNext }}</div>
 </div>
 </div>
 
@@ -1885,15 +1885,13 @@ Only you see this
 <div style="flex:1;background:var(--surface);border-radius:18px;padding:12px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:24px;line-height:1">{{ ptsPins }}</div><div style="font-size:12px;margin-top:4px;color:var(--ink3)">from pins</div></div>
 <div style="flex:1;background:var(--blue-tint2);border-radius:18px;padding:12px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:24px;line-height:1;color:var(--navy-fg)">{{ ptsTrade }}</div><div style="font-size:12px;margin-top:4px;color:var(--ink3)">from trading</div></div>
 </div>
-<div style="display:flex;align-items:center;gap:10px;margin:-6px 0 20px"><div style="padding:5px 12px;border-radius:999px;background:{{ ptsRankBg }};color:{{ ptsRankFg }};font-size:12.5px;font-weight:800">{{ ptsRank }}</div><div style="font-size:13px;color:var(--ink2)">{{ ptsNext }}</div></div>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">Every pin you own</div>
 <div data-g="card" style="background:var(--card);border-radius:20px;padding:6px 16px;margin-bottom:8px">
-<sc-for list="{{ ptsTiers }}" as="t" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line2)"><div style="width:12px;height:12px;border-radius:4px;flex:none;background:{{ t.ring }}"></div><div style="flex:1;font-size:14.5px;font-weight:700">{{ t.key }}</div><div style="font-size:12.5px;color:var(--ink4);margin-right:10px">{{ t.who }}</div><div style="font-family:'Caprasimo',serif;font-size:17px">{{ t.pts }}</div></div></sc-for>
+<sc-for list="{{ ptsTiers }}" as="t" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line2)"><div style="width:12px;height:12px;border-radius:4px;flex:none;background:{{ t.ring }}"></div><div style="flex:1;font-size:14.5px;font-weight:700">{{ t.key }}</div><div style="font-family:'Caprasimo',serif;font-size:17px">{{ t.pts }}</div></div></sc-for>
 </div>
-<div style="font-size:13px;line-height:1.45;color:var(--ink3);margin:0 0 18px 4px">The fewer collectors own a pin, the more it's worth.</div>
+<div style="height:10px"></div>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">Trading</div>
 <div style="background:var(--blue-tint2);border-radius:20px;padding:13px 16px;margin-bottom:18px;display:flex;align-items:center;gap:10px"><div style="flex:1;font-size:14.5px;font-weight:700;color:var(--navy-fg)">Each trade or gift you give</div><div style="font-family:'Caprasimo',serif;font-size:17px;color:var(--navy-fg)">+{{ ptsPerTrade }}</div></div>
-<div style="font-size:13px;line-height:1.45;color:var(--ink3);margin:0 0 20px 4px">Passing a pin back and forth doesn't count. Your rank is your share of all the points on offer. Ties go to whoever has more official pins.</div>
 <button onClick="{{ closePoints }}" data-g="glassbtn" style="width:100%;height:48px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Close</button>
 </div>
 </div>
@@ -4066,7 +4064,8 @@ class Component extends DCLogic {
       pointsSheet: !!s.pointsOpen, openPoints: () => this.setState({ pointsOpen: true }), closePoints: () => this.setState({ pointsOpen: false }),
       ptsTotal: st.score, ptsPins: st.pinPts, ptsTrade: st.tradePts, ptsPerTrade: TRADE_PTS,
       ...(() => { const up = RANKS.slice().reverse().find(([t]) => t > st.share); const need = up ? Math.max(1, Math.ceil(up[0] * st.maxPts - st.score)) : 0;
-        return { ptsRank: st.rank, ptsRankBg: RANK_BG[st.rank], ptsRankFg: RANK_COLOR[st.rank], ptsNext: up ? need + " more point" + (need === 1 ? "" : "s") + " to " + up[1] : "Top rank" }; })(),
+        const cur = RANKS.find(([t]) => t <= st.share) || [0], lo = cur[0] * st.maxPts, hi = up ? up[0] * st.maxPts : st.maxPts;
+        return { tierNext: up ? up[1] : "Top rank", tierPct: up ? Math.max(2, Math.min(100, Math.round((st.score - lo) / Math.max(1, hi - lo) * 100))) : 100 }; })(),
       ptsTiers: TIERS.slice().reverse().map((t, i, a) => ({ key: t.key, pts: t.pts + " pt" + (t.pts === 1 ? "" : "s"), ring: t.ring, who: i === 0 ? "most own it" : i === a.length - 1 ? "almost no one" : "" })),
       profName: me.name, profOfficer: !!s.officer, profHandle: me.handle, profClass: classLabel(me.classYear) || "Collector",
       profInstagram: s.instagram,
