@@ -1,6 +1,6 @@
 {
   "_help": "Edit this file to update the app for everyone. Guide: see README.md, section 'Updating club content'.",
-  "updated": "2026-12-16T01:24:55.000Z",
+  "updated": "2026-12-16T01:31:52.000Z",
   "seasons": ["2026-27", "2025-26"],
   "pins": [
     {"id": "home-sweet-home", "name": "Home Sweet Home", "season": "2025-26", "secret": false, "rarity": 1},
@@ -68,7 +68,7 @@
     {"id": "c10", "mark": "10", "name": "Double Digits", "description": "Collect 10 official pins", "rule": {"type": "count", "value": 10}, "customDescription": true},
     {"id": "c25", "mark": "25", "name": "Quarter Century", "description": "Collect 25 official pins", "rule": {"type": "count", "value": 25}, "customDescription": true},
     {"id": "c50", "mark": "50", "name": "Half Century", "description": "Collect 50 official pins", "rule": {"type": "count", "value": 50}, "customDescription": true},
-    {"id": "a3", "mark": "100", "name": "The Full Set", "description": "Collect every official pin", "rule": {"type": "percent", "value": 100}},
+    {"id": "g4", "mark": "4", "name": "Across Campus", "description": "Trade with every group but your own", "rule": {"type": "groups", "value": 4}, "customDescription": true},
     {"id": "a4", "mark": "S", "name": "Secret Keeper", "description": "Find 3 secret pins", "rule": {"type": "secrets", "value": 3}},
     {"id": "s8", "mark": "S", "name": "Secret Society", "description": "Find 8 secret pins", "rule": {"type": "secrets", "value": 8}},
     {"id": "a5", "mark": "’26", "name": "Year One, Done", "description": "Collect every official pin from 2025–26", "rule": {"type": "season", "season": "2025-26"}, "customDescription": true},

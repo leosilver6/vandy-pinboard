@@ -1825,6 +1825,9 @@ Only you see this
 <div style="font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:{{ ad.ringColor }};margin-top:14px">{{ ad.kindName }}</div>
 <div style="font-family:'Caprasimo',serif;font-size:27px;line-height:1.1;margin-top:4px">{{ ad.name }}</div>
 <div style="font-size:14.5px;line-height:1.45;color:var(--ink2);margin-top:6px;max-width:300px">{{ ad.req }}</div>
+<sc-if value="{{ adHasList }}" hint-placeholder-val="{{ false }}"><div style="width:100%;max-width:300px;margin-top:16px;text-align:left"><div style="font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">{{ adListTitle }}</div><div style="display:flex;flex-direction:column;gap:7px">
+<sc-for list="{{ adList }}" as="li" hint-placeholder-count="4"><div style="display:flex;align-items:center;gap:10px"><div style="width:22px;height:22px;flex:none;border-radius:999px;border:1.5px solid {{ li.dotBorder }};background:{{ li.dotBg }};color:#16181c;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;box-sizing:border-box">{{ li.mark }}</div><sc-if value="{{ li.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ li.img }}" alt="" style="width:30px;height:30px;flex:none;border-radius:8px;object-fit:cover"></sc-if><div style="font-size:14px;font-weight:700;line-height:1.25;color:{{ li.fg }};min-width:0">{{ li.label }}</div></div></sc-for>
+</div></div></sc-if>
 <sc-if value="{{ adLocked }}" hint-placeholder-val="{{ true }}"><div style="width:100%;max-width:300px;margin-top:16px"><div style="height:8px;border-radius:999px;background:var(--surface4);overflow:hidden"><div style="height:100%;border-radius:999px;background:{{ ad.ringColor }};width:{{ adProgW }}"></div></div><div style="font-size:13px;font-weight:800;color:var(--ink3);margin-top:7px">{{ ad.status }}</div></div></sc-if>
 <sc-if value="{{ adEarned }}" hint-placeholder-val="{{ false }}"><div style="margin-top:16px;padding:6px 14px;border-radius:999px;background:{{ ad.ringColor }};color:#ffffff;font-size:13px;font-weight:800">Earned</div></sc-if>
 <button onClick="{{ closeAward }}" style="width:100%;height:48px;margin-top:22px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Close</button>
@@ -3938,6 +3941,22 @@ class Component extends DCLogic {
     }));
   }
 
+  // what's left for an award, shown in its detail sheet (groups traded with, pins owned)
+  awardChecklist(id) {
+    const s = this.state, a = (CLUB.awards || []).find(x => String(x.id || x.name) === String(id)), r = (a && a.rule) || {};
+    const row = (label, done, img) => ({ label, done, img: img || "", hasImg: !!img, mark: done ? "✓" : "", dotBg: done ? "var(--gold)" : "transparent", dotBorder: done ? "var(--gold)" : "var(--line)", fg: done ? "var(--ink)" : "var(--ink3)" });
+    let list = [];
+    if (r.type === "groups") {
+      const mine = groupOf(s.classYear);
+      const traded = new Set((s.history || []).map(h => groupOf((OTHERS.find(c => c.id === h.with) || {}).classYear)).filter(Boolean));
+      list = [["undergrad", "Undergrads"], ["grad", "Grad students"], ["postdoc", "Postdocs"], ["faculty", "Faculty"], ["staff", "Staff"]]
+        .filter(g => g[0] !== mine).map(g => row(g[1], traded.has(g[0])));
+    } else if (r.type === "pins") {
+      list = (r.pins || []).filter(pid => BY_ID[pid]).map(pid => row(BY_ID[pid].name, s.owned.has(pid), BY_ID[pid].img));
+    }
+    return { adHasList: list.length > 0, adList: list, adListTitle: r.type === "groups" ? "Groups you've traded with" : "Pins in this set" };
+  }
+
   profileVals() {
     const s = this.state;
     const me = this.me();
@@ -3961,7 +3980,7 @@ class Component extends DCLogic {
         closeCelebrate: () => this.setState({ celebrate: null }), viewCelebrate: () => this.setState({ celebrate: null, awardOpen: c.id, tab: "profile", viewId: null }) }
         : { celebrateOn: false, cb: {}, closeCelebrate: () => this.setState({ celebrate: null }), viewCelebrate: () => {} }; })(),
       ...(() => { const d = awards.find(a => a.id === s.awardOpen); return d ? { awardSheet: true, ad: Object.assign({}, d, { gid: d.gid + "-big" }),
-        adProgW: d.progW, adLocked: !d.earned, adEarned: d.earned, closeAward: () => this.setState({ awardOpen: null }) }
+        adProgW: d.progW, adLocked: !d.earned, adEarned: d.earned, ...this.awardChecklist(d.id), closeAward: () => this.setState({ awardOpen: null }) }
         : { awardSheet: false, ad: {}, closeAward: () => this.setState({ awardOpen: null }) }; })(),
       helpKinds: ["Question", "Suggestion", "Problem"].map(k => {
         const on = (s.helpKind || "Question") === k;
