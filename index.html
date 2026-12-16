@@ -600,7 +600,7 @@ button:active,a:active{transform:scale(.965)}
 <div style="display:flex;flex-direction:column;gap:10px">
 <sc-for list="{{ threadList }}" as="th" hint-placeholder-count="3">
 <div onClick="{{ th.open }}" style="display:flex;align-items:center;gap:12px;padding:14px 15px;border-radius:22px;background:var(--card);cursor:pointer;box-shadow:0 2px 8px rgba(22,24,28,.05)">
-<div style="width:40px;height:40px;flex:none;border-radius:999px;background:var(--blue-tint);color:var(--navy-fg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px">{{ th.initial }}</div>
+<div style="width:40px;height:40px;flex:none;border-radius:999px;overflow:hidden;background:var(--blue-tint);color:var(--navy-fg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px"><sc-if value="{{ th.hasAv }}" hint-placeholder-val="{{ false }}"><img src="{{ th.av }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ th.noAv }}" hint-placeholder-val="{{ true }}"><span>{{ th.initial }}</span></sc-if></div>
 <div style="flex:1;min-width:0">
 <div style="display:flex;align-items:baseline;gap:7px">
 <div style="font-size:14.5px;font-weight:{{ th.nameWeight }}">{{ th.name }}</div>
@@ -643,7 +643,7 @@ button:active,a:active{transform:scale(.965)}
 <sc-for list="{{ outgoing }}" as="sw" hint-placeholder-count="1">
 <div style="background:var(--card);border-radius:22px;padding:15px;box-shadow:0 2px 8px rgba(22,24,28,.05)">
 <div style="display:flex;align-items:center;gap:11px;margin-bottom:11px">
-<div style="width:34px;height:34px;flex:none;border-radius:999px;background:var(--gold-tint);color:var(--gold-3);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">{{ sw.initial }}</div>
+<div style="width:34px;height:34px;flex:none;border-radius:999px;overflow:hidden;background:var(--gold-tint);color:var(--gold-3);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px"><sc-if value="{{ sw.hasAv }}" hint-placeholder-val="{{ false }}"><img src="{{ sw.av }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ sw.noAv }}" hint-placeholder-val="{{ true }}"><span>{{ sw.initial }}</span></sc-if></div>
 <div style="flex:1;min-width:0;font-size:14px;font-weight:700">{{ sw.name }}</div>
 <div style="padding:3px 10px;border-radius:999px;background:var(--surface);color:var(--ink3);font-size:11.5px;font-weight:800">{{ sw.statusLabel }}</div>
 </div>
@@ -659,7 +659,7 @@ button:active,a:active{transform:scale(.965)}
 <sc-for list="{{ inboxRows }}" as="req" hint-placeholder-count="3">
 <div style="background:var(--card);border-radius:24px;padding:16px;box-shadow:0 2px 8px rgba(22,24,28,.05)">
 <div style="display:flex;align-items:center;gap:11px;margin-bottom:12px">
-<div style="width:38px;height:38px;flex:none;border-radius:999px;background:var(--surface);color:var(--ink2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px">{{ req.initial }}</div>
+<div style="width:38px;height:38px;flex:none;border-radius:999px;overflow:hidden;background:var(--surface);color:var(--ink2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px"><sc-if value="{{ req.hasAv }}" hint-placeholder-val="{{ false }}"><img src="{{ req.av }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ req.noAv }}" hint-placeholder-val="{{ true }}"><span>{{ req.initial }}</span></sc-if></div>
 <div style="flex:1;min-width:0">
 <div style="font-size:14.5px;font-weight:700">{{ req.name }}</div>
 <div style="font-size:12.5px;color:var(--ink4)">{{ req.handle }} · {{ req.kindLine }}</div>
@@ -730,7 +730,7 @@ button:active,a:active{transform:scale(.965)}
 <sc-for list="{{ perfectRows }}" as="m" hint-placeholder-count="2">
 <div style="background:var(--card);border-radius:24px;padding:16px;box-shadow:0 2px 8px rgba(22,24,28,.05)">
 <div onClick="{{ m.open }}" style="display:flex;align-items:center;gap:11px;margin-bottom:13px;cursor:pointer">
-<div style="width:38px;height:38px;flex:none;border-radius:999px;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px">{{ m.initial }}</div>
+<div style="width:38px;height:38px;flex:none;border-radius:999px;overflow:hidden;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px"><sc-if value="{{ m.hasAv }}" hint-placeholder-val="{{ false }}"><img src="{{ m.av }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ m.noAv }}" hint-placeholder-val="{{ true }}"><span>{{ m.initial }}</span></sc-if></div>
 <div style="flex:1;min-width:0">
 <div style="font-size:14.5px;font-weight:700">{{ m.name }}</div>
 <div style="font-size:12.5px;color:var(--ink4)">{{ m.countLabel }}</div>
@@ -754,7 +754,7 @@ button:active,a:active{transform:scale(.965)}
 <sc-for list="{{ hasRows }}" as="m" hint-placeholder-count="2">
 <div style="background:var(--card);border-radius:24px;padding:16px;box-shadow:0 2px 8px rgba(22,24,28,.05)">
 <div onClick="{{ m.open }}" style="display:flex;align-items:center;gap:11px;margin-bottom:13px;cursor:pointer">
-<div style="width:38px;height:38px;flex:none;border-radius:999px;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px">{{ m.initial }}</div>
+<div style="width:38px;height:38px;flex:none;border-radius:999px;overflow:hidden;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px"><sc-if value="{{ m.hasAv }}" hint-placeholder-val="{{ false }}"><img src="{{ m.av }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ m.noAv }}" hint-placeholder-val="{{ true }}"><span>{{ m.initial }}</span></sc-if></div>
 <div style="flex:1;min-width:0">
 <div style="font-size:14.5px;font-weight:700">{{ m.name }}</div>
 <div style="font-size:12.5px;color:var(--ink4)">{{ m.countLabel }}</div>
@@ -958,7 +958,7 @@ Only you see this
 <sc-for list="{{ historyList }}" as="h" hint-placeholder-count="2">
 <div style="padding:13px 15px;border-radius:22px;background:var(--card)">
 <div style="display:flex;align-items:center;gap:11px">
-<div style="width:34px;height:34px;flex:none;border-radius:999px;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">{{ h.initial }}</div>
+<div style="width:34px;height:34px;flex:none;border-radius:999px;overflow:hidden;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px"><sc-if value="{{ h.hasAv }}" hint-placeholder-val="{{ false }}"><img src="{{ h.av }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ h.noAv }}" hint-placeholder-val="{{ true }}"><span>{{ h.initial }}</span></sc-if></div>
 <div style="flex:1;min-width:0">
 <div style="font-size:14px;font-weight:700">{{ h.name }}</div>
 <div style="font-size:12.5px;color:var(--ink4)">{{ h.date }}</div>
@@ -1203,7 +1203,7 @@ Only you see this
 <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:6px">
 <sc-for list="{{ pinHolderList }}" as="h" hint-placeholder-count="3">
 <div onClick="{{ h.open }}" style="display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:20px;background:var(--card);cursor:pointer">
-<div style="width:34px;height:34px;flex:none;border-radius:999px;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">{{ h.initial }}</div>
+<div style="width:34px;height:34px;flex:none;border-radius:999px;overflow:hidden;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px"><sc-if value="{{ h.hasAv }}" hint-placeholder-val="{{ false }}"><img src="{{ h.av }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ h.noAv }}" hint-placeholder-val="{{ true }}"><span>{{ h.initial }}</span></sc-if></div>
 <div style="flex:1;min-width:0">
 <div style="font-size:14px;font-weight:700">{{ h.name }}</div>
 <div style="font-size:12px;color:var(--ink2)">{{ h.handle }}</div>
@@ -1219,7 +1219,7 @@ Only you see this
 <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:6px">
 <sc-for list="{{ pinWanterList }}" as="h" hint-placeholder-count="3">
 <div onClick="{{ h.open }}" style="display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:20px;background:var(--card);cursor:pointer">
-<div style="width:34px;height:34px;flex:none;border-radius:999px;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">{{ h.initial }}</div>
+<div style="width:34px;height:34px;flex:none;border-radius:999px;overflow:hidden;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px"><sc-if value="{{ h.hasAv }}" hint-placeholder-val="{{ false }}"><img src="{{ h.av }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ h.noAv }}" hint-placeholder-val="{{ true }}"><span>{{ h.initial }}</span></sc-if></div>
 <div style="flex:1;min-width:0">
 <div style="font-size:14px;font-weight:700">{{ h.name }}</div>
 <div style="font-size:12px;color:var(--ink2)">{{ h.handle }}</div>
@@ -1391,7 +1391,7 @@ Only you see this
 <div style="position:absolute;top:0;left:0;right:0;bottom:0;padding:0 max(0px, calc((100% - 760px) / 2));background:var(--bg);display:flex;flex-direction:column;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
 <div style="flex:none;padding:52px 18px 12px;border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:11px">
 <button onClick="{{ closeThread }}" aria-label="Back to messages" style="flex:none;border:none;background:none;padding:0;font-size:19px;color:var(--gold-deep);cursor:pointer">←</button>
-<div style="width:36px;height:36px;flex:none;border-radius:999px;background:var(--blue-tint);color:var(--navy-fg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">{{ threadInitial }}</div>
+<div style="width:36px;height:36px;flex:none;border-radius:999px;overflow:hidden;background:var(--blue-tint);color:var(--navy-fg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px"><sc-if value="{{ threadHasAv }}" hint-placeholder-val="{{ false }}"><img src="{{ threadAv }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ threadNoAv }}" hint-placeholder-val="{{ true }}"><span>{{ threadInitial }}</span></sc-if></div>
 <div onClick="{{ openThreadProfile }}" style="flex:1;min-width:0;cursor:pointer">
 <div style="display:flex;align-items:center;gap:7px"><div style="font-size:15px;font-weight:800">{{ threadName }}</div><sc-if value="{{ threadOfficer }}" hint-placeholder-val="{{ false }}"><span style="flex:none;padding:1px 7px;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase">Admin</span></sc-if></div>
 </div>
@@ -1608,7 +1608,7 @@ Only you see this
 <div style="display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{ blockedList }}" as="b" hint-placeholder-count="1">
 <div style="display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:18px;background:var(--bg)">
-<div style="width:32px;height:32px;flex:none;border-radius:999px;background:var(--surface);color:var(--ink3);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px">{{ b.initial }}</div>
+<div style="width:32px;height:32px;flex:none;border-radius:999px;overflow:hidden;background:var(--surface);color:var(--ink3);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px"><sc-if value="{{ b.hasAv }}" hint-placeholder-val="{{ false }}"><img src="{{ b.av }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ b.noAv }}" hint-placeholder-val="{{ true }}"><span>{{ b.initial }}</span></sc-if></div>
 <div style="flex:1;min-width:0;font-size:14px;font-weight:700">{{ b.name }}</div>
 <button onClick="{{ b.unblock }}" style="flex:none;height:32px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:700;cursor:pointer">Unblock</button>
 </div>
@@ -3056,6 +3056,7 @@ class Component extends DCLogic {
   }
 
   me() { return { id:"me", name:this.state.displayName || "You", handle:this.state.handle || "@you", classYear:this.state.classYear, owned:this.state.owned, isMe:true, officer: !!this.state.officer, favoritePin: this.state.favoritePin || null, wants: this.state.wants || [], extras: this.state.extras || [], extraCounts: this.state.extraCounts || {}, instagram: this.state.instagram || "" }; }
+  avF(x) { const p = typeof x === "string" ? (OTHERS.find(c => c.id === x) || (x === "me" ? this.me() : null)) : x; const im = p ? this.favImg(p) : ""; return { av: im, hasAv: !!im, noAv: !im }; }
   favImg(person) { const f = person && person.favoritePin && BY_ID[person.favoritePin]; return f && f.img && person.owned && person.owned.has(f.id) ? f.img : ""; }
   everyone() { return [this.me()].concat(OTHERS); }
 
@@ -3560,7 +3561,7 @@ class Component extends DCLogic {
         });
       },
       blockedList: blocked.map(id => ({
-        id, name: nameOf(id), initial: nameOf(id).charAt(0),
+        id, name: nameOf(id), ...this.avF(id), initial: nameOf(id).charAt(0),
         unblock: () => { if (net) apiCall("POST", "/block", { id, on: false }); this.setState({ blocked: (this.state.blocked || []).filter(b => b !== id), toast: nameOf(id) + " unblocked" }); }
       })),
       hasBlocked: blocked.length > 0,
@@ -3568,7 +3569,7 @@ class Component extends DCLogic {
         const last = t.msgs[t.msgs.length - 1];
         const unread = net && t.lastInId > (lastRead[t.with] || 0) && s.threadId !== t.id;
         return {
-          id: t.id, name: nameOf(t.with), initial: nameOf(t.with).charAt(0), muted: (s.muted || []).indexOf(t.with) > -1, officer: !!(OTHERS.find(x => x.id === t.with) || {}).officer,
+          id: t.id, name: nameOf(t.with), ...this.avF(t.with), initial: nameOf(t.with).charAt(0), muted: (s.muted || []).indexOf(t.with) > -1, officer: !!(OTHERS.find(x => x.id === t.with) || {}).officer,
           subject: BY_ID[t.subject] ? "· " + BY_ID[t.subject].name : "",
           preview: (last.me ? "You: " : "") + (last.deleted ? "Message deleted" : (last.text.length > 58 ? last.text.slice(0, 58) + "…" : last.text)),
           when: last.at ? whenShort(last.at) : "",
@@ -3578,7 +3579,7 @@ class Component extends DCLogic {
       }),
       threadOpen: !!thread,
       threadName: thread ? nameOf(thread.with) : "", threadOfficer: !!(thread && (OTHERS.find(x => x.id === thread.with) || {}).officer),
-      threadInitial: thread ? nameOf(thread.with).charAt(0) : "",
+      threadInitial: thread ? nameOf(thread.with).charAt(0) : "", ...(t => ({ threadAv: t.av, threadHasAv: t.hasAv, threadNoAv: t.noAv }))(this.avF(thread ? thread.with : null)),
       threadSubject: thread && BY_ID[thread.subject] ? BY_ID[thread.subject].name : "",
       openThreadProfile: () => { if (thread && OTHERS.some(c => c.id === thread.with)) this.setState({ viewId: thread.with, threadId: null }); },
       threadAbout: thread && BY_ID[thread.subject] ? "About: " + BY_ID[thread.subject].name : "＋ Pick a pin to talk about",
@@ -3736,7 +3737,7 @@ class Component extends DCLogic {
       outgoing: this.online() ? this.netOutgoing() : s.swaps.map(sw => {
         const other = OTHERS.find(c => c.id === sw.with);
         return {
-          id: sw.id, name: other.name, initial: other.name.charAt(0),
+          id: sw.id, name: other.name, ...this.avF(other), initial: other.name.charAt(0),
           giveLine: sw.give.length ? sw.give.map(id => BY_ID[id].name).join(", ") : "Nothing yet",
           getLine: sw.get.length ? sw.get.map(id => BY_ID[id].name).join(", ") : "Nothing yet",
           statusLabel: "Pending", btnLabel: "We met and swapped",
@@ -3757,7 +3758,7 @@ class Component extends DCLogic {
         const pin = BY_ID[r.pin];
         const status = s.resolved[r.id];
         return {
-          id: r.id, name: from.name, handle: from.handle, initial: from.name.charAt(0), kindLine: "wants to see",
+          id: r.id, name: from.name, handle: from.handle, ...this.avF(from), initial: from.name.charAt(0), kindLine: "wants to see",
           pinName: pin.name, pinImg: pin.img, hasImg: !!pin.img, note: r.note,
           open: !status, done: !!status, canComplete: status === "accepted",
           complete: () => this.logSwap({ with: from.id, gave: [], got: [], about: pin.name },
@@ -3783,7 +3784,7 @@ class Component extends DCLogic {
         };
       }),
       matchRows: matches.map(m => ({
-        id: m.c.id, name: m.c.name, handle: m.c.handle, initial: m.c.name.charAt(0),
+        id: m.c.id, name: m.c.name, handle: m.c.handle, ...this.avF(m.c), initial: m.c.name.charAt(0),
         count: m.has.length,
         countLabel: m.has.length + " pin" + (m.has.length === 1 ? "" : "s") + " you need",
         thumbs: m.has.filter(p => p.img).slice(0, 4).map(p => ({ img: p.img, name: p.name, hasImg: true })),
@@ -4132,7 +4133,7 @@ class Component extends DCLogic {
         if (x.got && x.got.length) parts.push("You got " + x.got.join(", "));
         if (!parts.length && x.about) parts.push("Swap about " + x.about);
         return {
-          id: x.id, name: nameOf(x.with), initial: nameOf(x.with).charAt(0), date: x.date,
+          id: x.id, name: nameOf(x.with), ...this.avF(x.with), initial: nameOf(x.with).charAt(0), date: x.date,
           line: parts.join(" · "),
           rated: !!x.rating, unrated: !x.rating,
           tag: x.rating === "good" ? "Smooth" : "Reported",
@@ -4838,7 +4839,7 @@ class Component extends DCLogic {
     const nm = id => (OTHERS.find(c => c.id === id) || { name: "A collector" }).name;
     const names = ids => ids.length ? ids.map(id => (BY_ID[id] || { name: id }).name).join(", ") : "Nothing";
     return Object.values(s.netSwaps || {}).filter(w => w.from === me && (w.status === "pending" || w.status === "accepted")).sort((a, b) => b.updated - a.updated).map(w => ({
-      id: w.id, name: nm(w.to), initial: nm(w.to).charAt(0), giveLine: names(w.give), getLine: names(w.get),
+      id: w.id, name: nm(w.to), ...this.avF(w.to), initial: nm(w.to).charAt(0), giveLine: names(w.give), getLine: names(w.get),
       statusLabel: w.status === "accepted" ? "Accepted" : "Pending",
       btnLabel: w.status === "accepted" ? "We met and swapped" : "Cancel request",
       complete: () => w.status === "accepted" ? this.swapAction(w.id, "complete", "Swap logged · your board was updated") : this.swapAction(w.id, "cancel", "Request cancelled")
@@ -4854,7 +4855,7 @@ class Component extends DCLogic {
         const note = (w.give.length ? "Offers " + names(w.give) : "") + (w.give.length && w.get.length ? " · " : "") + (w.get.length ? "Wants your " + names(w.get) : "") + (w.note ? " · “" + w.note + "”" : "");
         const status = w.status === "pending" ? null : w.status;
         return {
-          id: w.id, name: from.name, handle: from.handle, initial: from.name.charAt(0), kindLine: "swap request · " + whenShort(w.updated || w.at || Date.now()),
+          id: w.id, name: from.name, handle: from.handle, ...this.avF(from), initial: from.name.charAt(0), kindLine: "swap request · " + whenShort(w.updated || w.at || Date.now()),
           pinName: shown.name, pinImg: shown.img || "", hasImg: !!shown.img, note,
           open: !status, done: !!status, canComplete: status === "accepted",
           complete: () => this.swapAction(w.id, "complete", "Swap logged · your board was updated"),
@@ -5522,7 +5523,7 @@ class Component extends DCLogic {
     const card = (c, get, label, pre, give) => {
       const req = s.requested.indexOf(c.id) > -1;
       return {
-        id: c.id, name: c.name, initial: c.name.charAt(0), countLabel: label,
+        id: c.id, name: c.name, ...this.avF(c), initial: c.name.charAt(0), countLabel: label,
         thumbs: get.slice(0, 4).map(id => ({ img: BY_ID[id].img || "", hasImg: !!BY_ID[id].img, name: BY_ID[id].name })),
         btnLabel: req ? "Requested" : (give.length ? "Propose swap" : "Build a swap"),
         btnBg: req ? "var(--surface)" : "var(--gold)", btnFg: req ? "var(--ink2)" : "var(--on-gold)",
@@ -5605,7 +5606,7 @@ class Component extends DCLogic {
       pinTradeable: !have && extraHolders.length > 0,
       pinHasWanters: have && wanters.length > 0,
       pinWanterList: wanters.slice(0, 4).map(c => ({
-        id: c.id, name: c.name, handle: c.handle, initial: c.name.charAt(0),
+        id: c.id, name: c.name, handle: c.handle, ...this.avF(c), initial: c.name.charAt(0),
         open: () => this.setState({ pinId: null, viewId: c.id })
       })),
       pinWantLabel: have ? (isExtra ? "✓ Extra up for trade" : "I have an extra to trade") : (isWant ? "✓ On your looking-for list" : "I'm looking for this"),
@@ -5631,7 +5632,7 @@ class Component extends DCLogic {
           toast: on ? (have ? "Removed from your extras" : "Removed from your looking-for list") : (have ? p.name + " is up for trade" : "Looking for " + p.name) }, () => this.persist());
       },
       pinHolderList: extraHolders.slice(0, 4).map(c => ({
-        id: c.id, name: c.name, handle: c.handle, initial: c.name.charAt(0),
+        id: c.id, name: c.name, handle: c.handle, ...this.avF(c), initial: c.name.charAt(0),
         open: () => this.setState({ pinId: null, viewId: c.id })
       })),
       pinMissing: !have, pinOwned: have,
