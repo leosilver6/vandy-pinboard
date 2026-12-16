@@ -124,7 +124,7 @@ html.vp-gate #vp-install{display:flex;flex-direction:column;min-height:100vh;box
 #vp-install .icon svg{width:100%;height:100%;display:block}
 #vp-install h1{margin:0 0 12px;font-family:'Caprasimo',serif;font-weight:400;font-size:40px;line-height:1.02;letter-spacing:-.02em}
 #vp-install .sub{margin:0 0 26px;font-size:15.5px;line-height:1.5;color:#57534a;max-width:300px}
-#vp-install .card{background:#faf1de;border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 2px 10px rgba(22,24,28,.05)}
+#vp-install .card{background:#faf1de;border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05))}
 #vp-install .step{display:flex;gap:13px;align-items:flex-start}
 #vp-install .num{width:27px;height:27px;flex:none;border-radius:999px;background:#c19a2e;color:#16181c;display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:13px}
 #vp-install .t{flex:1;min-width:0;padding-top:3px;font-size:14px;font-weight:800;line-height:1.25}
@@ -268,8 +268,8 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 .vp-ios{--hl:rgba(255,255,255,.8);--edge:rgba(22,24,28,.06);--sheet-glass:var(--bg);--island:rgba(255,255,255,.62);--island-edge:rgba(255,255,255,.8);--glass-btn:rgba(255,255,255,.72);--bubble:linear-gradient(180deg,rgba(246,224,150,.85),rgba(232,203,110,.55))}
 @media (prefers-color-scheme: dark){.vp-ios [data-vp-theme]:not([data-vp-theme="light"]){--hl:rgba(255,255,255,.06);--edge:rgba(255,255,255,.07);--sheet-glass:var(--bg);--island:rgba(36,40,48,.62);--island-edge:rgba(255,255,255,.1);--glass-btn:rgba(44,49,58,.7);--bubble:linear-gradient(180deg,rgba(214,176,72,.45),rgba(193,154,46,.25))}}
 .vp-ios [data-vp-theme="dark"]{--hl:rgba(255,255,255,.06);--edge:rgba(255,255,255,.07);--sheet-glass:var(--bg);--island:rgba(36,40,48,.62);--island-edge:rgba(255,255,255,.1);--glass-btn:rgba(44,49,58,.7);--bubble:linear-gradient(180deg,rgba(214,176,72,.45),rgba(193,154,46,.25))}
-.vp-ios [data-g="hero"]{background:linear-gradient(155deg,#2f485d 0%,#203142 55%,#19252f 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 8px 20px rgba(23,36,48,.14)!important}
-.vp-ios [data-g="card"]{box-shadow:inset 0 1px 0 var(--hl),0 0 0 1px var(--edge),0 3px 10px rgba(22,24,28,.035)!important}
+.vp-ios [data-g="hero"]{background:linear-gradient(155deg,#2f485d 0%,#203142 55%,#19252f 100%)!important;box-shadow:var(--sh-hero)!important}
+.vp-ios [data-g="card"]{box-shadow:var(--sh-card)!important}
 .vp-ios [data-g="sheet"]{background:var(--sheet-glass)!important;box-shadow:inset 0 1px 0 var(--hl),0 -6px 26px rgba(22,24,28,.12)!important}
 .vp-ios [data-g="veil"]{background:rgba(22,24,28,.22)!important}
 .vp-ios [data-vp-tabbar]{left:max(10px, calc((100% - 560px) / 2))!important;right:max(10px, calc((100% - 560px) / 2))!important;bottom:max(10px, calc(env(safe-area-inset-bottom, 0px) - 2px))!important;height:66px!important;padding:5px!important;border:0!important;border-radius:33px!important;background:var(--island)!important;-webkit-backdrop-filter:blur(24px) saturate(180%)!important;backdrop-filter:blur(24px) saturate(180%)!important;box-shadow:inset 0 1px 0 var(--island-edge),0 0 0 1px var(--edge),0 6px 20px rgba(0,0,0,.11)!important}
@@ -291,21 +291,23 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 .vp-ios [data-vp-theme="dark"]{--rim-a:rgba(255,255,255,.35);--rim-b:rgba(255,255,255,.08);--rim-c:rgba(255,255,255,.18)}
 @media (prefers-color-scheme: dark){.vp-ios [data-vp-theme]:not([data-vp-theme="light"]){--rim-a:rgba(255,255,255,.35);--rim-b:rgba(255,255,255,.08);--rim-c:rgba(255,255,255,.18)}}
 /* Tab bar: frosted glass, thin edge, flat gold bubble (no shine or shadow) */
+/* One rule: glass only on floating controls; everything on the page is flat with a thin edge and a tiny shadow */
+.vp-ios{--sh-card:0 0 0 1px var(--edge),0 1px 4px rgba(22,24,28,.06);--sh-row:0 1px 4px rgba(22,24,28,.06);--sh-tile:0 1px 4px rgba(22,24,28,.08);--sh-badge:0 1px 4px rgba(22,24,28,.08);--sh-hero:0 2px 8px rgba(23,36,48,.12);--sh-float:0 0 0 1px var(--tb-edge),0 2px 8px rgba(22,24,28,.07)}
 .vp-ios{--tb-bg:rgba(255,255,255,.72);--tb-edge:rgba(22,24,28,.08);--tb-bub:#f3dc97}
 .vp-ios [data-vp-theme="dark"]{--tb-bg:rgba(36,40,48,.72);--tb-edge:rgba(255,255,255,.09);--tb-bub:rgba(193,154,46,.42)}
 @media (prefers-color-scheme: dark){.vp-ios [data-vp-theme]:not([data-vp-theme="light"]){--tb-bg:rgba(36,40,48,.72);--tb-edge:rgba(255,255,255,.09);--tb-bub:rgba(193,154,46,.42)}}
-.vp-ios [data-vp-tabbar]{background:var(--tb-bg)!important;-webkit-backdrop-filter:blur(20px) saturate(140%)!important;backdrop-filter:blur(20px) saturate(140%)!important;box-shadow:0 0 0 1px var(--tb-edge)!important}
+.vp-ios [data-vp-tabbar]{background:var(--tb-bg)!important;-webkit-backdrop-filter:blur(20px) saturate(140%)!important;backdrop-filter:blur(20px) saturate(140%)!important;box-shadow:var(--sh-float)!important}
 .vp-ios [data-g="tabbub"]{background:var(--tb-bub)!important;box-shadow:none!important}
 .vp-ios [data-g="tabbtn"].vp-pressed-sm,.vp-ios [data-g="tabbtn"].vp-pressed{transform:none!important}
 
 .vp-ios [data-g="tabbub"]{display:block;position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px) / 5);border-radius:28px;background:var(--bubble);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 4px rgba(150,115,20,.18);transition:transform .38s cubic-bezier(.32,.72,0,1),opacity .2s ease;pointer-events:none}
-.vp-ios [data-g="back"]{background:var(--glass-btn)!important;-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:0!important;box-shadow:inset 0 1px 0 var(--hl),0 0 0 1px var(--edge),0 3px 10px rgba(22,24,28,.07)!important}
-.vp-ios [data-g="glassbtn"]{background:var(--glass-btn)!important;border-color:transparent!important;box-shadow:inset 0 1px 0 var(--hl),0 0 0 1px var(--edge),0 2px 8px rgba(22,24,28,.06)!important}
-.vp-ios [data-g="circle"]{background:var(--glass-btn)!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 var(--hl),0 0 0 1px var(--edge),0 3px 10px rgba(22,24,28,.07)!important}
-.vp-ios [data-g="avatar"]{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px var(--edge),0 3px 10px rgba(22,24,28,.1)!important}
+.vp-ios [data-g="back"]{background:var(--tb-bg)!important;-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);border:0!important;box-shadow:var(--sh-float)!important}
+.vp-ios [data-g="glassbtn"]{background:var(--glass-btn)!important;border-color:transparent!important;box-shadow:var(--sh-card)!important}
+.vp-ios [data-g="circle"]{background:var(--tb-bg)!important;-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);box-shadow:var(--sh-float)!important}
+.vp-ios [data-g="avatar"]{box-shadow:var(--sh-card)!important}
 .vp-ios .vp-seg-btn{background:transparent!important;box-shadow:none!important;position:relative;z-index:1}
 .vp-seg-bub{display:none}
-.vp-ios .vp-seg-bub{display:block;position:absolute;top:0;left:0;border-radius:999px;pointer-events:none;z-index:0;box-shadow:inset 0 1px 0 var(--hl),0 0 0 1px var(--edge),0 2px 8px rgba(22,24,28,.08);transition:transform .32s cubic-bezier(.32,.72,0,1),width .32s cubic-bezier(.32,.72,0,1)}
+.vp-ios .vp-seg-bub{display:block;position:absolute;top:0;left:0;border-radius:999px;pointer-events:none;z-index:0;box-shadow:var(--sh-float)!important;transition:transform .32s cubic-bezier(.32,.72,0,1),width .32s cubic-bezier(.32,.72,0,1)}
 @media (prefers-reduced-motion: reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
 </style>
 </helmet>
@@ -333,13 +335,13 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </div>
 </div>
 <div style="display:flex;align-items:center;gap:8px">
-<button onClick="{{ openNotifs }}" aria-label="Notifications" style="position:relative;width:46px;height:46px;flex:none;border:none;border-radius:999px;background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(22,24,28,.06)">
+<button onClick="{{ openNotifs }}" aria-label="Notifications" style="position:relative;width:46px;height:46px;flex:none;border:none;border-radius:999px;background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--sh-card, 0 2px 8px rgba(22,24,28,.06))">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
 <sc-if value="{{ hasUnread }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;top:7px;right:7px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:999px;background:var(--gold);color:var(--on-gold);border:2px solid var(--card);font-size:9.5px;font-weight:800;display:flex;align-items:center;justify-content:center">{{ unreadCount }}</div>
 </sc-if>
 </button>
-<button onClick="{{ goProfile }}" aria-label="My profile" data-g="avatar" style="width:46px;height:46px;flex:none;padding:0;border:none;border-radius:999px;overflow:hidden;background:var(--panel);color:var(--panel-fg);display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(22,24,28,.06)"><sc-if value="{{ myHasFav }}" hint-placeholder-val="{{ false }}"><img src="{{ myFavImg }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ myNoFav }}" hint-placeholder-val="{{ true }}">{{ myInitial }}</sc-if></button>
+<button onClick="{{ goProfile }}" aria-label="My profile" data-g="avatar" style="width:46px;height:46px;flex:none;padding:0;border:none;border-radius:999px;overflow:hidden;background:var(--panel);color:var(--panel-fg);display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:18px;cursor:pointer;box-shadow:var(--sh-card, 0 2px 8px rgba(22,24,28,.06))"><sc-if value="{{ myHasFav }}" hint-placeholder-val="{{ false }}"><img src="{{ myFavImg }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ myNoFav }}" hint-placeholder-val="{{ true }}">{{ myInitial }}</sc-if></button>
 </div>
 </div>
 
@@ -355,7 +357,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </sc-if>
 
 <sc-if value="{{ firstRun }}" hint-placeholder-val="{{ false }}">
-<div data-g="card" style="background:var(--card);border-radius:28px;padding:24px 22px;margin-bottom:14px;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div data-g="card" style="background:var(--card);border-radius:28px;padding:24px 22px;margin-bottom:14px;box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05))">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:8px">Welcome</div>
 <div style="font-family:'Caprasimo',serif;font-size:27px;line-height:1.08;margin-bottom:10px;text-wrap:pretty">Your board is empty</div>
 <div style="font-size:13.5px;line-height:1.5;color:var(--ink2);margin-bottom:20px;text-wrap:pretty">There are {{ myTotal }} official pins this season, plus {{ mySecretTotal }} secret ones. Log what you already have, then fill the gaps at drops and swaps.</div>
@@ -387,7 +389,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </sc-if>
 
 <sc-if value="{{ notFirstRun }}" hint-placeholder-val="{{ true }}">
-<div onClick="{{ goCollection }}" data-g="hero" style="background:var(--navy);color:#ffffff;border-radius:28px;padding:22px 20px;margin-bottom:14px;cursor:pointer;box-shadow:0 6px 18px rgba(22,34,44,.18)">
+<div onClick="{{ goCollection }}" data-g="hero" style="background:var(--navy);color:#ffffff;border-radius:28px;padding:22px 20px;margin-bottom:14px;cursor:pointer;box-shadow:var(--sh-hero, 0 6px 18px rgba(22,34,44,.18))">
 <div style="display:flex;align-items:center;gap:20px">
 <div style="width:126px;height:126px;flex:none;border-radius:999px;padding:11px;background:conic-gradient(var(--gold) {{ pctDeg }}, rgba(255,255,255,.14) 0)">
 <div style="width:100%;height:100%;border-radius:999px;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center">
@@ -405,7 +407,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </div>
 </div>
 
-<div onClick="{{ goLeaderboard }}" data-g="card" style="background:var(--card);border-radius:28px;padding:18px 20px;margin-bottom:14px;cursor:pointer;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div onClick="{{ goLeaderboard }}" data-g="card" style="background:var(--card);border-radius:28px;padding:18px 20px;margin-bottom:14px;cursor:pointer;box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05))">
 <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Leaderboard</div>
 <div style="font-size:13px;font-weight:700;color:var(--gold-deep)">See all →</div>
@@ -444,7 +446,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </sc-if>
 
 <sc-if value="{{ hasMatchCard }}" hint-placeholder-val="{{ false }}">
-<div onClick="{{ goMatches }}" data-g="card" style="display:flex;gap:12px;align-items:center;padding:14px 16px;margin-top:14px;border-radius:24px;background:var(--card);cursor:pointer;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div onClick="{{ goMatches }}" data-g="card" style="display:flex;gap:12px;align-items:center;padding:14px 16px;margin-top:14px;border-radius:24px;background:var(--card);cursor:pointer;box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05))">
 <div style="display:flex;flex:none">
 <sc-for list="{{ matchThumbs }}" as="t" hint-placeholder-count="3">
 <div style="width:40px;height:40px;margin-right:-10px;border-radius:12px;overflow:hidden;background:var(--surface);border:2px solid var(--card)"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
@@ -458,7 +460,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </div>
 </sc-if>
 <sc-if value="{{ needVerify }}" hint-placeholder-val="{{ false }}">
-<div data-g="card" style="padding:16px;margin-top:14px;border-radius:24px;background:var(--card);box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div data-g="card" style="padding:16px;margin-top:14px;border-radius:24px;background:var(--card);box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05))">
 <div style="font-size:14.5px;font-weight:800;line-height:1.25">Verify your email</div>
 <div style="font-size:12.5px;line-height:1.4;color:var(--ink2);margin-top:3px">Confirm <strong style="color:var(--ink)">{{ acctEmailShown }}</strong> to trade and message.</div>
 <sc-if value="{{ verifySent }}" hint-placeholder-val="{{ false }}">
@@ -486,7 +488,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </sc-if>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 12px">Next pin drop</div>
 <sc-if value="{{ hasNextDrop }}" hint-placeholder-val="{{ false }}">
-<div onClick="{{ openDrops }}" data-g="card" style="display:flex;gap:14px;padding:16px;border-radius:26px;background:var(--card);cursor:pointer;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div onClick="{{ openDrops }}" data-g="card" style="display:flex;gap:14px;padding:16px;border-radius:26px;background:var(--card);cursor:pointer;box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05))">
 <div style="width:74px;height:74px;flex:none;border-radius:18px;overflow:hidden;background:var(--surface)">
 <sc-if value="{{ nextDropHasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ nextDropImg }}" alt="{{ nextDropName }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
 </div>
@@ -500,7 +502,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </div>
 </sc-if>
 <sc-if value="{{ noNextDrop }}" hint-placeholder-val="{{ true }}">
-<a href="https://groupme.com/join_group/113953985/wTyqZvW5" target="_blank" rel="noopener" data-g="card" style="display:flex;gap:14px;align-items:center;padding:16px;border-radius:26px;background:var(--card);color:var(--ink);text-decoration:none;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<a href="https://groupme.com/join_group/113953985/wTyqZvW5" target="_blank" rel="noopener" data-g="card" style="display:flex;gap:14px;align-items:center;padding:16px;border-radius:26px;background:var(--card);color:var(--ink);text-decoration:none;box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05))">
 <div style="width:52px;height:52px;flex:none;border-radius:16px;background:var(--surface);color:var(--gold-deep);display:flex;align-items:center;justify-content:center">
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 14v-3z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path></svg>
 </div>
@@ -516,7 +518,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;margin:0 -20px;padding-left:20px;padding-right:20px">
 <sc-for list="{{ latest }}" as="pin" hint-placeholder-count="5">
 <div onClick="{{ pin.open }}" style="width:118px;flex:none;cursor:pointer">
-<div style="width:118px;height:118px;border-radius:20px;overflow:hidden;background:var(--surface);filter:{{ pin.filter }};box-shadow:0 2px 8px rgba(22,24,28,.08)"><sc-if value="{{ pin.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ pin.img }}" alt="{{ pin.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
+<div style="width:118px;height:118px;border-radius:20px;overflow:hidden;background:var(--surface);filter:{{ pin.filter }};box-shadow:var(--sh-tile, 0 2px 8px rgba(22,24,28,.08))"><sc-if value="{{ pin.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ pin.img }}" alt="{{ pin.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
 <div style="font-size:12.5px;font-weight:700;line-height:1.25;margin-top:8px">{{ pin.name }}</div>
 <div style="font-size:12px;color:var(--ink4);margin-top:2px">{{ pin.status }}</div>
 </div>
@@ -528,7 +530,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <sc-if value="{{ onColl }}" hint-placeholder-val="{{ false }}">
 <div style="padding:0 max(20px, calc((100% - 1080px) / 2));animation:vpTabIn .16s linear both">
 <div style="font-family:'Caprasimo',serif;font-size:29px;line-height:1.05;margin-bottom:16px;text-align:center">My Collection</div>
-<div data-g="hero" style="background:var(--navy);color:#ffffff;border-radius:26px;padding:16px 20px 18px;margin-bottom:14px;box-shadow:0 6px 18px rgba(22,34,44,.18)">
+<div data-g="hero" style="background:var(--navy);color:#ffffff;border-radius:26px;padding:16px 20px 18px;margin-bottom:14px;box-shadow:var(--sh-hero, 0 6px 18px rgba(22,34,44,.18))">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
 <div style="position:relative;flex:none;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:12.5px;font-weight:800;color:#ffffff;white-space:nowrap">{{ seasonLabel }}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
 <select value="{{ seasonVal }}" onChange="{{ onSeason }}" aria-label="Season" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer">
@@ -590,7 +592,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="display:grid;grid-template-columns:{{ gridCols }};gap:{{ gridGap }}">
 <sc-for list="{{ collPins }}" as="pin" hint-placeholder-count="12">
 <div onPointerDown="{{ pin.down }}" onContextMenu="{{ pin.ctx }}" onClick="{{ pin.click }}" style="min-width:0;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation">
-<div style="position:relative;width:100%;aspect-ratio:1;border-radius:{{ tileRadius }};overflow:hidden;background:var(--surface);border:3px solid {{ pin.ring }};box-shadow:0 2px 8px rgba(22,24,28,.07);">
+<div style="position:relative;width:100%;aspect-ratio:1;border-radius:{{ tileRadius }};overflow:hidden;background:var(--surface);border:3px solid {{ pin.ring }};box-shadow:var(--sh-tile, 0 2px 8px rgba(22,24,28,.07));">
 <sc-if value="{{ pin.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ pin.img }}" alt="{{ pin.name }}" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;filter:{{ pin.filter }};pointer-events:none"></sc-if>
 <sc-if value="{{ pin.noImg }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4px;text-align:center;background:var(--surface);font-size:{{ soonSize }};line-height:1.2;font-weight:700;color:var(--ink3);filter:{{ pin.filter }}">Image coming soon</div>
@@ -621,7 +623,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <sc-if value="{{ onLead }}" hint-placeholder-val="{{ false }}">
 <div style="padding:0 max(20px, calc((100% - 700px) / 2));animation:vpTabIn .16s linear both">
 <div style="font-family:'Caprasimo',serif;font-size:29px;line-height:1.05;margin-bottom:16px;text-align:center">Leaderboard</div>
-<div data-g="hero" style="background:var(--navy);color:#ffffff;border-radius:26px;padding:16px 18px 16px;margin-bottom:12px;box-shadow:0 6px 18px rgba(22,34,44,.18)">
+<div data-g="hero" style="background:var(--navy);color:#ffffff;border-radius:26px;padding:16px 18px 16px;margin-bottom:12px;box-shadow:var(--sh-hero, 0 6px 18px rgba(22,34,44,.18))">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px">
 <div style="position:relative;flex:none;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:12.5px;font-weight:800;color:#ffffff;white-space:nowrap">{{ seasonLabel }}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
 <select value="{{ seasonVal }}" onChange="{{ onSeason }}" aria-label="Season" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer">
@@ -645,7 +647,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <sc-if value="{{ leadNoHits }}" hint-placeholder-val="{{ false }}"><div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:10px">No member matches “{{ leadQuery }}”.</div></sc-if>
 <div style="display:flex;flex-direction:column;gap:9px">
 <sc-for list="{{ leadRows }}" as="row" hint-placeholder-count="8">
-<div onClick="{{ row.open }}" style="display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:22px;background:{{ row.bg }};border:1.5px solid {{ row.border }};cursor:pointer;box-shadow:0 2px 8px rgba(22,24,28,.05)">
+<div onClick="{{ row.open }}" style="display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:22px;background:{{ row.bg }};border:1.5px solid {{ row.border }};cursor:pointer;box-shadow:var(--sh-row, 0 2px 8px rgba(22,24,28,.05))">
 <sc-if value="{{ row.isTop3 }}" hint-placeholder-val="{{ false }}"><div style="position:relative;width:34px;height:34px;flex:none"><svg viewBox="0 0 100 100" width="34" height="34" aria-hidden="true" style="display:block;filter:drop-shadow(0 2px 3px rgba(22,24,28,.25))"><defs><linearGradient id="{{ row.coin.gid }}-r" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="{{ row.coin.r1 }}"></stop><stop offset=".45" stop-color="{{ row.coin.r2 }}"></stop><stop offset="1" stop-color="{{ row.coin.r3 }}"></stop></linearGradient><linearGradient id="{{ row.coin.gid }}-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c4257"></stop><stop offset="1" stop-color="#121d27"></stop></linearGradient></defs><path d="{{ row.coin.shape }}" fill="url(#{{ row.coin.gid }}-r)"></path><circle cx="50" cy="50" r="33" fill="url(#{{ row.coin.gid }}-f)"></circle><circle cx="50" cy="50" r="29" fill="none" stroke="{{ row.coin.r2 }}" stroke-opacity=".7" stroke-width="2"></circle></svg><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:15px;color:{{ row.coin.r1 }}">{{ row.place }}</div></div></sc-if><sc-if value="{{ row.notTop3 }}" hint-placeholder-val="{{ true }}"><div style="width:34px;flex:none;text-align:center;font-family:'Caprasimo',serif;font-size:14px;color:var(--ink4)">{{ row.place }}</div></sc-if>
 <div style="width:40px;height:40px;flex:none;border-radius:999px;overflow:hidden;background:{{ row.avatarBg }};color:{{ row.avatarFg }};display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px"><sc-if value="{{ row.hasFav }}" hint-placeholder-val="{{ false }}"><img src="{{ row.favImg }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ row.noFav }}" hint-placeholder-val="{{ true }}">{{ row.initial }}</sc-if></div>
 <div style="flex:1;min-width:0">
@@ -679,7 +681,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="display:flex;align-items:center;gap:7px;padding:7px 13px;margin-bottom:12px;border-radius:999px;background:var(--blue-tint2);font-size:11.5px;font-weight:700;color:var(--navy-fg);white-space:nowrap;overflow:hidden"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg><span style="overflow:hidden;text-overflow:ellipsis">Keep it kind. Unkind messages won't send.</span></div>
 <div style="display:flex;flex-direction:column;gap:10px">
 <sc-for list="{{ threadList }}" as="th" hint-placeholder-count="3">
-<div onClick="{{ th.open }}" data-g="card" style="display:flex;align-items:center;gap:12px;padding:14px 15px;border-radius:22px;background:var(--card);cursor:pointer;box-shadow:0 2px 8px rgba(22,24,28,.05)">
+<div onClick="{{ th.open }}" data-g="card" style="display:flex;align-items:center;gap:12px;padding:14px 15px;border-radius:22px;background:var(--card);cursor:pointer;box-shadow:var(--sh-card, 0 2px 8px rgba(22,24,28,.05))">
 <div style="width:40px;height:40px;flex:none;border-radius:999px;overflow:hidden;background:var(--blue-tint);color:var(--navy-fg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px"><sc-if value="{{ th.hasAv }}" hint-placeholder-val="{{ false }}"><img src="{{ th.av }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ th.noAv }}" hint-placeholder-val="{{ true }}"><span>{{ th.initial }}</span></sc-if></div>
 <div style="flex:1;min-width:0">
 <div style="display:flex;align-items:baseline;gap:7px">
@@ -721,7 +723,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:0 4px 10px">Sent by you</div>
 <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:22px">
 <sc-for list="{{ outgoing }}" as="sw" hint-placeholder-count="1">
-<div data-g="card" style="background:var(--card);border-radius:22px;padding:15px;box-shadow:0 2px 8px rgba(22,24,28,.05)">
+<div data-g="card" style="background:var(--card);border-radius:22px;padding:15px;box-shadow:var(--sh-card, 0 2px 8px rgba(22,24,28,.05))">
 <div style="display:flex;align-items:center;gap:11px;margin-bottom:11px">
 <div style="width:34px;height:34px;flex:none;border-radius:999px;overflow:hidden;background:var(--gold-tint);color:var(--gold-3);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px"><sc-if value="{{ sw.hasAv }}" hint-placeholder-val="{{ false }}"><img src="{{ sw.av }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ sw.noAv }}" hint-placeholder-val="{{ true }}"><span>{{ sw.initial }}</span></sc-if></div>
 <div style="flex:1;min-width:0;font-size:14px;font-weight:700">{{ sw.name }}</div>
@@ -737,7 +739,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </sc-if>
 <div style="display:flex;flex-direction:column;gap:12px">
 <sc-for list="{{ inboxRows }}" as="req" hint-placeholder-count="3">
-<div data-g="card" style="background:var(--card);border-radius:24px;padding:16px;box-shadow:0 2px 8px rgba(22,24,28,.05)">
+<div data-g="card" style="background:var(--card);border-radius:24px;padding:16px;box-shadow:var(--sh-card, 0 2px 8px rgba(22,24,28,.05))">
 <div style="display:flex;align-items:center;gap:11px;margin-bottom:12px">
 <div style="width:38px;height:38px;flex:none;border-radius:999px;overflow:hidden;background:var(--surface);color:var(--ink2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px"><sc-if value="{{ req.hasAv }}" hint-placeholder-val="{{ false }}"><img src="{{ req.av }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ req.noAv }}" hint-placeholder-val="{{ true }}"><span>{{ req.initial }}</span></sc-if></div>
 <div style="flex:1;min-width:0">
@@ -770,7 +772,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </sc-if>
 
 <sc-if value="{{ onMatches }}" hint-placeholder-val="{{ false }}">
-<div data-g="card" style="background:var(--card);border-radius:24px;padding:16px 16px 12px;margin-bottom:6px;box-shadow:0 2px 8px rgba(22,24,28,.05)">
+<div data-g="card" style="background:var(--card);border-radius:24px;padding:16px 16px 12px;margin-bottom:6px;box-shadow:var(--sh-card, 0 2px 8px rgba(22,24,28,.05))">
 <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Looking for</div>
 <button onClick="{{ editWants }}" style="border:none;background:none;padding:0;font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;color:var(--gold-deep);cursor:pointer">{{ wantEditLabel }}</button>
@@ -807,7 +809,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 10px">Perfect swaps</div>
 <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:6px">
 <sc-for list="{{ perfectRows }}" as="m" hint-placeholder-count="2">
-<div data-g="card" style="background:var(--card);border-radius:24px;padding:16px;box-shadow:0 2px 8px rgba(22,24,28,.05)">
+<div data-g="card" style="background:var(--card);border-radius:24px;padding:16px;box-shadow:var(--sh-card, 0 2px 8px rgba(22,24,28,.05))">
 <div onClick="{{ m.open }}" style="display:flex;align-items:center;gap:11px;margin-bottom:13px;cursor:pointer">
 <div style="width:38px;height:38px;flex:none;border-radius:999px;overflow:hidden;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px"><sc-if value="{{ m.hasAv }}" hint-placeholder-val="{{ false }}"><img src="{{ m.av }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ m.noAv }}" hint-placeholder-val="{{ true }}"><span>{{ m.initial }}</span></sc-if></div>
 <div style="flex:1;min-width:0">
@@ -831,7 +833,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 10px">Has extras you need</div>
 <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:6px">
 <sc-for list="{{ hasRows }}" as="m" hint-placeholder-count="2">
-<div data-g="card" style="background:var(--card);border-radius:24px;padding:16px;box-shadow:0 2px 8px rgba(22,24,28,.05)">
+<div data-g="card" style="background:var(--card);border-radius:24px;padding:16px;box-shadow:var(--sh-card, 0 2px 8px rgba(22,24,28,.05))">
 <div onClick="{{ m.open }}" style="display:flex;align-items:center;gap:11px;margin-bottom:13px;cursor:pointer">
 <div style="width:38px;height:38px;flex:none;border-radius:999px;overflow:hidden;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px"><sc-if value="{{ m.hasAv }}" hint-placeholder-val="{{ false }}"><img src="{{ m.av }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ m.noAv }}" hint-placeholder-val="{{ true }}"><span>{{ m.initial }}</span></sc-if></div>
 <div style="flex:1;min-width:0">
@@ -881,7 +883,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 
 <sc-if value="{{ onProf }}" hint-placeholder-val="{{ false }}">
 <div style="padding:0 max(20px, calc((100% - 700px) / 2));animation:vpTabIn .16s linear both">
-<div data-g="hero" style="background:var(--navy);color:#ffffff;border-radius:28px;padding:18px 18px 16px;margin-bottom:16px;box-shadow:0 6px 18px rgba(22,34,44,.18)">
+<div data-g="hero" style="background:var(--navy);color:#ffffff;border-radius:28px;padding:18px 18px 16px;margin-bottom:16px;box-shadow:var(--sh-hero, 0 6px 18px rgba(22,34,44,.18))">
 <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
 <div style="width:66px;height:66px;flex:none;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.12);color:#ffffff;display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:26px;box-shadow:0 0 0 3px var(--gold)">
 <sc-if value="{{ profHasAvatar }}" hint-placeholder-val="{{ false }}"><img src="{{ profAvatar }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
@@ -908,7 +910,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </div>
 
 <sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}">
-<div data-g="card" style="background:var(--card);border-radius:26px;padding:18px;margin-bottom:18px;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div data-g="card" style="background:var(--card);border-radius:26px;padding:18px;margin-bottom:18px;box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05))">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:12px">Edit profile</div>
 <label style="display:block;font-size:12.5px;font-weight:700;color:var(--ink3);margin-bottom:6px">Display name</label>
 <input value="{{ displayName }}" onInput="{{ onName }}" style="width:100%;height:46px;padding:0 16px;font:inherit;font-size:15px;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;outline:none">
@@ -1003,7 +1005,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin:0 -20px;padding-left:20px;padding-right:20px">
 <sc-for list="{{ myWants }}" as="t" hint-placeholder-count="4">
 <div onClick="{{ t.open }}" style="width:76px;flex:none;cursor:pointer">
-<div style="width:76px;height:76px;border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:0 2px 8px rgba(22,24,28,.08)"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
+<div style="width:76px;height:76px;border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:var(--sh-tile, 0 2px 8px rgba(22,24,28,.08))"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
 <div style="font-size:12px;font-weight:700;line-height:1.25;margin-top:6px">{{ t.name }}</div>
 </div>
 </sc-for>
@@ -1020,7 +1022,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin:0 -20px;padding-left:20px;padding-right:20px">
 <sc-for list="{{ myExtras }}" as="t" hint-placeholder-count="4">
 <div onClick="{{ t.open }}" style="width:76px;flex:none;cursor:pointer">
-<div style="position:relative;width:76px;height:76px;border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:0 2px 8px rgba(22,24,28,.08)"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ t.multi }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:4px;bottom:4px;padding:1px 6px;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:10.5px;font-weight:800">×{{ t.count }}</div></sc-if></div>
+<div style="position:relative;width:76px;height:76px;border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:var(--sh-tile, 0 2px 8px rgba(22,24,28,.08))"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ t.multi }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:4px;bottom:4px;padding:1px 6px;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:10.5px;font-weight:800">×{{ t.count }}</div></sc-if></div>
 <div style="font-size:12px;font-weight:700;line-height:1.25;margin-top:6px">{{ t.name }}</div>
 </div>
 </sc-for>
@@ -1062,7 +1064,7 @@ Only you see this
 
 <button onClick="{{ shareBoard }}" data-g="glassbtn" style="width:100%;height:46px;margin-top:22px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">{{ shareLabel }}</button>
 <button onClick="{{ inviteFriends }}" data-g="glassbtn" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Invite friends to Pinboard</button>
-<div data-g="card" style="margin-top:26px;background:var(--card);border-radius:26px;overflow:hidden;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div data-g="card" style="margin-top:26px;background:var(--card);border-radius:26px;overflow:hidden;box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05))">
 <button onClick="{{ toggleSettings }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
 <div style="width:36px;height:36px;flex:none;border-radius:999px;background:var(--surface);color:var(--ink2);display:flex;align-items:center;justify-content:center">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
@@ -1118,7 +1120,7 @@ Only you see this
 <div style="flex:none;padding:5px 12px;border-radius:999px;background:{{ detailRankBg }};color:{{ detailRankFg }};font-size:12px;font-weight:800">{{ detailRank }}</div>
 </div>
 
-<div data-g="card" style="background:var(--card);border-radius:26px;padding:18px 20px;margin-bottom:16px;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div data-g="card" style="background:var(--card);border-radius:26px;padding:18px 20px;margin-bottom:16px;box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05))">
 <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:12px">
 <div>
 <div style="font-family:'Caprasimo',serif;font-size:27px;line-height:1">{{ detailOwned }} <span style="font-size:16px;color:var(--ink4)">/ {{ detailTotal }}</span></div>
@@ -1161,7 +1163,7 @@ Only you see this
 <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin:0 -20px;padding-left:20px;padding-right:20px">
 <sc-for list="{{ detailWants }}" as="t" hint-placeholder-count="4">
 <div onClick="{{ t.open }}" style="width:76px;flex:none;cursor:pointer">
-<div style="width:76px;height:76px;border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:0 2px 8px rgba(22,24,28,.08)"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
+<div style="width:76px;height:76px;border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:var(--sh-tile, 0 2px 8px rgba(22,24,28,.08))"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
 <div style="font-size:12px;font-weight:700;line-height:1.25;margin-top:6px">{{ t.name }}</div>
 </div>
 </sc-for>
@@ -1173,7 +1175,7 @@ Only you see this
 <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin:0 -20px;padding-left:20px;padding-right:20px">
 <sc-for list="{{ detailExtras }}" as="t" hint-placeholder-count="4">
 <div onClick="{{ t.open }}" style="width:76px;flex:none;cursor:pointer">
-<div style="position:relative;width:76px;height:76px;border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:0 2px 8px rgba(22,24,28,.08)"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ t.multi }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:4px;bottom:4px;padding:1px 6px;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:10.5px;font-weight:800">×{{ t.count }}</div></sc-if></div>
+<div style="position:relative;width:76px;height:76px;border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:var(--sh-tile, 0 2px 8px rgba(22,24,28,.08))"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ t.multi }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:4px;bottom:4px;padding:1px 6px;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:10.5px;font-weight:800">×{{ t.count }}</div></sc-if></div>
 <div style="font-size:12px;font-weight:700;line-height:1.25;margin-top:6px">{{ t.name }}</div>
 </div>
 </sc-for>
@@ -1190,7 +1192,7 @@ Only you see this
 <div style="display:grid;grid-template-columns:{{ gridCols }};gap:{{ gridGap }}">
 <sc-for list="{{ detailTiles }}" as="pin" hint-placeholder-count="12">
 <div onPointerDown="{{ pin.down }}" onContextMenu="{{ pin.ctx }}" onClick="{{ pin.click }}" style="min-width:0;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation">
-<div style="position:relative;width:100%;aspect-ratio:1;border-radius:{{ tileRadius }};overflow:hidden;background:var(--surface);border:3px solid {{ pin.ring }};box-shadow:0 2px 8px rgba(22,24,28,.07);">
+<div style="position:relative;width:100%;aspect-ratio:1;border-radius:{{ tileRadius }};overflow:hidden;background:var(--surface);border:3px solid {{ pin.ring }};box-shadow:var(--sh-tile, 0 2px 8px rgba(22,24,28,.07));">
 <sc-if value="{{ pin.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ pin.img }}" alt="{{ pin.name }}" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;filter:{{ pin.filter }};pointer-events:none"></sc-if>
 <sc-if value="{{ pin.noImg }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4px;text-align:center;background:var(--surface);font-size:{{ soonSize }};line-height:1.2;font-weight:700;color:var(--ink3);filter:{{ pin.filter }}">Image coming soon</div>
@@ -1398,7 +1400,7 @@ Only you see this
 <p style="margin:0 0 20px;font-size:13.5px;line-height:1.5;color:var(--ink2)">Add a drop to your calendar for a reminder.</p>
 <div style="display:flex;flex-direction:column;gap:12px">
 <sc-for list="{{ dropRows }}" as="d" hint-placeholder-count="6">
-<div data-g="card" style="background:var(--card);border-radius:24px;padding:16px;box-shadow:0 2px 8px rgba(22,24,28,.05)">
+<div data-g="card" style="background:var(--card);border-radius:24px;padding:16px;box-shadow:var(--sh-card, 0 2px 8px rgba(22,24,28,.05))">
 <div style="display:flex;gap:13px;margin-bottom:13px">
 <div style="width:62px;height:62px;flex:none;border-radius:16px;overflow:hidden;background:var(--surface)">
 <sc-if value="{{ d.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ d.img }}" alt="{{ d.pinName }}" style="width:100%;height:100%;object-fit:cover;display:block;filter:{{ d.filter }}"></sc-if>
@@ -1602,7 +1604,7 @@ Only you see this
 <div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:8;background:var(--bg);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:56px max(20px, calc((100% - 700px) / 2)) 40px;box-sizing:border-box;animation:vpPanel .38s cubic-bezier(.32,.72,0,1) both">
 <button onClick="{{ toggleSettings }}" data-g="back" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(22,24,28,.08),0 4px 14px rgba(22,24,28,.08);border:1px solid var(--line2);font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Profile</button>
 <div style="font-family:'Caprasimo',serif;font-size:30px;line-height:1.05;margin-bottom:16px">Settings</div>
-<div data-g="card" style="background:var(--card);border-radius:26px;overflow:hidden;box-shadow:0 2px 10px rgba(22,24,28,.05);padding-top:4px">
+<div data-g="card" style="background:var(--card);border-radius:26px;overflow:hidden;box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05));padding-top:4px">
 <sc-if value="{{ notifPrefsLive }}" hint-placeholder-val="{{ false }}">
 <button onClick="{{ sec_notifs.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
 <div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--gold-tint2);color:var(--gold-deep);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
@@ -2378,7 +2380,7 @@ Only you see this
 
 <sc-if value="{{ cmpShow }}" hint-placeholder-val="{{ true }}">
 <p style="margin:0 0 18px;font-size:13px;line-height:1.5;color:var(--ink2)">Scan each other's codes to see which extras match. Works offline.</p>
-<div data-g="card" style="background:var(--card);border-radius:28px;padding:22px;display:flex;flex-direction:column;align-items:center;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div data-g="card" style="background:var(--card);border-radius:28px;padding:22px;display:flex;flex-direction:column;align-items:center;box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05))">
 <div style="width:220px;height:220px;border-radius:18px;background:#ffffff;display:flex;align-items:center;justify-content:center;overflow:hidden">
 <sc-if value="{{ cmpHasQr }}" hint-placeholder-val="{{ false }}"><img src="{{ cmpQr }}" alt="Your Pinboard code" style="width:204px;height:204px;display:block;image-rendering:pixelated"></sc-if>
 <sc-if value="{{ cmpNoQr }}" hint-placeholder-val="{{ true }}"><div style="font-size:12.5px;font-weight:700;color:#7f7869">Making your code…</div></sc-if>
@@ -2502,10 +2504,10 @@ Only you see this
 <div style="flex:1;display:flex;flex-direction:column;padding:{{ welcomeTop }} 0 28px;overflow-y:auto;overflow-x:hidden">
 <div aria-hidden="true" style="display:flex;flex-direction:column;gap:10px;margin-bottom:{{ welcomeGap }}">
 <div style="display:flex;gap:10px;padding:3px 0;width:max-content;animation:vpDriftL 46s linear infinite">
-<sc-for list="{{ welcomeRowA }}" as="w" hint-placeholder-count="8"><div style="width:{{ welcomeTile }};height:{{ welcomeTile }};flex:none;border-radius:20px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 3px {{ w.ring }}, 0 6px 14px rgba(22,24,28,.12)"><img src="{{ w.img }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div></sc-for>
+<sc-for list="{{ welcomeRowA }}" as="w" hint-placeholder-count="8"><div style="width:{{ welcomeTile }};height:{{ welcomeTile }};flex:none;border-radius:20px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 3px {{ w.ring }}, var(--sh-badge, 0 6px 14px rgba(22,24,28,.12))"><img src="{{ w.img }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div></sc-for>
 </div>
 <div style="display:flex;gap:10px;padding:3px 0;width:max-content;animation:vpDriftR 52s linear infinite">
-<sc-for list="{{ welcomeRowB }}" as="w" hint-placeholder-count="8"><div style="width:{{ welcomeTile }};height:{{ welcomeTile }};flex:none;border-radius:20px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 3px {{ w.ring }}, 0 6px 14px rgba(22,24,28,.12)"><img src="{{ w.img }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div></sc-for>
+<sc-for list="{{ welcomeRowB }}" as="w" hint-placeholder-count="8"><div style="width:{{ welcomeTile }};height:{{ welcomeTile }};flex:none;border-radius:20px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 3px {{ w.ring }}, var(--sh-badge, 0 6px 14px rgba(22,24,28,.12))"><img src="{{ w.img }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div></sc-for>
 </div>
 </div>
 <div style="padding:0 max(26px, calc((100% - 460px) / 2));display:flex;flex-direction:column">
