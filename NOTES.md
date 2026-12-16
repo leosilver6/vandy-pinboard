@@ -5,7 +5,7 @@
   award badges (Profile → Awards). The current badges are app-drawn placeholders in an enamel-pin style:
   - Collecting (Double Digits, Quarter Century, Half Century): black and gold hexagon
   - Secret pins (Secret Keeper, Secret Society): navy shield
-  - Season sets (2025–26 Complete, 2026–27 Complete): green starburst
+  - Season sets (2025–26 Collector, 2026–27 Collector): green starburst
   - Trading (Bridge Builder, Dealmaker, Trade Pro, Across Campus): blue scalloped coin
   - Pin sets (Snack Pack, Bookworm, I Heart VU, Game Day): purple diamond
 

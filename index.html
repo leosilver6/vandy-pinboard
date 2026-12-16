@@ -3876,18 +3876,25 @@ class Component extends DCLogic {
       set: { f1: "#a983e0", f2: "#5c3699", ink: "#ffffff", ring: "#8b5cc4", shape: "M41.5 8.5 Q50.0 0.0 58.5 8.5 L91.5 41.5 Q100.0 50.0 91.5 58.5 L58.5 91.5 Q50.0 100.0 41.5 91.5 L8.5 58.5 Q0.0 50.0 8.5 41.5 Z" }
     };
     const ICON = BADGE_ICON;
-    const kind = KIND[a.type] || "collect", L = LOOK[kind], on = a.earned;
+    const kind = KIND[a.type] || "collect", on = a.earned;
+    // each season gets its own color, so different years never look the same
+    const SEASON_COL = [["#5cbb7c", "#22703f", "#3f9d5f"], ["#4fb6c9", "#1d6878", "#2f93a6"], ["#e0835f", "#97391b", "#c85f39"], ["#d96a8f", "#8c2347", "#b8456b"], ["#8fa7e6", "#33479a", "#5b74c7"]];
+    let L = LOOK[kind];
+    if (a.type === "season") { const c = SEASON_COL[Math.max(0, a.seasonIdx || 0) % SEASON_COL.length]; L = Object.assign({}, L, { f1: c[0], f2: c[1], ring: c[2] }); }
+    // tiers of the same line (10 / 25 / 50 pins, 3 / 8 secrets...) get bronze, silver and gold rims
+    const METAL = { bronze: [["#f6d2ad", "#b8733f", "#6e3c1a"], ["#f3e6da", "#d8bba1", "#a98563"]], silver: [["#ffffff", "#c3cbd3", "#6f7a85"], ["#f6f7f8", "#d3d8dd", "#9ea7b0"]], gold: [["#fff1bf", "#d8ad45", "#8f6a14"], ["#f4efe2", "#dbcfaf", "#ad9a68"]] };
+    const M = (METAL[a.metal] || METAL.gold)[on ? 0 : 1];
     const pick = a.icon && ICON[a.icon] ? ICON[a.icon] : "";
-    const isText = !pick && (a.type === "percent" || a.type === "count");
+    const isText = !pick && (a.type === "percent" || a.type === "count" || (a.type === "season" && /^\d{4}-\d{2}$/.test(String(a.season || ""))));
     const iconD = pick || (a.type === "groups" ? (a.value > 1 ? ICON.compass : ICON.bridge) : a.type === "pins" && /rand|cookie|espresso|food|dining/i.test(a.name + " " + a.req) ? ICON.food : (ICON[a.type] || ICON.pins));
     const frac = on ? 1 : Math.max(0, Math.min(1, a.cur / Math.max(1, a.tgt))), C = 2 * Math.PI * 55;
     return {
       gid: "g-" + String(a.id).replace(/[^a-z0-9]/gi, ""), shapeD: L.shape,
-      r1: on ? "#fff1bf" : "#f1ede5", r2: on ? "#d8ad45" : "#d6cfc1", r3: on ? "#8f6a14" : "#aaa190",
+      r1: M[0], r2: M[1], r3: M[2],
       c1: on ? L.f1 : "#f7f4ee", c2: on ? L.f2 : "#e6e0d4", inkColor: on ? L.ink : "#aba291",
       shine: on ? ".22" : ".5", edge: on ? ".35" : ".7", drop: on ? "drop-shadow(0 5px 9px rgba(22,24,28,.22))" : "none",
       ringColor: L.ring, ringBg: "#e7e1d4", ringDash: (C * frac).toFixed(1) + " " + C.toFixed(1), ringOp: !on && frac > 0 ? "1" : "0", ringBgOp: on ? "0" : ".9",
-      isText, notText: !isText, label: a.type === "percent" ? a.value + "%" : String(a.value || a.mark), iconD,
+      isText, notText: !isText, label: a.type === "percent" ? a.value + "%" : a.type === "season" ? "’" + String(a.season || "").slice(-2) : String(a.value || a.mark), iconD,
       status: on ? "Earned" : a.cur + " of " + a.tgt, statusColor: on ? (kind === "collect" ? "var(--gold-deep)" : L.ring) : "var(--ink3)",
       hasArt: !!a.image, noArt: !a.image, art: a.image || "", artFilter: on ? "drop-shadow(0 5px 9px rgba(22,24,28,.22))" : "grayscale(1) opacity(.45)",
       kindName: { collect: "Collecting", secret: "Secret pins", trade: "Trading", season: "Seasons", set: "Pin sets" }[kind]
@@ -3920,12 +3927,16 @@ class Component extends DCLogic {
       else if (r.type === "pins") { tgt = (r.pins || []).length || 1; cur = (r.pins || []).filter(id => s.owned.has(id)).length; }
       else if (r.type === "count") { tgt = Number(r.value || 1); cur = PINS.filter(p => s.owned.has(p.id) && !p.secret).length; }
       else if (r.type === "groups") { tgt = Number(r.value || 1); cur = otherGroups; }
-      return { id: String(a.id || a.name), mark: String(a.mark || a.name.charAt(0)), name: String(a.name), req: String(a.description || ""), earned, cur: Math.min(cur, tgt), tgt, type: r.type, value: Number(r.value || 0), icon: a.icon || "", image: typeof a.image === "string" ? a.image : "" };
+      return { id: String(a.id || a.name), mark: String(a.mark || a.name.charAt(0)), name: String(a.name), req: String(a.description || ""), earned, cur: Math.min(cur, tgt), tgt, type: r.type, value: Number(r.value || 0), season: r.season || "", seasonIdx: (CLUB.seasons || []).slice().reverse().indexOf(String(r.season || "")), icon: a.icon || "", image: typeof a.image === "string" ? a.image : "" };
     });
     // group badges by kind (collecting, secrets, seasons, pin sets, trading), easiest first within each kind
-    const KORD = { count: 0, percent: 0.5, secrets: 1, season: 2, pins: 3, swaps: 4, groups: 4 };
+    const KORD = { count: 0, percent: 0.5, secrets: 1, season: 2, pins: 3, swaps: 4, groups: 4.5 };
     list.forEach((a, i) => { a._i = i; });
     list.sort((x, y) => ((KORD[x.type] ?? 5) - (KORD[y.type] ?? 5)) || (x.type === "season" && y.type === "season" ? 0 : x.tgt - y.tgt) || x._i - y._i);
+    // rim metal by tier within each line; single awards and pin sets stay gold
+    const lines = {};
+    list.forEach(a => { if (a.type !== "pins" && a.type !== "season") { const k = a.type === "percent" ? "count" : a.type; (lines[k] = lines[k] || []).push(a); } });
+    Object.values(lines).forEach(g => g.forEach((a, i) => { const n = g.length, f = n < 2 ? 1 : i / (n - 1); a.metal = n === 1 ? "gold" : n === 2 ? (i ? "gold" : "silver") : f < 0.34 ? "bronze" : f < 0.67 ? "silver" : "gold"; }));
     return list.map(a => Object.assign(this.badgeLook(a), {
       id: a.id, mark: a.mark, name: a.name, req: a.req, earned: a.earned, locked: !a.earned,
       progW: (100 * a.cur / Math.max(1, a.tgt)).toFixed(1) + "%", progText: a.cur + "/" + a.tgt,
