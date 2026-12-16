@@ -1,9 +1,15 @@
 # Vandy Pinboard: working notes
 
 ## Meeting prep (Dec 17) — start here
-- **Slide deck:** "Vandy Pinboard: Comms meeting" (14 slides, private link sent to Leo). Recap of the app (~10 min), the questions (~15 min), next steps (~5 min). Uses a clean test account; no real members shown. Fill in the member count on slide 5 before presenting.
-- **Questions with their own slides:** art and branding (pin art, logo + palette, app icon, award badges); ranking and leaderboard (points vs pin count, all-time vs per semester, rank names/cutoffs, what progress bars show); ideas to pitch (semester seasons, seasonal challenges).
-- **"Also on our list" slide:** share templates, drop graphics, launch poster + QR, who sends new art, rights and credit, rank emblems.
+- **Slide deck:** "Vandy Pinboard: Comms meeting" (19 slides, private link sent to Leo). Recap (~8 min), questions (~18 min), next steps (~4 min). Every question slide shows side-by-side mockups and ends with one plain question. Clean test account only; fill in the member count on slide 5 before presenting.
+- **The questions, in order:**
+  1. Art and branding: official art for every pin, the logo and an app icon (and by when)? Will they design the 15 award badges?
+  2. Look and feel: today's navy/gold colors vs colors pulled from the pins, or an official palette? Keep Liquid Glass on iPhone, or one clean look for every phone?
+  3. Ranking: rank by points or by pin count? Progress bar: pins collected or points to the next rank? Do the rank names fit?
+  4. Posting and promoting: who posts new pins, drops and announcements, app or GroupMe first? How to promote the launch; will they design a share frame and launch poster?
+  5. Ideas: semester seasons with a fresh leaderboard? Seasonal challenges, and who writes them?
+  - Smaller: drop announcement graphic, who sends new art each semester (format), rank emblems.
+- **Not raising yet:** rights and credit for the art.
 - **Last slide:** owner / by-when table to fill in live.
 
 ### On hold until after the meeting (Leo's call, Dec 16)
