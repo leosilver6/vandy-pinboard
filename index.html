@@ -1138,14 +1138,15 @@ Only you see this
 <sc-if value="{{ detailHasAwards }}" hint-placeholder-val="{{ false }}">
 <button onClick="{{ openMemberAwards }}" style="width:100%;display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 0 0;border:none;border-top:1px solid rgba(22,24,28,.1);background:none;cursor:pointer;font-family:'Figtree',system-ui,sans-serif;color:var(--ink);text-align:left">
 <div style="display:flex;align-items:center;gap:4px">
-<sc-for list="{{ detailAwardStrip }}" as="mb" hint-placeholder-count="5"><div style="position:relative;width:36px;height:36px;flex:none">
+<sc-for list="{{ detailAwardStrip }}" as="mb" hint-placeholder-count="5"><div style="position:relative;width:42px;height:42px;flex:none">
 <sc-if value="{{ mb.hasArt }}" hint-placeholder-val="{{ false }}"><img src="{{ mb.art }}" alt="" style="position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(22,24,28,.25))"></sc-if>
-<sc-if value="{{ mb.noArt }}" hint-placeholder-val="{{ true }}"><svg viewBox="-2 -2 104 104" width="36" height="36" aria-hidden="true" style="display:block;overflow:visible;filter:drop-shadow(0 2px 3px rgba(22,24,28,.28))">
-<defs><linearGradient id="{{ mb.mid }}-r" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="{{ mb.r1 }}"></stop><stop offset=".45" stop-color="{{ mb.r2 }}"></stop><stop offset="1" stop-color="{{ mb.r3 }}"></stop></linearGradient><linearGradient id="{{ mb.mid }}-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{ mb.c1 }}"></stop><stop offset="1" stop-color="{{ mb.c2 }}"></stop></linearGradient></defs>
-<path d="{{ mb.shapeD }}" fill="url(#{{ mb.mid }}-r)"></path>
-<path d="{{ mb.shapeD }}" fill="url(#{{ mb.mid }}-f)" transform="translate(50 50) scale(.82) translate(-50 -50)"></path>
-<path d="{{ mb.shapeD }}" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="2" transform="translate(50 50) scale(.76) translate(-50 -50)"></path>
-<sc-if value="{{ mb.notText }}" hint-placeholder-val="{{ true }}"><g transform="translate(26 26) scale(2)"><path d="{{ mb.iconD }}" fill="none" stroke="{{ mb.inkColor }}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></g></sc-if>
+<sc-if value="{{ mb.noArt }}" hint-placeholder-val="{{ true }}"><svg viewBox="-3 -3 106 106" width="42" height="42" aria-hidden="true" style="display:block;overflow:visible;filter:drop-shadow(0 2px 3px rgba(22,24,28,.28))">
+<defs><linearGradient id="{{ mb.mid }}-r" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="{{ mb.r1 }}"></stop><stop offset=".45" stop-color="{{ mb.r2 }}"></stop><stop offset="1" stop-color="{{ mb.r3 }}"></stop></linearGradient><linearGradient id="{{ mb.mid }}-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{ mb.c1 }}"></stop><stop offset="1" stop-color="{{ mb.c2 }}"></stop></linearGradient><clipPath id="{{ mb.mid }}-c"><path d="{{ mb.shapeD }}" transform="translate(50 50) scale(.8) translate(-50 -50)"></path></clipPath></defs>
+<path d="{{ mb.shapeD }}" fill="url(#{{ mb.mid }}-r)" transform="translate(50 50) scale(.94) translate(-50 -50)"></path>
+<path d="{{ mb.shapeD }}" fill="url(#{{ mb.mid }}-f)" transform="translate(50 50) scale(.8) translate(-50 -50)"></path>
+<rect x="-10" y="-10" width="120" height="56" fill="#ffffff" opacity="{{ mb.shine }}" clip-path="url(#{{ mb.mid }}-c)"></rect>
+<path d="{{ mb.shapeD }}" fill="none" stroke="#ffffff" stroke-opacity="{{ mb.edge }}" stroke-width="1.4" transform="translate(50 50) scale(.74) translate(-50 -50)"></path>
+<sc-if value="{{ mb.notText }}" hint-placeholder-val="{{ true }}"><g transform="translate(32 32) scale(1.5)"><path d="{{ mb.iconD }}" fill="none" stroke="{{ mb.inkColor }}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></g></sc-if>
 </svg></sc-if>
 <sc-if value="{{ mb.isText }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:{{ mb.miniFont }};letter-spacing:-.02em;line-height:1;color:{{ mb.inkColor }};pointer-events:none">{{ mb.label }}</div></sc-if>
 </div></sc-for>
@@ -1904,14 +1905,15 @@ Only you see this
 <div style="width:42px;height:4.5px;border-radius:999px;background:var(--line);margin:0 auto 18px"></div>
 <div style="font-family:'Caprasimo',serif;font-size:24px;line-height:1.1;margin-bottom:18px">{{ memberAwardsTitle }}</div>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px 8px">
-<sc-for list="{{ detailAwardAll }}" as="mb" hint-placeholder-count="6"><div style="display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0"><div style="position:relative;width:66px;height:66px;flex:none">
+<sc-for list="{{ detailAwardAll }}" as="mb" hint-placeholder-count="6"><div style="display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0"><div style="position:relative;width:78px;height:78px;flex:none">
 <sc-if value="{{ mb.hasArt }}" hint-placeholder-val="{{ false }}"><img src="{{ mb.art }}" alt="" style="position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(22,24,28,.25))"></sc-if>
-<sc-if value="{{ mb.noArt }}" hint-placeholder-val="{{ true }}"><svg viewBox="-2 -2 104 104" width="66" height="66" aria-hidden="true" style="display:block;overflow:visible;filter:drop-shadow(0 2px 3px rgba(22,24,28,.28))">
-<defs><linearGradient id="{{ mb.mid }}-r" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="{{ mb.r1 }}"></stop><stop offset=".45" stop-color="{{ mb.r2 }}"></stop><stop offset="1" stop-color="{{ mb.r3 }}"></stop></linearGradient><linearGradient id="{{ mb.mid }}-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{ mb.c1 }}"></stop><stop offset="1" stop-color="{{ mb.c2 }}"></stop></linearGradient></defs>
-<path d="{{ mb.shapeD }}" fill="url(#{{ mb.mid }}-r)"></path>
-<path d="{{ mb.shapeD }}" fill="url(#{{ mb.mid }}-f)" transform="translate(50 50) scale(.82) translate(-50 -50)"></path>
-<path d="{{ mb.shapeD }}" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="2" transform="translate(50 50) scale(.76) translate(-50 -50)"></path>
-<sc-if value="{{ mb.notText }}" hint-placeholder-val="{{ true }}"><g transform="translate(26 26) scale(2)"><path d="{{ mb.iconD }}" fill="none" stroke="{{ mb.inkColor }}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></g></sc-if>
+<sc-if value="{{ mb.noArt }}" hint-placeholder-val="{{ true }}"><svg viewBox="-3 -3 106 106" width="78" height="78" aria-hidden="true" style="display:block;overflow:visible;filter:drop-shadow(0 2px 3px rgba(22,24,28,.28))">
+<defs><linearGradient id="{{ mb.mid }}-r" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="{{ mb.r1 }}"></stop><stop offset=".45" stop-color="{{ mb.r2 }}"></stop><stop offset="1" stop-color="{{ mb.r3 }}"></stop></linearGradient><linearGradient id="{{ mb.mid }}-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{ mb.c1 }}"></stop><stop offset="1" stop-color="{{ mb.c2 }}"></stop></linearGradient><clipPath id="{{ mb.mid }}-c"><path d="{{ mb.shapeD }}" transform="translate(50 50) scale(.8) translate(-50 -50)"></path></clipPath></defs>
+<path d="{{ mb.shapeD }}" fill="url(#{{ mb.mid }}-r)" transform="translate(50 50) scale(.94) translate(-50 -50)"></path>
+<path d="{{ mb.shapeD }}" fill="url(#{{ mb.mid }}-f)" transform="translate(50 50) scale(.8) translate(-50 -50)"></path>
+<rect x="-10" y="-10" width="120" height="56" fill="#ffffff" opacity="{{ mb.shine }}" clip-path="url(#{{ mb.mid }}-c)"></rect>
+<path d="{{ mb.shapeD }}" fill="none" stroke="#ffffff" stroke-opacity="{{ mb.edge }}" stroke-width="1.4" transform="translate(50 50) scale(.74) translate(-50 -50)"></path>
+<sc-if value="{{ mb.notText }}" hint-placeholder-val="{{ true }}"><g transform="translate(32 32) scale(1.5)"><path d="{{ mb.iconD }}" fill="none" stroke="{{ mb.inkColor }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></g></sc-if>
 </svg></sc-if>
 <sc-if value="{{ mb.isText }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:{{ mb.bigFont }};letter-spacing:-.02em;line-height:1;color:{{ mb.inkColor }};pointer-events:none">{{ mb.label }}</div></sc-if>
 </div><div style="font-size:12.5px;font-weight:800;line-height:1.2;text-align:center">{{ mb.name }}</div></div></sc-for>
@@ -4201,7 +4203,7 @@ class Component extends DCLogic {
       detailRank: st.rank, detailRankBg: RANK_BG[st.rank], detailRankFg: RANK_COLOR[st.rank],
       detailSecret: st.secretOwned, detailSecretTotal: st.secretTotal,
       detailPlace: place, detailIsMe: !!person.isMe, detailNotMe: !person.isMe,
-      ...(() => { const got = person.isMe ? [] : this.awards(person).filter(a => a.earned).map((a, i) => Object.assign({}, a, { mid: "mb" + i + "-" + a.gid, miniFont: ["15px", "15px", "15px", "12.5px", "10.5px"][Math.min(4, String(a.label).length)], bigFont: ["26px", "26px", "26px", "21px", "17px"][Math.min(4, String(a.label).length)] }));
+      ...(() => { const got = person.isMe ? [] : this.awards(person).filter(a => a.earned).map((a, i) => Object.assign({}, a, { mid: "mb" + i + "-" + a.gid, ...(n => { const k = n <= 2 ? .34 : n === 3 ? .29 : .24; return { miniFont: (42 * .755 * k).toFixed(1) + "px", bigFont: (78 * .755 * k).toFixed(1) + "px" }; })(String(a.label).length) }));
         const more = got.length > 5;
         return { detailHasAwards: got.length > 0, detailAwardStrip: got.slice(0, 5), detailAwardAll: got.map(a => Object.assign({}, a, { mid: "ma" + a.mid })),
           detailAwardCount: got.length + (got.length === 1 ? " award" : " awards"),
