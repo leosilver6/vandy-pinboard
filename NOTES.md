@@ -92,5 +92,7 @@
 - Avoid a "Claude-made" look: fewer pills/badges/generic icons, less helper text, real collector conventions.
 - Not wanted: Home widgets, trade ratings, meetup board, set badges, first-to-own credit, activity feed.
 - Award badges: shape and color stay automatic by rule kind so badges match. Officers may only pick the icon or upload art.
+- Liquid Glass look on iPhone/iPad only (html.vp-ios); Android and computers keep the flat look. Test with ?look=glass or ?look=flat.
+- Rank follows points; rarity stays live (not locked per semester). Swaps need both people to confirm.
 - Turned down: app-drawn rank emblems, rarity bars, metal rank rings, card rarity symbols, foil.
 - Palette mockup (not live): drawn pins boil down to black #0A0A0A, gold #D4AE62, sage blue #A3B5B5, brown #6E5238, cream #F5EFE0. App with warm-black cards, softer gold and sage blues was mocked up and held until the official club palette arrives.

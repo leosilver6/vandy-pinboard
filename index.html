@@ -246,6 +246,8 @@ a{color:var(--gold-deep)}a:hover{color:var(--gold-2)}
 input::placeholder{color:var(--ink5)}
 button,a,input,textarea,[role=button]{transition:background-color .17s ease,border-color .17s ease,color .17s ease,box-shadow .17s ease,opacity .17s ease,transform .13s cubic-bezier(.2,.8,.3,1)}
 button:active,a:active{transform:scale(.965)}
+.vp-pressed{transform:scale(.975)!important;transition:transform .12s cubic-bezier(.2,.8,.3,1)!important}
+.vp-pressed-sm{transform:scale(.94)!important;transition:transform .12s cubic-bezier(.2,.8,.3,1)!important}
 #appscroll{-webkit-overflow-scrolling:touch}
 @keyframes vpFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes vpSheet{from{transform:translateY(100%)}to{transform:none}}
@@ -3133,6 +3135,7 @@ class Component extends DCLogic {
     this.setupPullToRefresh();
     this.setupGestures();
     this.setupExitMotion();
+    this.setupPress();
     this.syncShell();
     window.vpOnPushToken = token => this.setState({ pushToken: String(token || "") });
     nativePost("vpTheme", { theme: this.state.themePref || "system" });
@@ -4455,6 +4458,29 @@ class Component extends DCLogic {
   }
   // Closing a panel or sheet: the app removes it right away, so play its exit on a short-lived copy
   // (slide back out the way it came in, dimmed background fades) instead of letting it vanish.
+  // Press-in feedback for tappable cards, pin tiles and rows (buttons already have it).
+  setupPress() {
+    let el = null, x0 = 0, y0 = 0, t = 0;
+    const off = () => { const e = el; el = null; if (!e) return; const wait = Math.max(0, 90 - (Date.now() - t)); setTimeout(() => e.classList.remove("vp-pressed", "vp-pressed-sm"), wait); };
+    document.addEventListener("pointerdown", e => {
+      off();
+      if (!e.target || !e.target.closest || e.target.closest("button,a,input,textarea,select,label,[data-vp-ghost]")) return;
+      let n = e.target;
+      for (let k = 0; n && k < 6 && n !== document.body; k++, n = n.parentElement) {
+        if (n.dataset && (n.dataset.vpIn || n.dataset.vpTabbar)) return;
+        if (getComputedStyle(n).cursor === "pointer") {
+          // cursor is inherited: climb to the element that actually set it (the whole card or row)
+          while (n.parentElement && n.parentElement !== document.body && getComputedStyle(n.parentElement).cursor === "pointer" && !n.parentElement.matches("button,a")) n = n.parentElement;
+          if (n.id === "appscroll" || (n.dataset && n.dataset.vpTheme !== undefined)) return;
+          const w = n.offsetWidth; el = n; x0 = e.clientX; y0 = e.clientY; t = Date.now();
+          n.classList.add(w > 220 ? "vp-pressed" : "vp-pressed-sm"); return;
+        }
+      }
+    }, { passive: true });
+    document.addEventListener("pointermove", e => { if (el && Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) > 10) off(); }, { passive: true });
+    ["pointerup", "pointercancel", "scroll"].forEach(ev => document.addEventListener(ev, off, { passive: true, capture: true }));
+  }
+
   setupExitMotion() {
     if (!window.MutationObserver) return;
     const OUT = { vpPanel: "vpPanelOut .28s cubic-bezier(.32,.72,0,1) both", vpSheet: "vpSheetOut .28s cubic-bezier(.32,.72,0,1) both", vpVeil: "vpVeilOut .26s ease both" };
@@ -5098,7 +5124,7 @@ class Component extends DCLogic {
           pinName: shown.name, pinImg: shown.img || "", hasImg: !!shown.img, note,
           open: !status, done: !!status, canComplete: status === "accepted" && !w.toOk,
           complete: () => this.swapAction(w.id, "complete", "Swap logged · your board was updated"),
-          statusText: status === "accepted" ? (w.toOk ? "Confirmed. Waiting for " + from.name + "." : w.fromOk ? from.name + " confirmed. Confirm once you've swapped." : "Accepted. Meet up, then confirm.") : status === "completed" ? "Swap complete" : "Declined",
+          statusText: status === "accepted" ? (w.toOk ? "Confirmed. Waiting for " + from.name + "." : w.fromOk ? from.name + " confirmed. Confirm once you've swapped." : "Accepted. Meet up, then confirm.") : status === "completed" ? "Swap complete" : status === "expired" ? "Expired. Ask an officer if you need help." : "Declined",
           statusBg: status === "accepted" || status === "completed" ? "var(--blue-tint2)" : "var(--line2)",
           statusFg: status === "accepted" || status === "completed" ? "var(--navy)" : "var(--ink2)",
           accept: () => this.swapAction(w.id, "accept", "Swap accepted · pick a time with " + from.name).then(ok => { if (ok) this.dmVals().startThread(from.id); }),

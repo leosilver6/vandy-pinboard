@@ -298,6 +298,11 @@ export class Club {
   // Anti-farming: a swap only counts for a giver if it moves a pin they haven't already earned a point for
   // giving to that same person, that isn't a pin they got from that person (no passing pins back and forth),
   // and the same two people earn at most one counted trade with each other per week.
+  // A swap one person confirmed but the other never did expires after 14 days (an officer can help instead).
+  expireSwaps() {
+    if (this._expAt && Date.now() - this._expAt < 3600e3) return; this._expAt = Date.now();
+    this.run("UPDATE swaps SET status = 'expired', updated = ? WHERE status = 'accepted' AND (from_ok = 1 OR to_ok = 1) AND updated < ?", this.now(), Date.now() - 14 * 864e5);
+  }
   tradeCounts() {
     if (this._tc && Date.now() - this._tcAt < 15000) return this._tc;
     const WEEK = 7 * 24 * 3600 * 1000, counts = {}, earned = {}, gotFrom = {}, pairLast = {};
@@ -645,6 +650,7 @@ export class Club {
         const since = Number(url.searchParams.get("since")) || 0;
         const messages = this.rows("SELECT * FROM messages WHERE (to_id = ? OR from_id = ?) AND (created >= ? OR updated >= ?) ORDER BY id LIMIT 1000", u.id, u.id, since, since)
           .map(x => ({ id: x.id, from: x.from_id, to: x.to_id, pin: x.pin, text: x.deleted ? "" : x.body, deleted: !!x.deleted, at: x.created }));
+        this.expireSwaps();
         const swaps = this.rows("SELECT * FROM swaps WHERE (to_id = ? OR from_id = ?) AND updated >= ? ORDER BY id LIMIT 500", u.id, u.id, since)
           .map(x => ({ id: x.id, from: x.from_id, to: x.to_id, give: parse(x.give, []), get: parse(x.get, []), note: x.note || "", status: x.status, at: x.created, updated: x.updated, fromOk: !!x.from_ok, toOk: !!x.to_ok }));
         const help = this.rows("SELECT id, kind, body, reply, created, replied FROM help WHERE by_id = ? AND (created >= ? OR replied >= ?) ORDER BY id", u.id, since, since);
