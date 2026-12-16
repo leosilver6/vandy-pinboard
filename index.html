@@ -365,14 +365,18 @@ button:active,a:active{transform:scale(.965)}
 </sc-if>
 </div>
 
-<div style="display:flex;gap:12px;margin-bottom:14px">
-<div style="flex:1;background:var(--gold);color:var(--on-gold);border-radius:24px;padding:17px 16px">
-<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(22,24,28,.65);margin-bottom:8px">Secret bonus</div>
-<div style="font-family:'Caprasimo',serif;font-size:30px;line-height:1">{{ mySecretOwned }}<span style="font-size:16px;color:rgba(22,24,28,.55)">/{{ mySecretTotal }}</span></div>
+<div style="display:flex;gap:10px;margin-bottom:14px">
+<div style="flex:1;min-width:0;background:var(--gold);color:var(--on-gold);border-radius:24px;padding:16px 14px">
+<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;color:rgba(22,24,28,.65)">Secret</div>
+<div style="font-family:'Caprasimo',serif;font-size:28px;line-height:1">{{ mySecretOwned }}<span style="font-size:15px;color:rgba(22,24,28,.55)">/{{ mySecretTotal }}</span></div>
 </div>
-<div onClick="{{ goCollection }}" style="flex:1;background:var(--surface);border-radius:24px;padding:17px 16px;cursor:pointer">
-<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px">Still missing</div>
-<div style="font-family:'Caprasimo',serif;font-size:30px;line-height:1">{{ myMissing }}</div>
+<div onClick="{{ goCollection }}" style="flex:1;min-width:0;background:var(--surface);border-radius:24px;padding:16px 14px;cursor:pointer">
+<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;color:var(--ink3)">Missing</div>
+<div style="font-family:'Caprasimo',serif;font-size:28px;line-height:1">{{ myMissing }}</div>
+</div>
+<div onClick="{{ goTrade }}" style="flex:1;min-width:0;background:var(--blue-tint2);border-radius:24px;padding:16px 14px;cursor:pointer">
+<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;color:var(--navy-fg)">Traded</div>
+<div style="font-family:'Caprasimo',serif;font-size:28px;line-height:1;color:var(--navy)">{{ myTraded }}</div>
 </div>
 </div>
 
@@ -840,7 +844,7 @@ button:active,a:active{transform:scale(.965)}
 <div style="flex:1;background:rgba(255,255,255,.1);border-radius:18px;padding:12px 8px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">#{{ profPlace }}</div><div style="font-size:11.5px;color:rgba(255,255,255,.65);margin-top:5px">Rank</div></div>
 <div style="flex:1;background:rgba(255,255,255,.1);border-radius:18px;padding:12px 8px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">{{ profOwned }}/{{ profTotal }}</div><div style="font-size:11.5px;color:rgba(255,255,255,.65);margin-top:5px">Official</div></div>
 <div style="flex:1;background:rgba(255,255,255,.1);border-radius:18px;padding:12px 8px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">{{ profSecret }}/{{ profSecretTotal }}</div><div style="font-size:11.5px;color:rgba(255,255,255,.65);margin-top:5px">Secret</div></div>
-<div style="flex:1;background:var(--gold);color:var(--on-gold);border-radius:18px;padding:12px 8px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">{{ profScore }}</div><div style="font-size:11.5px;color:rgba(22,24,28,.7);margin-top:5px">Points</div></div>
+<div onClick="{{ openPoints }}" style="cursor:pointer;flex:1;background:var(--gold);color:var(--on-gold);border-radius:18px;padding:12px 8px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">{{ profScore }}</div><div style="font-size:11.5px;color:rgba(22,24,28,.7);margin-top:5px">Points</div></div>
 </div>
 <div style="display:flex;align-items:center;gap:10px">
 <div style="flex:none;padding:4px 11px;border-radius:999px;background:{{ profRankBg }};color:{{ profRankFg }};font-size:11.5px;font-weight:800">{{ profRank }}</div>
@@ -1087,6 +1091,10 @@ Only you see this
 <div style="flex:1;background:var(--surface);border-radius:20px;padding:14px">
 <div style="font-family:'Caprasimo',serif;font-size:22px;line-height:1">{{ detailTheyNeed }}</div>
 <div style="font-size:12.5px;line-height:1.35;color:var(--ink2);margin-top:5px">of your extras they want</div>
+</div>
+<div style="flex:1;background:var(--blue-tint2);border-radius:20px;padding:14px">
+<div style="font-family:'Caprasimo',serif;font-size:22px;line-height:1;color:var(--navy)">{{ detailTraded }}</div>
+<div style="font-size:12.5px;line-height:1.35;color:var(--ink2);margin-top:5px">pins they've traded</div>
 </div>
 </div>
 <div style="display:flex;gap:10px;margin-bottom:22px">
@@ -1687,6 +1695,13 @@ Only you see this
 </div>
 <div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800">›</div>
 </button>
+<button onClick="{{ openPoints }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--gold-tint2);color:var(--gold-deep);display:flex;align-items:center;justify-content:center"><span style="font-family:'Caprasimo',serif;font-size:15px">#</span></div>
+<div style="flex:1;min-width:0">
+<div style="font-size:14.5px;font-weight:700">How points work</div>
+</div>
+<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800">›</div>
+</button>
 <button onClick="{{ sec_about.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
 <div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--blue-tint);color:var(--navy-fg);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
 <div style="flex:1;min-width:0">
@@ -1835,6 +1850,30 @@ Only you see this
 </div>
 </sc-if>
 
+
+<sc-if value="{{ pointsSheet }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;z-index:40">
+<div onClick="{{ closePoints }}" style="position:absolute;inset:0;background:rgba(22,24,28,.44);backdrop-filter:blur(2px);animation:vpVeil .22s ease both"></div>
+<div style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;max-height:88%;overflow-y:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 24px 30px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .3s cubic-bezier(.2,.85,.3,1) both">
+<div style="width:42px;height:4.5px;border-radius:999px;background:var(--line);margin:0 auto 18px"></div>
+<div style="font-family:'Caprasimo',serif;font-size:27px;line-height:1.1">How points work</div>
+<div style="display:flex;gap:10px;margin:16px 0 20px">
+<div style="flex:1;background:var(--gold);color:var(--on-gold);border-radius:18px;padding:12px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:24px;line-height:1">{{ ptsTotal }}</div><div style="font-size:12px;margin-top:4px;color:rgba(22,24,28,.7)">Your points</div></div>
+<div style="flex:1;background:var(--surface);border-radius:18px;padding:12px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:24px;line-height:1">{{ ptsPins }}</div><div style="font-size:12px;margin-top:4px;color:var(--ink3)">from pins</div></div>
+<div style="flex:1;background:var(--blue-tint2);border-radius:18px;padding:12px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:24px;line-height:1;color:var(--navy)">{{ ptsTrade }}</div><div style="font-size:12px;margin-top:4px;color:var(--ink3)">from trading</div></div>
+</div>
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">Every pin you own</div>
+<div style="background:var(--card);border-radius:20px;padding:6px 16px;margin-bottom:8px">
+<sc-for list="{{ ptsTiers }}" as="t" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line2)"><div style="width:12px;height:12px;border-radius:4px;flex:none;background:{{ t.ring }}"></div><div style="flex:1;font-size:14.5px;font-weight:700">{{ t.key }}</div><div style="font-size:12.5px;color:var(--ink4);margin-right:10px">{{ t.who }}</div><div style="font-family:'Caprasimo',serif;font-size:17px">{{ t.pts }}</div></div></sc-for>
+</div>
+<div style="font-size:13px;line-height:1.45;color:var(--ink3);margin:0 0 18px 4px">Rarity is live: the fewer collectors own a pin, the more it's worth. Secret pins count the same way.</div>
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">Trading</div>
+<div style="background:var(--blue-tint2);border-radius:20px;padding:13px 16px;margin-bottom:18px;display:flex;align-items:center;gap:10px"><div style="flex:1;font-size:14.5px;font-weight:700;color:var(--navy)">Each pin you give in a swap</div><div style="font-family:'Caprasimo',serif;font-size:17px;color:var(--navy)">+{{ ptsPerTrade }}</div></div>
+<div style="font-size:13px;line-height:1.45;color:var(--ink3);margin:0 0 20px 4px">Ties go to whoever has more official pins.</div>
+<button onClick="{{ closePoints }}" style="width:100%;height:48px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Close</button>
+</div>
+</div>
+</sc-if>
 
 <sc-if value="{{ celebrateOn }}" hint-placeholder-val="{{ false }}">
 <div onClick="{{ closeCelebrate }}" style="position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;text-align:center;background:radial-gradient(120% 80% at 50% 40%, rgba(35,56,74,.92), rgba(12,18,24,.97));color:#ffffff;animation:vpVeil .3s ease both">
@@ -2886,6 +2925,7 @@ const TIERS = [
   { key: "Uncommon", max: 0.50, pts: 2, color: "var(--gold-deep)", bg: "var(--gold-tint2)", ring: "#3f9d5f" },
   { key: "Common", max: 1.01, pts: 1, color: "var(--ink2)", bg: "var(--line2)", ring: "#b4ada0" }
 ];
+const TRADE_PTS = 1;  // points for each pin you give away in a completed swap
 const START_SHARE = { 1: 0.6, 1.5: 0.3, 2: 0.12 };  // officers' optional starting guess for official pins
 const SECRET_START = 0.15;                           // secret pins weren't advertised, so they start out Rare
 const tierByName = n => TIERS.find(t => t.key === n) || TIERS[2];
@@ -3127,17 +3167,22 @@ class Component extends DCLogic {
   favImg(person) { const f = person && person.favoritePin && BY_ID[person.favoritePin]; return f && f.img && person.owned && person.owned.has(f.id) ? f.img : ""; }
   everyone() { return [this.me()].concat(OTHERS); }
 
+  tradedCount(person) {
+    if (person && person.isMe) return (this.state.history || []).reduce((n, h) => n + ((h && h.gave) || []).length, 0);
+    return Number((person && person.traded) || 0);
+  }
   statsFor(person, year) {
     const officials = year === "Overall" ? OFFICIAL : OFFICIAL.filter(p => p.year === year);
     const secrets = year === "Overall" ? SECRET : SECRET.filter(p => p.year === year);
     const ownedOfficial = officials.filter(p => person.owned.has(p.id));
     const rt = rarityTable(this.everyone());
     const score = officials.concat(secrets).filter(p => person.owned.has(p.id)).reduce((n, p) => n + ((rt[p.id] || {}).pts || 0), 0);
+    const traded = this.tradedCount(person), pinPts = score;
     const pct = officials.length ? (ownedOfficial.length / officials.length) * 100 : 0;
     let rank = "Bronze";
     for (const [t, r] of RANKS) { if (pct / 100 >= t) { rank = r; break; } }
     return {
-      owned: ownedOfficial.length, total: officials.length, pct, rank, score,
+      owned: ownedOfficial.length, total: officials.length, pct, rank, score: pinPts + traded * TRADE_PTS, pinPts, traded, tradePts: traded * TRADE_PTS,
       rarity: ownedOfficial.reduce((s, p) => s + (p.rarity || 0), 0),
       secretOwned: secrets.filter(p => person.owned.has(p.id)).length,
       secretTotal: secrets.length,
@@ -3977,6 +4022,9 @@ class Component extends DCLogic {
     const awards = this.awards();
     return {
       profScore: this.statsFor(me, "Overall").score,
+      pointsSheet: !!s.pointsOpen, openPoints: () => this.setState({ pointsOpen: true }), closePoints: () => this.setState({ pointsOpen: false }),
+      ptsTotal: st.score, ptsPins: st.pinPts, ptsTrade: st.tradePts, ptsPerTrade: TRADE_PTS,
+      ptsTiers: TIERS.slice().reverse().map((t, i, a) => ({ key: t.key, pts: t.pts + " pt" + (t.pts === 1 ? "" : "s"), ring: t.ring, who: i === 0 ? "most own it" : i === a.length - 1 ? "almost no one" : "" })),
       profName: me.name, profOfficer: !!s.officer, profHandle: me.handle, profClass: classLabel(me.classYear) || "Collector",
       profInstagram: s.instagram,
       profInitial: me.name.charAt(0).toUpperCase(),
@@ -4062,7 +4110,7 @@ class Component extends DCLogic {
       detailRank: st.rank, detailRankBg: RANK_BG[st.rank], detailRankFg: RANK_COLOR[st.rank],
       detailSecret: st.secretOwned, detailSecretTotal: st.secretTotal,
       detailPlace: place, detailIsMe: !!person.isMe, detailNotMe: !person.isMe,
-      detailTheyHave: theyHave, detailTheyNeed: theyNeed,
+      detailTheyHave: theyHave, detailTheyNeed: theyNeed, detailTraded: st.traded,
       detailWants: pthumbs(person.wants), detailExtras: pthumbs(person.extras, person.extraCounts || {}),
       detailHasWants: (person.wants || []).length > 0, detailHasExtras: (person.extras || []).length > 0,
       detailRequested: this.state.requested.indexOf(id) > -1,
@@ -4175,7 +4223,7 @@ class Component extends DCLogic {
       myOwned: st.owned, myTotal: st.total, myPct: st.pct.toFixed(0),
       myRank: st.rank, myRankBg: RANK_BG[st.rank], myRankFg: RANK_COLOR[st.rank],
       myMissing: st.total - st.owned,
-      mySecretOwned: st.secretOwned, mySecretTotal: st.secretTotal,
+      mySecretOwned: st.secretOwned, mySecretTotal: st.secretTotal, myTraded: st.traded, goTrade: () => this.setState({ tab: "trade" }),
       myPlace: mine.place, boardCount: rows.length,
       hasAhead: !!ahead,
       aheadName: ahead ? ahead.person.name : "",
