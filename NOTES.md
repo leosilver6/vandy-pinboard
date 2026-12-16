@@ -85,6 +85,7 @@
 46. Top three see a coin with their place at the top of the leaderboard, matching the coins next to names.
 47. New app tour: 7 short steps that ring the real button and point to it with an arrow (pins, wants and extras, Ranks, Points, alerts).
 48. Pull to refresh shows a Vandy anchor.
+49. Member profiles show the awards that person has earned: a strip of small badges in their stats card; tap it to see them all with names.
 
 ### Ask the comms / marketing team
 - Would they like to **redesign the award badges**? (We can upload their art straight into the app.)
@@ -152,6 +153,7 @@
 - Not wanted: Home widgets, trade ratings, meetup board, set badges, first-to-own credit, activity feed.
 - Award badges: shape and color stay automatic by rule kind so badges match. Officers may only pick the icon or upload art.
 - Liquid Glass look on iPhone/iPad only (html.vp-ios); Android and computers keep the flat look. Test with ?look=glass or ?look=flat.
+- Member profiles show only earned awards (strip in the stats card, tap for all); never their locked awards or progress. Group awards use a count from the server, never who someone traded with.
 - One surface rule on iPhone: glass (frosted, thin edge, small shadow) only on floating controls; page content flat with a thin edge and tiny shadow. Shadows come from --sh-card/--sh-row/--sh-tile/--sh-badge/--sh-hero/--sh-float, set only under .vp-ios, so Android is untouched.
 - Rank follows points; rarity stays live (not locked per semester). Swaps need both people to confirm.
 - One leaderboard ranking (points). No "Most pins" view; pin counts show on each row.
