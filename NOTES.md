@@ -74,6 +74,10 @@
 39. New pull to refresh: a ring fills as you pull, the arrow flips up when letting go will refresh, then a spinner and a check.
 40. Ranks renamed: Bronze, Silver, Gold, Platinum, Diamond, Pin Warrior ("Master" is gone).
 41. Leaderboard header just says "You're #4" (no "of 4").
+42. Profile bar now shows progress from your rank to the next one (e.g. Silver → Gold); How points work is shorter.
+43. Rank pills look like polished metal; Pin Warrior is dark with a gold rim.
+44. Top three get a gold, silver or bronze coin at the top of the leaderboard; rarity markers are round enamel dots.
+45. Simpler Trade tabs, chat options and Home welcome, with much less wording; the "Keep it kind" sign can be closed.
 
 ### Ask the comms / marketing team
 - Would they like to **redesign the award badges**? (We can upload their art straight into the app.)
