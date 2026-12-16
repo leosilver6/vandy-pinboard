@@ -1696,13 +1696,6 @@ Only you see this
 </div>
 <div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800">›</div>
 </button>
-<button onClick="{{ openPoints }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
-<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--gold-tint2);color:var(--gold-deep);display:flex;align-items:center;justify-content:center"><span style="font-family:'Caprasimo',serif;font-size:15px">#</span></div>
-<div style="flex:1;min-width:0">
-<div style="font-size:14.5px;font-weight:700">How points work</div>
-</div>
-<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800">›</div>
-</button>
 <button onClick="{{ sec_about.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
 <div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--blue-tint);color:var(--navy-fg);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
 <div style="flex:1;min-width:0">
@@ -5830,7 +5823,7 @@ class Component extends DCLogic {
       { tab: "collection", kicker: "Trading", title: "Extras and wants", body: "On a pin you own, tap I have an extra to trade to list your duplicate. On one you're missing, tap I'm looking for this so collectors with an extra can find you." },
       { tab: "trade", trade: "matches", kicker: "Trade", title: "Find your swaps", body: "Find trades lists people who have pins you want and want pins you have. Send a swap request, message them, then accept when you meet up." },
       { tab: "leaderboard", kicker: "Ranks", title: "Climb the leaderboard", body: "Every pin is worth points, and rarer pins are worth more. Secret pins count too. Tap anyone to see their board and offer a swap, or switch to Most pins for a straight count." },
-      { tab: "leaderboard", kicker: "Points", title: "How points work", body: "Rarer pins are worth more (1 to 8 points). Each completed trade or gift you give adds 1 point. See the details any time in Settings → How points work." },
+      { tab: "leaderboard", kicker: "Points", title: "How points work", body: "Rarer pins are worth more (1 to 8 points). Each completed trade or gift you give adds 1 point. Tap your Points on your profile to see how it works." },
       { tab: "home", kicker: "Stay in the loop", title: "Alerts and badges", body: "Turn on notifications to hear about messages, swap requests and pins that match your list. Red badges show what's new, and drops appear on Home." },
       { tab: "home", kicker: "All set", title: "Happy collecting", body: "You can replay this tour any time from Profile → Settings → App tour." }
     ];
