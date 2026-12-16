@@ -1135,6 +1135,25 @@ Only you see this
 <div style="font-size:12.5px;color:var(--ink2);flex:1">Secret pins <strong style="color:var(--ink)">{{ detailSecret }}/{{ detailSecretTotal }}</strong></div>
 <div style="font-size:12.5px;color:var(--ink2)"><strong style="color:var(--gold-deep)">{{ detailScore }}</strong> pts</div>
 </div>
+<sc-if value="{{ detailHasAwards }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ openMemberAwards }}" style="width:100%;display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 0 0;border:none;border-top:1px solid rgba(22,24,28,.1);background:none;cursor:pointer;font-family:'Figtree',system-ui,sans-serif;color:var(--ink);text-align:left">
+<div style="display:flex;align-items:center;gap:4px">
+<sc-for list="{{ detailAwardStrip }}" as="mb" hint-placeholder-count="5"><div style="position:relative;width:36px;height:36px;flex:none">
+<sc-if value="{{ mb.hasArt }}" hint-placeholder-val="{{ false }}"><img src="{{ mb.art }}" alt="" style="position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(22,24,28,.25))"></sc-if>
+<sc-if value="{{ mb.noArt }}" hint-placeholder-val="{{ true }}"><svg viewBox="-2 -2 104 104" width="36" height="36" aria-hidden="true" style="display:block;overflow:visible;filter:drop-shadow(0 2px 3px rgba(22,24,28,.28))">
+<defs><linearGradient id="{{ mb.mid }}-r" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="{{ mb.r1 }}"></stop><stop offset=".45" stop-color="{{ mb.r2 }}"></stop><stop offset="1" stop-color="{{ mb.r3 }}"></stop></linearGradient><linearGradient id="{{ mb.mid }}-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{ mb.c1 }}"></stop><stop offset="1" stop-color="{{ mb.c2 }}"></stop></linearGradient></defs>
+<path d="{{ mb.shapeD }}" fill="url(#{{ mb.mid }}-r)"></path>
+<path d="{{ mb.shapeD }}" fill="url(#{{ mb.mid }}-f)" transform="translate(50 50) scale(.82) translate(-50 -50)"></path>
+<path d="{{ mb.shapeD }}" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="2" transform="translate(50 50) scale(.76) translate(-50 -50)"></path>
+<sc-if value="{{ mb.notText }}" hint-placeholder-val="{{ true }}"><g transform="translate(26 26) scale(2)"><path d="{{ mb.iconD }}" fill="none" stroke="{{ mb.inkColor }}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></g></sc-if>
+</svg></sc-if>
+<sc-if value="{{ mb.isText }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:{{ mb.miniFont }};letter-spacing:-.02em;line-height:1;color:{{ mb.inkColor }};pointer-events:none">{{ mb.label }}</div></sc-if>
+</div></sc-for>
+</div>
+<div style="flex:1;min-width:0;font-size:13px;font-weight:800">{{ detailAwardCount }}</div>
+<div style="font-size:17px;color:var(--ink5)">›</div>
+</button>
+</sc-if>
 </div>
 
 <sc-if value="{{ detailNotMe }}" hint-placeholder-val="{{ true }}">
@@ -1877,6 +1896,30 @@ Only you see this
 </div>
 </sc-if>
 
+
+<sc-if value="{{ memberAwardsOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;z-index:40">
+<div onClick="{{ closeMemberAwards }}" data-g="veil" style="position:absolute;inset:0;background:rgba(22,24,28,.44);animation:vpVeil .3s ease both"></div>
+<div data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;max-height:84%;overflow-y:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 22px 28px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
+<div style="width:42px;height:4.5px;border-radius:999px;background:var(--line);margin:0 auto 18px"></div>
+<div style="font-family:'Caprasimo',serif;font-size:24px;line-height:1.1;margin-bottom:18px">{{ memberAwardsTitle }}</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px 8px">
+<sc-for list="{{ detailAwardAll }}" as="mb" hint-placeholder-count="6"><div style="display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0"><div style="position:relative;width:66px;height:66px;flex:none">
+<sc-if value="{{ mb.hasArt }}" hint-placeholder-val="{{ false }}"><img src="{{ mb.art }}" alt="" style="position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(22,24,28,.25))"></sc-if>
+<sc-if value="{{ mb.noArt }}" hint-placeholder-val="{{ true }}"><svg viewBox="-2 -2 104 104" width="66" height="66" aria-hidden="true" style="display:block;overflow:visible;filter:drop-shadow(0 2px 3px rgba(22,24,28,.28))">
+<defs><linearGradient id="{{ mb.mid }}-r" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="{{ mb.r1 }}"></stop><stop offset=".45" stop-color="{{ mb.r2 }}"></stop><stop offset="1" stop-color="{{ mb.r3 }}"></stop></linearGradient><linearGradient id="{{ mb.mid }}-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{ mb.c1 }}"></stop><stop offset="1" stop-color="{{ mb.c2 }}"></stop></linearGradient></defs>
+<path d="{{ mb.shapeD }}" fill="url(#{{ mb.mid }}-r)"></path>
+<path d="{{ mb.shapeD }}" fill="url(#{{ mb.mid }}-f)" transform="translate(50 50) scale(.82) translate(-50 -50)"></path>
+<path d="{{ mb.shapeD }}" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="2" transform="translate(50 50) scale(.76) translate(-50 -50)"></path>
+<sc-if value="{{ mb.notText }}" hint-placeholder-val="{{ true }}"><g transform="translate(26 26) scale(2)"><path d="{{ mb.iconD }}" fill="none" stroke="{{ mb.inkColor }}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></g></sc-if>
+</svg></sc-if>
+<sc-if value="{{ mb.isText }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:{{ mb.bigFont }};letter-spacing:-.02em;line-height:1;color:{{ mb.inkColor }};pointer-events:none">{{ mb.label }}</div></sc-if>
+</div><div style="font-size:12.5px;font-weight:800;line-height:1.2;text-align:center">{{ mb.name }}</div></div></sc-for>
+</div>
+<button onClick="{{ closeMemberAwards }}" data-g="glassbtn" style="width:100%;height:48px;margin-top:24px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Close</button>
+</div>
+</div>
+</sc-if>
 
 <sc-if value="{{ pointsSheet }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0;z-index:40">
@@ -2924,7 +2967,7 @@ function classYearList(cur) {
 }
 function memberFrom(u) {
   return { id: u.id, name: u.name || "Collector", handle: u.handle || "", classYear: u.classYear || "", instagram: u.instagram || "", favoritePin: u.favoritePin || null,
-    owned: new Set(u.owned || []), wants: u.wants || [], extras: u.extras || [], extraCounts: u.extraCounts || {}, officer: !!u.officer, traded: Number(u.traded || 0) };
+    owned: new Set(u.owned || []), wants: u.wants || [], extras: u.extras || [], extraCounts: u.extraCounts || {}, officer: !!u.officer, traded: Number(u.traded || 0), swaps: Number(u.swaps || 0), groups: Number(u.groups || 0) };
 }
 function pushSupported() { return !!(PUSH_BASE && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window); }
 function b64uToBytes(s) { s = String(s).replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
@@ -3990,31 +4033,32 @@ class Component extends DCLogic {
     };
   }
 
-  awards() {
-    const s = this.state;
-    const st = this.statsFor(this.me(), "Overall");
-    const swapsDone = (s.history || []).length;
+  // Awards for you, or for another member (their counts of swaps and groups come from the server).
+  awards(person) {
+    const s = this.state, me = !person || person.isMe, P = me ? this.me() : person, owned = me ? s.owned : (person.owned || new Set());
+    const st = this.statsFor(P, "Overall");
+    const swapsDone = me ? (s.history || []).length : Number(person.swaps || 0);
     // groups you've traded with, other than your own (undergrad / grad / postdoc / faculty / staff)
     const mine = groupOf(s.classYear);
-    const otherGroups = new Set((s.history || []).map(h => groupOf((OTHERS.find(c => c.id === h.with) || {}).classYear)).filter(g => g && g !== mine)).size;
+    const otherGroups = !me ? Number(person.groups || 0) : new Set((s.history || []).map(h => groupOf((OTHERS.find(c => c.id === h.with) || {}).classYear)).filter(g => g && g !== mine)).size;
     const list = (CLUB.awards || []).filter(a => a && a.name && a.rule).map(a => {
       const r = a.rule; let earned = false;
       if (r.type === "percent") earned = st.pct >= Number(r.value || 100);
       else if (r.type === "secrets") earned = st.secretOwned >= Number(r.value || 1);
-      else if (r.type === "season") earned = this.statsFor(this.me(), String(r.season)).perfect;
+      else if (r.type === "season") earned = this.statsFor(P, String(r.season)).perfect;
       else if (r.type === "swaps") earned = swapsDone >= Number(r.value || 1);
-      else if (r.type === "pins") earned = (r.pins || []).length > 0 && (r.pins || []).every(id => s.owned.has(id));
-      else if (r.type === "count") earned = PINS.filter(p => s.owned.has(p.id) && !p.secret).length >= Number(r.value || 1);
+      else if (r.type === "pins") earned = (r.pins || []).length > 0 && (r.pins || []).every(id => owned.has(id));
+      else if (r.type === "count") earned = PINS.filter(p => owned.has(p.id) && !p.secret).length >= Number(r.value || 1);
       else if (r.type === "groups") earned = otherGroups >= Number(r.value || 1);
       // progress toward the award, so locked ones show how close you are
       let cur = 0, tgt = 1;
       const official = PINS.filter(p => !p.secret).length;
       if (r.type === "percent") { tgt = Math.ceil(official * Number(r.value || 100) / 100); cur = st.owned; }
       else if (r.type === "secrets") { tgt = Number(r.value || 1); cur = st.secretOwned; }
-      else if (r.type === "season") { const ss = this.statsFor(this.me(), String(r.season)); tgt = ss.total || 1; cur = ss.owned; }
+      else if (r.type === "season") { const ss = this.statsFor(P, String(r.season)); tgt = ss.total || 1; cur = ss.owned; }
       else if (r.type === "swaps") { tgt = Number(r.value || 1); cur = swapsDone; }
-      else if (r.type === "pins") { tgt = (r.pins || []).length || 1; cur = (r.pins || []).filter(id => s.owned.has(id)).length; }
-      else if (r.type === "count") { tgt = Number(r.value || 1); cur = PINS.filter(p => s.owned.has(p.id) && !p.secret).length; }
+      else if (r.type === "pins") { tgt = (r.pins || []).length || 1; cur = (r.pins || []).filter(id => owned.has(id)).length; }
+      else if (r.type === "count") { tgt = Number(r.value || 1); cur = PINS.filter(p => owned.has(p.id) && !p.secret).length; }
       else if (r.type === "groups") { tgt = Number(r.value || 1); cur = otherGroups; }
       return { id: String(a.id || a.name), mark: String(a.mark || a.name.charAt(0)), name: String(a.name), req: String(a.description || ""), earned, cur: Math.min(cur, tgt), tgt, type: r.type, value: Number(r.value || 0), season: r.season || "", seasonIdx: (CLUB.seasons || []).slice().reverse().indexOf(String(r.season || "")), icon: a.icon || "", image: typeof a.image === "string" ? a.image : "" };
     });
@@ -4066,7 +4110,7 @@ class Component extends DCLogic {
     const awards = this.awards();
     return {
       profScore: this.statsFor(me, "Overall").score,
-      pointsSheet: !!s.pointsOpen, openPoints: () => this.setState({ pointsOpen: true }), closePoints: () => this.setState({ pointsOpen: false }),
+      pointsSheet: !!s.pointsOpen, memberAwardsOpen: !!s.memberAwardsOpen && s.memberAwardsOpen === s.viewId, closeMemberAwards: () => this.setState({ memberAwardsOpen: null }), openPoints: () => this.setState({ pointsOpen: true }), closePoints: () => this.setState({ pointsOpen: false }),
       ptsTotal: st.score, ptsPins: st.pinPts, ptsTrade: st.tradePts, ptsPerTrade: TRADE_PTS,
       ...(() => { const up = RANKS.slice().reverse().find(([t]) => t > st.share); const need = up ? Math.max(1, Math.ceil(up[0] * st.maxPts - st.score)) : 0;
         const cur = RANKS.find(([t]) => t <= st.share) || [0], lo = cur[0] * st.maxPts, hi = up ? up[0] * st.maxPts : st.maxPts;
@@ -4140,7 +4184,7 @@ class Component extends DCLogic {
   detailVals() {
     const id = this.state.viewId;
     const person = id ? this.everyone().find(p => p.id === id) : null;
-    if (!person) return { detailName: "", detailTiles: [] };
+    if (!person) return { detailName: "", detailTiles: [], detailHasAwards: false, detailAwardStrip: [], detailAwardAll: [], memberAwardsTitle: "" };
     const st = this.statsFor(person, "Overall");
     const place = this.board("Overall").find(r => r.person.id === id).place;
     const theyHave = (person.extras || []).filter(pid => BY_ID[pid] && !this.state.owned.has(pid)).length;
@@ -4157,6 +4201,11 @@ class Component extends DCLogic {
       detailRank: st.rank, detailRankBg: RANK_BG[st.rank], detailRankFg: RANK_COLOR[st.rank],
       detailSecret: st.secretOwned, detailSecretTotal: st.secretTotal,
       detailPlace: place, detailIsMe: !!person.isMe, detailNotMe: !person.isMe,
+      ...(() => { const got = person.isMe ? [] : this.awards(person).filter(a => a.earned).map((a, i) => Object.assign({}, a, { mid: "mb" + i + "-" + a.gid, miniFont: ["15px", "15px", "15px", "12.5px", "10.5px"][Math.min(4, String(a.label).length)], bigFont: ["26px", "26px", "26px", "21px", "17px"][Math.min(4, String(a.label).length)] }));
+        const more = got.length > 5;
+        return { detailHasAwards: got.length > 0, detailAwardStrip: got.slice(0, 5), detailAwardAll: got.map(a => Object.assign({}, a, { mid: "ma" + a.mid })),
+          detailAwardCount: got.length + (got.length === 1 ? " award" : " awards"),
+          openMemberAwards: () => this.setState({ memberAwardsOpen: id }), memberAwardsTitle: person.name.split(" ")[0] + "’s awards" }; })(),
       detailTheyHave: theyHave, detailTheyNeed: theyNeed, detailTraded: st.traded,
       detailWants: pthumbs(person.wants), detailExtras: pthumbs(person.extras, person.extraCounts || {}),
       detailHasWants: (person.wants || []).length > 0, detailHasExtras: (person.extras || []).length > 0,
