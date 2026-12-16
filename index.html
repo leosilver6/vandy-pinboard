@@ -891,7 +891,7 @@ button:active,a:active{transform:scale(.965)}
 <sc-for list="{{ awardList }}" as="a" hint-placeholder-count="9">
 <button onClick="{{ a.open }}" aria-label="{{ a.name }}" style="border:none;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;cursor:pointer;font-family:'Figtree',system-ui,sans-serif">
 <div style="position:relative;width:86px;height:86px;flex:none">
-<sc-if value="{{ a.hasArt }}" hint-placeholder-val="{{ false }}"><img src="{{ a.art }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:{{ a.artFilter }}"></sc-if>
+<sc-if value="{{ a.hasArt }}" hint-placeholder-val="{{ false }}"><img src="{{ a.art }}" alt="" style="position:absolute;inset:13%;width:74%;height:74%;object-fit:contain;filter:{{ a.artFilter }}"><svg viewBox="-8 -8 116 116" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none"><circle cx="50" cy="50" r="55" fill="none" stroke="{{ a.ringBg }}" stroke-width="3" opacity="{{ a.ringBgOp }}"></circle><circle cx="50" cy="50" r="55" fill="none" stroke="{{ a.ringColor }}" stroke-width="3" stroke-linecap="round" stroke-dasharray="{{ a.ringDash }}" opacity="{{ a.ringOp }}" transform="rotate(-90 50 50)"></circle></svg></sc-if>
 <sc-if value="{{ a.noArt }}" hint-placeholder-val="{{ true }}">
 <svg viewBox="-8 -8 116 116" width="86" height="86" aria-hidden="true" style="display:block;overflow:visible;filter:{{ a.drop }}">
 <defs>
@@ -1782,7 +1782,7 @@ Only you see this
 <div id="vp-award-sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 24px 30px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .3s cubic-bezier(.2,.85,.3,1) both;display:flex;flex-direction:column;align-items:center;text-align:center">
 <div style="width:42px;height:4.5px;border-radius:999px;background:var(--line);margin-bottom:18px"></div>
 <div style="position:relative;width:150px;height:150px;flex:none">
-<sc-if value="{{ ad.hasArt }}" hint-placeholder-val="{{ false }}"><img src="{{ ad.art }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:{{ ad.artFilter }}"></sc-if>
+<sc-if value="{{ ad.hasArt }}" hint-placeholder-val="{{ false }}"><img src="{{ ad.art }}" alt="" style="position:absolute;inset:13%;width:74%;height:74%;object-fit:contain;filter:{{ ad.artFilter }}"><svg viewBox="-8 -8 116 116" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none"><circle cx="50" cy="50" r="55" fill="none" stroke="{{ ad.ringBg }}" stroke-width="3" opacity="{{ ad.ringBgOp }}"></circle><circle cx="50" cy="50" r="55" fill="none" stroke="{{ ad.ringColor }}" stroke-width="3" stroke-linecap="round" stroke-dasharray="{{ ad.ringDash }}" opacity="{{ ad.ringOp }}" transform="rotate(-90 50 50)"></circle></svg></sc-if>
 <sc-if value="{{ ad.noArt }}" hint-placeholder-val="{{ true }}">
 <svg viewBox="-8 -8 116 116" width="150" height="150" aria-hidden="true" style="display:block;overflow:visible;filter:{{ ad.drop }}">
 <defs>
@@ -1818,7 +1818,7 @@ Only you see this
 <div aria-hidden="true" style="position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg, rgba(243,217,138,.16) 0deg 9deg, transparent 9deg 24deg);-webkit-mask:radial-gradient(circle, #000 30%, transparent 70%);mask:radial-gradient(circle, #000 30%, transparent 70%);animation:vpSpin 14s linear infinite"></div>
 <div style="animation:vpPop .7s cubic-bezier(.2,1.4,.4,1) both">
 <div style="position:relative;width:190px;height:190px;flex:none">
-<sc-if value="{{ cb.hasArt }}" hint-placeholder-val="{{ false }}"><img src="{{ cb.art }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:{{ cb.artFilter }}"></sc-if>
+<sc-if value="{{ cb.hasArt }}" hint-placeholder-val="{{ false }}"><img src="{{ cb.art }}" alt="" style="position:absolute;inset:13%;width:74%;height:74%;object-fit:contain;filter:{{ cb.artFilter }}"><svg viewBox="-8 -8 116 116" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none"><circle cx="50" cy="50" r="55" fill="none" stroke="{{ cb.ringBg }}" stroke-width="3" opacity="{{ cb.ringBgOp }}"></circle><circle cx="50" cy="50" r="55" fill="none" stroke="{{ cb.ringColor }}" stroke-width="3" stroke-linecap="round" stroke-dasharray="{{ cb.ringDash }}" opacity="{{ cb.ringOp }}" transform="rotate(-90 50 50)"></circle></svg></sc-if>
 <sc-if value="{{ cb.noArt }}" hint-placeholder-val="{{ true }}">
 <svg viewBox="-8 -8 116 116" width="190" height="190" aria-hidden="true" style="display:block;overflow:visible;filter:{{ cb.drop }}">
 <defs>
@@ -2043,7 +2043,7 @@ Only you see this
 <label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Badge</label>
 <div style="display:flex;gap:16px;align-items:center;padding:16px;border-radius:22px;background:var(--card);margin-bottom:10px">
 <div style="position:relative;width:86px;height:86px;flex:none">
-<sc-if value="{{ pv.hasArt }}" hint-placeholder-val="{{ false }}"><img src="{{ pv.art }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:{{ pv.artFilter }}"></sc-if>
+<sc-if value="{{ pv.hasArt }}" hint-placeholder-val="{{ false }}"><img src="{{ pv.art }}" alt="" style="position:absolute;inset:13%;width:74%;height:74%;object-fit:contain;filter:{{ pv.artFilter }}"><svg viewBox="-8 -8 116 116" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none"><circle cx="50" cy="50" r="55" fill="none" stroke="{{ pv.ringBg }}" stroke-width="3" opacity="{{ pv.ringBgOp }}"></circle><circle cx="50" cy="50" r="55" fill="none" stroke="{{ pv.ringColor }}" stroke-width="3" stroke-linecap="round" stroke-dasharray="{{ pv.ringDash }}" opacity="{{ pv.ringOp }}" transform="rotate(-90 50 50)"></circle></svg></sc-if>
 <sc-if value="{{ pv.noArt }}" hint-placeholder-val="{{ true }}">
 <svg viewBox="-8 -8 116 116" width="86" height="86" aria-hidden="true" style="display:block;overflow:visible;filter:{{ pv.drop }}">
 <defs>
