@@ -250,13 +250,15 @@ button:active,a:active{transform:scale(.965)}
 .vp-pressed-sm{transform:scale(.94)!important;transition:transform .12s cubic-bezier(.2,.8,.3,1)!important}
 #appscroll{-webkit-overflow-scrolling:touch}
 @keyframes vpFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes vpSheet{from{transform:translateY(100%)}to{transform:none}}
-@keyframes vpPanel{from{transform:translateX(100%)}to{transform:none}}
-@keyframes vpPanelOut{to{transform:translateX(100%)}}
-@keyframes vpSheetOut{to{transform:translateY(100%)}}
+@keyframes vpSheet{from{transform:translate3d(0,100%,0)}to{transform:translate3d(0,0,0)}}
+@keyframes vpPanel{from{transform:translate3d(100%,0,0)}to{transform:translate3d(0,0,0)}}
+@keyframes vpPanelOut{to{transform:translate3d(100%,0,0)}}
+@keyframes vpSheetOut{to{transform:translate3d(0,100%,0)}}
 @keyframes vpVeilOut{to{opacity:0}}
 @keyframes vpVeil{from{opacity:0}to{opacity:1}}
-@keyframes vpTabIn{from{transform:translateY(6px)}to{transform:none}}
+@keyframes vpTabIn{from{opacity:1}to{opacity:1}}
+/* Smoothness: animate on the GPU (transform/opacity only) */
+[data-vp-in],[data-vp-ghost],[data-g="tabbub"],.vp-seg-bub{will-change:transform,opacity;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 
 /* ---- Liquid Glass (Apple devices only: html.vp-ios) ---- */
 .vp-ios{--hl:rgba(255,255,255,.8);--edge:rgba(22,24,28,.06);--sheet-glass:rgba(255,255,255,.94);--island:rgba(255,255,255,.62);--island-edge:rgba(255,255,255,.8);--glass-btn:rgba(255,255,255,.72);--bubble:linear-gradient(180deg,rgba(246,224,150,.85),rgba(232,203,110,.55))}
@@ -264,8 +266,8 @@ button:active,a:active{transform:scale(.965)}
 .vp-ios [data-vp-theme="dark"]{--hl:rgba(255,255,255,.06);--edge:rgba(255,255,255,.07);--sheet-glass:rgba(24,27,33,.94);--island:rgba(36,40,48,.62);--island-edge:rgba(255,255,255,.1);--glass-btn:rgba(44,49,58,.7);--bubble:linear-gradient(180deg,rgba(214,176,72,.45),rgba(193,154,46,.25))}
 .vp-ios [data-g="hero"]{background:linear-gradient(155deg,#2f485d 0%,#203142 55%,#19252f 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 8px 20px rgba(23,36,48,.14)!important}
 .vp-ios [data-g="card"]{box-shadow:inset 0 1px 0 var(--hl),0 0 0 1px var(--edge),0 3px 10px rgba(22,24,28,.035)!important}
-.vp-ios [data-g="sheet"]{background:var(--sheet-glass)!important;-webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 var(--hl),0 -6px 26px rgba(22,24,28,.12)!important}
-.vp-ios [data-g="veil"]{background:rgba(22,24,28,.2)!important;-webkit-backdrop-filter:blur(4px)!important;backdrop-filter:blur(4px)!important}
+.vp-ios [data-g="sheet"]{background:var(--sheet-glass)!important;box-shadow:inset 0 1px 0 var(--hl),0 -6px 26px rgba(22,24,28,.12)!important}
+.vp-ios [data-g="veil"]{background:rgba(22,24,28,.22)!important}
 .vp-ios [data-vp-tabbar]{left:max(10px, calc((100% - 560px) / 2))!important;right:max(10px, calc((100% - 560px) / 2))!important;bottom:max(10px, calc(env(safe-area-inset-bottom, 0px) - 12px))!important;height:66px!important;padding:5px!important;border:0!important;border-radius:33px!important;background:var(--island)!important;-webkit-backdrop-filter:blur(24px) saturate(180%)!important;backdrop-filter:blur(24px) saturate(180%)!important;box-shadow:inset 0 1px 0 var(--island-edge),0 0 0 1px var(--edge),0 6px 20px rgba(0,0,0,.11)!important}
 .vp-ios [data-vp-tabbar]{z-index:6}
 .vp-ios [data-g="fullpanel"]{z-index:7}
@@ -300,7 +302,7 @@ button:active,a:active{transform:scale(.965)}
 <div id="appscroll" style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:58px 0 104px">
 
 <sc-if value="{{ onHome }}" hint-placeholder-val="{{ true }}">
-<div style="padding:0 max(20px, calc((100% - 700px) / 2));animation:vpTabIn .32s cubic-bezier(.2,.8,.3,1) both">
+<div style="padding:0 max(20px, calc((100% - 700px) / 2));animation:vpTabIn .16s linear both">
 <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px">
 <div style="display:flex;align-items:center;gap:12px">
 <div>
@@ -502,7 +504,7 @@ button:active,a:active{transform:scale(.965)}
 </sc-if>
 
 <sc-if value="{{ onColl }}" hint-placeholder-val="{{ false }}">
-<div style="padding:0 max(20px, calc((100% - 1080px) / 2));animation:vpTabIn .32s cubic-bezier(.2,.8,.3,1) both">
+<div style="padding:0 max(20px, calc((100% - 1080px) / 2));animation:vpTabIn .16s linear both">
 <div style="font-family:'Caprasimo',serif;font-size:29px;line-height:1.05;margin-bottom:16px;text-align:center">My Collection</div>
 <div data-g="hero" style="background:var(--navy);color:#ffffff;border-radius:26px;padding:16px 20px 18px;margin-bottom:14px;box-shadow:0 6px 18px rgba(22,34,44,.18)">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
@@ -515,11 +517,10 @@ button:active,a:active{transform:scale(.965)}
 </div>
 <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:12px">
 <div style="font-family:'Caprasimo',serif;font-size:30px;line-height:1">{{ collOwned }} <span style="font-size:17px;color:rgba(255,255,255,.55)">/ {{ collTotal }}</span></div>
-<div style="font-size:12.5px;color:rgba(255,255,255,.75)">official pins · {{ collPct }}%</div>
 </div>
 <div style="height:9px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden"><div style="height:100%;border-radius:999px;background:var(--gold);width:{{ collPctW }}"></div></div>
 <div style="display:flex;align-items:center;gap:8px;margin-top:13px;font-size:12.5px;color:rgba(255,255,255,.75)">
-<div style="width:8px;height:8px;border-radius:2px;background:var(--blue-l)"></div>
+<div style="display:flex;color:rgba(255,255,255,.7)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="4" y="11" width="16" height="10" rx="2.5"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></div>
 <div style="flex:1">Secret pins <strong style="color:#ffffff">{{ collSecretOwned }}/{{ collSecretTotal }}</strong></div>
 </div>
 </div>
@@ -596,7 +597,7 @@ button:active,a:active{transform:scale(.965)}
 </sc-if>
 
 <sc-if value="{{ onLead }}" hint-placeholder-val="{{ false }}">
-<div style="padding:0 max(20px, calc((100% - 700px) / 2));animation:vpTabIn .32s cubic-bezier(.2,.8,.3,1) both">
+<div style="padding:0 max(20px, calc((100% - 700px) / 2));animation:vpTabIn .16s linear both">
 <div style="font-family:'Caprasimo',serif;font-size:29px;line-height:1.05;margin-bottom:16px;text-align:center">Leaderboard</div>
 <div data-g="hero" style="background:var(--navy);color:#ffffff;border-radius:26px;padding:16px 18px 16px;margin-bottom:12px;box-shadow:0 6px 18px rgba(22,34,44,.18)">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px">
@@ -604,11 +605,6 @@ button:active,a:active{transform:scale(.965)}
 <select value="{{ seasonVal }}" onChange="{{ onSeason }}" aria-label="Season" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer">
 <sc-for list="{{ seasonOpts }}" as="yo" hint-placeholder-count="3"><option value="{{ yo.v }}">{{ yo.label }}</option></sc-for>
 </select>
-</div>
-<div style="display:flex;gap:3px;padding:3px;border-radius:999px;background:rgba(255,255,255,.12)">
-<sc-for list="{{ leadModes }}" as="chip" hint-placeholder-count="2">
-<button onClick="{{ chip.pick }}" style="height:26px;padding:0 11px;border:none;border-radius:999px;background:{{ chip.heroBg }};color:{{ chip.heroFg }};font-family:'Figtree',system-ui,sans-serif;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap">{{ chip.label }}</button>
-</sc-for>
 </div>
 </div>
 <div style="display:flex;align-items:center;gap:14px">
@@ -649,7 +645,7 @@ button:active,a:active{transform:scale(.965)}
 </sc-if>
 
 <sc-if value="{{ onTrade }}" hint-placeholder-val="{{ false }}">
-<div style="padding:0 max(20px, calc((100% - 700px) / 2));animation:vpTabIn .32s cubic-bezier(.2,.8,.3,1) both">
+<div style="padding:0 max(20px, calc((100% - 700px) / 2));animation:vpTabIn .16s linear both">
 <div style="font-family:'Caprasimo',serif;font-size:29px;line-height:1.05;margin-bottom:16px;text-align:center">Trade</div>
 <div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:18px">
 <button onClick="{{ pickMessages }}" style="flex:1;height:38px;border:none;border-radius:999px;background:{{ msgBg }};color:{{ msgFg }};font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:700;cursor:pointer">Messages</button>
@@ -862,7 +858,7 @@ button:active,a:active{transform:scale(.965)}
 </sc-if>
 
 <sc-if value="{{ onProf }}" hint-placeholder-val="{{ false }}">
-<div style="padding:0 max(20px, calc((100% - 700px) / 2));animation:vpTabIn .32s cubic-bezier(.2,.8,.3,1) both">
+<div style="padding:0 max(20px, calc((100% - 700px) / 2));animation:vpTabIn .16s linear both">
 <div data-g="hero" style="background:var(--navy);color:#ffffff;border-radius:28px;padding:18px 18px 16px;margin-bottom:16px;box-shadow:0 6px 18px rgba(22,34,44,.18)">
 <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
 <div style="width:66px;height:66px;flex:none;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.12);color:#ffffff;display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:26px;box-shadow:0 0 0 3px var(--gold)">
@@ -1104,17 +1100,16 @@ Only you see this
 <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:12px">
 <div>
 <div style="font-family:'Caprasimo',serif;font-size:27px;line-height:1">{{ detailOwned }} <span style="font-size:16px;color:var(--ink4)">/ {{ detailTotal }}</span></div>
-<div style="font-size:12.5px;color:var(--ink2);margin-top:4px">official pins · {{ detailPct }}%</div>
 </div>
 <div style="text-align:right">
 <div style="font-family:'Caprasimo',serif;font-size:27px;line-height:1">#{{ detailPlace }}</div>
-<div style="font-size:12.5px;color:var(--ink2);margin-top:4px">overall · <strong style="color:var(--gold-deep)">{{ detailScore }} pts</strong></div>
 </div>
 </div>
 <div style="height:9px;border-radius:999px;background:var(--surface);overflow:hidden"><div style="height:100%;border-radius:999px;background:var(--blue-l);width:{{ detailPctW }}"></div></div>
 <div style="display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:13px;border-top:1px solid rgba(22,24,28,.1)">
-<div style="width:8px;height:8px;border-radius:2px;background:var(--blue)"></div>
+<div style="display:flex;color:var(--ink3)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="4" y="11" width="16" height="10" rx="2.5"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></div>
 <div style="font-size:12.5px;color:var(--ink2);flex:1">Secret pins <strong style="color:var(--ink)">{{ detailSecret }}/{{ detailSecretTotal }}</strong></div>
+<div style="font-size:12.5px;color:var(--ink2)"><strong style="color:var(--gold-deep)">{{ detailScore }}</strong> pts</div>
 </div>
 </div>
 
@@ -4161,7 +4156,7 @@ class Component extends DCLogic {
   leadVals() {
     const s = this.state;
     const medals = { 1: "①", 2: "②", 3: "③" };
-    const byScore = (s.leadMode || "score") === "score", leadBoard = this.board(s.year, s.leadMode || "score");
+    const byScore = true, leadBoard = this.board(s.year, "score");
     const topScore = Math.max(0, ...leadBoard.map(r => r.s.score));
     const leadQ = (s.leadQuery || "").trim().toLowerCase().replace(/^@/, "");
     const leadHits = !leadQ ? leadBoard : leadBoard.filter(r => (r.person.name || "").toLowerCase().indexOf(leadQ) > -1 || (r.person.handle || "").toLowerCase().replace(/^@/, "").indexOf(leadQ) > -1);
@@ -4641,7 +4636,7 @@ class Component extends DCLogic {
       Object.assign(g.style, { position: "fixed", top: t + "px", left: l + "px", width: w + "px", height: h + "px", margin: "0", pointerEvents: "none", zIndex: "50", overflow: "hidden", animation: "none", transform: "none", background: "var(--bg)" });
       document.body.appendChild(g); g.scrollTop = snap.top;
       const done = () => g.remove();
-      if (g.animate) g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: "cubic-bezier(.4,0,.2,1)" }).onfinish = done; else done();
+      if (g.animate) g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: "ease-out" }).onfinish = done; else done();
       setTimeout(done, 400);
     }
     this.syncShell();
