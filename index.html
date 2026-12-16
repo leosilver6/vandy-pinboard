@@ -89,7 +89,7 @@ input[type=date],input[type=time]{line-height:20px;padding-top:13px!important;pa
 html,body{overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-x pan-y}
 x-dc *{touch-action:pan-x pan-y}
 x-dc button{transition:transform .12s ease, opacity .12s ease}
-x-dc button:active{transform:scale(.97);opacity:.85}
+
 
 /* launch screen: shows until the app has drawn your saved board */
 #vp-splash{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:#ffffff;transition:opacity .28s ease}
@@ -245,10 +245,13 @@ a{color:var(--gold-deep)}a:hover{color:var(--gold-2)}
 ::-webkit-scrollbar{width:0;height:0;display:none}
 input::placeholder{color:var(--ink5)}
 button,a,input,textarea,[role=button]{transition:background-color .17s ease,border-color .17s ease,color .17s ease,box-shadow .17s ease,opacity .17s ease,transform .13s cubic-bezier(.2,.8,.3,1)}
-button:active,a:active{transform:scale(.965)}
+
 .vp-pressed{transform:scale(.975)!important;transition:transform .12s cubic-bezier(.2,.8,.3,1)!important}
 .vp-pressed-sm{transform:scale(.94)!important;transition:transform .12s cubic-bezier(.2,.8,.3,1)!important}
 #appscroll{-webkit-overflow-scrolling:touch}
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 @keyframes vpFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes vpSheet{from{transform:translate3d(0,100%,0)}to{transform:translate3d(0,0,0)}}
 @keyframes vpPanel{from{transform:translate3d(100%,0,0)}to{transform:translate3d(0,0,0)}}
@@ -288,7 +291,7 @@ button:active,a:active{transform:scale(.965)}
 .vp-ios [data-vp-tabbar]{-webkit-backdrop-filter:blur(26px) saturate(190%) brightness(1.04)!important;backdrop-filter:blur(26px) saturate(190%) brightness(1.04)!important;box-shadow:inset 0 -10px 18px rgba(255,255,255,.10),0 0 0 .5px var(--edge),0 8px 24px rgba(0,0,0,.10)!important}
 .vp-ios [data-g="tabbub"]{background:radial-gradient(120% 90% at 50% 0%,rgba(255,244,205,.95),rgba(240,210,120,.62) 55%,rgba(225,190,90,.5))!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -6px 10px rgba(190,140,30,.14),0 2px 8px rgba(150,115,20,.16)!important}
 .vp-ios [data-vp-theme="dark"] [data-g="tabbub"]{background:radial-gradient(120% 90% at 50% 0%,rgba(230,195,95,.55),rgba(193,154,46,.28))!important}
-.vp-ios [data-g="tabbtn"]:active{transform:scale(.9)}
+.vp-ios [data-g="tabbtn"].vp-pressed-sm,.vp-ios [data-g="tabbtn"].vp-pressed{transform:scale(.9)!important}
 
 .vp-ios [data-g="tabbub"]{display:block;position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px) / 5);border-radius:28px;background:var(--bubble);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 4px rgba(150,115,20,.18);transition:transform .5s cubic-bezier(.34,1.18,.5,1),opacity .2s ease;pointer-events:none}
 .vp-ios [data-g="back"]{background:var(--glass-btn)!important;-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:0!important;box-shadow:inset 0 1px 0 var(--hl),0 0 0 1px var(--edge),0 3px 10px rgba(22,24,28,.07)!important}
@@ -1884,7 +1887,7 @@ Only you see this
 <sc-if value="{{ pointsSheet }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0;z-index:40">
 <div onClick="{{ closePoints }}" data-g="veil" style="position:absolute;inset:0;background:rgba(22,24,28,.44);backdrop-filter:blur(2px);animation:vpVeil .3s ease both"></div>
-<div data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;max-height:88%;overflow-y:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 24px 30px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
+<div id="vp-points-sheet" data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;max-height:88%;overflow-y:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 24px 30px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
 <div style="width:42px;height:4.5px;border-radius:999px;background:var(--line);margin:0 auto 18px"></div>
 <div style="font-family:'Caprasimo',serif;font-size:27px;line-height:1.1">How points work</div>
 <div style="display:flex;gap:10px;margin:16px 0 20px">
@@ -1892,6 +1895,7 @@ Only you see this
 <div style="flex:1;background:var(--surface);border-radius:18px;padding:12px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:24px;line-height:1">{{ ptsPins }}</div><div style="font-size:12px;margin-top:4px;color:var(--ink3)">from pins</div></div>
 <div style="flex:1;background:var(--blue-tint2);border-radius:18px;padding:12px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:24px;line-height:1;color:var(--navy-fg)">{{ ptsTrade }}</div><div style="font-size:12px;margin-top:4px;color:var(--ink3)">from trading</div></div>
 </div>
+<div style="display:flex;align-items:center;gap:10px;margin:-6px 0 20px"><div style="padding:5px 12px;border-radius:999px;background:{{ ptsRankBg }};color:{{ ptsRankFg }};font-size:12.5px;font-weight:800">{{ ptsRank }}</div><div style="font-size:13px;color:var(--ink2)">{{ ptsNext }}</div></div>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">Every pin you own</div>
 <div data-g="card" style="background:var(--card);border-radius:20px;padding:6px 16px;margin-bottom:8px">
 <sc-for list="{{ ptsTiers }}" as="t" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line2)"><div style="width:12px;height:12px;border-radius:4px;flex:none;background:{{ t.ring }}"></div><div style="flex:1;font-size:14.5px;font-weight:700">{{ t.key }}</div><div style="font-size:12.5px;color:var(--ink4);margin-right:10px">{{ t.who }}</div><div style="font-family:'Caprasimo',serif;font-size:17px">{{ t.pts }}</div></div></sc-for>
@@ -1899,7 +1903,7 @@ Only you see this
 <div style="font-size:13px;line-height:1.45;color:var(--ink3);margin:0 0 18px 4px">The fewer collectors own a pin, the more it's worth.</div>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">Trading</div>
 <div style="background:var(--blue-tint2);border-radius:20px;padding:13px 16px;margin-bottom:18px;display:flex;align-items:center;gap:10px"><div style="flex:1;font-size:14.5px;font-weight:700;color:var(--navy-fg)">Each trade or gift you give</div><div style="font-family:'Caprasimo',serif;font-size:17px;color:var(--navy-fg)">+{{ ptsPerTrade }}</div></div>
-<div style="font-size:13px;line-height:1.45;color:var(--ink3);margin:0 0 20px 4px">Passing a pin back and forth doesn't count. Ties go to whoever has more official pins.</div>
+<div style="font-size:13px;line-height:1.45;color:var(--ink3);margin:0 0 20px 4px">Passing a pin back and forth doesn't count. Your rank is your share of all the points on offer. Ties go to whoever has more official pins.</div>
 <button onClick="{{ closePoints }}" style="width:100%;height:48px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Close</button>
 </div>
 </div>
@@ -3217,7 +3221,7 @@ class Component extends DCLogic {
     let rank = "Bronze";
     for (const [t, r] of RANKS) { if (share >= t) { rank = r; break; } }
     return {
-      owned: ownedOfficial.length, total: officials.length, pct, rank, score: pinPts + traded * TRADE_PTS, pinPts, traded, tradePts: traded * TRADE_PTS,
+      owned: ownedOfficial.length, total: officials.length, pct, rank, share, maxPts, score: pinPts + traded * TRADE_PTS, pinPts, traded, tradePts: traded * TRADE_PTS,
       rarity: ownedOfficial.reduce((s, p) => s + (p.rarity || 0), 0),
       secretOwned: secrets.filter(p => person.owned.has(p.id)).length,
       secretTotal: secrets.length,
@@ -4065,6 +4069,8 @@ class Component extends DCLogic {
       profScore: this.statsFor(me, "Overall").score,
       pointsSheet: !!s.pointsOpen, openPoints: () => this.setState({ pointsOpen: true }), closePoints: () => this.setState({ pointsOpen: false }),
       ptsTotal: st.score, ptsPins: st.pinPts, ptsTrade: st.tradePts, ptsPerTrade: TRADE_PTS,
+      ...(() => { const up = RANKS.slice().reverse().find(([t]) => t > st.share); const need = up ? Math.max(1, Math.ceil(up[0] * st.maxPts - st.score)) : 0;
+        return { ptsRank: st.rank, ptsRankBg: RANK_BG[st.rank], ptsRankFg: RANK_COLOR[st.rank], ptsNext: up ? need + " more point" + (need === 1 ? "" : "s") + " to " + up[1] : "Top rank" }; })(),
       ptsTiers: TIERS.slice().reverse().map((t, i, a) => ({ key: t.key, pts: t.pts + " pt" + (t.pts === 1 ? "" : "s"), ring: t.ring, who: i === 0 ? "most own it" : i === a.length - 1 ? "almost no one" : "" })),
       profName: me.name, profOfficer: !!s.officer, profHandle: me.handle, profClass: classLabel(me.classYear) || "Collector",
       profInstagram: s.instagram,
@@ -4470,32 +4476,39 @@ class Component extends DCLogic {
   }
   // Closing a panel or sheet: the app removes it right away, so play its exit on a short-lived copy
   // (slide back out the way it came in, dimmed background fades) instead of letting it vanish.
-  // Press-in feedback for tappable cards, pin tiles and rows (buttons already have it).
+  // Press-in feedback for everything tappable (buttons, cards, pin tiles, rows). It waits a moment before
+  // pressing so a finger that starts scrolling never presses anything; quick taps still get a short press.
   setupPress() {
-    let el = null, x0 = 0, y0 = 0, t = 0;
-    const off = () => { const e = el; el = null; if (!e) return; const wait = Math.max(0, 90 - (Date.now() - t)); setTimeout(() => e.classList.remove("vp-pressed", "vp-pressed-sm"), wait); };
-    document.addEventListener("pointerdown", e => {
-      off();
-      if (!e.target || !e.target.closest || e.target.closest("button,a,input,textarea,select,label,[data-vp-ghost]")) return;
-      let n = e.target;
+    let el = null, cls = "", x0 = 0, y0 = 0, timer = null, on = false, moved = false;
+    const press = () => { if (el && !moved) { el.classList.add(cls); on = true; } };
+    const release = (delay) => { const e = el, c = cls; clearTimeout(timer); el = null; on = false; if (e) setTimeout(() => e.classList.remove(c), delay || 0); };
+    const target = t => {
+      if (!t || !t.closest || t.closest("input,textarea,select,label,[data-vp-ghost]")) return null;
+      const b = t.closest("button,a,[role=button]"); if (b) return b;
+      let n = t;
       for (let k = 0; n && k < 6 && n !== document.body; k++, n = n.parentElement) {
-        if (n.dataset && (n.dataset.vpIn || n.dataset.vpTabbar)) return;
+        if (n.dataset && (n.dataset.vpIn || n.dataset.vpTabbar)) return null;
         if (getComputedStyle(n).cursor === "pointer") {
           // cursor is inherited: climb to the element that actually set it (the whole card or row)
           while (n.parentElement && n.parentElement !== document.body && getComputedStyle(n.parentElement).cursor === "pointer" && !n.parentElement.matches("button,a")) n = n.parentElement;
-          if (n.id === "appscroll" || (n.dataset && n.dataset.vpTheme !== undefined)) return;
-          const w = n.offsetWidth; el = n; x0 = e.clientX; y0 = e.clientY; t = Date.now();
-          n.classList.add(w > 220 ? "vp-pressed" : "vp-pressed-sm"); return;
+          return n.id === "appscroll" || (n.dataset && n.dataset.vpTheme !== undefined) ? null : n;
         }
       }
+      return null;
+    };
+    document.addEventListener("pointerdown", e => {
+      release(); const n = target(e.target); if (!n) return;
+      el = n; cls = n.offsetWidth > 220 ? "vp-pressed" : "vp-pressed-sm"; x0 = e.clientX; y0 = e.clientY; moved = false;
+      timer = setTimeout(press, 70);
     }, { passive: true });
-    document.addEventListener("pointermove", e => { if (el && Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) > 10) off(); }, { passive: true });
-    ["pointerup", "pointercancel", "scroll"].forEach(ev => document.addEventListener(ev, off, { passive: true, capture: true }));
+    document.addEventListener("pointermove", e => { if (el && Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) > 8) { moved = true; release(); } }, { passive: true });
+    document.addEventListener("pointerup", () => { if (!el) return; if (!on && !moved) { press(); release(110); } else release(60); }, { passive: true, capture: true });
+    ["pointercancel", "scroll"].forEach(ev => document.addEventListener(ev, () => { moved = true; release(); }, { passive: true, capture: true }));
   }
 
   setupExitMotion() {
     if (!window.MutationObserver) return;
-    const OUT = { vpPanel: "vpPanelOut .28s cubic-bezier(.32,.72,0,1) both", vpSheet: "vpSheetOut .28s cubic-bezier(.32,.72,0,1) both", vpVeil: "vpVeilOut .26s ease both" };
+    const OUT = { vpPanel: "vpPanelOut .3s cubic-bezier(.32,.72,0,1) both", vpSheet: "vpSheetOut .32s cubic-bezier(.4,0,.2,1) both", vpVeil: "vpVeilOut .32s cubic-bezier(.4,0,.2,1) both" };
     document.addEventListener("animationstart", e => { const n = e.animationName; if (OUT[n] && e.target && e.target.dataset && !e.target.closest("[data-vp-ghost]")) e.target.dataset.vpIn = n; }, true);
     const mo = new MutationObserver(muts => {
       if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -4507,7 +4520,7 @@ class Component extends DCLogic {
         ghost.dataset.vpGhost = "1"; ghost.setAttribute("aria-hidden", "true"); ghost.style.pointerEvents = "none";
         [ghost, ...ghost.querySelectorAll("*")].forEach(x => { if (x.id) x.removeAttribute("id"); x.style.transition = "none"; x.style.animation = x.dataset && x.dataset.vpIn ? OUT[x.dataset.vpIn] : "none"; });
         try { m.target.insertBefore(ghost, m.nextSibling && m.nextSibling.parentNode === m.target ? m.nextSibling : null); } catch (e) { continue; }
-        setTimeout(() => ghost.remove(), 300);
+        setTimeout(() => ghost.remove(), 340);
       }
     });
     mo.observe(document.body, { childList: true, subtree: true });
@@ -4535,8 +4548,9 @@ class Component extends DCLogic {
       mode = null; el = null;
       if (e.touches.length !== 1) return;
       const t = e.touches[0]; sx = t.clientX; sy = t.clientY; t0 = Date.now(); dx = dy = 0;
-      const sh = e.target.closest && e.target.closest("#vp-pin-sheet, #vp-award-sheet");
-      if (sh && sh.scrollTop <= 0 && (sh.id === "vp-award-sheet" ? this.state.awardOpen : this.state.pinId)) { mode = "sheet"; el = sh; }
+      const sh = e.target.closest && e.target.closest("#vp-pin-sheet, #vp-award-sheet, #vp-points-sheet");
+      const open = sh && (sh.id === "vp-award-sheet" ? this.state.awardOpen : sh.id === "vp-points-sheet" ? this.state.pointsOpen : this.state.pinId);
+      if (sh && sh.scrollTop <= 0 && open) { mode = "sheet"; el = sh; }
       else if (sx < 26 && this.backAction()) { mode = "edge"; el = topPanel(); }
     }, { passive: true });
     document.addEventListener("touchmove", e => {
@@ -4560,7 +4574,7 @@ class Component extends DCLogic {
       const fast = Date.now() - t0 < 260;
       if (mode === "sheet" && el) {
         const node = el;
-        if (dy > 110 || (fast && dy > 50)) settle(node, "translateY(110%)", () => this.setState(node.id === "vp-award-sheet" ? { awardOpen: null } : { pinId: null }));
+        if (dy > 110 || (fast && dy > 50)) settle(node, "translateY(110%)", () => this.setState(node.id === "vp-award-sheet" ? { awardOpen: null } : node.id === "vp-points-sheet" ? { pointsOpen: false } : { pinId: null }));
         else settle(node, "translateY(0)");
       } else if (mode === "edge") {
         const back = this.backAction(), node = el, go = back && (dx > W() * 0.33 || (fast && dx > 60)) && Math.abs(dy) < 80;
@@ -5959,9 +5973,9 @@ class Component extends DCLogic {
       { tab: "home", kicker: "Welcome", title: "A quick tour", body: "Log your pins, find trades and climb the leaderboard." },
       { tab: "collection", kicker: "Collection", title: "Tap a pin to open it", body: "Tap a pin to mark it collected and see its rarity and who has it." },
       { tab: "collection", kicker: "Trading", title: "Extras and wants", body: "List your duplicates as extras and the pins you need as wants." },
-      { tab: "trade", trade: "matches", kicker: "Trade", title: "Find your swaps", body: "Find trades shows who has what you need. Send a swap or a gift." },
-      { tab: "leaderboard", kicker: "Ranks", title: "Climb the leaderboard", body: "Tap anyone to see their board and offer a swap." },
-      { tab: "leaderboard", kicker: "Points", title: "How points work", body: "Rarer pins are worth more, 1 to 8 points. Each trade or gift you give adds 1." },
+      { tab: "trade", trade: "matches", kicker: "Trade", title: "Find your swaps", body: "Find trades shows who has what you need. Send a swap or a gift, then both of you confirm after you meet." },
+      { tab: "leaderboard", kicker: "Ranks", title: "Climb the leaderboard", body: "Ranked by points. Tap anyone to see their board and offer a swap." },
+      { tab: "leaderboard", kicker: "Points", title: "How points work", body: "Rarer pins are worth more, 1 to 8 points, and each trade or gift you give adds 1. Your rank comes from your points." },
       { tab: "home", kicker: "Stay in the loop", title: "Alerts and badges", body: "Turn on notifications for messages, swaps and drops." },
       { tab: "home", kicker: "All set", title: "Happy collecting", body: "Replay this tour any time in Settings." }
     ];
@@ -6139,8 +6153,9 @@ class Component extends DCLogic {
     });
     groups.forEach(function(par){
       var bs=[].filter.call(par.children,function(c){return c.tagName==="BUTTON";}), sel=null, selBg="";
-      bs.forEach(function(b){ var tr=b.style.transition; b.style.transition="none"; b.classList.remove("vp-seg-btn"); var bg=getComputedStyle(b).backgroundColor; b.style.transition=tr;
-        if(!sel&&bg&&bg!=="transparent"&&!/rgba\(0, 0, 0, 0\)/.test(bg)){sel=b;selBg=bg;} b.classList.add("vp-seg-btn"); });
+      // the selected option carries its own background in its style; read it there (never flip classes, which flickers)
+      bs.forEach(function(b){ var bg=(b.style.backgroundColor||b.style.background||"").trim();
+        if(!sel&&bg&&bg!=="transparent"&&bg!=="none"&&!/rgba\(0, 0, 0, 0\)/.test(bg)){sel=b;selBg=bg;} if(!b.classList.contains("vp-seg-btn"))b.classList.add("vp-seg-btn"); });
       if(getComputedStyle(par).position==="static")par.style.position="relative";
       var bub=par.querySelector(":scope > .vp-seg-bub"), first=!bub;
       if(!bub){bub=document.createElement("div");bub.className="vp-seg-bub";bub.setAttribute("aria-hidden","true");par.appendChild(bub);}
@@ -6149,7 +6164,7 @@ class Component extends DCLogic {
       if(first)bub.style.transition="none";
       var nx="translateX("+sel.offsetLeft+"px)", moved=!first&&bub.style.transform&&bub.style.transform!==nx;
       bub.style.width=sel.offsetWidth+"px"; bub.style.transform=nx;
-      if(moved&&bub.animate)bub.animate([{scale:"1 1"},{scale:"1.14 .9",offset:.35},{scale:".97 1.03",offset:.72},{scale:"1 1"}],{duration:480,easing:"ease-out"});
+      if(moved&&bub.animate)bub.animate([{scale:"1 1"},{scale:"1.08 .94",offset:.35},{scale:".99 1.01",offset:.72},{scale:"1 1"}],{duration:460,easing:"ease-out"});
       if(first){void bub.offsetWidth;bub.style.transition="";}
     });
   }
