@@ -365,14 +365,18 @@ button:active,a:active{transform:scale(.965)}
 </sc-if>
 </div>
 
-<div style="display:flex;gap:12px;margin-bottom:14px">
-<div style="flex:1;background:var(--gold);color:var(--on-gold);border-radius:24px;padding:17px 16px">
-<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(22,24,28,.65);margin-bottom:8px">Secret bonus</div>
-<div style="font-family:'Caprasimo',serif;font-size:30px;line-height:1">{{ mySecretOwned }}<span style="font-size:16px;color:rgba(22,24,28,.55)">/{{ mySecretTotal }}</span></div>
+<div style="display:flex;gap:10px;margin-bottom:14px">
+<div style="flex:1;min-width:0;background:var(--gold);color:var(--on-gold);border-radius:24px;padding:16px 14px">
+<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;color:rgba(22,24,28,.65)">Secret</div>
+<div style="font-family:'Caprasimo',serif;font-size:28px;line-height:1">{{ mySecretOwned }}<span style="font-size:15px;color:rgba(22,24,28,.55)">/{{ mySecretTotal }}</span></div>
 </div>
-<div onClick="{{ goCollection }}" style="flex:1;background:var(--surface);border-radius:24px;padding:17px 16px;cursor:pointer">
-<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px">Still missing</div>
-<div style="font-family:'Caprasimo',serif;font-size:30px;line-height:1">{{ myMissing }}</div>
+<div onClick="{{ goCollection }}" style="flex:1;min-width:0;background:var(--surface);border-radius:24px;padding:16px 14px;cursor:pointer">
+<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;color:var(--ink3)">Missing</div>
+<div style="font-family:'Caprasimo',serif;font-size:28px;line-height:1">{{ myMissing }}</div>
+</div>
+<div onClick="{{ goTrade }}" style="flex:1;min-width:0;background:var(--blue-tint2);border-radius:24px;padding:16px 14px;cursor:pointer">
+<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;color:var(--navy-fg)">Traded</div>
+<div style="font-family:'Caprasimo',serif;font-size:28px;line-height:1;color:var(--navy)">{{ myTraded }}</div>
 </div>
 </div>
 
@@ -840,7 +844,7 @@ button:active,a:active{transform:scale(.965)}
 <div style="flex:1;background:rgba(255,255,255,.1);border-radius:18px;padding:12px 8px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">#{{ profPlace }}</div><div style="font-size:11.5px;color:rgba(255,255,255,.65);margin-top:5px">Rank</div></div>
 <div style="flex:1;background:rgba(255,255,255,.1);border-radius:18px;padding:12px 8px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">{{ profOwned }}/{{ profTotal }}</div><div style="font-size:11.5px;color:rgba(255,255,255,.65);margin-top:5px">Official</div></div>
 <div style="flex:1;background:rgba(255,255,255,.1);border-radius:18px;padding:12px 8px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">{{ profSecret }}/{{ profSecretTotal }}</div><div style="font-size:11.5px;color:rgba(255,255,255,.65);margin-top:5px">Secret</div></div>
-<div style="flex:1;background:var(--gold);color:var(--on-gold);border-radius:18px;padding:12px 8px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">{{ profScore }}</div><div style="font-size:11.5px;color:rgba(22,24,28,.7);margin-top:5px">Points</div></div>
+<div onClick="{{ openPoints }}" style="cursor:pointer;flex:1;background:var(--gold);color:var(--on-gold);border-radius:18px;padding:12px 8px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">{{ profScore }}</div><div style="font-size:11.5px;color:rgba(22,24,28,.7);margin-top:5px">Points</div></div>
 </div>
 <div style="display:flex;align-items:center;gap:10px">
 <div style="flex:none;padding:4px 11px;border-radius:999px;background:{{ profRankBg }};color:{{ profRankFg }};font-size:11.5px;font-weight:800">{{ profRank }}</div>
@@ -1087,6 +1091,10 @@ Only you see this
 <div style="flex:1;background:var(--surface);border-radius:20px;padding:14px">
 <div style="font-family:'Caprasimo',serif;font-size:22px;line-height:1">{{ detailTheyNeed }}</div>
 <div style="font-size:12.5px;line-height:1.35;color:var(--ink2);margin-top:5px">of your extras they want</div>
+</div>
+<div style="flex:1;background:var(--blue-tint2);border-radius:20px;padding:14px">
+<div style="font-family:'Caprasimo',serif;font-size:22px;line-height:1;color:var(--navy)">{{ detailTraded }}</div>
+<div style="font-size:12.5px;line-height:1.35;color:var(--ink2);margin-top:5px">trades made</div>
 </div>
 </div>
 <div style="display:flex;gap:10px;margin-bottom:22px">
@@ -1368,8 +1376,12 @@ Only you see this
 <sc-if value="{{ swapOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:8;background:var(--bg);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:56px max(20px, calc((100% - 700px) / 2)) 24px;animation:vpPanel .24s cubic-bezier(.2,.8,.3,1) both">
 <button onClick="{{ closeSwap }}" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(22,24,28,.08),0 4px 14px rgba(22,24,28,.08);border:1px solid var(--line2);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Cancel</button>
-<div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1.05;margin-bottom:6px">Swap with {{ swapName }}</div>
-<p style="margin:0 0 20px;font-size:13px;line-height:1.5;color:var(--ink2)">Pick what you'd bring and what you'd like back. Nothing moves on either board until you both confirm at the meetup.</p>
+<div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1.05;margin-bottom:12px">{{ swapTitle }}</div>
+<div style="display:flex;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:14px">
+<button onClick="{{ swapModeSwap }}" style="flex:1;height:38px;border:none;border-radius:999px;background:{{ swapTabSwapBg }};color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer;box-shadow:{{ swapTabSwapSh }}">Swap</button>
+<button onClick="{{ swapModeGift }}" style="flex:1;height:38px;border:none;border-radius:999px;background:{{ swapTabGiftBg }};color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer;box-shadow:{{ swapTabGiftSh }}">Gift</button>
+</div>
+<p style="margin:0 0 20px;font-size:13px;line-height:1.5;color:var(--ink2)">{{ swapHint }}</p>
 
 <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">You bring</div>
@@ -1389,6 +1401,7 @@ Only you see this
 </sc-for>
 </div>
 
+<sc-if value="{{ swapIsSwap }}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">You want back</div>
 <div style="font-size:12px;font-weight:800;color:var(--gold-deep)">{{ swapGetCount }} selected</div>
@@ -1406,8 +1419,9 @@ Only you see this
 </div>
 </sc-for>
 </div>
+</sc-if>
 <input value="{{ swapNote }}" onInput="{{ onSwapNote }}" maxlength="200" placeholder="Add a note (optional), e.g. Rand at noon?" style="width:100%;height:48px;box-sizing:border-box;margin-bottom:12px;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none">
-<button onClick="{{ sendSwap }}" style="width:100%;height:50px;border:none;border-radius:999px;background:{{ swapBtnBg }};color:{{ swapBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">Send swap request</button>
+<button onClick="{{ sendSwap }}" style="width:100%;height:50px;border:none;border-radius:999px;background:{{ swapBtnBg }};color:{{ swapBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">{{ swapSendLabel }}</button>
 </div>
 </sc-if>
 
@@ -1640,7 +1654,7 @@ Only you see this
 </div>
 </sc-if>
 <sc-if value="{{ noBlocked }}" hint-placeholder-val="{{ true }}">
-<div style="font-size:13px;line-height:1.5;color:var(--ink2)">You haven't blocked anyone. You can block someone from the ⋯ menu in a conversation.</div>
+<div style="font-size:13px;line-height:1.5;color:var(--ink2)">Block someone from the ⋯ menu in a chat.</div>
 </sc-if>
 </div>
 </sc-if>
@@ -1666,24 +1680,26 @@ Only you see this
 </div>
 </sc-if>
 </sc-if>
-<button onClick="{{ sec_group.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<a href="https://groupme.com/join_group/113953985/wTyqZvW5" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:11px 16px;color:var(--ink);text-decoration:none;font-family:'Figtree',system-ui,sans-serif">
 <div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--gold-tint2);color:var(--gold-deep);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg></div>
 <div style="flex:1;min-width:0">
 <div style="font-size:14.5px;font-weight:700">Club GroupMe</div>
+<div style="font-size:12px;color:var(--ink3);margin-top:1px">Drop news and questions</div>
 </div>
-<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_group.rot }}deg);transition:transform .2s ease">›</div>
-</button>
-<sc-if value="{{ sec_group.open }}" hint-placeholder-val="{{ false }}">
-<div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
-<div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px;text-wrap:pretty">Pin drops are announced here first, often on short notice. It's also the place to ask an officer a question, suggest a pin, or report a problem with the app.</div>
-<a href="https://groupme.com/join_group/113953985/wTyqZvW5" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;box-sizing:border-box;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;text-decoration:none">Join the GroupMe <span style="font-size:15px">↗</span></a>
-</div>
-</sc-if>
+<div style="flex:none;color:var(--ink4);font-size:14px;font-weight:800">↗</div>
+</a>
 <div style="height:6px;margin-top:6px;border-top:1px solid var(--line2)"></div>
 <button onClick="{{ tourReplay }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
 <div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--gold-tint2);color:var(--gold-deep);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg></div>
 <div style="flex:1;min-width:0">
 <div style="font-size:14.5px;font-weight:700">App tour</div>
+</div>
+<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800">›</div>
+</button>
+<button onClick="{{ openPoints }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
+<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--gold-tint2);color:var(--gold-deep);display:flex;align-items:center;justify-content:center"><span style="font-family:'Caprasimo',serif;font-size:15px">#</span></div>
+<div style="flex:1;min-width:0">
+<div style="font-size:14.5px;font-weight:700">How points work</div>
 </div>
 <div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800">›</div>
 </button>
@@ -1696,20 +1712,11 @@ Only you see this
 </button>
 <sc-if value="{{ sec_about.open }}" hint-placeholder-val="{{ false }}">
 <div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
-<div style="display:flex;flex-direction:column;gap:12px;padding:6px 0 14px">
-<div>
-<div style="font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin-bottom:3px">Club members see</div>
-<div style="font-size:13px;line-height:1.45;color:var(--ink2)">Your display name, handle, class year, Instagram if you add it, and your board.</div>
-</div>
-<div>
-<div style="font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin-bottom:3px">Only you see</div>
-<div style="font-size:13px;line-height:1.45;color:var(--ink2)">Your swap history and the swap ratings you leave.</div>
-</div>
-<div>
-<div style="font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin-bottom:3px">Officers see</div>
-<div style="font-size:13px;line-height:1.45;color:var(--ink2)">Your Vanderbilt email, reports you send or receive, and help messages.</div>
-</div>
-<div style="font-size:13px;line-height:1.45;color:var(--ink2)">VPCC never sells your data or shows ads.</div>
+<div style="display:flex;flex-direction:column;gap:9px;padding:8px 0 14px">
+<div style="display:flex;gap:10px;font-size:13px;line-height:1.4"><div style="flex:none;width:74px;font-weight:800;color:var(--ink)">Members</div><div style="flex:1;color:var(--ink2)">Name, handle, class, Instagram, board</div></div>
+<div style="display:flex;gap:10px;font-size:13px;line-height:1.4"><div style="flex:none;width:74px;font-weight:800;color:var(--ink)">Only you</div><div style="flex:1;color:var(--ink2)">Swap history</div></div>
+<div style="display:flex;gap:10px;font-size:13px;line-height:1.4"><div style="flex:none;width:74px;font-weight:800;color:var(--ink)">Officers</div><div style="flex:1;color:var(--ink2)">Email, reports, help messages</div></div>
+<div style="display:flex;gap:10px;font-size:13px;line-height:1.4"><div style="flex:none;width:74px;font-weight:800;color:var(--ink)">Never</div><div style="flex:1;color:var(--ink2)">Ads or selling your data</div></div>
 </div>
 <button onClick="{{ openPolicy }}" style="width:100%;height:46px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">Privacy policy & community rules</button>
 <div style="font-size:12.5px;color:var(--ink4);text-align:center;margin-top:12px">Vandy Pinboard · Version {{ appVersion }}</div>
@@ -1751,8 +1758,9 @@ Only you see this
 </button>
 <sc-if value="{{ sec_acct.open }}" hint-placeholder-val="{{ false }}">
 <div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<sc-if value="{{ needsBackupCode }}" hint-placeholder-val="{{ false }}">
 <div style="font-size:13px;font-weight:800;margin-bottom:4px">Back up my board</div>
-<div style="font-size:12.5px;line-height:1.45;color:var(--ink2);margin-bottom:10px">Your board lives on this phone. Save a backup code in Notes so you can bring your pins, lists and profile to a new phone.</div>
+<div style="font-size:12.5px;line-height:1.45;color:var(--ink2);margin-bottom:10px">Save a code in Notes to move your board to a new phone.</div>
 <button onClick="{{ saveBackup }}" style="width:100%;height:46px;margin-bottom:9px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">{{ backupLabel }}</button>
 <sc-if value="{{ showBackupText }}" hint-placeholder-val="{{ false }}">
 <textarea readonly value="{{ backupCode }}" rows="3" onFocus="{{ selectAll }}" style="width:100%;box-sizing:border-box;padding:10px 14px;margin-bottom:9px;font:inherit;font-size:12px;line-height:1.35;color:var(--ink2);background:var(--card);border:1.5px solid var(--line);border-radius:18px;outline:none;resize:none;word-break:break-all"></textarea>
@@ -1764,6 +1772,7 @@ Only you see this
 <textarea value="{{ restoreText }}" onInput="{{ onRestoreText }}" rows="3" placeholder="Paste your backup code" autocapitalize="off" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box;padding:10px 14px;margin-bottom:6px;font:inherit;font-size:16px;line-height:1.35;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:18px;outline:none;resize:none"></textarea>
 <div style="min-height:18px;margin:0 4px 6px;font-size:12.5px;line-height:1.4;font-weight:600;color:{{ restoreNoteColor }}">{{ restoreNote }}</div>
 <button onClick="{{ doRestore }}" style="width:100%;height:46px;margin-bottom:12px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">{{ restoreLabel }}</button>
+</sc-if>
 </sc-if>
 <sc-if value="{{ canChangePw }}" hint-placeholder-val="{{ false }}">
 <sc-if value="{{ cpClosed }}" hint-placeholder-val="{{ true }}">
@@ -1835,6 +1844,30 @@ Only you see this
 </div>
 </sc-if>
 
+
+<sc-if value="{{ pointsSheet }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;z-index:40">
+<div onClick="{{ closePoints }}" style="position:absolute;inset:0;background:rgba(22,24,28,.44);backdrop-filter:blur(2px);animation:vpVeil .22s ease both"></div>
+<div style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;max-height:88%;overflow-y:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 24px 30px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .3s cubic-bezier(.2,.85,.3,1) both">
+<div style="width:42px;height:4.5px;border-radius:999px;background:var(--line);margin:0 auto 18px"></div>
+<div style="font-family:'Caprasimo',serif;font-size:27px;line-height:1.1">How points work</div>
+<div style="display:flex;gap:10px;margin:16px 0 20px">
+<div style="flex:1;background:var(--gold);color:var(--on-gold);border-radius:18px;padding:12px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:24px;line-height:1">{{ ptsTotal }}</div><div style="font-size:12px;margin-top:4px;color:rgba(22,24,28,.7)">Your points</div></div>
+<div style="flex:1;background:var(--surface);border-radius:18px;padding:12px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:24px;line-height:1">{{ ptsPins }}</div><div style="font-size:12px;margin-top:4px;color:var(--ink3)">from pins</div></div>
+<div style="flex:1;background:var(--blue-tint2);border-radius:18px;padding:12px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:24px;line-height:1;color:var(--navy)">{{ ptsTrade }}</div><div style="font-size:12px;margin-top:4px;color:var(--ink3)">from trading</div></div>
+</div>
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">Every pin you own</div>
+<div style="background:var(--card);border-radius:20px;padding:6px 16px;margin-bottom:8px">
+<sc-for list="{{ ptsTiers }}" as="t" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line2)"><div style="width:12px;height:12px;border-radius:4px;flex:none;background:{{ t.ring }}"></div><div style="flex:1;font-size:14.5px;font-weight:700">{{ t.key }}</div><div style="font-size:12.5px;color:var(--ink4);margin-right:10px">{{ t.who }}</div><div style="font-family:'Caprasimo',serif;font-size:17px">{{ t.pts }}</div></div></sc-for>
+</div>
+<div style="font-size:13px;line-height:1.45;color:var(--ink3);margin:0 0 18px 4px">Rarity is live: the fewer collectors own a pin, the more it's worth. Secret pins count the same way.</div>
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">Trading</div>
+<div style="background:var(--blue-tint2);border-radius:20px;padding:13px 16px;margin-bottom:18px;display:flex;align-items:center;gap:10px"><div style="flex:1;font-size:14.5px;font-weight:700;color:var(--navy)">Each trade or gift you give</div><div style="font-family:'Caprasimo',serif;font-size:17px;color:var(--navy)">+{{ ptsPerTrade }}</div></div>
+<div style="font-size:13px;line-height:1.45;color:var(--ink3);margin:0 0 20px 4px">Trading the same pin back and forth doesn't count, and two people earn at most one trade point with each other per week. Ties go to whoever has more official pins.</div>
+<button onClick="{{ closePoints }}" style="width:100%;height:48px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Close</button>
+</div>
+</div>
+</sc-if>
 
 <sc-if value="{{ celebrateOn }}" hint-placeholder-val="{{ false }}">
 <div onClick="{{ closeCelebrate }}" style="position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;text-align:center;background:radial-gradient(120% 80% at 50% 40%, rgba(35,56,74,.92), rgba(12,18,24,.97));color:#ffffff;animation:vpVeil .3s ease both">
@@ -2859,7 +2892,7 @@ function classYearList(cur) {
 }
 function memberFrom(u) {
   return { id: u.id, name: u.name || "Collector", handle: u.handle || "", classYear: u.classYear || "", instagram: u.instagram || "", favoritePin: u.favoritePin || null,
-    owned: new Set(u.owned || []), wants: u.wants || [], extras: u.extras || [], extraCounts: u.extraCounts || {}, officer: !!u.officer };
+    owned: new Set(u.owned || []), wants: u.wants || [], extras: u.extras || [], extraCounts: u.extraCounts || {}, officer: !!u.officer, traded: Number(u.traded || 0) };
 }
 function pushSupported() { return !!(PUSH_BASE && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window); }
 function b64uToBytes(s) { s = String(s).replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
@@ -2886,6 +2919,7 @@ const TIERS = [
   { key: "Uncommon", max: 0.50, pts: 2, color: "var(--gold-deep)", bg: "var(--gold-tint2)", ring: "#3f9d5f" },
   { key: "Common", max: 1.01, pts: 1, color: "var(--ink2)", bg: "var(--line2)", ring: "#b4ada0" }
 ];
+const TRADE_PTS = 1;  // points for each completed trade or gift you give (counted on the server, with anti-farming rules)
 const START_SHARE = { 1: 0.6, 1.5: 0.3, 2: 0.12 };  // officers' optional starting guess for official pins
 const SECRET_START = 0.15;                           // secret pins weren't advertised, so they start out Rare
 const tierByName = n => TIERS.find(t => t.key === n) || TIERS[2];
@@ -3127,17 +3161,22 @@ class Component extends DCLogic {
   favImg(person) { const f = person && person.favoritePin && BY_ID[person.favoritePin]; return f && f.img && person.owned && person.owned.has(f.id) ? f.img : ""; }
   everyone() { return [this.me()].concat(OTHERS); }
 
+  tradedCount(person) {
+    if (person && person.isMe) return this.online() ? Number(this.state.tradedNet || 0) : 0;
+    return Number((person && person.traded) || 0);
+  }
   statsFor(person, year) {
     const officials = year === "Overall" ? OFFICIAL : OFFICIAL.filter(p => p.year === year);
     const secrets = year === "Overall" ? SECRET : SECRET.filter(p => p.year === year);
     const ownedOfficial = officials.filter(p => person.owned.has(p.id));
     const rt = rarityTable(this.everyone());
     const score = officials.concat(secrets).filter(p => person.owned.has(p.id)).reduce((n, p) => n + ((rt[p.id] || {}).pts || 0), 0);
+    const traded = this.tradedCount(person), pinPts = score;
     const pct = officials.length ? (ownedOfficial.length / officials.length) * 100 : 0;
     let rank = "Bronze";
     for (const [t, r] of RANKS) { if (pct / 100 >= t) { rank = r; break; } }
     return {
-      owned: ownedOfficial.length, total: officials.length, pct, rank, score,
+      owned: ownedOfficial.length, total: officials.length, pct, rank, score: pinPts + traded * TRADE_PTS, pinPts, traded, tradePts: traded * TRADE_PTS,
       rarity: ownedOfficial.reduce((s, p) => s + (p.rarity || 0), 0),
       secretOwned: secrets.filter(p => person.owned.has(p.id)).length,
       secretTotal: secrets.length,
@@ -3542,6 +3581,12 @@ class Component extends DCLogic {
     });
     return {
       swapOpen: true, swapName: other.name, swapInitial: other.name.charAt(0),
+      ...(gift => ({ swapIsSwap: !gift, swapTitle: (gift ? "Gift to " : "Swap with ") + other.name,
+        swapHint: gift ? "Pick the pins you're giving. You earn a trade point once " + other.name + " accepts and you hand them over." : "Pick what you bring and what you want back. Boards update once you both confirm at the meetup.",
+        swapTabSwapBg: gift ? "transparent" : "var(--bg)", swapTabGiftBg: gift ? "var(--bg)" : "transparent",
+        swapTabSwapSh: gift ? "none" : "0 1px 4px rgba(22,24,28,.12)", swapTabGiftSh: gift ? "0 1px 4px rgba(22,24,28,.12)" : "none",
+        swapModeSwap: () => this.setState({ swapMode: "swap" }), swapModeGift: () => this.setState({ swapMode: "gift", swapGet: [] }),
+        swapSendLabel: gift ? "Send gift" : "Send swap request" }))(s.swapMode === "gift"),
       swapGiveList: give.map(p => tile(p, s.swapGive.indexOf(p.id) > -1, () => this.setState({
         swapGive: s.swapGive.indexOf(p.id) > -1 ? s.swapGive.filter(x => x !== p.id) : s.swapGive.concat(p.id)
       }))),
@@ -3554,7 +3599,7 @@ class Component extends DCLogic {
       swapReady: s.swapGive.length > 0 || s.swapGet.length > 0,
       swapBtnBg: (s.swapGive.length || s.swapGet.length) ? "var(--gold)" : "var(--surface4)",
       swapBtnFg: (s.swapGive.length || s.swapGet.length) ? "var(--on-gold)" : "var(--ink5)",
-      closeSwap: () => this.setState({ swapWith: null, swapGive: [], swapGet: [] }),
+      closeSwap: () => this.setState({ swapWith: null, swapGive: [], swapGet: [], swapMode: "swap" }),
       sendSwap: () => {
         if (!s.swapGive.length && !s.swapGet.length) return;
         if (this.online()) {
@@ -3562,15 +3607,15 @@ class Component extends DCLogic {
           if (hit) return this.setState({ toast: "Not sent — reword “" + hit + "” in your note" });
           apiCall("POST", "/swaps", { to: other.id, give: s.swapGive, get: s.swapGet, note }).then(r => {
             if (!r.ok) return this.setState({ toast: r.data.error || "Not sent. Try again." });
-            this.setState({ swapWith: null, swapGive: [], swapGet: [], swapNote: "", toast: "Swap request sent to " + other.name }, () => this.syncAll());
+            this.setState({ swapWith: null, swapGive: [], swapGet: [], swapNote: "", toast: (s.swapMode === "gift" ? "Gift offered to " : "Swap request sent to ") + other.name, swapMode: "swap" }, () => this.syncAll());
           });
           return;
         }
         this.setState({
           swaps: s.swaps.concat({ id: "s" + Date.now(), with: other.id, give: s.swapGive, get: s.swapGet }),
           requested: s.requested.indexOf(other.id) > -1 ? s.requested : s.requested.concat(other.id),
-          swapWith: null, swapGive: [], swapGet: [],
-          toast: "Swap request sent to " + other.name
+          swapWith: null, swapGive: [], swapGet: [], swapMode: "swap",
+          toast: (s.swapMode === "gift" ? "Gift offered to " : "Swap request sent to ") + other.name
         });
       }
     };
@@ -3977,6 +4022,9 @@ class Component extends DCLogic {
     const awards = this.awards();
     return {
       profScore: this.statsFor(me, "Overall").score,
+      pointsSheet: !!s.pointsOpen, openPoints: () => this.setState({ pointsOpen: true }), closePoints: () => this.setState({ pointsOpen: false }),
+      ptsTotal: st.score, ptsPins: st.pinPts, ptsTrade: st.tradePts, ptsPerTrade: TRADE_PTS,
+      ptsTiers: TIERS.slice().reverse().map((t, i, a) => ({ key: t.key, pts: t.pts + " pt" + (t.pts === 1 ? "" : "s"), ring: t.ring, who: i === 0 ? "most own it" : i === a.length - 1 ? "almost no one" : "" })),
       profName: me.name, profOfficer: !!s.officer, profHandle: me.handle, profClass: classLabel(me.classYear) || "Collector",
       profInstagram: s.instagram,
       profInitial: me.name.charAt(0).toUpperCase(),
@@ -4062,7 +4110,7 @@ class Component extends DCLogic {
       detailRank: st.rank, detailRankBg: RANK_BG[st.rank], detailRankFg: RANK_COLOR[st.rank],
       detailSecret: st.secretOwned, detailSecretTotal: st.secretTotal,
       detailPlace: place, detailIsMe: !!person.isMe, detailNotMe: !person.isMe,
-      detailTheyHave: theyHave, detailTheyNeed: theyNeed,
+      detailTheyHave: theyHave, detailTheyNeed: theyNeed, detailTraded: st.traded,
       detailWants: pthumbs(person.wants), detailExtras: pthumbs(person.extras, person.extraCounts || {}),
       detailHasWants: (person.wants || []).length > 0, detailHasExtras: (person.extras || []).length > 0,
       detailRequested: this.state.requested.indexOf(id) > -1,
@@ -4175,7 +4223,7 @@ class Component extends DCLogic {
       myOwned: st.owned, myTotal: st.total, myPct: st.pct.toFixed(0),
       myRank: st.rank, myRankBg: RANK_BG[st.rank], myRankFg: RANK_COLOR[st.rank],
       myMissing: st.total - st.owned,
-      mySecretOwned: st.secretOwned, mySecretTotal: st.secretTotal,
+      mySecretOwned: st.secretOwned, mySecretTotal: st.secretTotal, myTraded: st.traded, goTrade: () => this.setState({ tab: "trade" }),
       myPlace: mine.place, boardCount: rows.length,
       hasAhead: !!ahead,
       aheadName: ahead ? ahead.person.name : "",
@@ -4453,7 +4501,7 @@ class Component extends DCLogic {
       if (y0 == null) return; y0 = null;
       if (dy * 0.6 < PULL) { hide(); return; }
       busy = true; show("Refreshing…", PULL, true);
-      if (this.online()) { this.syncAll(); apiCall("GET", "/me").then(r => { if (r.ok) this.setState({ verified: !!r.data.user.verified, officer: !!r.data.user.officer }, () => this.persist()); }); }
+      if (this.online()) { this.syncAll(); apiCall("GET", "/me").then(r => { if (r.ok) this.setState({ verified: !!r.data.user.verified, officer: !!r.data.user.officer, tradedNet: Number(r.data.user.traded || 0) }, () => this.persist()); }); }
       setTimeout(() => { busy = false; show("✓ Up to date", PULL, true); setTimeout(hide, 700); }, 900);
     };
     document.addEventListener("touchstart", this._ptrStart, { passive: true });
@@ -4841,7 +4889,7 @@ class Component extends DCLogic {
   applyUser(u, extra) {
     const patch = Object.assign({ uid: u.id, displayName: u.name, handle: u.handle, classYear: u.classYear || this.state.classYear, instagram: u.instagram || "",
       favoritePin: u.favoritePin || null, owned: new Set(u.owned || []), wants: u.wants || [], extras: u.extras || [], extraCounts: u.extraCounts || {},
-      history: Array.isArray(u.history) ? u.history : [], email: u.email, acctEmail: u.email, verified: !!u.verified, officer: !!u.officer, hasAccount: true, stage: "app", authBusy: false, authError: "" }, extra || {});
+      history: Array.isArray(u.history) ? u.history : [], email: u.email, acctEmail: u.email, verified: !!u.verified, officer: !!u.officer, tradedNet: Number(u.traded || 0), hasAccount: true, stage: "app", authBusy: false, authError: "" }, extra || {});
     this._boardSig = JSON.stringify({ owned: u.owned, wants: u.wants, extras: u.extras, extraCounts: u.extraCounts, history: u.history, instagram: u.instagram || "", favoritePin: u.favoritePin || null, name: u.name, handle: u.handle, classYear: u.classYear });
     try { localStorage.removeItem("vp-dirty"); } catch (e) {}
     this.setState(patch, () => { this.persist(); this.linkPush(); this.syncAll(true); });
@@ -5072,6 +5120,7 @@ class Component extends DCLogic {
       backupLabel: s.backupDone ? "Backup ready ✓" : "Save backup code",
       showBackupText: !!s.backupCode, backupCode: s.backupCode || "",
       selectAll: e => { try { e.target.focus(); e.target.setSelectionRange(0, 1e6); } catch (x) {} },
+      needsBackupCode: !(this.online() && this.state.hasAccount),
       saveBackup: () => {
         const code = make();
         const text = "My Vandy Pinboard backup (" + todayISO() + "). In Pinboard: Profile → Settings → Account → Restore from a backup code.\n\n" + code;
@@ -5779,6 +5828,7 @@ class Component extends DCLogic {
       { tab: "collection", kicker: "Trading", title: "Extras and wants", body: "On a pin you own, tap I have an extra to trade to list your duplicate. On one you're missing, tap I'm looking for this so collectors with an extra can find you." },
       { tab: "trade", trade: "matches", kicker: "Trade", title: "Find your swaps", body: "Find trades lists people who have pins you want and want pins you have. Send a swap request, message them, then accept when you meet up." },
       { tab: "leaderboard", kicker: "Ranks", title: "Climb the leaderboard", body: "Every pin is worth points, and rarer pins are worth more. Secret pins count too. Tap anyone to see their board and offer a swap, or switch to Most pins for a straight count." },
+      { tab: "leaderboard", kicker: "Points", title: "How points work", body: "Rarer pins are worth more (1 to 8 points). Each completed trade or gift you give adds 1 point. See the details any time in Settings → How points work." },
       { tab: "home", kicker: "Stay in the loop", title: "Alerts and badges", body: "Turn on notifications to hear about messages, swap requests and pins that match your list. Red badges show what's new, and drops appear on Home." },
       { tab: "home", kicker: "All set", title: "Happy collecting", body: "You can replay this tour any time from Profile → Settings → App tour." }
     ];

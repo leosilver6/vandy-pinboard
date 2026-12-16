@@ -291,7 +291,31 @@ export class Club {
     return { id: u.id, name: u.name, handle: u.handle, classYear: u.class_year, instagram: u.instagram || "", favoritePin: u.fav || null,
       owned: parse(u.owned, []), wants: parse(u.wants, []), extras: parse(u.extras, []), extraCounts: parse(u.counts, {}), verified, officer: !!u.officer, updated: u.updated };
   }
-  privateUser(u) { return Object.assign(this.publicUser(u), { email: u.email, history: parse(u.history, []) }); }
+  privateUser(u) { return Object.assign(this.publicUser(u), { email: u.email, history: parse(u.history, []), traded: (this.tradeCounts()[u.id] || 0) }); }
+  // Trade points: each completed swap or gift earns 1 point for every person who gave at least one pin in it.
+  // Anti-farming: a swap only counts for a giver if it moves a pin they haven't already earned a point for
+  // giving to that same person, that isn't a pin they got from that person (no passing pins back and forth),
+  // and the same two people earn at most one counted trade with each other per week.
+  tradeCounts() {
+    if (this._tc && Date.now() - this._tcAt < 15000) return this._tc;
+    const WEEK = 7 * 24 * 3600 * 1000, counts = {}, earned = {}, gotFrom = {}, pairLast = {};
+    const rows = this.rows("SELECT from_id, to_id, give, get, updated FROM swaps WHERE status = 'completed' ORDER BY updated ASC, id ASC");
+    for (const w of rows) {
+      const legs = [[w.from_id, w.to_id, parse(w.give, [])], [w.to_id, w.from_id, parse(w.get, [])]];
+      for (const [giver, taker, pins] of legs) {
+        if (!pins.length) continue;
+        const mine = earned[giver] = earned[giver] || new Set();
+        const bounced = gotFrom[giver + ">" + taker] || new Set();
+        const fresh = pins.filter(p => !mine.has(p + ">" + taker) && !bounced.has(p));
+        const pair = [giver, taker].sort().join("|") + ":" + giver;
+        if (fresh.length && !(pairLast[pair] && w.updated - pairLast[pair] < WEEK)) {
+          counts[giver] = (counts[giver] || 0) + 1; pairLast[pair] = w.updated; fresh.forEach(p => mine.add(p + ">" + taker));
+        }
+        const g = gotFrom[taker + ">" + giver] = gotFrom[taker + ">" + giver] || new Set(); pins.forEach(p => g.add(p));
+      }
+    }
+    this._tc = counts; this._tcAt = Date.now(); return counts;
+  }
 
   async newSession(uid) {
     const token = rand(32);
@@ -605,7 +629,8 @@ export class Club {
           .filter(x => !x.deleted || since > 0);
         const blocks = this.rows("SELECT bid FROM blocks WHERE uid = ?", u.id).map(b => b.bid);
         const muted = this.rows("SELECT mid FROM mutes WHERE uid = ?", u.id).map(b => b.mid);
-        return json({ members: list.map(x => this.publicUser(x)), blocked: blocks, muted, now: Date.now() });
+        const tc = this.tradeCounts();
+        return json({ members: list.map(x => Object.assign(this.publicUser(x), x.deleted ? {} : { traded: tc[x.id] || 0 })), blocked: blocks, muted, now: Date.now() });
       }
       if (path === "/handle" && m === "GET") {
         const h = "@" + str(url.searchParams.get("h"), 21).toLowerCase().replace(/^@/, "");
@@ -683,7 +708,7 @@ export class Club {
         const allowed = { accept: mineIn && sw.status === "pending", decline: mineIn && sw.status === "pending", cancel: !mineIn && ["pending", "accepted"].includes(sw.status), complete: sw.status === "accepted" };
         if (!allowed[a]) fail(409, "That swap was already updated.");
         const status = { accept: "accepted", decline: "declined", cancel: "cancelled", complete: "completed" }[a];
-        this.run("UPDATE swaps SET status = ?, updated = ? WHERE id = ?", status, this.now(), sw.id);
+        this.run("UPDATE swaps SET status = ?, updated = ? WHERE id = ?", status, this.now(), sw.id); this._tc = null;
         const other = mineIn ? sw.from_id : sw.to_id;
         if (a === "accept") await this.pushTo(other, { title: u.name + " accepted your swap", body: "Message them in Pinboard to pick a time.", tag: "swap-" + sw.id, url: "./" });
         return json({ ok: true, status });
