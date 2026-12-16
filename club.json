@@ -1,6 +1,6 @@
 {
   "_help": "Edit this file to update the app for everyone. Guide: see README.md, section 'Updating club content'.",
-  "updated": "2026-12-16T23:49:17.126Z",
+  "updated": "2026-12-16T23:53:24.119Z",
   "seasons": ["2026-27", "2025-26"],
   "pins": [
     {"id": "home-sweet-home", "name": "Home Sweet Home", "season": "2025-26", "secret": false, "rarity": 1},
@@ -37,7 +37,7 @@
     {"id": "computing-for-all", "name": "Computing for All", "season": "2025-26", "secret": false, "rarity": 1},
     {"id": "graduate", "name": "Graduate", "season": "2025-26", "secret": true, "rarity": 2, "image": null},
     {"id": "arbor-day", "name": "Arbor Day", "season": "2025-26", "secret": false, "rarity": 1.5},
-    {"id": "2026-graduation", "name": "2026 Graduation", "season": "2025-26", "secret": true, "rarity": 1, "image": null},
+    {"id": "2026-graduation", "name": "2026 Graduation", "season": "2025-26", "secret": true, "rarity": 1, "image": "pins/2026-graduation.jpg?v=1797465204119"},
     {"id": "welcome-to-vanderbilt", "name": "Welcome to Vanderbilt", "season": "2026-27", "secret": false, "rarity": null},
     {"id": "move-crew", "name": "Move Crew", "season": "2026-27", "secret": true, "rarity": null},
     {"id": "class-of-2030", "name": "Class of 2030", "season": "2026-27", "secret": true, "rarity": null},
