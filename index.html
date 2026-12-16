@@ -2012,6 +2012,7 @@ Only you see this
 </div>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 6px">{{ aFormTitle }}</div>
 <label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Award name</label><input value="{{ aName }}" onInput="{{ onAName }}" placeholder="Double Digits" style="width:100%;height:50px;box-sizing:border-box;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px">
+<label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Description <span style="text-transform:none;letter-spacing:0;font-weight:600;color:var(--ink4)">(optional)</span></label><input value="{{ aDesc }}" onInput="{{ onADesc }}" placeholder="{{ aDescHint }}" maxlength="120" style="width:100%;height:50px;box-sizing:border-box;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px">
 <label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Unlocks when a collector…</label>
 <select value="{{ aType }}" onChange="{{ onAType }}" style="width:100%;height:50px;box-sizing:border-box;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px">
 <option value="count">owns a number of official pins</option>
@@ -5143,7 +5144,7 @@ class Component extends DCLogic {
     const repo = ghRepo();
     const ghCall = (method, path, body) => ghFetch(token, "/repos/" + (repo ? repo.o + "/" + repo.r : "") + path, Object.assign({ method }, body ? { body: JSON.stringify(body) } : {}));
     const aPins = s.aPins || [];
-    const resetAward = { aEdit: null, aName: "", aMark: "", aValue: "", aType: "count", aPins: [], aSeason: "", aIcon: "", aArt: null, aArtGone: false };
+    const resetAward = { aEdit: null, aName: "", aMark: "", aValue: "", aType: "count", aPins: [], aSeason: "", aIcon: "", aDesc: "", aArt: null, aArtGone: false };
     const resetPin = { pEdit: null, pName: "", pSecret: false, pRarity: 1, pImg: null, pSeason: "" };
     return {
       officerSub: signedIn ? "Signed in · Control Center" : "Admins only",
@@ -5425,7 +5426,12 @@ class Component extends DCLogic {
         if (seasons.indexOf(v) > -1) return fail(v + " already exists.");
         this.ccSave(d => { d.seasons = [v].concat(d.seasons || []); }, "Start season " + v).then(() => this.setState({ newSeason: "" })).catch(() => {});
       },
-      aName: s.aName || "", onAName: set("aName"),
+      aName: s.aName || "", onAName: set("aName"), aDesc: s.aDesc || "", onADesc: set("aDesc"),
+      aDescHint: (() => { const t = aType, v = Math.round(Number(s.aValue)) || 0;
+        if (t === "season") return "Complete the " + (s.aSeason || seasons[0]) + " official set";
+        if (t === "pins") { const n = aPins.map(pinName); return n.length < 2 ? "Own every pin you pick below" : "Own " + (n.length > 3 ? n.length + " specific pins" : n.slice(0, -1).join(", ") + " and " + n.slice(-1)); }
+        if (!v) return "Written for you from the rule";
+        return t === "percent" ? "Collect " + v + "% of the official catalog" : t === "swaps" ? "Complete " + v + " swap" + (v === 1 ? "" : "s") : t === "groups" ? (v === 1 ? "Trade with someone outside your group" : "Trade with collectors from " + v + " other groups") : t === "secrets" ? "Find " + v + " secret pin" + (v === 1 ? "" : "s") : "Own " + v + " official pin" + (v === 1 ? "" : "s"); })(),
       ...(() => {
         const ex = s.aEdit ? (club.awards || []).find(x => x.id === s.aEdit) : null;
         const artUrl = s.aArt ? s.aArt.dataUrl : (!s.aArtGone && ex && typeof ex.image === "string" ? ex.image : "");
@@ -5469,12 +5475,14 @@ class Component extends DCLogic {
           desc = aType === "percent" ? "Collect " + v + "% of the official catalog" : aType === "swaps" ? "Complete " + v + " swap" + (v === 1 ? "" : "s") : aType === "groups" ? (v === 1 ? "Trade with someone outside your group" : "Trade with collectors from " + v + " other groups") : aType === "secrets" ? "Find " + v + " secret pin" + (v === 1 ? "" : "s") : "Own " + v + " official pin" + (v === 1 ? "" : "s");
         }
         const mark = (s.aMark || "").trim().slice(0, 3) || name.charAt(0).toUpperCase();
+        const custom = (s.aDesc || "").trim().slice(0, 120); if (custom) desc = custom;
         const editId = s.aEdit, newId = editId || "a" + Date.now(), art = s.aArt, artPath = art ? "awards/" + newId + "." + art.ext : "";
         this.ccSave(d => {
           d.awards = d.awards || [];
           const ex = editId ? d.awards.find(x => x.id === editId) : null;
           const entry = ex || { id: newId };
           Object.assign(entry, { mark, name, description: desc, rule });
+          if (custom) entry.customDescription = true; else delete entry.customDescription;
           if (s.aIcon) entry.icon = s.aIcon; else delete entry.icon;
           if (art) entry.image = artPath + (ex ? "?v=" + Date.now() : ""); else if (s.aArtGone) delete entry.image;
           if (!ex) d.awards.push(entry);
@@ -5483,7 +5491,7 @@ class Component extends DCLogic {
       },
       ccAwardRows: (club.awards || []).map((a, i) => Object.assign({
         title: a.name, sub: a.description || "", canEdit: !!a.id, editLabel: "Edit", hasImg: false,
-        edit: () => { const r = a.rule || {}; this.setState({ aEdit: a.id, aName: a.name || "", aMark: a.mark || "", aType: r.type || "count", aValue: r.value ? String(r.value) : "", aSeason: r.season || "", aPins: (r.pins || []).slice(), aIcon: a.icon || "", aArt: null, aArtGone: false, ccError: "" }); },
+        edit: () => { const r = a.rule || {}; this.setState({ aEdit: a.id, aName: a.name || "", aMark: a.mark || "", aType: r.type || "count", aValue: r.value ? String(r.value) : "", aSeason: r.season || "", aPins: (r.pins || []).slice(), aIcon: a.icon || "", aDesc: a.customDescription ? a.description || "" : "", aArt: null, aArtGone: false, ccError: "" }); },
         remove: confirm("a" + i, () => this.ccSave(d => { d.awards = (d.awards || []).filter(x => !(x.id === a.id && x.name === a.name)); }, "Remove award: " + a.name).catch(() => {}))
       }, rm("a" + i)))
     };
