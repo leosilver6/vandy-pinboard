@@ -30,10 +30,14 @@
 18. New award form: live badge preview, choose an icon, upload badge art, write your own description.
 19. Cleaner drop scheduling.
 
+### Ask the comms / marketing team
+- Would they like to **redesign the award badges**? (We can upload their art straight into the app.)
+- Would they like to **redesign the app icon** (the picture on the phone's Home Screen)?
+
 ### Ideas to pitch
 1. **Semester seasons (like Fortnite seasons).** Each semester is a new season with its own leaderboard that resets, so freshmen and veterans start even. Season names and launch dates double as marketing moments.
-2. **Seasonal challenges.** Officers post limited-time challenges in the app (e.g., "Trade with a staff member before spring break"). Earn a badge for that season only.
-3. **Trading counts toward your score.** Home shows how many pins you've traded, profiles show it too, and each pin you give in a swap adds a point.
+2. **Seasonal challenges.** Officers post limited-time challenges in the app (e.g., "Trade with a staff member before spring break"). Like Chipotle rewards: you either get that season's badge or you don't, with no partial credit.
+3. **Trading counts toward your score.** Each completed swap is worth 1 point, which also breaks ties at the top. Gifting a pin earns the giver a point. Home and profiles show how many trades you've made. Built-in limits stop people from farming points by passing pins back and forth.
 4. **"How points work" page** in the app so members can see how scoring works.
 
 ## Upcoming
