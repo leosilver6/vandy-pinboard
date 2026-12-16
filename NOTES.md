@@ -1,7 +1,7 @@
 # Vandy Pinboard: working notes
 
 ## Meeting prep (Dec 17) — start here
-- **Slide deck:** "Vandy Pinboard: Comms meeting" (19 slides, private link sent to Leo). Recap (~8 min), questions (~18 min), next steps (~4 min). Every question slide shows side-by-side mockups and ends with one plain question. Clean test account only. Screenshots retaken Dec 16 with the current design; member count filled in (10 members, 9 active this week, as of Dec 16).
+- **Slide deck:** "Vandy Pinboard: Comms meeting" (19 slides, private link sent to Leo). Recap (~8 min), questions (~18 min), next steps (~4 min). Every question slide shows side-by-side mockups and ends with one plain question. Clean test account only. Screenshots retaken Dec 16 (before the later Dec 16 changes like metal rank pills, the tier bar and the new tour); member count filled in (10 members, 9 active this week, as of Dec 16).
 - **The questions, in order:**
   1. Art and branding: official art for every pin, the logo and an app icon (and by when)? Will they design the 15 award badges?
   2. Look and feel: today's navy/gold colors vs colors pulled from the pins, or an official palette? Keep Liquid Glass on iPhone, or one clean look for every phone?
@@ -74,17 +74,17 @@
 
 **Added Dec 16**
 37. Calmer iPhone tab bar: frosted glass with a thin edge and a flat gold highlight (no shine or heavy shadow).
-38. One consistent look on iPhone: glass only on the parts that float (tab bar, back and share buttons, switch highlight). Cards, rows, buttons and badges on the page are all flat with the same thin edge and tiny shadow.
-39. New pull to refresh: a ring fills as you pull, the arrow flips up when letting go will refresh, then a spinner and a check.
+38. One consistent look on iPhone: glass only on the parts that float (tab bar, back and share buttons, switch highlight). Cards, rows, buttons and badges on the page are flat with the same thin edge and a tiny shadow.
+39. New pull to refresh: a Vandy anchor inside a ring that fills as you pull, then a spinner and a check (smoother, no stray dot).
 40. Ranks renamed: Bronze, Silver, Gold, Platinum, Diamond, Pin Warrior ("Master" is gone).
-41. Leaderboard header just says "You're #4" (no "of 4").
-42. Profile bar now shows progress from your rank to the next one (e.g. Silver → Gold); How points work is shorter.
-43. Rank pills look like polished metal; Pin Warrior is dark with a gold rim.
-44. Top three get a gold, silver or bronze coin at the top of the leaderboard; rarity markers are round enamel dots.
-45. Simpler Trade tabs, chat options and Home welcome, with much less wording; the "Keep it kind" sign can be closed.
-46. Top three see a coin with their place at the top of the leaderboard, matching the coins next to names.
-47. New app tour: 7 short steps that ring the real button and point to it with an arrow (pins, wants and extras, Ranks, Points, alerts).
-48. Pull to refresh shows a Vandy anchor.
+41. Rank pills look like polished metal; Pin Warrior is dark with a gold rim.
+42. Your profile bar shows progress from your rank to the next one (e.g. Silver → Gold), and the navy card no longer fades when you scroll.
+43. How points work is much shorter: your points, what each rarity is worth, and +1 per trade or gift.
+44. Rarity markers are round enamel dots instead of plain squares.
+45. Leaderboard header just says "You're #4"; the top three see a gold, silver or bronze coin there, matching the coins next to names.
+46. My Collection reads "10/48 official pins".
+47. Much less wording: Trade tabs (Messages, Requests, Find trades), chat options (just Mute, Archive, Report, Block), Home welcome card, Settings and scanning. The "Keep it kind" sign can be closed.
+48. New app tour: 7 short steps that ring the real button and point to it with a gold arrow; Next stays in the same bottom-right spot.
 49. Member profiles show the awards that person has earned: a strip of small badges in their stats card; tap it to see them all with names.
 
 ### Ask the comms / marketing team
