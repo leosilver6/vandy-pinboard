@@ -22,6 +22,10 @@ document.addEventListener("touchmove", function (e) { if (e.touches && e.touches
     !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.vpTheme) ||
     /[?&]app=1\b/.test(window.location.search);
   window.__VP_GATE = !installed;
+  // Apple devices get the Liquid Glass look; Android and computers keep the flat look.
+  var look = (/[?&]look=(glass|flat)\b/.exec(window.location.search) || [])[1];
+  var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (look ? look === "glass" : apple) document.documentElement.classList.add("vp-ios");
   if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
   // Home Screen apps resume instead of relaunching, so check for a newer version whenever the app comes back.
   (function () {
@@ -251,6 +255,27 @@ button:active,a:active{transform:scale(.965)}
 @keyframes vpVeilOut{to{opacity:0}}
 @keyframes vpVeil{from{opacity:0}to{opacity:1}}
 @keyframes vpTabIn{from{transform:translateY(6px)}to{transform:none}}
+
+/* ---- Liquid Glass (Apple devices only: html.vp-ios) ---- */
+.vp-ios{--hl:rgba(255,255,255,.8);--edge:rgba(22,24,28,.06);--sheet-glass:rgba(255,255,255,.94);--island:rgba(255,255,255,.62);--island-edge:rgba(255,255,255,.8);--glass-btn:rgba(255,255,255,.72);--bubble:linear-gradient(180deg,rgba(246,224,150,.85),rgba(232,203,110,.55))}
+@media (prefers-color-scheme: dark){.vp-ios [data-vp-theme]:not([data-vp-theme="light"]){--hl:rgba(255,255,255,.06);--edge:rgba(255,255,255,.07);--sheet-glass:rgba(24,27,33,.94);--island:rgba(36,40,48,.62);--island-edge:rgba(255,255,255,.1);--glass-btn:rgba(44,49,58,.7);--bubble:linear-gradient(180deg,rgba(214,176,72,.45),rgba(193,154,46,.25))}}
+.vp-ios [data-vp-theme="dark"]{--hl:rgba(255,255,255,.06);--edge:rgba(255,255,255,.07);--sheet-glass:rgba(24,27,33,.94);--island:rgba(36,40,48,.62);--island-edge:rgba(255,255,255,.1);--glass-btn:rgba(44,49,58,.7);--bubble:linear-gradient(180deg,rgba(214,176,72,.45),rgba(193,154,46,.25))}
+.vp-ios [data-g="hero"]{background:linear-gradient(155deg,#2f485d 0%,#203142 55%,#19252f 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 8px 20px rgba(23,36,48,.14)!important}
+.vp-ios [data-g="card"]{box-shadow:inset 0 1px 0 var(--hl),0 0 0 1px var(--edge),0 3px 10px rgba(22,24,28,.035)!important}
+.vp-ios [data-g="sheet"]{background:var(--sheet-glass)!important;-webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 var(--hl),0 -6px 26px rgba(22,24,28,.12)!important}
+.vp-ios [data-g="veil"]{background:rgba(22,24,28,.2)!important;-webkit-backdrop-filter:blur(4px)!important;backdrop-filter:blur(4px)!important}
+.vp-ios [data-vp-tabbar]{left:max(10px, calc((100% - 560px) / 2))!important;right:max(10px, calc((100% - 560px) / 2))!important;bottom:calc(12px + env(safe-area-inset-bottom, 0px))!important;height:66px!important;padding:5px!important;border:0!important;border-radius:33px!important;background:var(--island)!important;-webkit-backdrop-filter:blur(24px) saturate(180%)!important;backdrop-filter:blur(24px) saturate(180%)!important;box-shadow:inset 0 1px 0 var(--island-edge),0 0 0 1px var(--edge),0 6px 20px rgba(0,0,0,.11)!important}
+.vp-ios [data-g="tabbtn"]{position:relative;z-index:1;min-width:0;padding:0!important;justify-content:center;gap:2px!important;transition:color .3s ease}
+.vp-ios [data-g="tabpill"]{background:transparent!important;width:auto!important;height:26px!important}
+.vp-ios [data-g="tablabel"]{font-size:10.5px!important;letter-spacing:-.01em;white-space:nowrap}
+[data-g="tabbub"]{display:none}
+.vp-ios [data-g="tabbub"]{display:block;position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px) / 5);border-radius:28px;background:var(--bubble);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 4px rgba(150,115,20,.18);transition:transform .5s cubic-bezier(.34,1.18,.5,1),opacity .2s ease;pointer-events:none}
+.vp-ios [data-g="back"]{background:var(--glass-btn)!important;-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:0!important;box-shadow:inset 0 1px 0 var(--hl),0 0 0 1px var(--edge),0 3px 10px rgba(22,24,28,.07)!important}
+.vp-ios [data-g="circle"]{background:var(--glass-btn)!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 var(--hl),0 0 0 1px var(--edge),0 3px 10px rgba(22,24,28,.07)!important}
+.vp-ios [data-g="avatar"]{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px var(--edge),0 3px 10px rgba(22,24,28,.1)!important}
+.vp-ios .vp-seg-btn{background:transparent!important;box-shadow:none!important;position:relative;z-index:1}
+.vp-seg-bub{display:none}
+.vp-ios .vp-seg-bub{display:block;position:absolute;top:0;left:0;border-radius:999px;pointer-events:none;z-index:0;box-shadow:inset 0 1px 0 var(--hl),0 0 0 1px var(--edge),0 2px 8px rgba(22,24,28,.08);transition:transform .5s cubic-bezier(.34,1.18,.5,1),width .4s cubic-bezier(.34,1.1,.5,1)}
 @media (prefers-reduced-motion: reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
 </style>
 </helmet>
@@ -278,13 +303,13 @@ button:active,a:active{transform:scale(.965)}
 </div>
 </div>
 <div style="display:flex;align-items:center;gap:8px">
-<button onClick="{{ openNotifs }}" aria-label="Notifications" style="position:relative;width:46px;height:46px;flex:none;border:none;border-radius:999px;background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(22,24,28,.06)">
+<button onClick="{{ openNotifs }}" aria-label="Notifications" data-g="circle" style="position:relative;width:46px;height:46px;flex:none;border:none;border-radius:999px;background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(22,24,28,.06)">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
 <sc-if value="{{ hasUnread }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;top:7px;right:7px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:999px;background:var(--gold);color:var(--on-gold);border:2px solid var(--card);font-size:9.5px;font-weight:800;display:flex;align-items:center;justify-content:center">{{ unreadCount }}</div>
 </sc-if>
 </button>
-<button onClick="{{ goProfile }}" aria-label="My profile" style="width:46px;height:46px;flex:none;padding:0;border:none;border-radius:999px;overflow:hidden;background:var(--panel);color:var(--panel-fg);display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(22,24,28,.06)"><sc-if value="{{ myHasFav }}" hint-placeholder-val="{{ false }}"><img src="{{ myFavImg }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ myNoFav }}" hint-placeholder-val="{{ true }}">{{ myInitial }}</sc-if></button>
+<button onClick="{{ goProfile }}" aria-label="My profile" data-g="avatar" style="width:46px;height:46px;flex:none;padding:0;border:none;border-radius:999px;overflow:hidden;background:var(--panel);color:var(--panel-fg);display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(22,24,28,.06)"><sc-if value="{{ myHasFav }}" hint-placeholder-val="{{ false }}"><img src="{{ myFavImg }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ myNoFav }}" hint-placeholder-val="{{ true }}">{{ myInitial }}</sc-if></button>
 </div>
 </div>
 
@@ -300,7 +325,7 @@ button:active,a:active{transform:scale(.965)}
 </sc-if>
 
 <sc-if value="{{ firstRun }}" hint-placeholder-val="{{ false }}">
-<div style="background:var(--card);border-radius:28px;padding:24px 22px;margin-bottom:14px;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div data-g="card" style="background:var(--card);border-radius:28px;padding:24px 22px;margin-bottom:14px;box-shadow:0 2px 10px rgba(22,24,28,.05)">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:8px">Welcome</div>
 <div style="font-family:'Caprasimo',serif;font-size:27px;line-height:1.08;margin-bottom:10px;text-wrap:pretty">Your board is empty</div>
 <div style="font-size:13.5px;line-height:1.5;color:var(--ink2);margin-bottom:20px;text-wrap:pretty">There are {{ myTotal }} official pins this season, plus {{ mySecretTotal }} secret ones. Log what you already have, then fill the gaps at drops and swaps.</div>
@@ -332,7 +357,7 @@ button:active,a:active{transform:scale(.965)}
 </sc-if>
 
 <sc-if value="{{ notFirstRun }}" hint-placeholder-val="{{ true }}">
-<div onClick="{{ goCollection }}" style="background:var(--navy);color:#ffffff;border-radius:28px;padding:22px 20px;margin-bottom:14px;cursor:pointer;box-shadow:0 6px 18px rgba(22,34,44,.18)">
+<div onClick="{{ goCollection }}" data-g="hero" style="background:var(--navy);color:#ffffff;border-radius:28px;padding:22px 20px;margin-bottom:14px;cursor:pointer;box-shadow:0 6px 18px rgba(22,34,44,.18)">
 <div style="display:flex;align-items:center;gap:20px">
 <div style="width:126px;height:126px;flex:none;border-radius:999px;padding:11px;background:conic-gradient(var(--gold) {{ pctDeg }}, rgba(255,255,255,.14) 0)">
 <div style="width:100%;height:100%;border-radius:999px;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center">
@@ -350,7 +375,7 @@ button:active,a:active{transform:scale(.965)}
 </div>
 </div>
 
-<div onClick="{{ goLeaderboard }}" style="background:var(--card);border-radius:28px;padding:18px 20px;margin-bottom:14px;cursor:pointer;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div onClick="{{ goLeaderboard }}" data-g="card" style="background:var(--card);border-radius:28px;padding:18px 20px;margin-bottom:14px;cursor:pointer;box-shadow:0 2px 10px rgba(22,24,28,.05)">
 <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Leaderboard</div>
 <div style="font-size:13px;font-weight:700;color:var(--gold-deep)">See all →</div>
@@ -389,7 +414,7 @@ button:active,a:active{transform:scale(.965)}
 </sc-if>
 
 <sc-if value="{{ hasMatchCard }}" hint-placeholder-val="{{ false }}">
-<div onClick="{{ goMatches }}" style="display:flex;gap:12px;align-items:center;padding:14px 16px;margin-top:14px;border-radius:24px;background:var(--card);cursor:pointer;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div onClick="{{ goMatches }}" data-g="card" style="display:flex;gap:12px;align-items:center;padding:14px 16px;margin-top:14px;border-radius:24px;background:var(--card);cursor:pointer;box-shadow:0 2px 10px rgba(22,24,28,.05)">
 <div style="display:flex;flex:none">
 <sc-for list="{{ matchThumbs }}" as="t" hint-placeholder-count="3">
 <div style="width:40px;height:40px;margin-right:-10px;border-radius:12px;overflow:hidden;background:var(--surface);border:2px solid var(--card)"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
@@ -403,7 +428,7 @@ button:active,a:active{transform:scale(.965)}
 </div>
 </sc-if>
 <sc-if value="{{ needVerify }}" hint-placeholder-val="{{ false }}">
-<div style="padding:16px;margin-top:14px;border-radius:24px;background:var(--card);box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div data-g="card" style="padding:16px;margin-top:14px;border-radius:24px;background:var(--card);box-shadow:0 2px 10px rgba(22,24,28,.05)">
 <div style="font-size:14.5px;font-weight:800;line-height:1.25">Verify your email</div>
 <div style="font-size:12.5px;line-height:1.4;color:var(--ink2);margin-top:3px">Confirm <strong style="color:var(--ink)">{{ acctEmailShown }}</strong> to trade and message.</div>
 <sc-if value="{{ verifySent }}" hint-placeholder-val="{{ false }}">
@@ -431,7 +456,7 @@ button:active,a:active{transform:scale(.965)}
 </sc-if>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 12px">Next pin drop</div>
 <sc-if value="{{ hasNextDrop }}" hint-placeholder-val="{{ false }}">
-<div onClick="{{ openDrops }}" style="display:flex;gap:14px;padding:16px;border-radius:26px;background:var(--card);cursor:pointer;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div onClick="{{ openDrops }}" data-g="card" style="display:flex;gap:14px;padding:16px;border-radius:26px;background:var(--card);cursor:pointer;box-shadow:0 2px 10px rgba(22,24,28,.05)">
 <div style="width:74px;height:74px;flex:none;border-radius:18px;overflow:hidden;background:var(--surface)">
 <sc-if value="{{ nextDropHasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ nextDropImg }}" alt="{{ nextDropName }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
 </div>
@@ -445,7 +470,7 @@ button:active,a:active{transform:scale(.965)}
 </div>
 </sc-if>
 <sc-if value="{{ noNextDrop }}" hint-placeholder-val="{{ true }}">
-<a href="https://groupme.com/join_group/113953985/wTyqZvW5" target="_blank" rel="noopener" style="display:flex;gap:14px;align-items:center;padding:16px;border-radius:26px;background:var(--card);color:var(--ink);text-decoration:none;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<a href="https://groupme.com/join_group/113953985/wTyqZvW5" target="_blank" rel="noopener" data-g="card" style="display:flex;gap:14px;align-items:center;padding:16px;border-radius:26px;background:var(--card);color:var(--ink);text-decoration:none;box-shadow:0 2px 10px rgba(22,24,28,.05)">
 <div style="width:52px;height:52px;flex:none;border-radius:16px;background:var(--surface);color:var(--gold-deep);display:flex;align-items:center;justify-content:center">
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 14v-3z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path></svg>
 </div>
@@ -473,14 +498,14 @@ button:active,a:active{transform:scale(.965)}
 <sc-if value="{{ onColl }}" hint-placeholder-val="{{ false }}">
 <div style="padding:0 max(20px, calc((100% - 1080px) / 2));animation:vpTabIn .32s cubic-bezier(.2,.8,.3,1) both">
 <div style="font-family:'Caprasimo',serif;font-size:29px;line-height:1.05;margin-bottom:16px;text-align:center">My Collection</div>
-<div style="background:var(--navy);color:#ffffff;border-radius:26px;padding:16px 20px 18px;margin-bottom:14px;box-shadow:0 6px 18px rgba(22,34,44,.18)">
+<div data-g="hero" style="background:var(--navy);color:#ffffff;border-radius:26px;padding:16px 20px 18px;margin-bottom:14px;box-shadow:0 6px 18px rgba(22,34,44,.18)">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
 <div style="position:relative;flex:none;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:12.5px;font-weight:800;color:#ffffff;white-space:nowrap">{{ seasonLabel }}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
 <select value="{{ seasonVal }}" onChange="{{ onSeason }}" aria-label="Season" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer">
 <sc-for list="{{ seasonOpts }}" as="yo" hint-placeholder-count="3"><option value="{{ yo.v }}">{{ yo.label }}</option></sc-for>
 </select>
 </div>
-<div style="padding:5px 12px;border-radius:999px;background:{{ collRankBg }};color:{{ collRankFg }};font-size:12px;font-weight:800">{{ collRank }}</div>
+
 </div>
 <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:12px">
 <div style="font-family:'Caprasimo',serif;font-size:30px;line-height:1">{{ collOwned }} <span style="font-size:17px;color:rgba(255,255,255,.55)">/ {{ collTotal }}</span></div>
@@ -490,7 +515,6 @@ button:active,a:active{transform:scale(.965)}
 <div style="display:flex;align-items:center;gap:8px;margin-top:13px;font-size:12.5px;color:rgba(255,255,255,.75)">
 <div style="width:8px;height:8px;border-radius:2px;background:var(--blue-l)"></div>
 <div style="flex:1">Secret pins <strong style="color:#ffffff">{{ collSecretOwned }}/{{ collSecretTotal }}</strong></div>
-<div onClick="{{ openPoints }}" style="cursor:pointer"><strong style="color:#f3d98a">{{ collScore }}</strong> pts</div>
 </div>
 </div>
 
@@ -513,7 +537,7 @@ button:active,a:active{transform:scale(.965)}
 <button onClick="{{ toggleSortMenu }}" aria-label="Sort pins" style="flex:none;height:40px;padding:0 13px;border:1.5px solid var(--gold);border-radius:999px;background:var(--gold-tint3);color:var(--gold-deep);display:inline-flex;align-items:center;gap:6px;font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"></path></svg>{{ sortNow }}</button>
 <sc-if value="{{ sortMenuOpen }}" hint-placeholder-val="{{ false }}">
 <div onClick="{{ toggleSortMenu }}" style="position:fixed;inset:0;z-index:6"></div>
-<div style="position:absolute;right:0;top:46px;z-index:7;width:236px;padding:6px;border-radius:20px;background:var(--card);box-shadow:0 12px 30px rgba(22,24,28,.2);animation:vpFade .16s ease both">
+<div data-g="card" style="position:absolute;right:0;top:46px;z-index:7;width:236px;padding:6px;border-radius:20px;background:var(--card);box-shadow:0 12px 30px rgba(22,24,28,.2);animation:vpFade .16s ease both">
 <div style="padding:8px 12px 6px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink4)">Sort by</div>
 <sc-for list="{{ sortChips }}" as="sc" hint-placeholder-count="3">
 <button onClick="{{ sc.pick }}" aria-label="{{ sc.aria }}" style="display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:none;border-radius:14px;background:{{ sc.bg }};color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
@@ -557,7 +581,7 @@ button:active,a:active{transform:scale(.965)}
 </sc-for>
 </div>
 <sc-if value="{{ collEmpty }}" hint-placeholder-val="{{ false }}">
-<div style="background:var(--card);border-radius:24px;padding:26px 20px;text-align:center">
+<div data-g="card" style="background:var(--card);border-radius:24px;padding:26px 20px;text-align:center">
 <div style="font-family:'Caprasimo',serif;font-size:19px;line-height:1.15;margin-bottom:7px">No pins match</div>
 <div style="font-size:13px;line-height:1.5;color:var(--ink2)">Try a different search or filter.</div>
 </div>
@@ -568,7 +592,7 @@ button:active,a:active{transform:scale(.965)}
 <sc-if value="{{ onLead }}" hint-placeholder-val="{{ false }}">
 <div style="padding:0 max(20px, calc((100% - 700px) / 2));animation:vpTabIn .32s cubic-bezier(.2,.8,.3,1) both">
 <div style="font-family:'Caprasimo',serif;font-size:29px;line-height:1.05;margin-bottom:16px;text-align:center">Leaderboard</div>
-<div style="background:var(--navy);color:#ffffff;border-radius:26px;padding:16px 18px 16px;margin-bottom:12px;box-shadow:0 6px 18px rgba(22,34,44,.18)">
+<div data-g="hero" style="background:var(--navy);color:#ffffff;border-radius:26px;padding:16px 18px 16px;margin-bottom:12px;box-shadow:0 6px 18px rgba(22,34,44,.18)">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px">
 <div style="position:relative;flex:none;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:12.5px;font-weight:800;color:#ffffff;white-space:nowrap">{{ seasonLabel }}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
 <select value="{{ seasonVal }}" onChange="{{ onSeason }}" aria-label="Season" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer">
@@ -594,7 +618,7 @@ button:active,a:active{transform:scale(.965)}
 <input value="{{ leadQuery }}" onInput="{{ onLeadQuery }}" placeholder="Search members by name or @handle" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:100%;height:44px;box-sizing:border-box;padding:0 42px 0 42px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;outline:none">
 <sc-if value="{{ hasLeadQuery }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearLeadQuery }}" aria-label="Clear search" style="position:absolute;right:8px;top:7px;width:30px;height:30px;border:none;border-radius:999px;background:var(--surface);color:var(--ink3);font-size:14px;cursor:pointer">✕</button></sc-if>
 </div>
-<sc-if value="{{ leadNoHits }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:10px">No member matches “{{ leadQuery }}”.</div></sc-if>
+<sc-if value="{{ leadNoHits }}" hint-placeholder-val="{{ false }}"><div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:10px">No member matches “{{ leadQuery }}”.</div></sc-if>
 <div style="display:flex;flex-direction:column;gap:9px">
 <sc-for list="{{ leadRows }}" as="row" hint-placeholder-count="8">
 <div onClick="{{ row.open }}" style="display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:22px;background:{{ row.bg }};border:1.5px solid {{ row.border }};cursor:pointer;box-shadow:0 2px 8px rgba(22,24,28,.05)">
@@ -631,7 +655,7 @@ button:active,a:active{transform:scale(.965)}
 <div style="display:flex;align-items:center;gap:7px;padding:7px 13px;margin-bottom:12px;border-radius:999px;background:var(--blue-tint2);font-size:11.5px;font-weight:700;color:var(--navy-fg);white-space:nowrap;overflow:hidden"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg><span style="overflow:hidden;text-overflow:ellipsis">Keep it kind. Unkind messages won't send.</span></div>
 <div style="display:flex;flex-direction:column;gap:10px">
 <sc-for list="{{ threadList }}" as="th" hint-placeholder-count="3">
-<div onClick="{{ th.open }}" style="display:flex;align-items:center;gap:12px;padding:14px 15px;border-radius:22px;background:var(--card);cursor:pointer;box-shadow:0 2px 8px rgba(22,24,28,.05)">
+<div onClick="{{ th.open }}" data-g="card" style="display:flex;align-items:center;gap:12px;padding:14px 15px;border-radius:22px;background:var(--card);cursor:pointer;box-shadow:0 2px 8px rgba(22,24,28,.05)">
 <div style="width:40px;height:40px;flex:none;border-radius:999px;overflow:hidden;background:var(--blue-tint);color:var(--navy-fg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px"><sc-if value="{{ th.hasAv }}" hint-placeholder-val="{{ false }}"><img src="{{ th.av }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ th.noAv }}" hint-placeholder-val="{{ true }}"><span>{{ th.initial }}</span></sc-if></div>
 <div style="flex:1;min-width:0">
 <div style="display:flex;align-items:baseline;gap:7px">
@@ -648,7 +672,7 @@ button:active,a:active{transform:scale(.965)}
 </div>
 </sc-for>
 </div>
-<sc-if value="{{ noThreads }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">No conversations yet.</div></sc-if>
+<sc-if value="{{ noThreads }}" hint-placeholder-val="{{ false }}"><div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">No conversations yet.</div></sc-if>
 <sc-if value="{{ hasArchived }}" hint-placeholder-val="{{ false }}">
 <button onClick="{{ toggleArchived }}" style="width:100%;height:40px;margin-top:12px;border:none;background:none;font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:700;color:var(--gold-deep);cursor:pointer">{{ archivedLabel }}</button>
 <sc-if value="{{ showArchived }}" hint-placeholder-val="{{ false }}">
@@ -673,7 +697,7 @@ button:active,a:active{transform:scale(.965)}
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:0 4px 10px">Sent by you</div>
 <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:22px">
 <sc-for list="{{ outgoing }}" as="sw" hint-placeholder-count="1">
-<div style="background:var(--card);border-radius:22px;padding:15px;box-shadow:0 2px 8px rgba(22,24,28,.05)">
+<div data-g="card" style="background:var(--card);border-radius:22px;padding:15px;box-shadow:0 2px 8px rgba(22,24,28,.05)">
 <div style="display:flex;align-items:center;gap:11px;margin-bottom:11px">
 <div style="width:34px;height:34px;flex:none;border-radius:999px;overflow:hidden;background:var(--gold-tint);color:var(--gold-3);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px"><sc-if value="{{ sw.hasAv }}" hint-placeholder-val="{{ false }}"><img src="{{ sw.av }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ sw.noAv }}" hint-placeholder-val="{{ true }}"><span>{{ sw.initial }}</span></sc-if></div>
 <div style="flex:1;min-width:0;font-size:14px;font-weight:700">{{ sw.name }}</div>
@@ -689,7 +713,7 @@ button:active,a:active{transform:scale(.965)}
 </sc-if>
 <div style="display:flex;flex-direction:column;gap:12px">
 <sc-for list="{{ inboxRows }}" as="req" hint-placeholder-count="3">
-<div style="background:var(--card);border-radius:24px;padding:16px;box-shadow:0 2px 8px rgba(22,24,28,.05)">
+<div data-g="card" style="background:var(--card);border-radius:24px;padding:16px;box-shadow:0 2px 8px rgba(22,24,28,.05)">
 <div style="display:flex;align-items:center;gap:11px;margin-bottom:12px">
 <div style="width:38px;height:38px;flex:none;border-radius:999px;overflow:hidden;background:var(--surface);color:var(--ink2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px"><sc-if value="{{ req.hasAv }}" hint-placeholder-val="{{ false }}"><img src="{{ req.av }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ req.noAv }}" hint-placeholder-val="{{ true }}"><span>{{ req.initial }}</span></sc-if></div>
 <div style="flex:1;min-width:0">
@@ -714,7 +738,7 @@ button:active,a:active{transform:scale(.965)}
 </div>
 </sc-for>
 <sc-if value="{{ requestsEmpty }}" hint-placeholder-val="{{ false }}">
-<div style="background:var(--card);border-radius:24px;padding:26px 20px;text-align:center">
+<div data-g="card" style="background:var(--card);border-radius:24px;padding:26px 20px;text-align:center">
 <div style="font-family:'Caprasimo',serif;font-size:19px;line-height:1.15">No swap requests yet</div>
 </div>
 </sc-if>
@@ -722,7 +746,7 @@ button:active,a:active{transform:scale(.965)}
 </sc-if>
 
 <sc-if value="{{ onMatches }}" hint-placeholder-val="{{ false }}">
-<div style="background:var(--card);border-radius:24px;padding:16px 16px 12px;margin-bottom:6px;box-shadow:0 2px 8px rgba(22,24,28,.05)">
+<div data-g="card" style="background:var(--card);border-radius:24px;padding:16px 16px 12px;margin-bottom:6px;box-shadow:0 2px 8px rgba(22,24,28,.05)">
 <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Looking for</div>
 <button onClick="{{ editWants }}" style="border:none;background:none;padding:0;font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;color:var(--gold-deep);cursor:pointer">{{ wantEditLabel }}</button>
@@ -759,7 +783,7 @@ button:active,a:active{transform:scale(.965)}
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 10px">Perfect swaps</div>
 <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:6px">
 <sc-for list="{{ perfectRows }}" as="m" hint-placeholder-count="2">
-<div style="background:var(--card);border-radius:24px;padding:16px;box-shadow:0 2px 8px rgba(22,24,28,.05)">
+<div data-g="card" style="background:var(--card);border-radius:24px;padding:16px;box-shadow:0 2px 8px rgba(22,24,28,.05)">
 <div onClick="{{ m.open }}" style="display:flex;align-items:center;gap:11px;margin-bottom:13px;cursor:pointer">
 <div style="width:38px;height:38px;flex:none;border-radius:999px;overflow:hidden;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px"><sc-if value="{{ m.hasAv }}" hint-placeholder-val="{{ false }}"><img src="{{ m.av }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ m.noAv }}" hint-placeholder-val="{{ true }}"><span>{{ m.initial }}</span></sc-if></div>
 <div style="flex:1;min-width:0">
@@ -783,7 +807,7 @@ button:active,a:active{transform:scale(.965)}
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 10px">Has extras you need</div>
 <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:6px">
 <sc-for list="{{ hasRows }}" as="m" hint-placeholder-count="2">
-<div style="background:var(--card);border-radius:24px;padding:16px;box-shadow:0 2px 8px rgba(22,24,28,.05)">
+<div data-g="card" style="background:var(--card);border-radius:24px;padding:16px;box-shadow:0 2px 8px rgba(22,24,28,.05)">
 <div onClick="{{ m.open }}" style="display:flex;align-items:center;gap:11px;margin-bottom:13px;cursor:pointer">
 <div style="width:38px;height:38px;flex:none;border-radius:999px;overflow:hidden;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px"><sc-if value="{{ m.hasAv }}" hint-placeholder-val="{{ false }}"><img src="{{ m.av }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ m.noAv }}" hint-placeholder-val="{{ true }}"><span>{{ m.initial }}</span></sc-if></div>
 <div style="flex:1;min-width:0">
@@ -807,7 +831,7 @@ button:active,a:active{transform:scale(.965)}
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 10px">Wanted board</div>
 <div style="display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{ wantedRows }}" as="w" hint-placeholder-count="3">
-<div style="display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:20px;background:var(--card)">
+<div data-g="card" style="display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:20px;background:var(--card)">
 <div onClick="{{ w.openPin }}" style="width:46px;height:46px;flex:none;border-radius:13px;overflow:hidden;background:var(--surface);cursor:pointer"><sc-if value="{{ w.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ w.img }}" alt="{{ w.pinName }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
 <div onClick="{{ w.openPerson }}" style="flex:1;min-width:0;cursor:pointer">
 <div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ w.pinName }}</div>
@@ -822,10 +846,10 @@ button:active,a:active{transform:scale(.965)}
 </sc-if>
 
 <sc-if value="{{ noMembers }}" hint-placeholder-val="{{ false }}">
-<div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-top:18px">No other members yet.</div>
+<div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-top:18px">No other members yet.</div>
 </sc-if>
 <sc-if value="{{ noTradesYet }}" hint-placeholder-val="{{ false }}">
-<div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-top:18px">No matches yet. Add pins you want and your extras.</div>
+<div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-top:18px">No matches yet. Add pins you want and your extras.</div>
 </sc-if>
 </sc-if>
 </div>
@@ -833,7 +857,7 @@ button:active,a:active{transform:scale(.965)}
 
 <sc-if value="{{ onProf }}" hint-placeholder-val="{{ false }}">
 <div style="padding:0 max(20px, calc((100% - 700px) / 2));animation:vpTabIn .32s cubic-bezier(.2,.8,.3,1) both">
-<div style="background:var(--navy);color:#ffffff;border-radius:28px;padding:18px 18px 16px;margin-bottom:16px;box-shadow:0 6px 18px rgba(22,34,44,.18)">
+<div data-g="hero" style="background:var(--navy);color:#ffffff;border-radius:28px;padding:18px 18px 16px;margin-bottom:16px;box-shadow:0 6px 18px rgba(22,34,44,.18)">
 <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
 <div style="width:66px;height:66px;flex:none;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.12);color:#ffffff;display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:26px;box-shadow:0 0 0 3px var(--gold)">
 <sc-if value="{{ profHasAvatar }}" hint-placeholder-val="{{ false }}"><img src="{{ profAvatar }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
@@ -860,7 +884,7 @@ button:active,a:active{transform:scale(.965)}
 </div>
 
 <sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}">
-<div style="background:var(--card);border-radius:26px;padding:18px;margin-bottom:18px;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div data-g="card" style="background:var(--card);border-radius:26px;padding:18px;margin-bottom:18px;box-shadow:0 2px 10px rgba(22,24,28,.05)">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:12px">Edit profile</div>
 <label style="display:block;font-size:12.5px;font-weight:700;color:var(--ink3);margin-bottom:6px">Display name</label>
 <input value="{{ displayName }}" onInput="{{ onName }}" style="width:100%;height:46px;padding:0 16px;font:inherit;font-size:15px;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;outline:none">
@@ -962,7 +986,7 @@ button:active,a:active{transform:scale(.965)}
 </div>
 </sc-if>
 <sc-if value="{{ noMyWants }}" hint-placeholder-val="{{ true }}">
-<div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Tap <strong style="color:var(--ink)">+ Add</strong> to list pins you want.</div>
+<div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Tap <strong style="color:var(--ink)">+ Add</strong> to list pins you want.</div>
 </sc-if>
 <div style="display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 10px">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Up for trade</div>
@@ -979,7 +1003,7 @@ button:active,a:active{transform:scale(.965)}
 </div>
 </sc-if>
 <sc-if value="{{ noMyExtras }}" hint-placeholder-val="{{ true }}">
-<div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Tap <strong style="color:var(--ink)">+ Add</strong> to list your duplicates.</div>
+<div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Tap <strong style="color:var(--ink)">+ Add</strong> to list your duplicates.</div>
 </sc-if>
 <div style="display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 10px">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Swap history</div>
@@ -990,7 +1014,7 @@ Only you see this
 </div>
 <div style="display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{ historyList }}" as="h" hint-placeholder-count="2">
-<div style="padding:13px 15px;border-radius:22px;background:var(--card)">
+<div data-g="card" style="padding:13px 15px;border-radius:22px;background:var(--card)">
 <div style="display:flex;align-items:center;gap:11px">
 <div style="width:34px;height:34px;flex:none;border-radius:999px;overflow:hidden;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px"><sc-if value="{{ h.hasAv }}" hint-placeholder-val="{{ false }}"><img src="{{ h.av }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ h.noAv }}" hint-placeholder-val="{{ true }}"><span>{{ h.initial }}</span></sc-if></div>
 <div style="flex:1;min-width:0">
@@ -1009,12 +1033,12 @@ Only you see this
 </sc-for>
 </div>
 <sc-if value="{{ historyEmpty }}" hint-placeholder-val="{{ false }}">
-<div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">No swaps yet.</div>
+<div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">No swaps yet.</div>
 </sc-if>
 
 <button onClick="{{ shareBoard }}" style="width:100%;height:46px;margin-top:22px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">{{ shareLabel }}</button>
 <button onClick="{{ inviteFriends }}" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Invite friends to Pinboard</button>
-<div style="margin-top:26px;background:var(--card);border-radius:26px;overflow:hidden;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div data-g="card" style="margin-top:26px;background:var(--card);border-radius:26px;overflow:hidden;box-shadow:0 2px 10px rgba(22,24,28,.05)">
 <button onClick="{{ toggleSettings }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
 <div style="width:36px;height:36px;flex:none;border-radius:999px;background:var(--surface);color:var(--ink2);display:flex;align-items:center;justify-content:center">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
@@ -1029,29 +1053,29 @@ Only you see this
 
 </div>
 
-<div data-vp-tabbar="1" style="position:absolute;left:0;right:0;bottom:0;height:92px;padding:8px max(8px, calc((100% - 640px) / 2)) 0;display:flex;background:var(--bar);backdrop-filter:blur(18px);border-top:1px solid rgba(22,24,28,.08)">
-<button onClick="{{ goCollection }}" style="flex:1;border:none;background:none;padding:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;color:{{ cColl }}">
-<span style="display:flex;align-items:center;justify-content:center;width:56px;height:30px;border-radius:999px;background:{{ pColl }};transition:background .2s ease"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"></rect></svg></span>
-<span style="font-size:11.5px;font-weight:700">Collection</span>
+<div data-vp-tabbar="1" style="position:absolute;left:0;right:0;bottom:0;height:92px;padding:8px max(8px, calc((100% - 640px) / 2)) 0;display:flex;background:var(--bar);backdrop-filter:blur(18px);border-top:1px solid rgba(22,24,28,.08)"><div data-g="tabbub" aria-hidden="true" style="transform:translateX({{ bubbleX }});opacity:{{ bubbleOp }}"></div>
+<button onClick="{{ goCollection }}" data-g="tabbtn" style="flex:1;border:none;background:none;padding:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;color:{{ cColl }}">
+<span data-g="tabpill" style="display:flex;align-items:center;justify-content:center;width:56px;height:30px;border-radius:999px;background:{{ pColl }};transition:background .2s ease"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"></rect></svg></span>
+<span data-g="tablabel" style="font-size:11.5px;font-weight:700">Collection</span>
 </button>
-<button onClick="{{ goLeaderboard }}" style="flex:1;border:none;background:none;padding:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;color:{{ cLead }}">
-<span style="display:flex;align-items:center;justify-content:center;width:56px;height:30px;border-radius:999px;background:{{ pLead }};transition:background .2s ease"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"></path><path d="M7 5H4v2a3 3 0 0 0 3 3"></path><path d="M17 5h3v2a3 3 0 0 1-3 3"></path><path d="M9.5 20h5"></path><path d="M12 14v6"></path></svg></span>
-<span style="font-size:11.5px;font-weight:700">Ranks</span>
+<button onClick="{{ goLeaderboard }}" data-g="tabbtn" style="flex:1;border:none;background:none;padding:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;color:{{ cLead }}">
+<span data-g="tabpill" style="display:flex;align-items:center;justify-content:center;width:56px;height:30px;border-radius:999px;background:{{ pLead }};transition:background .2s ease"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"></path><path d="M7 5H4v2a3 3 0 0 0 3 3"></path><path d="M17 5h3v2a3 3 0 0 1-3 3"></path><path d="M9.5 20h5"></path><path d="M12 14v6"></path></svg></span>
+<span data-g="tablabel" style="font-size:11.5px;font-weight:700">Ranks</span>
 </button>
-<button onClick="{{ goHome }}" style="flex:1;border:none;background:none;padding:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;color:{{ cHome }}">
-<span style="display:flex;align-items:center;justify-content:center;width:56px;height:30px;border-radius:999px;background:{{ pHome }};transition:background .2s ease"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5.5 9.5V20h13V9.5"></path></svg></span>
-<span style="font-size:11.5px;font-weight:700">Home</span>
+<button onClick="{{ goHome }}" data-g="tabbtn" style="flex:1;border:none;background:none;padding:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;color:{{ cHome }}">
+<span data-g="tabpill" style="display:flex;align-items:center;justify-content:center;width:56px;height:30px;border-radius:999px;background:{{ pHome }};transition:background .2s ease"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5.5 9.5V20h13V9.5"></path></svg></span>
+<span data-g="tablabel" style="font-size:11.5px;font-weight:700">Home</span>
 </button>
-<button onClick="{{ goTrade }}" style="flex:1;border:none;background:none;padding:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;color:{{ cTrade }};position:relative">
-<span style="display:flex;align-items:center;justify-content:center;width:56px;height:30px;border-radius:999px;background:{{ pTrade }};transition:background .2s ease"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3.5-3.5"></path><path d="M20 16H7l3.5 3.5"></path></svg></span>
-<span style="font-size:11.5px;font-weight:700">Trade</span>
+<button onClick="{{ goTrade }}" data-g="tabbtn" style="flex:1;border:none;background:none;padding:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;color:{{ cTrade }};position:relative">
+<span data-g="tabpill" style="display:flex;align-items:center;justify-content:center;width:56px;height:30px;border-radius:999px;background:{{ pTrade }};transition:background .2s ease"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3.5-3.5"></path><path d="M20 16H7l3.5 3.5"></path></svg></span>
+<span data-g="tablabel" style="font-size:11.5px;font-weight:700">Trade</span>
 <sc-if value="{{ hasBadge }}" hint-placeholder-val="{{ true }}">
 <span style="position:absolute;top:2px;right:22px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:11px;font-weight:800;line-height:18px;text-align:center">{{ badgeCount }}</span>
 </sc-if>
 </button>
-<button onClick="{{ goProfile }}" style="flex:1;border:none;background:none;padding:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;color:{{ cProf }}">
-<span style="display:flex;align-items:center;justify-content:center;width:56px;height:30px;border-radius:999px;background:{{ pProf }};transition:background .2s ease"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path></svg></span>
-<span style="font-size:11.5px;font-weight:700">Profile</span>
+<button onClick="{{ goProfile }}" data-g="tabbtn" style="flex:1;border:none;background:none;padding:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;color:{{ cProf }}">
+<span data-g="tabpill" style="display:flex;align-items:center;justify-content:center;width:56px;height:30px;border-radius:999px;background:{{ pProf }};transition:background .2s ease"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path></svg></span>
+<span data-g="tablabel" style="font-size:11.5px;font-weight:700">Profile</span>
 </button>
 </div>
 
@@ -1070,7 +1094,7 @@ Only you see this
 <div style="flex:none;padding:5px 12px;border-radius:999px;background:{{ detailRankBg }};color:{{ detailRankFg }};font-size:12px;font-weight:800">{{ detailRank }}</div>
 </div>
 
-<div style="background:var(--card);border-radius:26px;padding:18px 20px;margin-bottom:16px;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div data-g="card" style="background:var(--card);border-radius:26px;padding:18px 20px;margin-bottom:16px;box-shadow:0 2px 10px rgba(22,24,28,.05)">
 <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:12px">
 <div>
 <div style="font-family:'Caprasimo',serif;font-size:27px;line-height:1">{{ detailOwned }} <span style="font-size:16px;color:var(--ink4)">/ {{ detailTotal }}</span></div>
@@ -1185,10 +1209,10 @@ Only you see this
 </sc-if>
 
 <sc-if value="{{ pinOpen }}" hint-placeholder-val="{{ false }}">
-<div onClick="{{ closePin }}" style="position:absolute;inset:0;background:rgba(22,24,28,.44);backdrop-filter:blur(2px);animation:vpVeil .3s ease both"></div>
-<div id="vp-pin-sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;max-height:84%;overflow-y:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 20px 26px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
+<div onClick="{{ closePin }}" data-g="veil" style="position:absolute;inset:0;background:rgba(22,24,28,.44);backdrop-filter:blur(2px);animation:vpVeil .3s ease both"></div>
+<div id="vp-pin-sheet" data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;max-height:84%;overflow-y:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 20px 26px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
 <div style="display:flex;justify-content:center;padding-bottom:12px"><div style="width:42px;height:4.5px;border-radius:999px;background:var(--line)"></div></div>
-<button onClick="{{ pinShare }}" aria-label="Share this pin" style="position:absolute;top:16px;right:16px;z-index:2;width:38px;height:38px;border:none;border-radius:999px;background:var(--surface);color:var(--ink2);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:{{ pinShareOp }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"></path><path d="M7.5 7.5 12 3l4.5 4.5"></path><path d="M6 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"></path></svg></button>
+<button onClick="{{ pinShare }}" aria-label="Share this pin" data-g="circle" style="position:absolute;top:16px;right:16px;z-index:2;width:38px;height:38px;border:none;border-radius:999px;background:var(--surface);color:var(--ink2);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:{{ pinShareOp }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"></path><path d="M7.5 7.5 12 3l4.5 4.5"></path><path d="M6 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"></path></svg></button>
 <div style="display:flex;gap:16px;margin-bottom:18px">
 <div style="width:112px;height:112px;flex:none;border-radius:24px;overflow:hidden;background:var(--surface);border:2.5px solid {{ pinImgRing }}">
 <sc-if value="{{ pinHasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ pinImg }}" alt="{{ pinName }}" style="width:100%;height:100%;object-fit:cover;display:block;filter:{{ pinFilter }}"></sc-if>
@@ -1220,7 +1244,7 @@ Only you see this
 <div style="font-family:'Caprasimo',serif;font-size:22px;line-height:1">{{ pinRarity }}</div>
 <div style="font-size:11px;font-weight:800;color:{{ pinTierFg }};margin-top:5px">{{ pinRarityLabel }}</div>
 </div>
-<div style="flex:1;background:var(--card);border-radius:22px;padding:15px 14px;text-align:center">
+<div data-g="card" style="flex:1;background:var(--card);border-radius:22px;padding:15px 14px;text-align:center">
 <div style="font-family:'Caprasimo',serif;font-size:22px;line-height:1">{{ pinHolderPct }}%</div>
 <div style="font-size:12px;color:var(--ink4);margin-top:5px">of collectors own it</div>
 </div>
@@ -1228,7 +1252,7 @@ Only you see this
 
 <sc-if value="{{ pinHasDrop }}" hint-placeholder-val="{{ false }}">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:18px 0 10px">{{ pinDropKicker }}</div>
-<div style="background:var(--card);border-radius:22px;padding:15px 17px;margin-bottom:6px">
+<div data-g="card" style="background:var(--card);border-radius:22px;padding:15px 17px;margin-bottom:6px">
 <div style="font-size:15px;font-weight:800;margin-bottom:5px">{{ pinDropDate }} · {{ pinDropTime }}</div>
 <div style="font-size:13px;line-height:1.45;color:var(--ink2)">{{ pinDropPlace }}</div>
 <div style="font-size:12px;line-height:1.4;color:var(--ink4);margin-top:5px">{{ pinDropNote }}</div>
@@ -1240,7 +1264,7 @@ Only you see this
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:18px 0 10px">Who has an extra</div>
 <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:6px">
 <sc-for list="{{ pinHolderList }}" as="h" hint-placeholder-count="3">
-<div onClick="{{ h.open }}" style="display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:20px;background:var(--card);cursor:pointer">
+<div onClick="{{ h.open }}" data-g="card" style="display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:20px;background:var(--card);cursor:pointer">
 <div style="width:34px;height:34px;flex:none;border-radius:999px;overflow:hidden;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px"><sc-if value="{{ h.hasAv }}" hint-placeholder-val="{{ false }}"><img src="{{ h.av }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ h.noAv }}" hint-placeholder-val="{{ true }}"><span>{{ h.initial }}</span></sc-if></div>
 <div style="flex:1;min-width:0">
 <div style="font-size:14px;font-weight:700">{{ h.name }}</div>
@@ -1256,7 +1280,7 @@ Only you see this
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:18px 0 10px">Who's looking for it</div>
 <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:6px">
 <sc-for list="{{ pinWanterList }}" as="h" hint-placeholder-count="3">
-<div onClick="{{ h.open }}" style="display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:20px;background:var(--card);cursor:pointer">
+<div onClick="{{ h.open }}" data-g="card" style="display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:20px;background:var(--card);cursor:pointer">
 <div style="width:34px;height:34px;flex:none;border-radius:999px;overflow:hidden;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px"><sc-if value="{{ h.hasAv }}" hint-placeholder-val="{{ false }}"><img src="{{ h.av }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ h.noAv }}" hint-placeholder-val="{{ true }}"><span>{{ h.initial }}</span></sc-if></div>
 <div style="flex:1;min-width:0">
 <div style="font-size:14px;font-weight:700">{{ h.name }}</div>
@@ -1270,7 +1294,7 @@ Only you see this
 
 <button onClick="{{ pinWantToggle }}" style="width:100%;height:50px;margin-top:18px;border:1.5px solid {{ pinWantBorder }};border-radius:999px;background:{{ pinWantBg }};color:{{ pinWantFg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">{{ pinWantLabel }}</button>
 <sc-if value="{{ pinShowCount }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:10px 12px 10px 17px;border-radius:22px;background:var(--card)">
+<div data-g="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:10px 12px 10px 17px;border-radius:22px;background:var(--card)">
 <div style="font-size:14px;font-weight:700">How many extras?</div>
 <div style="display:flex;align-items:center;gap:12px">
 <button onClick="{{ pinCountDown }}" aria-label="One fewer" style="width:36px;height:36px;border:none;border-radius:999px;background:var(--surface);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:18px;font-weight:800;cursor:pointer">−</button>
@@ -1312,7 +1336,7 @@ Only you see this
 </sc-for>
 </div>
 <sc-if value="{{ notifEmpty }}" hint-placeholder-val="{{ false }}">
-<div style="background:var(--card);border-radius:24px;padding:26px 20px;text-align:center">
+<div data-g="card" style="background:var(--card);border-radius:24px;padding:26px 20px;text-align:center">
 <div style="font-family:'Caprasimo',serif;font-size:19px;line-height:1.15">You're all caught up</div>
 </div>
 </sc-if>
@@ -1322,7 +1346,7 @@ Only you see this
 
 <sc-if value="{{ rateOpen }}" hint-placeholder-val="{{ false }}">
 <div onClick="{{ skipRate }}" style="position:absolute;inset:0;background:rgba(22,24,28,.44);animation:vpVeil .3s ease both;z-index:20"></div>
-<div style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;z-index:21;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 20px 26px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
+<div data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;z-index:21;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 20px 26px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
 <div style="display:flex;justify-content:center;padding-bottom:14px"><div style="width:42px;height:4.5px;border-radius:999px;background:var(--line)"></div></div>
 <div style="font-family:'Caprasimo',serif;font-size:22px;line-height:1.12;margin-bottom:6px">How did the swap with {{ rateName }} go?</div>
 <div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:16px;text-wrap:pretty">Only club moderators see this. {{ rateName }} is never told what you picked.</div>
@@ -1351,7 +1375,7 @@ Only you see this
 <p style="margin:0 0 20px;font-size:13.5px;line-height:1.5;color:var(--ink2)">Add a drop to your calendar for a reminder.</p>
 <div style="display:flex;flex-direction:column;gap:12px">
 <sc-for list="{{ dropRows }}" as="d" hint-placeholder-count="6">
-<div style="background:var(--card);border-radius:24px;padding:16px;box-shadow:0 2px 8px rgba(22,24,28,.05)">
+<div data-g="card" style="background:var(--card);border-radius:24px;padding:16px;box-shadow:0 2px 8px rgba(22,24,28,.05)">
 <div style="display:flex;gap:13px;margin-bottom:13px">
 <div style="width:62px;height:62px;flex:none;border-radius:16px;overflow:hidden;background:var(--surface)">
 <sc-if value="{{ d.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ d.img }}" alt="{{ d.pinName }}" style="width:100%;height:100%;object-fit:cover;display:block;filter:{{ d.filter }}"></sc-if>
@@ -1380,7 +1404,7 @@ Only you see this
 
 <sc-if value="{{ swapOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:8;background:var(--bg);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:56px max(20px, calc((100% - 700px) / 2)) 24px;animation:vpPanel .38s cubic-bezier(.32,.72,0,1) both">
-<button onClick="{{ closeSwap }}" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(22,24,28,.08),0 4px 14px rgba(22,24,28,.08);border:1px solid var(--line2);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Cancel</button>
+<button onClick="{{ closeSwap }}" data-g="back" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(22,24,28,.08),0 4px 14px rgba(22,24,28,.08);border:1px solid var(--line2);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Cancel</button>
 <div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1.05;margin-bottom:12px">{{ swapTitle }}</div>
 <div style="display:flex;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:14px">
 <button onClick="{{ swapModeSwap }}" style="flex:1;height:38px;border:none;border-radius:999px;background:{{ swapTabSwapBg }};color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer;box-shadow:{{ swapTabSwapSh }}">Swap</button>
@@ -1393,7 +1417,7 @@ Only you see this
 <div style="font-size:12px;font-weight:800;color:var(--gold-deep)">{{ swapGiveCount }} selected</div>
 </div>
 <sc-if value="{{ swapNoGive }}" hint-placeholder-val="{{ false }}">
-<div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:22px">You have no extras {{ swapName }} is missing. Add your duplicates under Trade → Find trades → Up for trade.</div>
+<div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:22px">You have no extras {{ swapName }} is missing. Add your duplicates under Trade → Find trades → Up for trade.</div>
 </sc-if>
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:22px">
 <sc-for list="{{ swapGiveList }}" as="p" hint-placeholder-count="8">
@@ -1412,7 +1436,7 @@ Only you see this
 <div style="font-size:12px;font-weight:800;color:var(--gold-deep)">{{ swapGetCount }} selected</div>
 </div>
 <sc-if value="{{ swapNoGet }}" hint-placeholder-val="{{ false }}">
-<div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:24px">{{ swapName }} has no extras you're missing right now.</div>
+<div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:24px">{{ swapName }} has no extras you're missing right now.</div>
 </sc-if>
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:24px">
 <sc-for list="{{ swapGetList }}" as="p" hint-placeholder-count="8">
@@ -1467,7 +1491,7 @@ Only you see this
 
 <sc-if value="{{ safetyOpen }}" hint-placeholder-val="{{ false }}">
 <div onClick="{{ closeSafety }}" style="position:absolute;inset:0;background:rgba(22,24,28,.44);animation:vpVeil .3s ease both"></div>
-<div style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 20px 26px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
+<div data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 20px 26px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
 <div style="display:flex;justify-content:center;padding-bottom:14px"><div style="width:42px;height:4.5px;border-radius:999px;background:var(--line)"></div></div>
 
 <sc-if value="{{ safetyMenu }}" hint-placeholder-val="{{ true }}">
@@ -1475,20 +1499,20 @@ Only you see this
 <div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:18px;text-wrap:pretty">Reports and blocks are private.</div>
 <div style="display:flex;flex-direction:column;gap:9px">
 <sc-if value="{{ canMute }}" hint-placeholder-val="{{ false }}">
-<button onClick="{{ muteThread }}" style="width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);text-align:left;cursor:pointer;font-family:'Figtree',system-ui,sans-serif;color:var(--ink)">
+<button onClick="{{ muteThread }}" data-g="card" style="width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);text-align:left;cursor:pointer;font-family:'Figtree',system-ui,sans-serif;color:var(--ink)">
 <div style="flex:1;min-width:0"><div style="font-size:14.5px;font-weight:800">{{ muteLabel }}</div><div style="font-size:12px;color:var(--ink3);margin-top:2px">{{ muteSub }}</div></div>
 </button>
 </sc-if>
 <sc-if value="{{ canArchive }}" hint-placeholder-val="{{ false }}">
-<button onClick="{{ archiveThread }}" style="width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;margin-bottom:9px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);text-align:left;cursor:pointer;font-family:'Figtree',system-ui,sans-serif;color:var(--ink)">
+<button onClick="{{ archiveThread }}" data-g="card" style="width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;margin-bottom:9px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);text-align:left;cursor:pointer;font-family:'Figtree',system-ui,sans-serif;color:var(--ink)">
 <div style="flex:1;min-width:0"><div style="font-size:14.5px;font-weight:800">{{ archiveLabel }}</div><div style="font-size:12px;color:var(--ink3);margin-top:2px">{{ archiveSub }}</div></div>
 </button>
 </sc-if>
-<button onClick="{{ goReport }}" style="width:100%;padding:15px 17px;text-align:left;border:1.5px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;cursor:pointer">
+<button onClick="{{ goReport }}" data-g="card" style="width:100%;padding:15px 17px;text-align:left;border:1.5px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;cursor:pointer">
 <div style="font-size:14.5px;font-weight:800">Report this conversation</div>
 <div style="font-size:12.5px;line-height:1.4;color:var(--ink2);margin-top:3px">A moderator reviews the chat.</div>
 </button>
-<button onClick="{{ goBlock }}" style="width:100%;padding:15px 17px;text-align:left;border:1.5px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;cursor:pointer">
+<button onClick="{{ goBlock }}" data-g="card" style="width:100%;padding:15px 17px;text-align:left;border:1.5px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;cursor:pointer">
 <div style="font-size:14.5px;font-weight:800">Block {{ threadName }}</div>
 <div style="font-size:12.5px;line-height:1.4;color:var(--ink2);margin-top:3px">Stops messages and swap offers.</div>
 </button>
@@ -1531,7 +1555,7 @@ Only you see this
 
 <sc-if value="{{ subjPickOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:8;background:var(--bg);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:56px max(20px, calc((100% - 700px) / 2)) 30px;animation:vpPanel .38s cubic-bezier(.32,.72,0,1) both">
-<button onClick="{{ closeSubjPick }}" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(22,24,28,.08),0 4px 14px rgba(22,24,28,.08);border:1px solid var(--line2);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Chat</button>
+<button onClick="{{ closeSubjPick }}" data-g="back" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(22,24,28,.08),0 4px 14px rgba(22,24,28,.08);border:1px solid var(--line2);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Chat</button>
 <div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1.05;margin-bottom:6px">What pin is this about?</div>
 <p style="margin:0 0 14px;font-size:13px;line-height:1.5;color:var(--ink2)">Shown at the top of the chat.</p>
 <input value="{{ subjQuery }}" onInput="{{ onSubjQuery }}" placeholder="Search pins" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:100%;height:44px;box-sizing:border-box;padding:0 18px;margin-bottom:12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:16px;outline:none">
@@ -1553,9 +1577,9 @@ Only you see this
 
 <sc-if value="{{ settingsOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:8;background:var(--bg);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:56px max(20px, calc((100% - 700px) / 2)) 40px;box-sizing:border-box;animation:vpPanel .38s cubic-bezier(.32,.72,0,1) both">
-<button onClick="{{ toggleSettings }}" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(22,24,28,.08),0 4px 14px rgba(22,24,28,.08);border:1px solid var(--line2);font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Profile</button>
+<button onClick="{{ toggleSettings }}" data-g="back" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(22,24,28,.08),0 4px 14px rgba(22,24,28,.08);border:1px solid var(--line2);font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Profile</button>
 <div style="font-family:'Caprasimo',serif;font-size:30px;line-height:1.05;margin-bottom:16px">Settings</div>
-<div style="background:var(--card);border-radius:26px;overflow:hidden;box-shadow:0 2px 10px rgba(22,24,28,.05);padding-top:4px">
+<div data-g="card" style="background:var(--card);border-radius:26px;overflow:hidden;box-shadow:0 2px 10px rgba(22,24,28,.05);padding-top:4px">
 <sc-if value="{{ notifPrefsLive }}" hint-placeholder-val="{{ false }}">
 <button onClick="{{ sec_notifs.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
 <div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--gold-tint2);color:var(--gold-deep);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
@@ -1806,8 +1830,8 @@ Only you see this
 
 <sc-if value="{{ awardSheet }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0;z-index:40">
-<div onClick="{{ closeAward }}" style="position:absolute;inset:0;background:rgba(22,24,28,.44);backdrop-filter:blur(2px);animation:vpVeil .3s ease both"></div>
-<div id="vp-award-sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 24px 30px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both;display:flex;flex-direction:column;align-items:center;text-align:center">
+<div onClick="{{ closeAward }}" data-g="veil" style="position:absolute;inset:0;background:rgba(22,24,28,.44);backdrop-filter:blur(2px);animation:vpVeil .3s ease both"></div>
+<div id="vp-award-sheet" data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 24px 30px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both;display:flex;flex-direction:column;align-items:center;text-align:center">
 <div style="width:42px;height:4.5px;border-radius:999px;background:var(--line);margin-bottom:18px"></div>
 <div style="position:relative;width:150px;height:150px;flex:none">
 <sc-if value="{{ ad.hasArt }}" hint-placeholder-val="{{ false }}"><img src="{{ ad.art }}" alt="" style="position:absolute;inset:13%;width:74%;height:74%;object-fit:contain;filter:{{ ad.artFilter }}"><svg viewBox="-8 -8 116 116" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none"><circle cx="50" cy="50" r="55" fill="none" stroke="{{ ad.ringBg }}" stroke-width="3" opacity="{{ ad.ringBgOp }}"></circle><circle cx="50" cy="50" r="55" fill="none" stroke="{{ ad.ringColor }}" stroke-width="3" stroke-linecap="round" stroke-dasharray="{{ ad.ringDash }}" opacity="{{ ad.ringOp }}" transform="rotate(-90 50 50)"></circle></svg></sc-if>
@@ -1845,8 +1869,8 @@ Only you see this
 
 <sc-if value="{{ pointsSheet }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0;z-index:40">
-<div onClick="{{ closePoints }}" style="position:absolute;inset:0;background:rgba(22,24,28,.44);backdrop-filter:blur(2px);animation:vpVeil .3s ease both"></div>
-<div style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;max-height:88%;overflow-y:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 24px 30px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
+<div onClick="{{ closePoints }}" data-g="veil" style="position:absolute;inset:0;background:rgba(22,24,28,.44);backdrop-filter:blur(2px);animation:vpVeil .3s ease both"></div>
+<div data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;max-height:88%;overflow-y:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 24px 30px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
 <div style="width:42px;height:4.5px;border-radius:999px;background:var(--line);margin:0 auto 18px"></div>
 <div style="font-family:'Caprasimo',serif;font-size:27px;line-height:1.1">How points work</div>
 <div style="display:flex;gap:10px;margin:16px 0 20px">
@@ -1855,7 +1879,7 @@ Only you see this
 <div style="flex:1;background:var(--blue-tint2);border-radius:18px;padding:12px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:24px;line-height:1;color:var(--navy-fg)">{{ ptsTrade }}</div><div style="font-size:12px;margin-top:4px;color:var(--ink3)">from trading</div></div>
 </div>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">Every pin you own</div>
-<div style="background:var(--card);border-radius:20px;padding:6px 16px;margin-bottom:8px">
+<div data-g="card" style="background:var(--card);border-radius:20px;padding:6px 16px;margin-bottom:8px">
 <sc-for list="{{ ptsTiers }}" as="t" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line2)"><div style="width:12px;height:12px;border-radius:4px;flex:none;background:{{ t.ring }}"></div><div style="flex:1;font-size:14.5px;font-weight:700">{{ t.key }}</div><div style="font-size:12.5px;color:var(--ink4);margin-right:10px">{{ t.who }}</div><div style="font-family:'Caprasimo',serif;font-size:17px">{{ t.pts }}</div></div></sc-for>
 </div>
 <div style="font-size:13px;line-height:1.45;color:var(--ink3);margin:0 0 18px 4px">The fewer collectors own a pin, the more it's worth.</div>
@@ -1904,7 +1928,7 @@ Only you see this
 
 <sc-if value="{{ pickerOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:8;background:var(--bg);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:56px max(20px, calc((100% - 700px) / 2)) 24px;animation:vpPanel .38s cubic-bezier(.32,.72,0,1) both">
-<button onClick="{{ closePicker }}" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(22,24,28,.08),0 4px 14px rgba(22,24,28,.08);border:1px solid var(--line2);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Profile</button>
+<button onClick="{{ closePicker }}" data-g="back" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(22,24,28,.08),0 4px 14px rgba(22,24,28,.08);border:1px solid var(--line2);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Profile</button>
 <div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1.05;margin-bottom:6px">Pick your favorite pin</div>
 <p style="margin:0 0 18px;font-size:13px;line-height:1.5;color:var(--ink2)">Shown as your picture. Choose from pins you own.</p>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:11px">
@@ -1921,7 +1945,7 @@ Only you see this
 
 <sc-if value="{{ ccOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:25;background:var(--bg);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:56px max(20px, calc((100% - 700px) / 2)) 30px;animation:vpPanel .38s cubic-bezier(.32,.72,0,1) both">
-<button onClick="{{ closeCC }}" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(22,24,28,.08),0 4px 14px rgba(22,24,28,.08);border:1px solid var(--line2);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Profile</button>
+<button onClick="{{ closeCC }}" data-g="back" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(22,24,28,.08),0 4px 14px rgba(22,24,28,.08);border:1px solid var(--line2);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Profile</button>
 <div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1.05;margin-bottom:6px">Control Center</div>
 <div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:18px">
 <sc-for list="{{ ccTabs }}" as="t" hint-placeholder-count="4">
@@ -1935,8 +1959,8 @@ Only you see this
 </sc-for>
 </div>
 </sc-if>
-<sc-if value="{{ ccLoading }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Loading the latest club content…</div></sc-if>
-<sc-if value="{{ ccHasError }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:14px;color:var(--gold-2);font-weight:600">{{ ccError }}</div></sc-if>
+<sc-if value="{{ ccLoading }}" hint-placeholder-val="{{ false }}"><div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Loading the latest club content…</div></sc-if>
+<sc-if value="{{ ccHasError }}" hint-placeholder-val="{{ false }}"><div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:14px;color:var(--gold-2);font-weight:600">{{ ccError }}</div></sc-if>
 
 <sc-if value="{{ ccOnNews }}" hint-placeholder-val="{{ true }}">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:6px">{{ nFormTitle }}</div>
@@ -1954,10 +1978,10 @@ Only you see this
 <button onClick="{{ postNews }}" style="width:100%;height:50px;border:none;border-radius:999px;background:{{ ccBtnBg }};color:{{ ccBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">{{ ccSaveLabel }}</button>
 <sc-if value="{{ nEditing }}" hint-placeholder-val="{{ false }}"><button onClick="{{ cancelNewsEdit }}" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Cancel</button></sc-if>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:24px 0 10px">Posted</div>
-<sc-if value="{{ ccNoNews }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">No announcements yet.</div></sc-if>
+<sc-if value="{{ ccNoNews }}" hint-placeholder-val="{{ false }}"><div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">No announcements yet.</div></sc-if>
 <div style="display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{ ccNewsRows }}" as="r" hint-placeholder-count="3">
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:11px 12px 11px 14px;border-radius:20px;background:var(--card)">
+<div data-g="card" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:11px 12px 11px 14px;border-radius:20px;background:var(--card)">
 <div style="flex:1 1 190px;min-width:0">
 <div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.title }}</div>
 <div style="font-size:12px;line-height:1.35;color:var(--ink2)">{{ r.sub }}</div>
@@ -1989,10 +2013,10 @@ Only you see this
 <button onClick="{{ saveDrop }}" style="width:100%;height:50px;border:none;border-radius:999px;background:{{ ccBtnBg }};color:{{ ccBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">{{ ccSaveLabel }}</button>
 <sc-if value="{{ dEditing }}" hint-placeholder-val="{{ false }}"><button onClick="{{ cancelDropEdit }}" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Cancel</button></sc-if>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:24px 0 10px">Scheduled</div>
-<sc-if value="{{ ccNoDrops }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">No drops scheduled.</div></sc-if>
+<sc-if value="{{ ccNoDrops }}" hint-placeholder-val="{{ false }}"><div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">No drops scheduled.</div></sc-if>
 <div style="display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{ ccDropRows }}" as="r" hint-placeholder-count="3">
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:11px 12px 11px 14px;border-radius:20px;background:var(--card)">
+<div data-g="card" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:11px 12px 11px 14px;border-radius:20px;background:var(--card)">
 <div style="width:44px;height:44px;flex:none;border-radius:12px;overflow:hidden;background:var(--surface)"><sc-if value="{{ r.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ r.img }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
 <div style="flex:1 1 190px;min-width:0">
 <div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.title }}</div>
@@ -2045,7 +2069,7 @@ Only you see this
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:24px 0 10px">Catalog · {{ ccPinCount }} pins</div>
 <div style="display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{ ccPinRows }}" as="r" hint-placeholder-count="3">
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:11px 12px 11px 14px;border-radius:20px;background:var(--card)">
+<div data-g="card" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:11px 12px 11px 14px;border-radius:20px;background:var(--card)">
 <div style="width:44px;height:44px;flex:none;border-radius:12px;overflow:hidden;background:var(--surface)"><sc-if value="{{ r.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ r.img }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
 <div style="flex:1 1 190px;min-width:0">
 <div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.title }}</div>
@@ -2060,7 +2084,7 @@ Only you see this
 
 <sc-if value="{{ ccOnMore }}" hint-placeholder-val="{{ false }}">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:6px">Seasons</div>
-<div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px">{{ ccSeasonList }}</div>
+<div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px">{{ ccSeasonList }}</div>
 <div style="display:flex;gap:9px;align-items:flex-start">
 <div style="flex:1;min-width:0"><input value="{{ newSeason }}" onInput="{{ onNewSeason }}" placeholder="{{ newSeasonHint }}" style="width:100%;height:50px;box-sizing:border-box;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px"></div>
 <button onClick="{{ addSeason }}" style="flex:none;height:50px;padding:0 18px;border:none;border-radius:999px;background:{{ ccBtnBg }};color:{{ ccBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Start season</button>
@@ -2096,7 +2120,7 @@ Only you see this
 </div>
 </sc-if>
 <label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Badge</label>
-<div style="display:flex;gap:16px;align-items:center;padding:16px;border-radius:22px;background:var(--card);margin-bottom:10px">
+<div data-g="card" style="display:flex;gap:16px;align-items:center;padding:16px;border-radius:22px;background:var(--card);margin-bottom:10px">
 <div style="position:relative;width:86px;height:86px;flex:none">
 <sc-if value="{{ pv.hasArt }}" hint-placeholder-val="{{ false }}"><img src="{{ pv.art }}" alt="" style="position:absolute;inset:13%;width:74%;height:74%;object-fit:contain;filter:{{ pv.artFilter }}"><svg viewBox="-8 -8 116 116" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none"><circle cx="50" cy="50" r="55" fill="none" stroke="{{ pv.ringBg }}" stroke-width="3" opacity="{{ pv.ringBgOp }}"></circle><circle cx="50" cy="50" r="55" fill="none" stroke="{{ pv.ringColor }}" stroke-width="3" stroke-linecap="round" stroke-dasharray="{{ pv.ringDash }}" opacity="{{ pv.ringOp }}" transform="rotate(-90 50 50)"></circle></svg></sc-if>
 <sc-if value="{{ pv.noArt }}" hint-placeholder-val="{{ true }}">
@@ -2134,7 +2158,7 @@ Only you see this
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:24px 0 10px">Awards</div>
 <div style="display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{ ccAwardRows }}" as="r" hint-placeholder-count="3">
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:11px 12px 11px 14px;border-radius:20px;background:var(--card)">
+<div data-g="card" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:11px 12px 11px 14px;border-radius:20px;background:var(--card)">
 <div style="flex:1 1 190px;min-width:0">
 <div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.title }}</div>
 <div style="font-size:12px;line-height:1.35;color:var(--ink2)">{{ r.sub }}</div>
@@ -2151,7 +2175,7 @@ Only you see this
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:10px">Overview</div>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:10px">
 <sc-for list="{{ admStatTiles }}" as="t" hint-placeholder-count="6">
-<div style="background:var(--card);border-radius:20px;padding:13px 12px;text-align:center">
+<div data-g="card" style="background:var(--card);border-radius:20px;padding:13px 12px;text-align:center">
 <div style="font-family:'Caprasimo',serif;font-size:22px;line-height:1">{{ t.value }}</div>
 <div style="font-size:12px;line-height:1.3;color:var(--ink4);margin-top:5px">{{ t.label }}</div>
 </div>
@@ -2160,7 +2184,7 @@ Only you see this
 <sc-if value="{{ admHasPop }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:10px">
 <sc-for list="{{ admPopLists }}" as="g" hint-placeholder-count="3">
-<div style="background:var(--card);border-radius:20px;padding:13px 14px">
+<div data-g="card" style="background:var(--card);border-radius:20px;padding:13px 14px">
 <div style="font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin-bottom:9px">{{ g.title }}</div>
 <div style="display:flex;gap:8px;overflow-x:auto">
 <sc-for list="{{ g.items }}" as="t" hint-placeholder-count="5">
@@ -2184,11 +2208,11 @@ Only you see this
 </div>
 <div style="font-size:12.5px;line-height:1.45;color:var(--ink3);margin-bottom:12px">Everyone with an account. Emails are for club business only. <strong style="color:var(--ink2)">Reset code</strong> gives a member who forgot their password a code to set a new one (Sign in → Forgot your password?).</div>
 <input value="{{ admQuery }}" onInput="{{ onAdmQuery }}" placeholder="Search name, handle or email" autocapitalize="off" style="width:100%;height:50px;box-sizing:border-box;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px">
-<sc-if value="{{ admLoading }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Loading…</div></sc-if>
-<sc-if value="{{ admNoMembers }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">No accounts yet.</div></sc-if>
+<sc-if value="{{ admLoading }}" hint-placeholder-val="{{ false }}"><div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Loading…</div></sc-if>
+<sc-if value="{{ admNoMembers }}" hint-placeholder-val="{{ false }}"><div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">No accounts yet.</div></sc-if>
 <div style="display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{ admMemberRows }}" as="r" hint-placeholder-count="3">
-<div style="padding:12px 12px 12px 14px;border-radius:20px;background:var(--card)">
+<div data-g="card" style="padding:12px 12px 12px 14px;border-radius:20px;background:var(--card)">
 <div style="display:flex;align-items:center;gap:10px">
 <div style="flex:1;min-width:0">
 <div style="font-size:14px;font-weight:700;line-height:1.3">{{ r.title }}</div>
@@ -2223,11 +2247,11 @@ Only you see this
 <sc-if value="{{ ccOnReports }}" hint-placeholder-val="{{ false }}">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:6px">Reports</div>
 <div style="font-size:12.5px;line-height:1.45;color:var(--ink3);margin-bottom:12px">From reported conversations. The person reported is never told who filed it.</div>
-<sc-if value="{{ admLoading }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Loading…</div></sc-if>
-<sc-if value="{{ admNoReports }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Nothing here.</div></sc-if>
+<sc-if value="{{ admLoading }}" hint-placeholder-val="{{ false }}"><div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Loading…</div></sc-if>
+<sc-if value="{{ admNoReports }}" hint-placeholder-val="{{ false }}"><div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Nothing here.</div></sc-if>
 <div style="display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{ admReportRows }}" as="r" hint-placeholder-count="3">
-<div style="padding:12px 12px 12px 14px;border-radius:20px;background:var(--card)">
+<div data-g="card" style="padding:12px 12px 12px 14px;border-radius:20px;background:var(--card)">
 <div style="display:flex;align-items:center;gap:10px">
 <div style="flex:1;min-width:0">
 <div style="font-size:14px;font-weight:700;line-height:1.3">{{ r.title }}</div>
@@ -2248,7 +2272,7 @@ Only you see this
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:6px">Help inbox</div>
 <div style="font-size:12.5px;line-height:1.45;color:var(--ink3);margin-bottom:12px">Questions, suggestions and problems sent from Profile → Settings. Replies arrive in the member's notifications.</div>
 <sc-if value="{{ admReplying }}" hint-placeholder-val="{{ false }}">
-<div style="padding:14px;border-radius:22px;background:var(--card);margin-bottom:14px">
+<div data-g="card" style="padding:14px;border-radius:22px;background:var(--card);margin-bottom:14px">
 <div style="font-size:13px;line-height:1.45;color:var(--ink2);margin-bottom:10px">Replying to <strong style="color:var(--ink)">{{ admReplyTo }}</strong>: “{{ admReplyQuote }}”</div>
 <textarea value="{{ admReplyText }}" onInput="{{ onAdmReplyText }}" rows="3" placeholder="Write your reply" style="width:100%;box-sizing:border-box;padding:12px 16px;font:inherit;font-size:16px;line-height:1.4;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:22px;outline:none;resize:none;margin-bottom:10px"></textarea>
 <div style="display:flex;gap:8px">
@@ -2257,11 +2281,11 @@ Only you see this
 </div>
 </div>
 </sc-if>
-<sc-if value="{{ admLoading }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Loading…</div></sc-if>
-<sc-if value="{{ admNoHelp }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Nothing here.</div></sc-if>
+<sc-if value="{{ admLoading }}" hint-placeholder-val="{{ false }}"><div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Loading…</div></sc-if>
+<sc-if value="{{ admNoHelp }}" hint-placeholder-val="{{ false }}"><div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Nothing here.</div></sc-if>
 <div style="display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{ admHelpRows }}" as="r" hint-placeholder-count="3">
-<div style="padding:12px 12px 12px 14px;border-radius:20px;background:var(--card)">
+<div data-g="card" style="padding:12px 12px 12px 14px;border-radius:20px;background:var(--card)">
 <div style="display:flex;align-items:center;gap:10px">
 <div style="flex:1;min-width:0">
 <div style="font-size:14px;font-weight:700;line-height:1.3">{{ r.title }}</div>
@@ -2281,10 +2305,10 @@ Only you see this
 <sc-if value="{{ ccOnTeam }}" hint-placeholder-val="{{ false }}">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:6px">Officers</div>
 <div style="font-size:12.5px;line-height:1.45;color:var(--ink3);margin-bottom:12px">Officers can open this Control Center. {{ teamNote }}</div>
-<sc-if value="{{ teamLoading }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Loading officers…</div></sc-if>
+<sc-if value="{{ teamLoading }}" hint-placeholder-val="{{ false }}"><div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Loading officers…</div></sc-if>
 <div style="display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{ teamRows }}" as="r" hint-placeholder-count="3">
-<div style="display:flex;align-items:center;gap:12px;padding:11px 12px 11px 14px;border-radius:20px;background:var(--card)">
+<div data-g="card" style="display:flex;align-items:center;gap:12px;padding:11px 12px 11px 14px;border-radius:20px;background:var(--card)">
 <div style="width:36px;height:36px;flex:none;border-radius:999px;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">{{ r.initial }}</div>
 <div style="flex:1;min-width:0">
 <div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.title }}</div>
@@ -2299,7 +2323,7 @@ Only you see this
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 10px">Invited, not accepted yet</div>
 <div style="display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{ teamInviteRows }}" as="r" hint-placeholder-count="3">
-<div style="display:flex;align-items:center;gap:12px;padding:11px 12px 11px 14px;border-radius:20px;background:var(--card)">
+<div data-g="card" style="display:flex;align-items:center;gap:12px;padding:11px 12px 11px 14px;border-radius:20px;background:var(--card)">
 <div style="width:36px;height:36px;flex:none;border-radius:999px;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">{{ r.initial }}</div>
 <div style="flex:1;min-width:0">
 <div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.title }}</div>
@@ -2316,7 +2340,7 @@ Only you see this
 <input value="{{ teamInvite }}" onInput="{{ onTeamInvite }}" placeholder="GitHub username" autocapitalize="off" autocomplete="off" spellcheck="false" style="width:100%;height:50px;box-sizing:border-box;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px">
 <button onClick="{{ sendInvite }}" style="width:100%;height:50px;border:none;border-radius:999px;background:{{ ccBtnBg }};color:{{ ccBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">{{ inviteLabel }}</button>
 </sc-if>
-<div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-top:22px"><strong style="color:var(--ink)">Handing over each year:</strong> add next year's officers here, then remove graduating ones. Keep the club's GitHub owner account (or club Gmail) with the president.</div>
+<div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-top:22px"><strong style="color:var(--ink)">Handing over each year:</strong> add next year's officers here, then remove graduating ones. Keep the club's GitHub owner account (or club Gmail) with the president.</div>
 </sc-if>
 
 <sc-if value="{{ ccNoServerNote }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;line-height:1.45;color:var(--ink4);margin-top:22px">Reports, the help inbox and the collector list need the members server (the push address in club.json).</div></sc-if>
@@ -2325,12 +2349,12 @@ Only you see this
 
 <sc-if value="{{ cmpOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:8;background:var(--bg);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:56px max(20px, calc((100% - 700px) / 2)) 24px;animation:vpPanel .38s cubic-bezier(.32,.72,0,1) both">
-<button onClick="{{ closeCompare }}" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(22,24,28,.08),0 4px 14px rgba(22,24,28,.08);border:1px solid var(--line2);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Trade</button>
+<button onClick="{{ closeCompare }}" data-g="back" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(22,24,28,.08),0 4px 14px rgba(22,24,28,.08);border:1px solid var(--line2);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Trade</button>
 <div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1.05;margin-bottom:6px">{{ cmpTitle }}</div>
 
 <sc-if value="{{ cmpShow }}" hint-placeholder-val="{{ true }}">
 <p style="margin:0 0 18px;font-size:13px;line-height:1.5;color:var(--ink2)">Scan each other's codes to see which extras match. Works offline.</p>
-<div style="background:var(--card);border-radius:28px;padding:22px;display:flex;flex-direction:column;align-items:center;box-shadow:0 2px 10px rgba(22,24,28,.05)">
+<div data-g="card" style="background:var(--card);border-radius:28px;padding:22px;display:flex;flex-direction:column;align-items:center;box-shadow:0 2px 10px rgba(22,24,28,.05)">
 <div style="width:220px;height:220px;border-radius:18px;background:#ffffff;display:flex;align-items:center;justify-content:center;overflow:hidden">
 <sc-if value="{{ cmpHasQr }}" hint-placeholder-val="{{ false }}"><img src="{{ cmpQr }}" alt="Your Pinboard code" style="width:204px;height:204px;display:block;image-rendering:pixelated"></sc-if>
 <sc-if value="{{ cmpNoQr }}" hint-placeholder-val="{{ true }}"><div style="font-size:12.5px;font-weight:700;color:#7f7869">Making your code…</div></sc-if>
@@ -2358,7 +2382,7 @@ Only you see this
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">You can give</div>
 <div style="font-size:12px;font-weight:800;color:var(--gold-deep)">{{ cmpGiveCount }}</div>
 </div>
-<sc-if value="{{ cmpNoGive }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:22px">None of your extras are pins {{ cmpOtherName }} is missing.</div></sc-if>
+<sc-if value="{{ cmpNoGive }}" hint-placeholder-val="{{ false }}"><div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:22px">None of your extras are pins {{ cmpOtherName }} is missing.</div></sc-if>
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:22px">
 <sc-for list="{{ cmpGive }}" as="p" hint-placeholder-count="4">
 <div onClick="{{ p.open }}" style="cursor:pointer">
@@ -2375,7 +2399,7 @@ Only you see this
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">You can get</div>
 <div style="font-size:12px;font-weight:800;color:var(--gold-deep)">{{ cmpGetCount }}</div>
 </div>
-<sc-if value="{{ cmpNoGet }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:22px">{{ cmpOtherName }} has no extras you're missing.</div></sc-if>
+<sc-if value="{{ cmpNoGet }}" hint-placeholder-val="{{ false }}"><div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:22px">{{ cmpOtherName }} has no extras you're missing.</div></sc-if>
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:22px">
 <sc-for list="{{ cmpGet }}" as="p" hint-placeholder-count="4">
 <div onClick="{{ p.open }}" style="cursor:pointer">
@@ -2397,11 +2421,11 @@ Only you see this
 
 <sc-if value="{{ tradePickerOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:8;background:var(--bg);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:56px max(20px, calc((100% - 700px) / 2)) 24px;animation:vpPanel .38s cubic-bezier(.32,.72,0,1) both">
-<button onClick="{{ closePicker }}" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(22,24,28,.08),0 4px 14px rgba(22,24,28,.08);border:1px solid var(--line2);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Done</button>
+<button onClick="{{ closePicker }}" data-g="back" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(22,24,28,.08),0 4px 14px rgba(22,24,28,.08);border:1px solid var(--line2);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Done</button>
 <div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1.05;margin-bottom:6px">{{ tradePickerTitle }}</div>
 <p style="margin:0 0 18px;font-size:13px;line-height:1.5;color:var(--ink2)">{{ tradePickerSub }}</p>
 <sc-if value="{{ tradePickerEmpty }}" hint-placeholder-val="{{ false }}">
-<div style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">{{ tradePickerEmptyText }}</div>
+<div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">{{ tradePickerEmptyText }}</div>
 </sc-if>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:11px">
 <sc-for list="{{ tradePickerTiles }}" as="p" hint-placeholder-count="9">
@@ -2422,7 +2446,7 @@ Only you see this
 
 <sc-if value="{{ deleteOpen }}" hint-placeholder-val="{{ false }}">
 <div onClick="{{ closeDelete }}" style="position:absolute;inset:0;background:rgba(22,24,28,.44);animation:vpVeil .3s ease both;z-index:20"></div>
-<div style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;z-index:21;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 20px 30px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
+<div data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;z-index:21;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 20px 30px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
 <div style="display:flex;justify-content:center;padding-bottom:14px"><div style="width:42px;height:4.5px;border-radius:999px;background:var(--line)"></div></div>
 <div style="font-family:'Caprasimo',serif;font-size:22px;line-height:1.12;margin-bottom:8px">Delete your account?</div>
 <div style="font-size:13.5px;line-height:1.5;color:var(--ink2);margin-bottom:8px;text-wrap:pretty">Permanently deletes your account, board, messages and swap history.</div>
@@ -2571,7 +2595,7 @@ Only you see this
 <div style="min-height:22px;padding:7px 4px 0;font-size:13px;line-height:1.4;font-weight:600;color:var(--gold-2)">{{ signInError }}</div>
 <button onClick="{{ doSignIn }}" style="width:100%;height:54px;margin-top:8px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Caprasimo',serif;font-size:17px;cursor:pointer" style-active="transform:scale(.98)">{{ signInLabel }}</button>
 <sc-if value="{{ signInOffersRestore }}" hint-placeholder-val="{{ false }}">
-<div style="margin-top:18px;padding:14px 16px;border-radius:20px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">{{ signInMissingHelp }}</div>
+<div data-g="card" style="margin-top:18px;padding:14px 16px;border-radius:20px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">{{ signInMissingHelp }}</div>
 <button onClick="{{ openSignInRestore }}" style="width:100%;height:46px;margin-top:10px;border:none;background:none;font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;color:var(--gold-deep);cursor:pointer">Restore from a backup code</button>
 </sc-if>
 <sc-if value="{{ canResetPw }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openReset }}" style="width:100%;height:40px;margin-top:4px;border:none;background:none;font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:700;color:var(--gold-deep);cursor:pointer">Forgot your password?</button></sc-if>
@@ -3172,8 +3196,11 @@ class Component extends DCLogic {
     const score = officials.concat(secrets).filter(p => person.owned.has(p.id)).reduce((n, p) => n + ((rt[p.id] || {}).pts || 0), 0);
     const traded = this.tradedCount(person), pinPts = score;
     const pct = officials.length ? (ownedOfficial.length / officials.length) * 100 : 0;
+    // Rank follows points (share of all the points on offer), so a higher score never has a lower rank.
+    const maxPts = officials.concat(secrets).reduce((n, p) => n + ((rt[p.id] || {}).pts || 0), 0);
+    const share = maxPts ? Math.min(1, (pinPts + traded * TRADE_PTS) / maxPts) : 0;
     let rank = "Bronze";
-    for (const [t, r] of RANKS) { if (pct / 100 >= t) { rank = r; break; } }
+    for (const [t, r] of RANKS) { if (share >= t) { rank = r; break; } }
     return {
       owned: ownedOfficial.length, total: officials.length, pct, rank, score: pinPts + traded * TRADE_PTS, pinPts, traded, tradePts: traded * TRADE_PTS,
       rarity: ownedOfficial.reduce((s, p) => s + (p.rarity || 0), 0),
@@ -4149,7 +4176,7 @@ class Component extends DCLogic {
       onLeadQuery: e => this.setState({ leadQuery: e.target.value }), clearLeadQuery: () => this.setState({ leadQuery: "" }),
       leadNoHits: !!leadQ && !leadHits.length,
       leadRows: leadHits.map(r => ({
-        line: byScore ? r.s.score + " pt" + (r.s.score === 1 ? "" : "s") : r.s.owned + "/" + r.s.total + " official · " + r.s.secretOwned + " secret",
+        line: byScore ? r.s.score + " pt" + (r.s.score === 1 ? "" : "s") + " · " + (r.s.owned + r.s.secretOwned) + " pin" + (r.s.owned + r.s.secretOwned === 1 ? "" : "s") : r.s.owned + "/" + r.s.total + " official · " + r.s.secretOwned + " secret",
         place: r.place <= 3 ? String(r.place) : "#" + r.place,
         placeColor: r.place <= 3 ? MEDAL[r.place].fg : "var(--ink4)", medalBg: r.place <= 3 ? MEDAL[r.place].bg : "transparent", placeSize: r.place <= 3 ? "15px" : "14px",
         initial: r.person.name.charAt(0),
@@ -4244,6 +4271,7 @@ class Component extends DCLogic {
       goTrade: () => { this.setState({ tab: "trade", viewId: null }); this.syncAll(); },
       goProfile: () => this.setState({ tab: "profile", viewId: null }),
       cHome: !s.viewId && s.tab === "home" ? "var(--gold-deep)" : "var(--ink3)",
+      ...(i => ({ bubbleX: (i < 0 ? 0 : i * 100) + "%", bubbleOp: i < 0 ? "0" : "1" }))(s.viewId ? -1 : ["collection", "leaderboard", "home", "trade", "profile"].indexOf(s.tab)),
       pColl: !s.viewId && s.tab === "collection" ? "var(--gold-tint2)" : "transparent",
       pLead: !s.viewId && s.tab === "leaderboard" ? "var(--gold-tint2)" : "transparent",
       pHome: !s.viewId && s.tab === "home" ? "var(--gold-tint2)" : "transparent",
@@ -5037,8 +5065,11 @@ class Component extends DCLogic {
   swapAction(id, action, okToast) {
     return apiCall("POST", "/swaps/" + id, { action }).then(r => {
       if (!r.ok) { this.setState({ toast: r.data.error || "Couldn't update the swap." }); this.syncAll(); return false; }
-      const w = Object.assign({}, (this.state.netSwaps || {})[id], { status: r.data.status, updated: Date.now() });
-      this.setState({ netSwaps: Object.assign({}, this.state.netSwaps || {}, { [id]: w }), toast: okToast }, () => this.applyCompletedSwaps());
+      const prev = (this.state.netSwaps || {})[id] || {}, mine = prev.to === this.state.uid ? { toOk: true } : { fromOk: true };
+      const w = Object.assign({}, prev, { status: r.data.status, updated: Date.now() }, action === "complete" ? mine : {});
+      const other = (OTHERS.find(c => c.id === (prev.to === this.state.uid ? prev.from : prev.to)) || { name: "the other collector" }).name;
+      const toast = action === "complete" ? (r.data.waiting ? "Confirmed. Waiting for " + other + "." : "Swap complete") : okToast;
+      this.setState({ netSwaps: Object.assign({}, this.state.netSwaps || {}, { [id]: w }), toast }, () => this.applyCompletedSwaps());
       return true;
     });
   }
@@ -5048,8 +5079,8 @@ class Component extends DCLogic {
     const names = ids => ids.length ? ids.map(id => (BY_ID[id] || { name: id }).name).join(", ") : "Nothing";
     return Object.values(s.netSwaps || {}).filter(w => w.from === me && (w.status === "pending" || w.status === "accepted")).sort((a, b) => b.updated - a.updated).map(w => ({
       id: w.id, name: nm(w.to), ...this.avF(w.to), initial: nm(w.to).charAt(0), giveLine: names(w.give), getLine: names(w.get),
-      statusLabel: w.status === "accepted" ? "Accepted" : "Pending",
-      btnLabel: w.status === "accepted" ? "We met and swapped" : "Cancel request",
+      statusLabel: w.status === "accepted" ? (w.fromOk ? "Waiting for " + nm(w.to) : w.toOk ? nm(w.to) + " confirmed" : "Accepted") : "Pending",
+      btnLabel: w.status === "accepted" ? (w.fromOk ? "Confirmed" : "Confirm swap") : "Cancel request",
       complete: () => w.status === "accepted" ? this.swapAction(w.id, "complete", "Swap logged · your board was updated") : this.swapAction(w.id, "cancel", "Request cancelled")
     }));
   }
@@ -5065,9 +5096,9 @@ class Component extends DCLogic {
         return {
           id: w.id, name: from.name, handle: from.handle, ...this.avF(from), initial: from.name.charAt(0), kindLine: "swap request · " + whenShort(w.updated || w.at || Date.now()),
           pinName: shown.name, pinImg: shown.img || "", hasImg: !!shown.img, note,
-          open: !status, done: !!status, canComplete: status === "accepted",
+          open: !status, done: !!status, canComplete: status === "accepted" && !w.toOk,
           complete: () => this.swapAction(w.id, "complete", "Swap logged · your board was updated"),
-          statusText: status === "accepted" ? "Accepted — sort out a time in Messages" : status === "completed" ? "Swap logged in your history" : "Declined",
+          statusText: status === "accepted" ? (w.toOk ? "Confirmed. Waiting for " + from.name + "." : w.fromOk ? from.name + " confirmed. Confirm once you've swapped." : "Accepted. Meet up, then confirm.") : status === "completed" ? "Swap complete" : "Declined",
           statusBg: status === "accepted" || status === "completed" ? "var(--blue-tint2)" : "var(--line2)",
           statusFg: status === "accepted" || status === "completed" ? "var(--navy)" : "var(--ink2)",
           accept: () => this.swapAction(w.id, "accept", "Swap accepted · pick a time with " + from.name).then(ok => { if (ok) this.dmVals().startThread(from.id); }),
@@ -5354,8 +5385,8 @@ class Component extends DCLogic {
         ].filter(g => g.items.length);
       })(),
       admStatTiles: s.adm_stats ? [
-        [s.adm_stats.members, "members"], [s.adm_stats.newWeek, "new this week"], [s.adm_stats.activeWeek, "active this week"],
-        [s.adm_stats.swapsDone, "swaps done"], [s.adm_stats.messagesWeek, "messages this week"], [s.adm_stats.alerts, "phones with alerts on"]
+        [s.adm_stats.activeWeek, "active this week"], [s.adm_stats.pinsWeek, "pins logged this week"], [s.adm_stats.swapsWeek, "swaps this week"],
+        [s.adm_stats.members, "members"], [s.adm_stats.newWeek, "joined this week"], [s.adm_stats.swapsDone, "swaps all time"]
       ].map(([v, l]) => ({ value: String(v || 0), label: l })) : [],
       admHasTodo: !!(s.adm_stats && (s.adm_stats.openReports || s.adm_stats.helpWaiting || (s.emailOn && s.adm_stats.members - s.adm_stats.verified))),
       admTodo: s.adm_stats ? [
@@ -6054,5 +6085,33 @@ class Component extends DCLogic {
   }
 }
 </script>
+<script>/* Liquid Glass segmented switches (Apple devices only): one bubble glides to the chosen option */
+(function(){
+  if(!document.documentElement.classList.contains("vp-ios"))return;
+  function scan(){
+    var groups=new Set();
+    document.querySelectorAll("button").forEach(function(b){
+      var cs=getComputedStyle(b); if(Math.round(parseFloat(cs.height))!==38||parseFloat(cs.flexGrow)!==1||parseFloat(cs.borderTopLeftRadius)<19)return;
+      var par=b.parentElement; if(!par)return; var bs=[].filter.call(par.children,function(c){return c.tagName==="BUTTON";});
+      if(bs.length>=2&&bs.length<=4)groups.add(par);
+    });
+    groups.forEach(function(par){
+      var bs=[].filter.call(par.children,function(c){return c.tagName==="BUTTON";}), sel=null, selBg="";
+      bs.forEach(function(b){ var tr=b.style.transition; b.style.transition="none"; b.classList.remove("vp-seg-btn"); var bg=getComputedStyle(b).backgroundColor; b.style.transition=tr;
+        if(!sel&&bg&&bg!=="transparent"&&!/rgba\(0, 0, 0, 0\)/.test(bg)){sel=b;selBg=bg;} b.classList.add("vp-seg-btn"); });
+      if(getComputedStyle(par).position==="static")par.style.position="relative";
+      var bub=par.querySelector(":scope > .vp-seg-bub"), first=!bub;
+      if(!bub){bub=document.createElement("div");bub.className="vp-seg-bub";bub.setAttribute("aria-hidden","true");par.appendChild(bub);}
+      if(!sel){bub.style.opacity="0";return;}
+      bub.style.opacity="1"; bub.style.background=selBg; bub.style.height=sel.offsetHeight+"px"; bub.style.top=sel.offsetTop+"px";
+      if(first)bub.style.transition="none";
+      bub.style.width=sel.offsetWidth+"px"; bub.style.transform="translateX("+sel.offsetLeft+"px)";
+      if(first){void bub.offsetWidth;bub.style.transition="";}
+    });
+  }
+  var q=false, mo=new MutationObserver(function(){ if(q)return; q=true; requestAnimationFrame(function(){q=false;scan();mo.takeRecords();}); });
+  mo.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["style","class"]});
+  window.addEventListener("load",scan);
+})();</script>
 </body>
 </html>

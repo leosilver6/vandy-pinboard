@@ -269,6 +269,8 @@ export class Club {
     try { q(`ALTER TABLE users ADD COLUMN verified INTEGER DEFAULT 0`); } catch (e) {}
     try { q(`ALTER TABLE messages ADD COLUMN deleted INTEGER DEFAULT 0`); } catch (e) {}
     try { q(`ALTER TABLE messages ADD COLUMN updated INTEGER`); } catch (e) {}
+    try { q(`ALTER TABLE swaps ADD COLUMN from_ok INTEGER DEFAULT 0`); } catch (e) {}   // both people confirm a swap
+    try { q(`ALTER TABLE swaps ADD COLUMN to_ok INTEGER DEFAULT 0`); } catch (e) {}
     try { q(`ALTER TABLE users ADD COLUMN officer INTEGER DEFAULT 0`); } catch (e) {}
     q(`CREATE INDEX IF NOT EXISTS hits_k ON hits(k, t)`);
   }
@@ -644,7 +646,7 @@ export class Club {
         const messages = this.rows("SELECT * FROM messages WHERE (to_id = ? OR from_id = ?) AND (created >= ? OR updated >= ?) ORDER BY id LIMIT 1000", u.id, u.id, since, since)
           .map(x => ({ id: x.id, from: x.from_id, to: x.to_id, pin: x.pin, text: x.deleted ? "" : x.body, deleted: !!x.deleted, at: x.created }));
         const swaps = this.rows("SELECT * FROM swaps WHERE (to_id = ? OR from_id = ?) AND updated >= ? ORDER BY id LIMIT 500", u.id, u.id, since)
-          .map(x => ({ id: x.id, from: x.from_id, to: x.to_id, give: parse(x.give, []), get: parse(x.get, []), note: x.note || "", status: x.status, at: x.created, updated: x.updated }));
+          .map(x => ({ id: x.id, from: x.from_id, to: x.to_id, give: parse(x.give, []), get: parse(x.get, []), note: x.note || "", status: x.status, at: x.created, updated: x.updated, fromOk: !!x.from_ok, toOk: !!x.to_ok }));
         const help = this.rows("SELECT id, kind, body, reply, created, replied FROM help WHERE by_id = ? AND (created >= ? OR replied >= ?) ORDER BY id", u.id, since, since);
         const topics = this.rows("SELECT * FROM topics WHERE (a = ? OR b = ?) AND updated >= ?", u.id, u.id, since)
           .map(x => ({ with: x.a === u.id ? x.b : x.a, pin: x.pin || null, at: x.updated }));
@@ -707,9 +709,21 @@ export class Club {
         const a = body.action, mineIn = sw.to_id === u.id;
         const allowed = { accept: mineIn && sw.status === "pending", decline: mineIn && sw.status === "pending", cancel: !mineIn && ["pending", "accepted"].includes(sw.status), complete: sw.status === "accepted" };
         if (!allowed[a]) fail(409, "That swap was already updated.");
-        const status = { accept: "accepted", decline: "declined", cancel: "cancelled", complete: "completed" }[a];
-        this.run("UPDATE swaps SET status = ?, updated = ? WHERE id = ?", status, this.now(), sw.id); this._tc = null;
         const other = mineIn ? sw.from_id : sw.to_id;
+        if (a === "complete") {
+          // A swap only counts once BOTH people confirm it happened.
+          const col = mineIn ? "to_ok" : "from_ok", theirs = mineIn ? sw.from_ok : sw.to_ok;
+          if (theirs) {
+            this.run("UPDATE swaps SET " + col + " = 1, status = 'completed', updated = ? WHERE id = ?", this.now(), sw.id); this._tc = null;
+            await this.pushTo(other, { title: "Swap complete", body: u.name + " confirmed your swap. Your board is updated.", tag: "swap-" + sw.id, url: "./" });
+            return json({ ok: true, status: "completed" });
+          }
+          this.run("UPDATE swaps SET " + col + " = 1, updated = ? WHERE id = ?", this.now(), sw.id);
+          await this.pushTo(other, { title: u.name + " confirmed your swap", body: "Confirm on your side in Pinboard → Trade → Requests.", tag: "swap-" + sw.id, url: "./" });
+          return json({ ok: true, status: "accepted", waiting: true });
+        }
+        const status = { accept: "accepted", decline: "declined", cancel: "cancelled" }[a];
+        this.run("UPDATE swaps SET status = ?, updated = ? WHERE id = ?", status, this.now(), sw.id); this._tc = null;
         if (a === "accept") await this.pushTo(other, { title: u.name + " accepted your swap", body: "Message them in Pinboard to pick a time.", tag: "swap-" + sw.id, url: "./" });
         return json({ ok: true, status });
       }
@@ -793,6 +807,16 @@ export class Club {
             swapsDone: n("SELECT COUNT(*) AS n FROM swaps WHERE status = 'completed'"),
             swapsOpen: n("SELECT COUNT(*) AS n FROM swaps WHERE status IN ('pending','accepted')"),
             messagesWeek: n("SELECT COUNT(*) AS n FROM messages WHERE created > ?", now - 7 * day),
+            swapsWeek: n("SELECT COUNT(*) AS n FROM swaps WHERE status = 'completed' AND updated > ?", now - 7 * day),
+            pinsWeek: (() => {   // pins added to boards in the last 7 days (from each board's saved earlier versions)
+              let t = 0;
+              for (const u of this.rows("SELECT id, owned, created FROM users WHERE deleted = 0 AND updated > ?", now - 7 * day)) {
+                const v = this.row("SELECT owned FROM board_history WHERE uid = ? AND at <= ? ORDER BY at DESC LIMIT 1", u.id, now - 7 * day);
+                const before = v ? parse(v.owned, []).length : (u.created > now - 7 * day ? 0 : null);
+                if (before !== null) t += Math.max(0, parse(u.owned, []).length - before);
+              }
+              return t;
+            })(),
             openReports: n("SELECT COUNT(*) AS n FROM reports WHERE status = 'open'"),
             helpWaiting: n("SELECT COUNT(*) AS n FROM help WHERE reply IS NULL"),
             lastBackup: await this.env.PUSH.get("backup:last"),
