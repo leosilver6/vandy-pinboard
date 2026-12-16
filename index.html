@@ -4630,9 +4630,9 @@ class Component extends DCLogic {
         t.style.cssText = "position:absolute;left:50%;top:" + (ios ? 66 : 52) + "px;z-index:4;width:40px;height:40px;margin-left:-20px;border-radius:999px;display:flex;align-items:center;justify-content:center;transform:translate3d(0,-46px,0) scale(.5);opacity:0;pointer-events:none;background:var(--bg);color:var(--gold-deep);box-shadow:0 0 0 1px var(--line2),0 4px 14px rgba(22,24,28,.10);will-change:transform,opacity;backface-visibility:hidden";
         t.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="overflow:visible">'
           + '<circle cx="12" cy="12" r="10" stroke-width="1.8" opacity=".14"></circle>'
-          + '<g class="vp-ptr-spin" style="transform-origin:12px 12px"><circle class="vp-ptr-arc" cx="12" cy="12" r="10" stroke-width="2.2" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100" transform="rotate(-90 12 12)"></circle></g>'
+          + '<g class="vp-ptr-spin" style="transform-origin:12px 12px"><circle class="vp-ptr-arc" cx="12" cy="12" r="10" stroke-width="2.2" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100" transform="rotate(-90 12 12)" style="opacity:0"></circle></g>'
           + '<g class="vp-ptr-arrow" stroke-width="2.2" style="transform-origin:12px 12px">' + ARROW + '</g>'
-          + '<path class="vp-ptr-check" d="M7.9 12.3l2.8 2.8 5.4-5.5" stroke-width="2.4" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100"></path>'
+          + '<path class="vp-ptr-check" d="M7.9 12.3l2.8 2.8 5.4-5.5" stroke-width="2.4" style="opacity:0;transform:scale(.5);transform-origin:12px 12px"></path>'
           + '</svg>';
         sc.parentElement.appendChild(t);
       }
@@ -4646,7 +4646,7 @@ class Component extends DCLogic {
     const reset = t => {
       const q = parts(t);
       [q.arc, q.spin, q.arrow, q.check].forEach(x => { x.style.transition = "none"; x.style.animation = "none"; });
-      q.arc.style.strokeDashoffset = "100"; q.spin.style.transform = ""; q.check.style.strokeDashoffset = "100";
+      q.arc.style.strokeDashoffset = "100"; q.arc.style.opacity = "0"; q.spin.style.transform = ""; q.check.style.opacity = "0"; q.check.style.transform = "scale(.5)";
       q.arrow.style.opacity = "1"; q.arrow.style.transform = ""; armed = false;
     };
     // Follows the finger, one update per frame.
@@ -4654,7 +4654,7 @@ class Component extends DCLogic {
       const t = tip(); if (!t) return; const q = parts(t), k = Math.min(1, d / PULL);
       t.setAttribute("aria-label", "Pull to refresh");
       place(t, -46 + k * 70, .5 + k * .5, Math.min(1, k * 1.8), false);
-      q.arc.style.strokeDashoffset = (100 - k * 100).toFixed(2);
+      q.arc.style.strokeDashoffset = (100 - k * 100).toFixed(2); q.arc.style.opacity = k > .03 ? "1" : "0";
       if ((k >= 1) !== armed) { armed = k >= 1; q.arrow.style.transition = "transform .26s " + ease; q.arrow.style.transform = armed ? "rotate(180deg)" : ""; }
     };
     const hide = () => {
@@ -4677,7 +4677,7 @@ class Component extends DCLogic {
       const m = new DOMMatrix(getComputedStyle(q.spin).transform);
       q.spin.style.animation = "none"; q.spin.style.transform = "rotate(" + (Math.atan2(m.b, m.a) * 180 / Math.PI).toFixed(1) + "deg)";
       q.arc.style.transition = "stroke-dashoffset .36s " + ease; q.arc.style.strokeDashoffset = "0";
-      q.check.style.transition = "stroke-dashoffset .34s ease .14s"; q.check.style.strokeDashoffset = "0";
+      q.check.style.transition = "opacity .22s ease .12s,transform .34s cubic-bezier(.32,.72,0,1) .12s"; q.check.style.opacity = "1"; q.check.style.transform = "scale(1)";
     };
     const schedule = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (y0 != null) pull(drawn); }); };
     this._ptrStart = e => {
