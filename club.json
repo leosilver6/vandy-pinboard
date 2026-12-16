@@ -1,6 +1,6 @@
 {
   "_help": "Edit this file to update the app for everyone. Guide: see README.md, section 'Updating club content'.",
-  "updated": "2026-12-15T00:12:32.825Z",
+  "updated": "2026-12-16T00:49:41.480Z",
   "seasons": ["2026-27", "2025-26"],
   "pins": [
     {"id": "home-sweet-home", "name": "Home Sweet Home", "season": "2025-26", "secret": false, "rarity": 1},
@@ -73,7 +73,8 @@
     {"id": "a7", "mark": "↔", "name": "Dealmaker", "description": "Complete 3 swaps", "rule": {"type": "swaps", "value": 3}},
     {"id": "a9", "mark": "R", "name": "Rand Regular", "description": "Own the Rand Cookie, Randwich and Dare to Espresso pins", "rule": {"type": "pins", "pins": ["rand-cookie", "randwich", "dare-to-espresso"]}},
     {"id": "a11", "mark": "⇄", "name": "Bridge Builder", "description": "Trade with someone outside your group", "rule": {"type": "groups", "value": 1}},
-    {"id": "a12", "mark": "3", "name": "Across Campus", "description": "Trade with collectors from 3 other groups", "rule": {"type": "groups", "value": 3}}
+    {"id": "a12", "mark": "3", "name": "Across Campus", "description": "Trade with collectors from 3 other groups", "rule": {"type": "groups", "value": 3}},
+    {"id": "a1797382181012", "mark": "I", "name": "I Heart VU", "description": "Own 7 specific pins", "rule": {"type": "pins", "pins": ["turkey-toss", "vandy-cares", "housing", "dare-to-espresso", "home-sweet-home", "get-connected", "reunion-homecoming-2026"]}, "icon": "heart"}
   ],
   "drops": [],
   "announcements": [
