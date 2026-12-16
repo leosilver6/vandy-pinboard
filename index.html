@@ -273,6 +273,10 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 .vp-ios [data-g="veil"]{background:rgba(22,24,28,.22)!important}
 .vp-ios [data-vp-tabbar]{left:max(10px, calc((100% - 560px) / 2))!important;right:max(10px, calc((100% - 560px) / 2))!important;bottom:max(10px, calc(env(safe-area-inset-bottom, 0px) - 12px))!important;height:66px!important;padding:5px!important;border:0!important;border-radius:33px!important;background:var(--island)!important;-webkit-backdrop-filter:blur(24px) saturate(180%)!important;backdrop-filter:blur(24px) saturate(180%)!important;box-shadow:inset 0 1px 0 var(--island-edge),0 0 0 1px var(--edge),0 6px 20px rgba(0,0,0,.11)!important}
 .vp-ios [data-vp-tabbar]{z-index:6}
+/* iPhone fades content right under the clock: keep that zone solid and start each page just below it */
+.vp-ios [data-g="topcover"]{height:66px!important}
+.vp-ios [data-g="topbar"]{top:66px!important}
+.vp-ios #appscroll{padding-top:74px!important}
 .vp-ios [data-g="fullpanel"]{z-index:7}
 .vp-ios [data-vp-theme]:has([data-vp-in="vpSheet"],[data-vp-in="vpVeil"]) [data-vp-tabbar]{z-index:auto}
 .vp-ios [data-g="tabpanel"]{bottom:0!important;padding-bottom:calc(104px + env(safe-area-inset-bottom, 0px))!important}
@@ -308,8 +312,8 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <sc-if value="{{ isAuthed }}" hint-placeholder-val="{{ false }}">
 <div style="flex:1;min-height:0;display:flex;flex-direction:column;position:relative">
 
-<div style="position:absolute;top:0;left:0;right:0;height:52px;background:var(--bg);z-index:5;pointer-events:none"></div>
-<div style="position:absolute;top:52px;left:0;right:0;height:44px;display:flex;align-items:center;justify-content:center;background:var(--bg);border-bottom:1px solid var(--line2);z-index:4;pointer-events:none;opacity:{{ barOpacity }};transition:opacity .16s ease">
+<div data-g="topcover" style="position:absolute;top:0;left:0;right:0;height:52px;background:var(--bg);z-index:5;pointer-events:none"></div>
+<div data-g="topbar" style="position:absolute;top:52px;left:0;right:0;height:44px;display:flex;align-items:center;justify-content:center;background:var(--bg);border-bottom:1px solid var(--line2);z-index:4;pointer-events:none;opacity:{{ barOpacity }};transition:opacity .16s ease">
 <div style="font-family:'Caprasimo',serif;font-size:16px;line-height:1;color:var(--ink)">{{ screenTitle }}</div>
 </div>
 
@@ -4605,7 +4609,8 @@ class Component extends DCLogic {
       let t = sc.parentElement.querySelector(".vp-ptr");
       if (!t) {
         t = document.createElement("div"); t.className = "vp-ptr"; t.setAttribute("aria-live", "polite");
-        t.style.cssText = "position:absolute;left:50%;top:58px;z-index:6;width:38px;height:38px;margin-left:-19px;border-radius:999px;display:flex;align-items:center;justify-content:center;transform:translate3d(0,-50px,0);opacity:0;pointer-events:none;background:var(--bg);color:var(--gold-deep);box-shadow:0 0 0 1px var(--line2),0 4px 14px rgba(22,24,28,.12)";
+        const ios = document.documentElement.classList.contains("vp-ios");
+        t.style.cssText = "position:absolute;left:50%;top:" + (ios ? 66 : 52) + "px;z-index:4;width:38px;height:38px;margin-left:-19px;border-radius:999px;display:flex;align-items:center;justify-content:center;transform:translate3d(0,-44px,0) scale(.5);opacity:0;pointer-events:none;background:var(--bg);color:var(--gold-deep);box-shadow:0 0 0 1px var(--line2),0 4px 14px rgba(22,24,28,.12);will-change:transform,opacity";
         t.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><path d="M21 3v6h-6"></path></svg>';
         sc.parentElement.appendChild(t);
       }
@@ -4613,13 +4618,14 @@ class Component extends DCLogic {
     };
     // state: "pull" (arrow turns with the pull), "spin" (refreshing), "done" (check), "" (hidden)
     const show = (state, d, anim) => {
-      const t = tip(); if (!t) return; const y = Math.round(d * 0.75 - 50);
+      const t = tip(); if (!t) return;
+      const k = Math.min(1, d / PULL), y = state === "" ? -44 : state === "pull" ? Math.round(-44 + k * 68) : 18, sc = state === "" ? .5 : state === "pull" ? .5 + k * .5 : 1;
       t.setAttribute("aria-label", state === "spin" ? "Refreshing" : state === "done" ? "Up to date" : "Pull to refresh");
       if (state === "done") t.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>';
       const svg = t.querySelector("svg");
-      t.style.transition = anim ? "transform .25s cubic-bezier(.32,.72,0,1),opacity .2s ease" : "none";
-      t.style.transform = "translate3d(0," + y + "px,0)"; t.style.opacity = d > 10 ? "1" : "0";
-      if (svg) { svg.style.transition = anim ? "transform .25s ease" : "none"; svg.style.animation = state === "spin" ? "vpSpin .8s linear infinite" : "none"; svg.style.transform = state === "pull" ? "rotate(" + Math.round(Math.min(1, d / PULL) * 300) + "deg)" : ""; }
+      t.style.transition = anim ? "transform .34s cubic-bezier(.32,.72,0,1),opacity .22s ease" : "none";
+      t.style.transform = "translate3d(0," + y + "px,0) scale(" + sc.toFixed(3) + ")"; t.style.opacity = state === "" ? "0" : String(Math.min(1, k * 1.6).toFixed(2) === "0.00" ? 0 : state === "pull" ? Math.min(1, k * 1.6).toFixed(2) : 1);
+      if (svg) { svg.style.transition = anim ? "transform .3s ease" : "none"; svg.style.animation = state === "spin" ? "vpSpin .75s linear infinite" : "none"; svg.style.transform = state === "pull" ? "rotate(" + Math.round(k * 270) + "deg)" : ""; }
     };
     const hide = () => { show("", 0, true); const t = tip(); if (t) setTimeout(() => { if (t.style.opacity === "0") t.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><path d="M21 3v6h-6"></path></svg>'; }, 300); };
     this._ptrStart = e => {
@@ -4639,7 +4645,7 @@ class Component extends DCLogic {
       if (dy * 0.6 < PULL) { hide(); return; }
       busy = true; show("spin", PULL, true);
       if (this.online()) { this.syncAll(); apiCall("GET", "/me").then(r => { if (r.ok) this.setState({ verified: !!r.data.user.verified, officer: !!r.data.user.officer, tradedNet: Number(r.data.user.traded || 0) }, () => this.persist()); }); }
-      setTimeout(() => { busy = false; show("done", PULL, true); setTimeout(hide, 550); }, 800);
+      setTimeout(() => { busy = false; show("done", PULL, true); setTimeout(hide, 600); }, 800);
     };
     document.addEventListener("touchstart", this._ptrStart, { passive: true });
     document.addEventListener("touchmove", this._ptrMove, { passive: true });
