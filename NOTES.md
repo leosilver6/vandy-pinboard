@@ -9,11 +9,15 @@
   4. Posting and promoting: who posts new pins, drops and announcements, app or GroupMe first? How to promote the launch; will they design a share frame and launch poster?
   5. Ideas: semester seasons with a fresh leaderboard? Seasonal challenges, and who writes them?
   - Smaller: drop announcement graphic, who sends new art each semester (format), rank emblems, and redesigning the app's icons (tab bar and award icons) to match the new art.
+- **How ranking works today (for explaining it in the room):** both come from points (each pin 1–8 by rarity, +1 per trade or gift you give).
+  - *Leaderboard place* (#1, #2…) compares you with the other members, so it can drop when someone else collects.
+  - *Rank tier* (Bronze → Pin Warrior) is your points as a share of all the points you'd have if you owned every pin: Silver 20%, Gold 50%, Platinum 70%, Diamond 85%, Pin Warrior 95%. Other people don't change it, though values drift a little as rarity updates.
+  - So you can be #1 and only Silver (nobody has much yet), or five people can all be Diamond. Question for comms: is having both too much? Options: keep both, keep only the leaderboard, or only tiers.
 - **Not raising yet:** rights and credit for the art.
 - **Last slide:** owner / by-when table to fill in live.
 
 ### On hold until after the meeting (Leo's call, Dec 16)
-- Ranking, rank cutoffs and what the progress bars show: no changes until comms weighs in.
+- Ranking and rank cutoffs: no rule changes until comms weighs in. (Dec 16, Leo's call: the profile bar now shows progress to the next rank.)
 - Busy screens: Profile and My Collection feel busy; revisit layout after the meeting.
 - iPhone Liquid Glass: kept, but toned down (calm glide, no stretch/bounce, no edge-light outlines). Open cards dim the background with no blur. Dec 16: one rule, glass only on floating controls (frosted tab bar, back and share buttons, switch pill); everything on the page is flat with a thin edge and a tiny shadow.
 
@@ -78,6 +82,9 @@
 43. Rank pills look like polished metal; Pin Warrior is dark with a gold rim.
 44. Top three get a gold, silver or bronze coin at the top of the leaderboard; rarity markers are round enamel dots.
 45. Simpler Trade tabs, chat options and Home welcome, with much less wording; the "Keep it kind" sign can be closed.
+46. Top three see a coin with their place at the top of the leaderboard, matching the coins next to names.
+47. New app tour: 7 short steps that ring the real button and point to it with an arrow (pins, wants and extras, Ranks, Points, alerts).
+48. Pull to refresh shows a Vandy anchor.
 
 ### Ask the comms / marketing team
 - Would they like to **redesign the award badges**? (We can upload their art straight into the app.)
