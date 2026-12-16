@@ -249,6 +249,7 @@ button,a,input,textarea,[role=button]{transition:background-color .17s ease,bord
 .vp-pressed{transform:scale(.975)!important;transition:transform .12s cubic-bezier(.2,.8,.3,1)!important}
 .vp-pressed-sm{transform:scale(.94)!important;transition:transform .12s cubic-bezier(.2,.8,.3,1)!important}
 #appscroll{-webkit-overflow-scrolling:touch}
+#appscroll > div > :first-child{opacity:var(--vp-bigop,1)}
 html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
@@ -271,12 +272,12 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 .vp-ios [data-g="card"]{box-shadow:inset 0 1px 0 var(--hl),0 0 0 1px var(--edge),0 3px 10px rgba(22,24,28,.035)!important}
 .vp-ios [data-g="sheet"]{background:var(--sheet-glass)!important;box-shadow:inset 0 1px 0 var(--hl),0 -6px 26px rgba(22,24,28,.12)!important}
 .vp-ios [data-g="veil"]{background:rgba(22,24,28,.22)!important}
-.vp-ios [data-vp-tabbar]{left:max(10px, calc((100% - 560px) / 2))!important;right:max(10px, calc((100% - 560px) / 2))!important;bottom:max(10px, calc(env(safe-area-inset-bottom, 0px) - 12px))!important;height:66px!important;padding:5px!important;border:0!important;border-radius:33px!important;background:var(--island)!important;-webkit-backdrop-filter:blur(24px) saturate(180%)!important;backdrop-filter:blur(24px) saturate(180%)!important;box-shadow:inset 0 1px 0 var(--island-edge),0 0 0 1px var(--edge),0 6px 20px rgba(0,0,0,.11)!important}
+.vp-ios [data-vp-tabbar]{left:max(10px, calc((100% - 560px) / 2))!important;right:max(10px, calc((100% - 560px) / 2))!important;bottom:max(10px, calc(env(safe-area-inset-bottom, 0px) - 2px))!important;height:66px!important;padding:5px!important;border:0!important;border-radius:33px!important;background:var(--island)!important;-webkit-backdrop-filter:blur(24px) saturate(180%)!important;backdrop-filter:blur(24px) saturate(180%)!important;box-shadow:inset 0 1px 0 var(--island-edge),0 0 0 1px var(--edge),0 6px 20px rgba(0,0,0,.11)!important}
 .vp-ios [data-vp-tabbar]{z-index:6}
 /* iPhone fades content right under the clock: keep that zone solid and start each page just below it */
-.vp-ios [data-g="topcover"]{height:66px!important}
-.vp-ios [data-g="topbar"]{top:66px!important}
-.vp-ios #appscroll{padding-top:74px!important}
+.vp-ios [data-g="topcover"]{height:60px!important}
+.vp-ios [data-g="topbar"]{top:60px!important}
+.vp-ios #appscroll{padding-top:64px!important}
 .vp-ios [data-g="fullpanel"]{z-index:7}
 .vp-ios [data-vp-theme]:has([data-vp-in="vpSheet"],[data-vp-in="vpVeil"]) [data-vp-tabbar]{z-index:auto}
 .vp-ios [data-g="tabpanel"]{bottom:0!important;padding-bottom:calc(104px + env(safe-area-inset-bottom, 0px))!important}
@@ -313,8 +314,8 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="flex:1;min-height:0;display:flex;flex-direction:column;position:relative">
 
 <div data-g="topcover" style="position:absolute;top:0;left:0;right:0;height:52px;background:var(--bg);z-index:5;pointer-events:none"></div>
-<div data-g="topbar" style="position:absolute;top:52px;left:0;right:0;height:44px;display:flex;align-items:center;justify-content:center;background:var(--bg);border-bottom:1px solid var(--line2);z-index:4;pointer-events:none;opacity:{{ barOpacity }};transition:opacity .16s ease">
-<div style="font-family:'Caprasimo',serif;font-size:16px;line-height:1;color:var(--ink)">{{ screenTitle }}</div>
+<div data-g="topbar" style="position:absolute;top:52px;left:0;right:0;height:44px;display:flex;align-items:center;justify-content:center;background:var(--bg);border-bottom:1px solid var(--line2);z-index:4;pointer-events:none;opacity:var(--vp-barop,0)">
+<div style="font-family:'Caprasimo',serif;font-size:16px;line-height:1;color:var(--ink);opacity:var(--vp-titleop,0);transform:translateY(var(--vp-bary,8px))">{{ screenTitle }}</div>
 </div>
 
 <div id="appscroll" style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:58px 0 104px">
@@ -329,7 +330,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </div>
 </div>
 <div style="display:flex;align-items:center;gap:8px">
-<button onClick="{{ openNotifs }}" aria-label="Notifications" data-g="circle" style="position:relative;width:46px;height:46px;flex:none;border:none;border-radius:999px;background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(22,24,28,.06)">
+<button onClick="{{ openNotifs }}" aria-label="Notifications" style="position:relative;width:46px;height:46px;flex:none;border:none;border-radius:999px;background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(22,24,28,.06)">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
 <sc-if value="{{ hasUnread }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;top:7px;right:7px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:999px;background:var(--gold);color:var(--on-gold);border:2px solid var(--card);font-size:9.5px;font-weight:800;display:flex;align-items:center;justify-content:center">{{ unreadCount }}</div>
@@ -3146,6 +3147,13 @@ class Component extends DCLogic {
       const el = document.getElementById("appscroll");
       if (!el) return;
       const on = el.scrollTop > 28;
+      // Large title -> small title, like iOS: the big title fades as it scrolls away, the bar turns solid
+      // over a few pixels (no see-through stage), then the small title glides in.
+      const y = el.scrollTop, cl = v => Math.max(0, Math.min(1, v));
+      const big = cl(1 - y / 34), bar = cl((y - 26) / 4), ttl = cl((y - 30) / 26);
+      const key = big.toFixed(2) + bar.toFixed(2) + ttl.toFixed(2);
+      if (key !== this._barKey) { this._barKey = key; const st = document.documentElement.style;
+        st.setProperty("--vp-bigop", big.toFixed(3)); st.setProperty("--vp-barop", bar.toFixed(3)); st.setProperty("--vp-titleop", ttl.toFixed(3)); st.setProperty("--vp-bary", ((1 - ttl) * 8).toFixed(1) + "px"); }
       if (on !== this.state.scrolled) this.setState({ scrolled: on });
     };
     document.addEventListener("scroll", this._onScroll, true);
