@@ -75,6 +75,8 @@ document.addEventListener("touchmove", function (e) { if (e.touches && e.touches
 <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 #vp-install{display:none}
+[style*="linear-gradient(116deg"]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 1px 2px rgba(0,0,0,.2)!important}
+[style*="#111a21"]{box-shadow:inset 0 0 0 1.5px #c19a2e,0 1px 2px rgba(0,0,0,.3)!important}
 @keyframes vpPop{0%{transform:scale(.2) rotate(-12deg);opacity:0}60%{transform:scale(1.08) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0)}}
 @keyframes vpSweep{from{transform:translateX(0)}to{transform:translateX(180px)}}
 @keyframes vpSpin{to{transform:rotate(360deg)}}
@@ -583,7 +585,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </sc-if>
 
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 4px;margin:0 2px 12px;font-size:11px;font-weight:700;color:var(--ink3)">
-<sc-for list="{{ rarityKey }}" as="rk" hint-placeholder-count="5"><span style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap"><span style="width:9px;height:9px;border-radius:3px;background:{{ rk.color }}"></span>{{ rk.label }}</span></sc-for>
+<sc-for list="{{ rarityKey }}" as="rk" hint-placeholder-count="5"><span style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap"><span style="width:10px;height:10px;border-radius:50%;background:{{ rk.color }};box-shadow:inset 0 -1.5px 1.5px rgba(0,0,0,.2),inset 0 1px 1px rgba(255,255,255,.55),0 0 0 1px rgba(0,0,0,.08)"></span>{{ rk.label }}</span></sc-for>
 </div>
 <div style="display:grid;grid-template-columns:{{ gridCols }};gap:{{ gridGap }}">
 <sc-for list="{{ collPins }}" as="pin" hint-placeholder-count="12">
@@ -628,7 +630,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </div>
 </div>
 <div style="display:flex;align-items:center;gap:14px">
-<div style="width:58px;height:58px;flex:none;border-radius:999px;background:{{ leadMeMedalBg }};color:{{ leadMeMedalFg }};display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:22px">#{{ leadMePlace }}</div>
+<sc-if value="{{ leadMeCoin }}" hint-placeholder-val="{{ false }}"><div style="position:relative;width:58px;height:58px;flex:none"><svg viewBox="0 0 100 100" width="58" height="58" aria-hidden="true" style="display:block;filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))"><defs><linearGradient id="lmc-r" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="{{ leadCoin.r1 }}"></stop><stop offset=".45" stop-color="{{ leadCoin.r2 }}"></stop><stop offset="1" stop-color="{{ leadCoin.r3 }}"></stop></linearGradient><linearGradient id="lmc-f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{ leadCoin.r1 }}"></stop><stop offset="1" stop-color="{{ leadCoin.r2 }}"></stop></linearGradient></defs><path d="{{ leadCoin.shape }}" fill="url(#lmc-r)"></path><circle cx="50" cy="50" r="36" fill="url(#lmc-f)" stroke="{{ leadCoin.r3 }}" stroke-width="2.5"></circle><path d="M24 40a28 28 0 0 1 36-20" stroke="rgba(255,255,255,.6)" stroke-width="4" fill="none" stroke-linecap="round"></path></svg><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:24px;color:{{ leadCoin.r3 }}">{{ leadMePlace }}</div></div></sc-if><sc-if value="{{ leadMeNoCoin }}" hint-placeholder-val="{{ true }}"><div style="width:58px;height:58px;flex:none;border-radius:999px;background:{{ leadMeMedalBg }};color:{{ leadMeMedalFg }};display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:22px">#{{ leadMePlace }}</div></sc-if>
 <div style="flex:1;min-width:0">
 <div style="font-family:'Caprasimo',serif;font-size:20px;line-height:1.1">{{ leadMeTitle }}</div>
 <div style="font-size:12.5px;line-height:1.4;color:rgba(255,255,255,.75);margin-top:4px">{{ leadMeSub }}</div>
@@ -1184,7 +1186,7 @@ Only you see this
 <div style="font-size:12.5px;color:var(--ink4)">{{ detailBoardCount }} pins owned</div>
 </div>
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 4px;margin:0 2px 12px;font-size:11px;font-weight:700;color:var(--ink3)">
-<sc-for list="{{ rarityKey }}" as="rk" hint-placeholder-count="5"><span style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap"><span style="width:9px;height:9px;border-radius:3px;background:{{ rk.color }}"></span>{{ rk.label }}</span></sc-for>
+<sc-for list="{{ rarityKey }}" as="rk" hint-placeholder-count="5"><span style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap"><span style="width:10px;height:10px;border-radius:50%;background:{{ rk.color }};box-shadow:inset 0 -1.5px 1.5px rgba(0,0,0,.2),inset 0 1px 1px rgba(255,255,255,.55),0 0 0 1px rgba(0,0,0,.08)"></span>{{ rk.label }}</span></sc-for>
 </div>
 <div style="display:grid;grid-template-columns:{{ gridCols }};gap:{{ gridGap }}">
 <sc-for list="{{ detailTiles }}" as="pin" hint-placeholder-count="12">
@@ -1887,7 +1889,7 @@ Only you see this
 </div>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">Every pin you own</div>
 <div data-g="card" style="background:var(--card);border-radius:20px;padding:6px 16px;margin-bottom:8px">
-<sc-for list="{{ ptsTiers }}" as="t" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line2)"><div style="width:12px;height:12px;border-radius:4px;flex:none;background:{{ t.ring }}"></div><div style="flex:1;font-size:14.5px;font-weight:700">{{ t.key }}</div><div style="font-family:'Caprasimo',serif;font-size:17px">{{ t.pts }}</div></div></sc-for>
+<sc-for list="{{ ptsTiers }}" as="t" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line2)"><div style="width:13px;height:13px;border-radius:50%;flex:none;background:{{ t.ring }};box-shadow:inset 0 -1.5px 1.5px rgba(0,0,0,.2),inset 0 1px 1px rgba(255,255,255,.55),0 0 0 1px rgba(0,0,0,.08)"></div><div style="flex:1;font-size:14.5px;font-weight:700">{{ t.key }}</div><div style="font-family:'Caprasimo',serif;font-size:17px">{{ t.pts }}</div></div></sc-for>
 </div>
 <div style="height:10px"></div>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">Trading</div>
@@ -3008,8 +3010,9 @@ const ME_START = buildOwned({ o25:24, o26:6, s25:1, s26:1, seed:4242 });
 const SEASONS = (CLUB.seasons && CLUB.seasons.length) ? CLUB.seasons.map(String) : Array.from(new Set(PINS.map(p => p.year))).sort().reverse();
 const YEARS = ["Overall"].concat(SEASONS);
 const RANKS = [[0.95,"Pin Warrior"],[0.85,"Diamond"],[0.70,"Platinum"],[0.50,"Gold"],[0.20,"Silver"],[0,"Bronze"]];
-const RANK_COLOR = { "Bronze":"var(--gold-deep)", "Silver":"var(--ink2)", "Gold":"var(--gold-2)", "Platinum":"var(--navy-fg)", "Diamond":"var(--navy-deep)", "Pin Warrior":"var(--gold-3)" };
-const RANK_BG = { "Bronze":"var(--gold-tint2)", "Silver":"var(--line2)", "Gold":"var(--gold-tint)", "Platinum":"var(--blue-tint2)", "Diamond":"var(--blue-l)", "Pin Warrior":"var(--gold-soft)" };
+// Rank pills: polished metal (a diagonal shine). "116deg" marks them for the shared edge/shadow rule in CSS.
+const RANK_COLOR = { "Bronze":"#ffffff", "Silver":"#2a2e33", "Gold":"#3e2f05", "Platinum":"#1f3344", "Diamond":"#0e2a3f", "Pin Warrior":"#f3d27a" };
+const RANK_BG = { "Bronze":"linear-gradient(116deg,#a86b38 0%,#e7b588 38%,#b9773f 55%,#8c5a2b 100%)", "Silver":"linear-gradient(116deg,#9aa0a8 0%,#f5f6f8 40%,#b6bbc2 58%,#8b9097 100%)", "Gold":"linear-gradient(116deg,#b8901e 0%,#f8e39a 40%,#cfa431 58%,#9c7d1c 100%)", "Platinum":"linear-gradient(116deg,#8ea4b6 0%,#f1f6fa 40%,#a9bccb 58%,#7d94a8 100%)", "Diamond":"linear-gradient(116deg,#5f9fca 0%,#e3f3ff 38%,#86bde3 56%,#3f79a3 100%)", "Pin Warrior":"linear-gradient(116deg,#1d2a36 0%,#3a5166 40%,#1d2a36 60%,#111a21 100%)" };
 
 const INBOX = [
   { id:"r1", from:"c3", pin:"mr-c", note:"Saw you got Mr. C at the WBB game — can I see it in person Thursday?" },
@@ -4183,6 +4186,7 @@ class Component extends DCLogic {
         const md = mine && mine.place <= 3 ? MEDAL[mine.place] : { bg: "rgba(255,255,255,.14)", fg: "#ffffff" };
         return {
           leadMePlace: mine ? mine.place : "–", leadMeMedalBg: md.bg, leadMeMedalFg: md.fg,
+          leadMeCoin: !!mine && mine.place <= 3, leadMeNoCoin: !(mine && mine.place <= 3), leadCoin: mine && mine.place <= 3 ? { r1: PLACE_COIN[mine.place][0], r2: PLACE_COIN[mine.place][1], r3: PLACE_COIN[mine.place][2], shape: COIN_SHAPE } : {},
           leadMeTitle: !mine ? "Collect pins to join" : mine.place === 1 ? "You're in first!" : "You're #" + mine.place,
           leadMeSub: !mine ? "" : (byScore ? unit(val(mine)) : val(mine) + "/" + mine.s.total + " official") + (ahead ? " · " + unit(Math.max(0, val(ahead) - val(mine))) + " behind " + ahead.person.name : "")
         };
