@@ -67,7 +67,7 @@ Add to `"announcements"` (newest at the bottom):
 Give each announcement a different `id`; members see it once as unread.
 
 ### Add an award
-Add to `"awards"`. `mark` is the 1–3 characters on the badge. Pick one rule:
+Easiest from the Control Center (More → New award), which shows a live preview of the badge. By hand: add to `"awards"`. The badge is drawn automatically from the rule (shape and color by kind, a number for pin-count awards, an icon otherwise). Optional: `"icon"` picks a different icon (`star`, `heart`, `book`, `music`, `medal`, `flag`, `camera`, `globe`, `food`, `bridge`, `compass`, `swaps`, `secrets`, `season`, `pins`), and `"image": "awards/<id>.png"` replaces the drawn badge with your own art (square, transparent background; locked awards show it grayed out). `mark` is a short fallback label. Pick one rule:
 - `{"type": "percent", "value": 50}`: owns 50% of official pins
 - `{"type": "count", "value": 10}`: owns 10 official pins
 - `{"type": "secrets", "value": 3}`: found 3 secret pins
