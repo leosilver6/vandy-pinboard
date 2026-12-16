@@ -26,19 +26,33 @@
 16. Every board is backed up nightly and can be restored by an officer.
 17. Fixed a button that could clear a board by mistake.
 
+**Trading and points**
+18. Trading now counts toward your score: every completed swap or gift you give is worth 1 point.
+19. Gift a pin: the swap screen has a Swap / Gift switch.
+20. Both people confirm a swap before it counts, so the leaderboard is fair. Unconfirmed swaps expire after 14 days.
+21. Built-in limits stop point farming (passing the same pin back and forth doesn't count).
+22. Rank now follows points, so rank and leaderboard always agree. The leaderboard shows points and pins.
+23. Tap your Points on your profile to see how scoring works.
+
+**Home and navigation**
+24. Home shows Missing, Traded and Awards at a glance, each one tappable.
+25. Points shown on Home, Collection and every member profile.
+26. iPhone users get an Apple-style "Liquid Glass" look (floating tab bar, gliding highlights). Android keeps a clean flat look.
+27. Smoother motion everywhere: pages slide in and out, cards drop away when swiped, tabs dissolve, and everything presses in when tapped.
+28. Simpler Settings and shorter wording across the whole app.
+
 **For officers (Control Center)**
-18. New award form: live badge preview, choose an icon, upload badge art, write your own description.
-19. Cleaner drop scheduling.
+29. New award form: live badge preview, choose an icon, upload badge art, write your own description.
+30. Cleaner drop scheduling.
+31. Weekly activity at a glance: members active, pins logged and swaps this week.
 
 ### Ask the comms / marketing team
 - Would they like to **redesign the award badges**? (We can upload their art straight into the app.)
 - Would they like to **redesign the app icon** (the picture on the phone's Home Screen)?
 
-### Ideas to pitch
+### Ideas to pitch (not built yet)
 1. **Semester seasons (like Fortnite seasons).** Each semester is a new season with its own leaderboard that resets, so freshmen and veterans start even. Season names and launch dates double as marketing moments.
 2. **Seasonal challenges.** Officers post limited-time challenges in the app (e.g., "Trade with a staff member before spring break"). Like Chipotle rewards: you either get that season's badge or you don't, with no partial credit.
-3. **Trading counts toward your score.** Each completed swap is worth 1 point, which also breaks ties at the top. Gifting a pin earns the giver a point. Home and profiles show how many trades you've made. Built-in limits stop people from farming points by passing pins back and forth.
-4. **"How points work" page** in the app so members can see how scoring works.
 
 ## Upcoming
 - **Thu, Dec 17, 2026: meeting with the pin marketing team.** Offer them the chance to redesign the art for the
