@@ -1,6 +1,6 @@
 {
   "_help": "Edit this file to update the app for everyone. Guide: see README.md, section 'Updating club content'.",
-  "updated": "2026-12-16T01:04:40.222Z",
+  "updated": "2026-12-16T01:12:57.000Z",
   "seasons": ["2026-27", "2025-26"],
   "pins": [
     {"id": "home-sweet-home", "name": "Home Sweet Home", "season": "2025-26", "secret": false, "rarity": 1},
@@ -74,7 +74,9 @@
     {"id": "a9", "mark": "R", "name": "Rand Regular", "description": "Own the Rand Cookie, Randwich and Dare to Espresso pins", "rule": {"type": "pins", "pins": ["rand-cookie", "randwich", "dare-to-espresso"]}},
     {"id": "a11", "mark": "⇄", "name": "Bridge Builder", "description": "Trade with someone outside your group", "rule": {"type": "groups", "value": 1}},
     {"id": "a12", "mark": "3", "name": "Across Campus", "description": "Trade with collectors from 3 other groups", "rule": {"type": "groups", "value": 3}},
-    {"id": "a1797383079639", "mark": "I", "name": "I Heart VU", "description": "Collect all pins with hearts", "rule": {"type": "pins", "pins": ["home-sweet-home", "vandy-cares", "housing", "nyc-launch-party", "dare-to-espresso", "get-connected", "reunion-homecoming-2026"]}, "customDescription": true, "icon": "heart"}
+    {"id": "a1797383079639", "mark": "I", "name": "I Heart VU", "description": "Collect all pins with hearts", "rule": {"type": "pins", "pins": ["home-sweet-home", "vandy-cares", "housing", "nyc-launch-party", "dare-to-espresso", "get-connected", "reunion-homecoming-2026"]}, "customDescription": true, "icon": "heart"},
+    {"id": "a1797383577957", "mark": "G", "name": "Game Day", "description": "Collect the Commodore sports pins", "rule": {"type": "pins", "pins": ["vanderbilt-athletics-baseball", "soccer", "volleyball-anchor-down-midtown", "family-weekend-tailgate", "homecoming-2025", "homecoming-2026", "mr-c"]}, "icon": "flag", "customDescription": true},
+    {"id": "a1797383577958", "mark": "B", "name": "Bookworm", "description": "For the readers and writers", "rule": {"type": "pins", "pins": ["southern-festival-books-2025", "southern-festival-books-2026", "writing-studio"]}, "icon": "book", "customDescription": true}
   ],
   "drops": [],
   "announcements": [
