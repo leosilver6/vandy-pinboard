@@ -3022,9 +3022,9 @@ const ME_START = buildOwned({ o25:24, o26:6, s25:1, s26:1, seed:4242 });
 
 const SEASONS = (CLUB.seasons && CLUB.seasons.length) ? CLUB.seasons.map(String) : Array.from(new Set(PINS.map(p => p.year))).sort().reverse();
 const YEARS = ["Overall"].concat(SEASONS);
-const RANKS = [[0.95,"Pin Warrior"],[0.85,"Master"],[0.70,"Diamond"],[0.50,"Gold"],[0.20,"Silver"],[0,"Bronze"]];
-const RANK_COLOR = { "Bronze":"var(--gold-deep)", "Silver":"var(--ink2)", "Gold":"var(--gold-2)", "Diamond":"var(--navy-fg)", "Master":"var(--gold-3)", "Pin Warrior":"var(--navy-deep)" };
-const RANK_BG = { "Bronze":"var(--gold-tint2)", "Silver":"var(--line2)", "Gold":"var(--gold-tint)", "Diamond":"var(--blue-tint)", "Master":"var(--gold-soft)", "Pin Warrior":"var(--blue-l)" };
+const RANKS = [[0.95,"Pin Warrior"],[0.85,"Diamond"],[0.70,"Platinum"],[0.50,"Gold"],[0.20,"Silver"],[0,"Bronze"]];
+const RANK_COLOR = { "Bronze":"var(--gold-deep)", "Silver":"var(--ink2)", "Gold":"var(--gold-2)", "Platinum":"var(--navy-fg)", "Diamond":"var(--navy-deep)", "Pin Warrior":"var(--gold-3)" };
+const RANK_BG = { "Bronze":"var(--gold-tint2)", "Silver":"var(--line2)", "Gold":"var(--gold-tint)", "Platinum":"var(--blue-tint2)", "Diamond":"var(--blue-l)", "Pin Warrior":"var(--gold-soft)" };
 
 const INBOX = [
   { id:"r1", from:"c3", pin:"mr-c", note:"Saw you got Mr. C at the WBB game — can I see it in person Thursday?" },

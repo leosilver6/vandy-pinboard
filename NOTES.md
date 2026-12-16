@@ -74,7 +74,7 @@
 - **How should ranking and the leaderboard work?** Get their input before we lock it in. Today: the leaderboard ranks by points (rarer pins are worth more, plus 1 point per trade), and rank (Bronze → Pin Warrior) is your share of all points on offer. Options to discuss:
   - Keep points (rewards rare pins and trading), or rank by pin count (simplest to explain).
   - One all-time leaderboard, or one that resets each semester (ties into the "semester seasons" idea).
-  - Whether rank names and cutoffs (Silver 20%, Gold 50%, Diamond 70%, Master 85%, Pin Warrior 95%) feel right, and whether comms wants to brand them.
+  - Whether rank names and cutoffs (Silver 20%, Gold 50%, Platinum 70%, Diamond 85%, Pin Warrior 95%) feel right, and whether comms wants to brand them.
 
 ### Ideas to pitch (not built yet)
 1. **Semester seasons (like Fortnite seasons).** Each semester is a new season with its own leaderboard that resets, so freshmen and veterans start even. Season names and launch dates double as marketing moments.
@@ -99,7 +99,7 @@
   2. **Club logo and color palette.** Used for the app icon, loading screen, welcome screen and share images.
      Ask for the logo as SVG (or a large transparent PNG) and exact color codes.
   3. **App icon.** A square version of the logo that reads well at tiny sizes on a phone's Home Screen.
-  4. **Rank emblems.** Bronze, Silver, Gold, Diamond, Master and Pin Warrior could get their own badge art
+  4. **Rank emblems.** Bronze, Silver, Gold, Platinum, Diamond and Pin Warrior could get their own badge art
      (like the awards) instead of plain colored labels. (Two app-drawn tries were turned down, so this is theirs.)
   5. **Share image templates.** The pictures members post when they share a pin or their board: ask for
      a branded frame/background so shares look official on Instagram and in texts.
@@ -126,7 +126,7 @@
 - Show screenshots/mockups before changing the look; push only after approval.
 - No "Join anyway" option for sign-up codes.
 - Profile pictures: favorite pin (or initial) everywhere a member appears (leaderboard, profiles, messages, trades, requests, pin owner lists). No uploaded photos.
-- Ranking: "Top score" is the default. Rank names: Bronze, Silver, Gold, Diamond, Master, Pin Warrior. Officer badge says "Admin".
+- Ranking: "Top score" is the default. Rank names: Bronze, Silver, Gold, Platinum, Diamond, Pin Warrior (no "Master" anywhere). Officer badge says "Admin".
 - Secret pins: bonus points, not part of completion %; rarity is live (not set by admins).
 - No read receipts; typing indicator yes. Settings sections have no subheadings. Grid size lives only in Settings → Appearance.
 - Avoid a "Claude-made" look: fewer pills/badges/generic icons, less helper text, real collector conventions.
