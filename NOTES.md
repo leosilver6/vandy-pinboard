@@ -86,6 +86,9 @@
 47. New app tour: 7 short steps that ring the real button and point to it with an arrow (pins, wants and extras, Ranks, Points, alerts).
 48. Pull to refresh shows a Vandy anchor.
 
+**Added Dec 17**
+49. Tap a pin picture on its card to see it full screen (tap anywhere or the X to close).
+
 ### Ask the comms / marketing team
 - Would they like to **redesign the award badges**? (We can upload their art straight into the app.)
 - Would they like to **redesign the app icon** (the picture on the phone's Home Screen)?

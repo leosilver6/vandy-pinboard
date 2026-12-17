@@ -263,6 +263,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 @keyframes vpSheetOut{to{transform:translate3d(0,100%,0)}}
 @keyframes vpVeilOut{to{opacity:0}}
 @keyframes vpVeil{from{opacity:0}to{opacity:1}}
+@keyframes vpZoomIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
 @keyframes vpTabIn{from{opacity:1}to{opacity:1}}
 /* Smoothness: animate on the GPU (transform/opacity only) */
 [data-vp-in],[data-vp-ghost],[data-g="tabbub"],.vp-seg-bub{will-change:transform,opacity;backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -1240,7 +1241,7 @@ Only you see this
 <div style="display:flex;justify-content:center;padding-bottom:12px"><div style="width:42px;height:4.5px;border-radius:999px;background:var(--line)"></div></div>
 <button onClick="{{ pinShare }}" aria-label="Share this pin" data-g="circle" style="position:absolute;top:16px;right:16px;z-index:2;width:38px;height:38px;border:none;border-radius:999px;background:var(--surface);color:var(--ink2);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:{{ pinShareOp }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"></path><path d="M7.5 7.5 12 3l4.5 4.5"></path><path d="M6 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"></path></svg></button>
 <div style="display:flex;gap:16px;margin-bottom:18px">
-<div style="width:112px;height:112px;flex:none;border-radius:24px;overflow:hidden;background:var(--surface);border:2.5px solid {{ pinImgRing }}">
+<div onClick="{{ pinZoomOpen }}" role="button" aria-label="See {{ pinName }} full screen" style="width:112px;height:112px;flex:none;border-radius:24px;overflow:hidden;background:var(--surface);border:2.5px solid {{ pinImgRing }};cursor:{{ pinZoomCursor }}">
 <sc-if value="{{ pinHasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ pinImg }}" alt="{{ pinName }}" style="width:100%;height:100%;object-fit:cover;display:block;filter:{{ pinFilter }}"></sc-if>
 <sc-if value="{{ pinNoImg }}" hint-placeholder-val="{{ false }}">
 <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;font-size:12px;font-weight:700;color:var(--ink3)">Image coming soon</div>
@@ -1334,6 +1335,13 @@ Only you see this
 </sc-if>
 <button onClick="{{ closePin }}" data-g="glassbtn" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Close</button>
 </div>
+<sc-if value="{{ pinZoomed }}" hint-placeholder-val="{{ false }}">
+<div id="vp-pin-zoom" onClick="{{ pinZoomClose }}" role="dialog" aria-label="{{ pinName }}" style="position:fixed;inset:0;z-index:90;background:rgba(8,10,14,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(64px + env(safe-area-inset-top, 0px)) 20px calc(40px + env(safe-area-inset-bottom, 0px));animation:vpVeil .25s ease both">
+<button onClick="{{ pinZoomClose }}" aria-label="Close" style="position:absolute;top:calc(16px + env(safe-area-inset-top, 0px));right:16px;width:40px;height:40px;border:none;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+<img src="{{ pinImg }}" alt="{{ pinName }}" style="max-width:min(100%, 560px);max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:20px;filter:{{ pinFilter }};animation:vpZoomIn .32s cubic-bezier(.32,.72,0,1) both">
+<div style="margin-top:18px;font-family:'Caprasimo',serif;font-size:20px;color:#fff;text-align:center">{{ pinName }}</div>
+</div>
+</sc-if>
 </sc-if>
 
 <sc-if value="{{ notifOpen }}" hint-placeholder-val="{{ false }}">
@@ -6005,7 +6013,11 @@ class Component extends DCLogic {
     const dropKicker = drop ? (drop.status === "past" ? "Dropped at" : drop.status === "live" ? "Dropping now at" : "Dropping at") : "";
     return {
       pinOpen: true,
-      closePin: () => this.setState({ pinId: null }),
+      closePin: () => this.setState({ pinId: null, pinZoom: null }),
+      pinZoomed: s.pinZoom === p.id && !!p.img,
+      pinZoomOpen: () => { if (p.img) this.setState({ pinZoom: p.id }); },
+      pinZoomClose: e => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ pinZoom: null }); },
+      pinZoomCursor: p.img ? "zoom-in" : "default",
       pinShare: () => { if (!this.state.pinSharing) this.makePinShareImage(p.id); }, pinShareOp: s.pinSharing ? ".5" : "1",
       pinName: p.name, pinYear: p.year,
       pinImg: p.img || "", pinHasImg: !!p.img, pinNoImg: !p.img,
