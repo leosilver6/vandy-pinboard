@@ -1,6 +1,6 @@
 {
   "_help": "Edit this file to update the app for everyone. Guide: see README.md, section 'Updating club content'.",
-  "updated": "2026-12-17T19:04:26.723Z",
+  "updated": "2026-12-17T22:07:38.687Z",
   "seasons": ["Spring 2027", "Fall 2026", "2025-26"],
   "seasonStarts": {"2025-26": "2025-08-20", "Fall 2026": "2026-08-26", "Spring 2027": "2027-01-11"},
   "pins": [
@@ -81,6 +81,9 @@
     {"id": "a11", "mark": "⇄", "name": "Bridge Builder", "description": "Trade with someone outside your group", "rule": {"type": "groups", "value": 1}},
     {"id": "a7", "mark": "↔", "name": "Dealmaker", "description": "Complete 3 swaps", "rule": {"type": "swaps", "value": 3}},
     {"id": "t10", "mark": "10", "name": "Trade Pro", "description": "Complete 10 swaps", "rule": {"type": "swaps", "value": 10}}
+  ],
+  "challenges": [
+    {"id": "ch-mxs419ze", "lib": "extras3", "season": "Fall 2026", "title": "Open for Business", "desc": "List 3 extras to trade", "type": "extras", "n": 3, "pts": 2, "icon": "swaps", "pin": null, "start": 1797545258186, "end": 1798754858186}
   ],
   "drops": [],
   "announcements": [
