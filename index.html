@@ -2069,22 +2069,28 @@ Only you see this
 <div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:25;background:var(--bg);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:56px max(20px, calc((100% - 700px) / 2)) 30px;animation:vpPanel .38s cubic-bezier(.32,.72,0,1) both">
 <button onClick="{{ closeCC }}" data-g="back" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(22,24,28,.08),0 4px 14px rgba(22,24,28,.08);border:1px solid var(--line2);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Profile</button>
 <div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1.05;margin-bottom:6px">Control Center</div>
-<div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:18px">
-<sc-for list="{{ ccTabs }}" as="t" hint-placeholder-count="4">
-<button onClick="{{ t.pick }}" style="flex:1;height:38px;border:none;border-radius:999px;background:{{ t.bg }};color:{{ t.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:700;cursor:pointer">{{ t.label }}</button>
+<sc-if value="{{ ccOnHome }}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{ ccGroups }}" as="g" hint-placeholder-count="3">
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:14px 2px 9px">{{ g.title }}</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px">
+<sc-for list="{{ g.items }}" as="t" hint-placeholder-count="2">
+<button onClick="{{ t.pick }}" data-g="card" style="position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:104px;padding:14px;border:none;border-radius:22px;background:var(--card);box-shadow:var(--sh-card, 0 2px 8px rgba(22,24,28,.05));font-family:'Figtree',system-ui,sans-serif;color:var(--ink);text-align:left;cursor:pointer">
+<span style="width:38px;height:38px;border-radius:12px;background:{{ t.iconBg }};color:{{ t.iconFg }};display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ t.iconD }}"></path></svg></span>
+<span style="display:block"><span style="display:block;font-size:15px;font-weight:800;line-height:1.2">{{ t.label }}</span><span style="display:block;font-size:12px;font-weight:600;color:var(--ink3);margin-top:2px;line-height:1.3">{{ t.sub }}</span></span>
+<sc-if value="{{ t.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:12px;right:12px;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:12px;font-weight:800;line-height:22px;text-align:center">{{ t.badge }}</span></sc-if>
+</button>
 </sc-for>
 </div>
-<sc-if value="{{ ccHasServer }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin:-10px 0 18px">
-<sc-for list="{{ ccTabs2 }}" as="t" hint-placeholder-count="3">
-<button onClick="{{ t.pick }}" style="flex:1;height:38px;border:none;border-radius:999px;background:{{ t.bg }};color:{{ t.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:700;cursor:pointer">{{ t.label }}</button>
 </sc-for>
-</div>
+</sc-if>
+<sc-if value="{{ ccInSection }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ ccGoHome }}" style="display:inline-flex;align-items:center;gap:6px;border:none;background:none;padding:0;margin:0 0 6px;font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;color:var(--gold-deep);cursor:pointer">← All tools</button>
+<div style="font-family:'Caprasimo',serif;font-size:22px;line-height:1.1;margin-bottom:16px">{{ ccSecTitle }}</div>
 </sc-if>
 <sc-if value="{{ ccLoading }}" hint-placeholder-val="{{ false }}"><div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2)">Loading the latest club content…</div></sc-if>
 <sc-if value="{{ ccHasError }}" hint-placeholder-val="{{ false }}"><div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:14px;color:var(--gold-2);font-weight:600">{{ ccError }}</div></sc-if>
 
-<sc-if value="{{ ccOnNews }}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{ ccOnNews }}" hint-placeholder-val="{{ false }}">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:6px">{{ nFormTitle }}</div>
 <label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Title</label>
 <input value="{{ nTitle }}" onInput="{{ onNTitle }}" placeholder="General meeting Thursday" style="width:100%;height:50px;box-sizing:border-box;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px">
@@ -2204,7 +2210,7 @@ Only you see this
 </div>
 </sc-if>
 
-<sc-if value="{{ ccOnMore }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ ccOnChal }}" hint-placeholder-val="{{ false }}">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:6px">{{ ccChTitle }}</div>
 <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px">
 <sc-for list="{{ ccChActive }}" as="r" hint-placeholder-count="1">
@@ -2227,13 +2233,17 @@ Only you see this
 <button onClick="{{ addChallenge }}" style="width:100%;height:48px;border:none;border-radius:999px;background:{{ ccBtnBg }};color:{{ ccBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer;margin-bottom:22px">Turn on challenge</button>
 </sc-if>
 <sc-if value="{{ ccChFull }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;color:var(--ink3);margin:0 4px 22px">Two at a time. End one to add another.</div></sc-if>
+</sc-if>
+<sc-if value="{{ ccOnSeasons }}" hint-placeholder-val="{{ false }}">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:6px">Seasons</div>
 <div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px">{{ ccSeasonList }}</div>
 <div style="display:flex;gap:9px;align-items:flex-start">
 <div style="flex:1;min-width:0"><input value="{{ newSeason }}" onInput="{{ onNewSeason }}" placeholder="{{ newSeasonHint }}" style="width:100%;height:50px;box-sizing:border-box;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px"></div>
 <button onClick="{{ addSeason }}" style="flex:none;height:50px;padding:0 18px;border:none;border-radius:999px;background:{{ ccBtnBg }};color:{{ ccBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Start season</button>
 </div>
-<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 6px">{{ aFormTitle }}</div>
+</sc-if>
+<sc-if value="{{ ccOnAwards }}" hint-placeholder-val="{{ false }}">
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:0 0 6px">{{ aFormTitle }}</div>
 <label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Award name</label><input value="{{ aName }}" onInput="{{ onAName }}" placeholder="Double Digits" style="width:100%;height:50px;box-sizing:border-box;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px">
 <label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Description <span style="text-transform:none;letter-spacing:0;font-weight:600;color:var(--ink4)">(optional)</span></label><input value="{{ aDesc }}" onInput="{{ onADesc }}" placeholder="{{ aDescHint }}" maxlength="120" style="width:100%;height:50px;box-sizing:border-box;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px">
 <label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Unlocks when a collector…</label>
@@ -5749,7 +5759,7 @@ class Component extends DCLogic {
     const club = s.ccClub || CLUB;
     const seasons = (club.seasons && club.seasons.length) ? club.seasons : SEASONS;
     const pins = club.pins || [];
-    const tab = s.ccTab || "news";
+    const tab = s.ccTab || "home";
     const busy = !!s.ccBusy;
     const nEditing = !!s.nEdit, aEditing = !!s.aEdit;
     const set = k => e => this.setState({ [k]: e.target.value, ccError: "" });
@@ -5795,13 +5805,28 @@ class Component extends DCLogic {
           .catch(err => this.setState({ ccChecking: false, ccMsg: err && err.status === 401 ? "That key didn't work. Check you copied all of it." : (err && (err.status === 403 || err.status === 404)) ? "That GitHub account can't edit the club's app. Ask the owner to add you as a collaborator." : "Couldn't reach GitHub. Check your connection." }));
       },
       ccSignOut: () => { try { localStorage.removeItem("vp-gh-token"); localStorage.removeItem("vp-gh-user"); localStorage.removeItem("vp-gh-admin"); } catch (e) {} this.setState({ ccOpen: false, ccClub: null, toast: "Signed out of Admin tools" }); },
-      openCC: () => { this.setState({ ccOpen: true, ccTab: s.ccTab || "news", ccConfirm: null }); this.ccLoad(); },
+      openCC: () => { this.setState({ ccOpen: true, ccTab: "home", ccConfirm: null }); this.ccLoad(); if (API) apiCall("GET", "/admin/stats", undefined, { "X-GitHub-Token": this.ccToken() }).then(r => { if (r.ok) this.setState({ adm_stats: r.data.stats }); }); },
       closeCC: () => { if (s.ccDirty) { this.setState({ ccOpen: false }); setTimeout(() => location.reload(), 150); } else this.setState({ ccOpen: false }); },
       ccOpen: !!s.ccOpen, ccLoading: !!s.ccLoading, ccError: s.ccError || "", ccHasError: !!s.ccError,
-      ccTabs: [["news", "News"], ["drops", "Drops"], ["pins", "Pins"], ["more", "More"], ["team", "Team"]].map(([k, l]) => ({ label: l, bg: tab === k ? "var(--bg)" : "transparent", fg: tab === k ? "var(--ink)" : "var(--ink3)", pick: () => { this.setState({ ccTab: k, ccError: "", ccConfirm: null }); if (k === "team") this.ccLoadTeam(); if (k === "pins") this.admLoadPins(); } })),
-      ccOnNews: tab === "news", ccOnDrops: tab === "drops", ccOnPins: tab === "pins", ccOnMore: tab === "more", ccOnTeam: tab === "team",
+      // Control Center opens on a menu of every tool, grouped; each tool opens with a way back to the menu.
+      ...(() => {
+        const go = k => { this.setState({ ccTab: k, ccError: "", ccConfirm: null, admReply: null }); if (k === "team") this.ccLoadTeam(); if (k === "pins") this.admLoadPins(); if (["members", "reports", "help"].indexOf(k) > -1) this.admLoad(k); };
+        const st = s.adm_stats || {}, nowT = Date.now();
+        const running = challengesFor(CUR_SEASON, club).filter(c => nowT >= c.start && nowT < c.end).length;
+        const upcoming = (club.drops || []).filter(d => d && d.status !== "past").length;
+        const IC = { news: "M3 11l18-5v12L3 14v-3zM11.6 16.8a3 3 0 1 1-5.8-1.6", drops: "M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z", pins: BADGE_ICON.pins, awards: BADGE_ICON.medal, chal: BADGE_ICON.flag, seasons: BADGE_ICON.season, members: "M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75", reports: "M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7", help: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01", team: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" };
+        const T = (k, label, sub, badge, tone) => ({ label, sub, pick: () => go(k), iconD: IC[k], hasBadge: !!badge, badge: badge || "", iconBg: tone === "gold" ? "var(--gold-tint2)" : tone === "blue" ? "var(--blue-tint2)" : "var(--surface)", iconFg: tone === "gold" ? "var(--gold-deep)" : tone === "blue" ? "var(--navy-fg)" : "var(--ink2)" });
+        const groups = [
+          { title: "Post", items: [T("news", "News", "Announcements and alerts", 0, "gold"), T("drops", "Drops", upcoming ? upcoming + " upcoming" : "Schedule a pin drop", 0, "gold")] },
+          { title: "Club content", items: [T("pins", "Pins", (club.pins || []).length + " pins", 0, "blue"), T("chal", "Challenges", running ? running + " running" : "None running", 0, "blue"), T("awards", "Awards", (club.awards || []).length + " awards", 0, "blue"), T("seasons", "Seasons", seasonName(CUR_SEASON), 0, "blue")] }
+        ];
+        if (API) groups.push({ title: "People", items: [T("members", "Members", st.members != null ? st.members + " members" : "Who's joined", 0), T("reports", "Reports", "Flagged messages", st.openReports || 0), T("help", "Help", "Member questions", st.helpWaiting || 0), T("team", "Team", "Officers and access", 0)] });
+        else groups.push({ title: "People", items: [T("team", "Team", "Officers and access", 0)] });
+        const names = { news: "News", drops: "Drops", pins: "Pins", chal: "Challenges", awards: "Awards", seasons: "Seasons", members: "Members", reports: "Reports", help: "Help", team: "Team" };
+        return { ccGroups: groups, ccOnHome: !names[tab], ccInSection: !!names[tab], ccSecTitle: names[tab] || "", ccGoHome: () => this.setState({ ccTab: "home", ccError: "", ccConfirm: null }) };
+      })(),
+      ccOnNews: tab === "news", ccOnDrops: tab === "drops", ccOnPins: tab === "pins", ccOnChal: tab === "chal", ccOnSeasons: tab === "seasons", ccOnAwards: tab === "awards", ccOnTeam: tab === "team",
       ccHasServer: !!API, ccNoServerNote: !API,
-      ccTabs2: [["members", "Members"], ["reports", "Reports"], ["help", "Help"]].map(([k, l]) => ({ label: l, bg: tab === k ? "var(--bg)" : "transparent", fg: tab === k ? "var(--ink)" : "var(--ink3)", pick: () => { this.setState({ ccTab: k, ccError: "", ccConfirm: null, admReply: null }); this.admLoad(k); } })),
       ccOnMembers: tab === "members", ccOnReports: tab === "reports", ccOnHelp: tab === "help",
       admLoading: !!s.admLoading,
       admMemberCount: (s.adm_members || []).length,
