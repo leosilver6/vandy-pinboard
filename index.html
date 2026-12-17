@@ -4305,11 +4305,12 @@ class Component extends DCLogic {
           welcomeGap: short ? "18px" : "26px", welcomeTitle: narrow ? "29px" : "33px", welcomeIcon: short ? "46px" : "54px" };
       })(),
       startSignUp: () => this.setState({ stage: "email", email: "", code: "", emailError: "", codeError: "" }),
-      onHome: !s.viewId && s.tab === "home",
-      onColl: !s.viewId && s.tab === "collection",
-      onLead: !s.viewId && s.tab === "leaderboard",
-      onTrade: !s.viewId && s.tab === "trade",
-      onProf: !s.viewId && s.tab === "profile",
+      // the tab stays drawn under an open member profile, so swiping the profile away shows it right away
+      onHome: s.tab === "home",
+      onColl: s.tab === "collection",
+      onLead: s.tab === "leaderboard",
+      onTrade: s.tab === "trade",
+      onProf: s.tab === "profile",
       onDetail: !!s.viewId,
       greeting: "Anchor down",
       firstName: (s.displayName || "You").split(" ")[0],
