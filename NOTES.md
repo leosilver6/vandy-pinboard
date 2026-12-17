@@ -1,14 +1,15 @@
 # Vandy Pinboard: working notes
 
 ## Meeting prep (Dec 17) — start here
-- **Slide deck:** "Vandy Pinboard: Comms meeting" (19 slides, private link sent to Leo). Recap (~8 min), questions (~18 min), next steps (~4 min). Every question slide shows side-by-side mockups and ends with one plain question. Clean test account only. Screenshots retaken Dec 16 with the current design; member count filled in (10 members, 9 active this week, as of Dec 16).
+- **Slide deck:** "Vandy Pinboard: Comms meeting". Live link, PowerPoint and PDF are all 34 slides: the "Who owns what" slide and the minute estimates were removed on Dec 17. Opens with a QR code to the app. Part 1 highlights (Collect, Trade, Compete, Earn, tour) reveal on click with numbered gold rings; Part 2 questions (art and spec sheet, colors, glass, design direction, ranking, posting, launch plan, Vanderbilt email); Part 3 ideas; then a feedback slide. Files made Dec 17: PowerPoint (fade transitions, click animations, speaker notes), a still PDF to share beforehand, and a fonts zip (Caprasimo, Figtree) for the PowerPoint. Live numbers used: 10 members, 9 active this week, 4 new this week, 123 pins logged this week, 1 swap completed.
 - **The questions, in order:**
   1. Art and branding: official art for every pin, the logo and an app icon (and by when)? Will they design the 15 award badges?
   2. Look and feel: today's navy/gold colors vs colors pulled from the pins, or an official palette? Keep Liquid Glass on iPhone, or one clean look for every phone?
   3. Ranking: rank by points or by pin count? Progress bar: pins collected or points to the next rank? Do the rank names fit?
   4. Posting and promoting: who posts new pins, drops and announcements, app or GroupMe first? How to promote the launch; will they design a share frame and launch poster?
   5. Ideas: semester seasons with a fresh leaderboard? Seasonal challenges, and who writes them?
-  - Smaller: drop announcement graphic, who sends new art each semester (format), rank emblems, and redesigning the app's icons (tab bar and award icons) to match the new art.
+  - Smaller: drop announcement graphic, who sends new art each semester (format), rank emblems, redesigning the app's icons (tab bar and award icons), and accessibility standards.
+  - Also asked on Dec 17: a launch date and plan; how to make the design feel less generic and more Vanderbilt; and a Vanderbilt-hosted club email address, or getting our sending Gmail recognized so sign-in codes skip quarantine.
 - **How ranking works today (for explaining it in the room):** both come from points (each pin 1–8 by rarity, +1 per trade or gift you give).
   - *Leaderboard place* (#1, #2…) compares you with the other members, so it can drop when someone else collects.
   - *Rank tier* (Bronze → Pin Warrior) is your points as a share of all the points you'd have if you owned every pin: Silver 20%, Gold 50%, Platinum 70%, Diamond 85%, Pin Warrior 95%. Other people don't change it, though values drift a little as rarity updates.
@@ -74,17 +75,18 @@
 
 **Added Dec 16**
 37. Calmer iPhone tab bar: frosted glass with a thin edge and a flat gold highlight (no shine or heavy shadow).
-38. One consistent look on iPhone: glass only on the parts that float (tab bar, back and share buttons, switch highlight). Cards, rows, buttons and badges on the page are all flat with the same thin edge and tiny shadow.
-39. New pull to refresh: a ring fills as you pull, the arrow flips up when letting go will refresh, then a spinner and a check.
+38. One consistent look on iPhone: glass only on the parts that float (tab bar, back and share buttons, switch highlight). Cards, rows, buttons and badges on the page are flat with the same thin edge and a tiny shadow.
+39. New pull to refresh: a Vandy anchor inside a ring that fills as you pull, then a spinner and a check (smoother, no stray dot).
 40. Ranks renamed: Bronze, Silver, Gold, Platinum, Diamond, Pin Warrior ("Master" is gone).
-41. Leaderboard header just says "You're #4" (no "of 4").
-42. Profile bar now shows progress from your rank to the next one (e.g. Silver → Gold); How points work is shorter.
-43. Rank pills look like polished metal; Pin Warrior is dark with a gold rim.
-44. Top three get a gold, silver or bronze coin at the top of the leaderboard; rarity markers are round enamel dots.
-45. Simpler Trade tabs, chat options and Home welcome, with much less wording; the "Keep it kind" sign can be closed.
-46. Top three see a coin with their place at the top of the leaderboard, matching the coins next to names.
-47. New app tour: 7 short steps that ring the real button and point to it with an arrow (pins, wants and extras, Ranks, Points, alerts).
-48. Pull to refresh shows a Vandy anchor.
+41. Rank pills look like polished metal; Pin Warrior is dark with a gold rim.
+42. Your profile bar shows progress from your rank to the next one (e.g. Silver → Gold), and the navy card no longer fades when you scroll.
+43. How points work is much shorter: your points, what each rarity is worth, and +1 per trade or gift.
+44. Rarity markers are round enamel dots instead of plain squares.
+45. Leaderboard header just says "You're #4"; the top three see a gold, silver or bronze coin there, matching the coins next to names.
+46. My Collection reads "10/48 official pins".
+47. Much less wording: Trade tabs (Messages, Requests, Find trades), chat options (just Mute, Archive, Report, Block), Home welcome card, Settings and scanning. The "Keep it kind" sign can be closed.
+48. New app tour: 7 short steps that ring the real button and point to it with a gold arrow; Next stays in the same bottom-right spot.
+49. Member profiles show the awards that person has earned: a strip of small badges in their stats card; tap it to see them all with names.
 
 **Added Dec 17**
 49. Tap a pin picture on its card to see it full screen (tap anywhere or the X to close).
@@ -155,6 +157,7 @@
 - Not wanted: Home widgets, trade ratings, meetup board, set badges, first-to-own credit, activity feed.
 - Award badges: shape and color stay automatic by rule kind so badges match. Officers may only pick the icon or upload art.
 - Liquid Glass look on iPhone/iPad only (html.vp-ios); Android and computers keep the flat look. Test with ?look=glass or ?look=flat.
+- Member profiles show only earned awards (strip in the stats card, tap for all); never their locked awards or progress. Group awards use a count from the server, never who someone traded with.
 - One surface rule on iPhone: glass (frosted, thin edge, small shadow) only on floating controls; page content flat with a thin edge and tiny shadow. Shadows come from --sh-card/--sh-row/--sh-tile/--sh-badge/--sh-hero/--sh-float, set only under .vp-ios, so Android is untouched.
 - Rank follows points; rarity stays live (not locked per semester). Swaps need both people to confirm.
 - One leaderboard ranking (points). No "Most pins" view; pin counts show on each row.

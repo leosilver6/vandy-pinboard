@@ -324,6 +324,23 @@ export class Club {
     this._tc = counts; this._tcAt = Date.now(); return counts;
   }
 
+  // For showing a member's awards: completed swaps, and how many groups other than their own they've traded with.
+  // Only counts go out, never who someone traded with.
+  awardStats() {
+    if (this._as && Date.now() - this._asAt < 15000) return this._as;
+    const grp = v => (typeof v === "number" || /^\d{4}$/.test(String(v || ""))) ? "undergrad" : (["grad", "postdoc", "faculty", "staff"].indexOf(v) > -1 ? v : "");
+    const g = {}; this.rows("SELECT id, class_year FROM users").forEach(r => { g[r.id] = grp(r.class_year); });
+    const swaps = {}, seen = {};
+    for (const w of this.rows("SELECT from_id, to_id FROM swaps WHERE status = 'completed'")) {
+      for (const [a, b] of [[w.from_id, w.to_id], [w.to_id, w.from_id]]) {
+        swaps[a] = (swaps[a] || 0) + 1;
+        if (g[b] && g[b] !== g[a]) (seen[a] = seen[a] || new Set()).add(g[b]);
+      }
+    }
+    const out = {}; Object.keys(swaps).forEach(id => { out[id] = { swaps: swaps[id], groups: seen[id] ? seen[id].size : 0 }; });
+    this._as = out; this._asAt = Date.now(); return out;
+  }
+
   async newSession(uid) {
     const token = rand(32);
     this.run("INSERT INTO sessions (th, uid, created, seen) VALUES (?, ?, ?, ?)", await sha256(token), uid, Date.now(), Date.now());
@@ -636,8 +653,8 @@ export class Club {
           .filter(x => !x.deleted || since > 0);
         const blocks = this.rows("SELECT bid FROM blocks WHERE uid = ?", u.id).map(b => b.bid);
         const muted = this.rows("SELECT mid FROM mutes WHERE uid = ?", u.id).map(b => b.mid);
-        const tc = this.tradeCounts();
-        return json({ members: list.map(x => Object.assign(this.publicUser(x), x.deleted ? {} : { traded: tc[x.id] || 0 })), blocked: blocks, muted, now: Date.now() });
+        const tc = this.tradeCounts(), as = this.awardStats();
+        return json({ members: list.map(x => Object.assign(this.publicUser(x), x.deleted ? {} : { traded: tc[x.id] || 0, swaps: (as[x.id] || {}).swaps || 0, groups: (as[x.id] || {}).groups || 0 })), blocked: blocks, muted, now: Date.now() });
       }
       if (path === "/handle" && m === "GET") {
         const h = "@" + str(url.searchParams.get("h"), 21).toLowerCase().replace(/^@/, "");
@@ -720,7 +737,7 @@ export class Club {
           // A swap only counts once BOTH people confirm it happened.
           const col = mineIn ? "to_ok" : "from_ok", theirs = mineIn ? sw.from_ok : sw.to_ok;
           if (theirs) {
-            this.run("UPDATE swaps SET " + col + " = 1, status = 'completed', updated = ? WHERE id = ?", this.now(), sw.id); this._tc = null;
+            this.run("UPDATE swaps SET " + col + " = 1, status = 'completed', updated = ? WHERE id = ?", this.now(), sw.id); this._tc = null; this._as = null;
             await this.pushTo(other, { title: "Swap complete", body: u.name + " confirmed your swap. Your board is updated.", tag: "swap-" + sw.id, url: "./" });
             return json({ ok: true, status: "completed" });
           }
@@ -729,7 +746,7 @@ export class Club {
           return json({ ok: true, status: "accepted", waiting: true });
         }
         const status = { accept: "accepted", decline: "declined", cancel: "cancelled" }[a];
-        this.run("UPDATE swaps SET status = ?, updated = ? WHERE id = ?", status, this.now(), sw.id); this._tc = null;
+        this.run("UPDATE swaps SET status = ?, updated = ? WHERE id = ?", status, this.now(), sw.id); this._tc = null; this._as = null;
         if (a === "accept") await this.pushTo(other, { title: u.name + " accepted your swap", body: "Message them in Pinboard to pick a time.", tag: "swap-" + sw.id, url: "./" });
         return json({ ok: true, status });
       }
