@@ -88,6 +88,9 @@
 48. New app tour: 7 short steps that ring the real button and point to it with a gold arrow; Next stays in the same bottom-right spot.
 49. Member profiles show the awards that person has earned: a strip of small badges in their stats card; tap it to see them all with names.
 
+**Added Dec 17**
+49. Tap a pin picture on its card to see it full screen (tap anywhere or the X to close).
+
 ### Ask the comms / marketing team
 - Would they like to **redesign the award badges**? (We can upload their art straight into the app.)
 - Would they like to **redesign the app icon** (the picture on the phone's Home Screen)?
