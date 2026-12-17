@@ -20,7 +20,7 @@
 - Final standings freeze: when a season ends, the server keeps a copy of every board (table `season_final`, taken by the minute tick within 2 weeks of the end) so that season's leaderboard never changes afterward. Ended seasons with a frozen board give each member who scored a finish badge in Awards ("Fall 2026 · Gold", "#1"–"#3" on top-3 badges).
 - Season reveal: full screen once per season the first time someone opens the app in it (not for brand-new members). Day-one push "Season N is live" and a last-day push ("Last day of Fall 2026"), both automatic from club.json seasonDates. A "Season N is live" note sits in the bell for 2 weeks.
 - New challenges: Pay It Forward (gift a pin on someone's want list), Wish Granted (get a pin off your want list this week), Bring a Buddy (a friend joins from your invite and logs a pin this week). Server records want-list pins at swap completion (table `wishes`).
-- Home season card: mocks A/B/C with the metal rank pill sent to Leo; waiting on his pick.
+- Home season card (option A, Leo's pick) is live: replaces the cream Leaderboard card. Season number + name, countdown chip, place, points, the metal rank pill → bar → next rank (same as Profile). During a break it shows "You finished 4th", the final rank pill and the top 3, with a countdown to the next season. The navy collection card above now shows % collected and secret pins (rank and points moved to the season card).
 
 **Next:** Wanted board redesign (mocks first); mocks of trading cards, pin encyclopedia and the 2.5D corkboard (art and org info coming from the admin team).
 
