@@ -5022,6 +5022,7 @@ class Component extends DCLogic {
   startSignupCode(email, extra) {
     this.setState(Object.assign({ codeSending: true, emailError: "", codeError: "" }, extra || {}));
     apiCall("POST", "/verify/start", { email, purpose: "signup" }).then(r => {
+      if (r.ok && r.data && r.data.skip) return this.setState({ codeSending: false, stage: "setup", email, code: "", codeError: "", pw: "", pw2: "" });
       if (r.ok) return this.setState({ codeSending: false, stage: "code", email, code: "", codeError: "", pw: "", pw2: "", toast: "Code sent to " + email });
       if (r.status === 409) return this.setState({ codeSending: false, stage: "email", emailError: r.data.error });
       this.setState({ codeSending: false, emailError: r.data.error || "Couldn't send the code. Try again.", codeError: r.data.error || "" });

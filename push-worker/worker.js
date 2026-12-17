@@ -265,6 +265,7 @@ export class Club {
     q(`CREATE TABLE IF NOT EXISTS resets (uid TEXT PRIMARY KEY, code TEXT, expires INTEGER)`);
     q(`CREATE TABLE IF NOT EXISTS hits (k TEXT, t INTEGER)`);
     q(`CREATE TABLE IF NOT EXISTS board_history (uid TEXT, at INTEGER, owned TEXT, wants TEXT, extras TEXT, counts TEXT)`);  // earlier versions of each board, for restores
+    q(`CREATE TABLE IF NOT EXISTS skipcode (email TEXT PRIMARY KEY, added INTEGER)`);
     q(`CREATE TABLE IF NOT EXISTS codes (email TEXT, purpose TEXT, code TEXT, expires INTEGER, tries INTEGER DEFAULT 0, PRIMARY KEY (email, purpose))`);
     try { q(`ALTER TABLE users ADD COLUMN verified INTEGER DEFAULT 0`); } catch (e) {}
     try { q(`ALTER TABLE messages ADD COLUMN deleted INTEGER DEFAULT 0`); } catch (e) {}
@@ -556,6 +557,7 @@ export class Club {
         if (purpose === "signup" && u) fail(409, "There's already an account for " + email + ". Sign in instead.", { field: "email" });
         if (purpose === "reset" && !u) return json({ ok: true }); // don't reveal who has an account
         if (purpose === "verify") { const me = await this.auth(req); if (me.email !== email) fail(403, "That isn't your email."); if (me.verified) return json({ ok: true, verified: true }); }
+        if (purpose === "signup" && this.row("SELECT email FROM skipcode WHERE email = ?", email)) return json({ ok: true, skip: true }); // officer-approved, no email code
         await this.sendCode(email, purpose);
         return json({ ok: true });
       }
@@ -576,7 +578,9 @@ export class Club {
         const p = this.checkProfile(body);
         if (this.row("SELECT id FROM users WHERE email = ?", email)) fail(409, "There's already an account for " + email + ". Sign in instead.", { field: "email" });
         const verified = this.emailOn() && !body.migrating ? 1 : 0;
-        if (verified) await this.checkCode(email, "signup", body.code, true);
+        const skip = verified && this.row("SELECT email FROM skipcode WHERE email = ?", email);
+        if (skip) this.run("DELETE FROM skipcode WHERE email = ?", email); // one use
+        else if (verified) await this.checkCode(email, "signup", body.code, true);
         const id = rand(9), salt = rand(12), t = this.now(), bf = this.boardFields(body);
         this.run(`INSERT INTO users (id, email, pw, salt, name, handle, class_year, instagram, fav, owned, wants, extras, counts, history, created, updated, seen)
                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, id, email, await this.hashPw(pwKey, salt), salt, p.name, p.handle, p.classYear,
@@ -845,6 +849,11 @@ export class Club {
             lastBackup: await this.env.PUSH.get("backup:last"),
             alerts
           } });
+        }
+        if (path === "/admin/skipcode" && m === "POST") { // let one Vanderbilt email sign up without the emailed code (quarantined mail)
+          const email = this.checkEmail(body.email);
+          this.run("INSERT OR REPLACE INTO skipcode (email, added) VALUES (?, ?)", email, this.now());
+          return json({ ok: true, email });
         }
         if ((mm = /^\/admin\/members\/([\w-]+)$/.exec(path)) && m === "DELETE") { this.removeUser(mm[1]); return json({ ok: true }); }
         if ((mm = /^\/admin\/members\/([\w-]+)\/verify$/.exec(path)) && m === "POST") {
