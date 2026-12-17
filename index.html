@@ -411,25 +411,22 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </div>
 </div>
 
-<div onClick="{{ goLeaderboard }}" data-g="hero" style="background:{{ hsBg }};color:#ffffff;border-radius:28px;padding:17px 18px 16px;margin-bottom:14px;cursor:pointer;box-shadow:var(--sh-hero, 0 6px 18px rgba(22,34,44,.18))">
-<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
-<div style="min-width:0"><div style="font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f3d98a">{{ hsTag }}</div><div style="font-family:'Caprasimo',serif;font-size:23px;line-height:1.05;margin-top:3px">{{ hsName }}</div></div>
-<div style="flex:none;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:999px;background:{{ hsChipBg }};color:{{ hsChipFg }};font-size:12px;font-weight:800;white-space:nowrap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2.5M9.5 2h5"></path></svg>{{ hsChip }}</div>
+<div onClick="{{ goLeaderboard }}" data-g="hero" style="background:{{ hsBg }};color:#ffffff;border-radius:24px;padding:14px 16px;margin-bottom:14px;cursor:pointer;box-shadow:var(--sh-hero, 0 6px 18px rgba(22,34,44,.18))">
+<div style="display:flex;align-items:center;gap:8px">
+<div style="flex:1;min-width:0;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f3d98a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ hsTag }}</div>
+<div style="flex:none;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:{{ hsClockFg }};white-space:nowrap"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2.5M9.5 2h5"></path></svg>{{ hsChip }}</div>
 </div>
-<div style="display:flex;align-items:center;gap:12px;margin:14px 0">
-<div style="width:52px;height:52px;flex:none;border-radius:999px;background:{{ hsCoinBg }};color:{{ hsCoinFg }};display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:20px">{{ hsPlace }}</div>
-<div style="flex:1;min-width:0"><div style="font-family:'Caprasimo',serif;font-size:19px;line-height:1.1">{{ hsTitle }}</div><div style="font-size:12.5px;color:rgba(255,255,255,.7);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ hsSub }}</div></div>
-<sc-if value="{{ hsFinal }}" hint-placeholder-val="{{ false }}"><div style="flex:none;padding:4px 11px;border-radius:999px;background:{{ hsRankBg }};color:{{ hsRankFg }};font-size:11.5px;font-weight:800">{{ hsRank }}</div></sc-if>
+<div style="display:flex;align-items:center;gap:10px;margin-top:10px">
+<div style="flex:none;font-family:'Caprasimo',serif;font-size:28px;line-height:1;color:{{ hsPlaceFg }}">{{ hsPlace }}</div>
+<div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ hsTitle }}</div><div style="font-size:12px;color:rgba(255,255,255,.65);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ hsSub }}</div></div>
+<div style="flex:none;padding:6px 14px;border-radius:999px;background:{{ hsRankBg }};color:{{ hsRankFg }};font-size:13px;font-weight:800">{{ hsRank }}</div>
 </div>
 <sc-if value="{{ hsLive }}" hint-placeholder-val="{{ true }}">
-<div style="display:flex;align-items:center;gap:10px">
-<div style="flex:none;padding:4px 11px;border-radius:999px;background:{{ profRankBg }};color:{{ profRankFg }};font-size:11.5px;font-weight:800">{{ profRank }}</div>
-<div style="flex:1;min-width:0"><div style="height:8px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden"><div style="height:100%;border-radius:999px;background:var(--gold);width:{{ tierPct }}%"></div></div></div>
-<div style="flex:none;padding:4px 11px;border-radius:999px;border:1.5px solid rgba(255,255,255,.28);color:rgba(255,255,255,.8);font-size:11.5px;font-weight:800">{{ tierNext }}</div>
-</div>
+<div style="height:4px;border-radius:999px;background:rgba(255,255,255,.14);margin-top:12px;overflow:hidden"><div style="height:100%;border-radius:999px;background:rgba(255,255,255,.55);width:{{ hsElapsed }}"></div></div>
+<div style="display:flex;justify-content:space-between;margin-top:5px;font-size:11.5px;color:rgba(255,255,255,.6)"><span>{{ hsFrom }}</span><span>{{ hsTo }}</span></div>
 </sc-if>
 <sc-if value="{{ hsFinal }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;gap:6px;padding-top:11px;border-top:1px solid rgba(255,255,255,.14);font-size:12px">
+<div style="display:flex;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14);font-size:12px">
 <sc-for list="{{ hsTop }}" as="t" hint-placeholder-count="3"><div style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b style="color:{{ t.color }}">{{ t.place }}</b> {{ t.name }}</div></sc-for>
 </div>
 </sc-if>
@@ -4609,21 +4606,22 @@ class Component extends DCLogic {
       goAwards: () => this.setState({ tab: "profile", viewId: null }, () => setTimeout(() => { const e = document.getElementById("vp-awards"); if (e) e.scrollIntoView({ block: "start", behavior: "smooth" }); }, 80)),
       mySecretOwned: st.secretOwned, mySecretTotal: st.secretTotal, myTraded: st.traded, goTrade: () => this.setState({ tab: "trade" }),
       myPlace: mine.place, boardCount: rows.length,
-      // Home season card: this season's place, rank and countdown; during a break, how the season finished
+      // Home season card (compact strip): this season's place, points, rank pill and countdown; during a break, the final standings
       ...(() => {
-        const brk = inBreak(), nx = upcomingSeason(Date.now()), n = seasonNum(CUR_SEASON);
+        const brk = inBreak(), nx = upcomingSeason(Date.now()), n = seasonNum(CUR_SEASON), a = seasonStart(CUR_SEASON), b = seasonEnd(CUR_SEASON);
         const ord = k => k + (k % 100 >= 11 && k % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][k % 10] || "th");
-        const coin = !brk ? { bg: "rgba(255,255,255,.12)", fg: "#ffffff" } : mine.place <= 3 ? { bg: "radial-gradient(circle at 40% 35%, " + PLACE_COIN[mine.place][0] + ", " + PLACE_COIN[mine.place][1] + " 60%, " + PLACE_COIN[mine.place][2] + ")", fg: "#2a2006" } : { bg: "rgba(255,255,255,.12)", fg: "#ffffff" };
-        const trades = this.tradedCount(me, CUR_SEASON);
+        const trades = this.tradedCount(me, CUR_SEASON), none = !brk && ss.score <= 0, short = untilText(b).replace(/ days$/, "d");
+        const pts = ss.score + " pt" + (ss.score === 1 ? "" : "s");
         return {
           hsBg: brk ? "linear-gradient(135deg, #2c4257, #16222c)" : "var(--navy)",
-          hsTag: "Season " + n + (brk ? " · Final" : ""), hsName: CUR_SEASON,
-          hsChip: brk ? (nx ? nx.replace(/ \d{4}$/, "") + " in " + untilText(seasonStart(nx)) : "Season over") : untilText(seasonEnd(CUR_SEASON)) + " left",
-          hsChipBg: brk || seasonEnd(CUR_SEASON) - Date.now() < 3 * 864e5 ? "var(--gold)" : "rgba(255,255,255,.14)", hsChipFg: brk || seasonEnd(CUR_SEASON) - Date.now() < 3 * 864e5 ? "var(--on-gold)" : "#ffffff",
-          hsPlace: !brk && ss.score <= 0 ? "–" : "#" + mine.place, hsCoinBg: coin.bg, hsCoinFg: coin.fg,
-          hsTitle: brk ? "You finished " + ord(mine.place) : ss.score <= 0 ? "No points yet" : mine.place === 1 ? "You're in first!" : "You're #" + mine.place,
-          hsSub: brk ? ss.score + " pt" + (ss.score === 1 ? "" : "s") + " · " + trades + " trade" + (trades === 1 ? "" : "s") : ss.score + " pt" + (ss.score === 1 ? "" : "s") + (ss.score <= 0 ? " · trade or collect to score" : ahead ? " · " + (ahead.s.score - ss.score) + " behind " + ahead.person.name : ""),
+          hsTag: "Season " + n + " · " + CUR_SEASON + (brk ? " · Final" : ""),
+          hsChip: brk ? (nx ? nx.replace(/ \d{4}$/, "") + " in " + untilText(seasonStart(nx)).replace(/ days$/, "d") : "Season over") : short + " left",
+          hsClockFg: brk || b - Date.now() < 3 * 864e5 ? "#f3d98a" : "#ffffff",
+          hsPlace: none ? "–" : "#" + mine.place, hsPlaceFg: brk && mine.place <= 3 ? PLACE_COIN[mine.place][1] : "#ffffff",
+          hsTitle: brk ? "You finished " + ord(mine.place) : none ? "No points yet" : pts,
+          hsSub: brk ? pts + " · " + trades + " trade" + (trades === 1 ? "" : "s") : none ? "Trade or collect to score" : ahead ? (ahead.s.score - ss.score) + " behind " + ahead.person.name : mine.place === 1 ? "You're in first!" : "",
           hsLive: !brk, hsFinal: brk, hsRank: ss.rank, hsRankBg: RANK_BG[ss.rank], hsRankFg: RANK_COLOR[ss.rank],
+          hsElapsed: Math.max(2, Math.min(100, Math.round(100 * (Date.now() - a) / Math.max(1, b - a)))) + "%", hsFrom: shortDate(a), hsTo: shortDate(b - 1),
           hsTop: rows.slice(0, 3).map(r => ({ place: r.place, name: r.person.isMe ? "You" : r.person.name, color: (PLACE_COIN[r.place] || PLACE_COIN[3])[0] }))
         };
       })(),
