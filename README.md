@@ -43,14 +43,14 @@ pins/                 pin artwork (one .webp per pin)
 2. Name the file with lowercase words and dashes, e.g. `spring-fling.webp`, and upload it to the `pins/` folder (open `pins/` → **Add file → Upload files**).
 3. In `club.json`, add a line to `"pins"` (newest at the bottom):
    ```
-   {"id": "spring-fling", "name": "Spring Fling", "season": "2026-27", "secret": false, "rarity": 1.5},
+   {"id": "spring-fling", "name": "Spring Fling", "season": "Spring 2027", "secret": false, "rarity": 1.5},
    ```
    - `id` must match the image filename (without `.webp`).
    - `rarity`: 1 = common, 1.5 = rare, 2 = very rare. Use `null` if not decided yet.
    - No photo yet? Add `"image": null` and the app shows "Image coming soon".
 
 ### Start a new season
-Add it to the front of `"seasons"`, e.g. `"seasons": ["2027-28", "2026-27", "2025-26"]`. New pins use that season name.
+Add it to the front of `"seasons"`, e.g. `"seasons": ["Fall 2027", "Spring 2027", "Fall 2026", "2025-26"]`. New pins use that season name.
 
 ### Post a pin drop
 Add to `"drops"` (date is YEAR-MONTH-DAY, times are 24-hour):
@@ -71,7 +71,7 @@ Easiest from the Control Center (More → New award), which shows a live preview
 - `{"type": "percent", "value": 50}`: owns 50% of official pins
 - `{"type": "count", "value": 10}`: owns 10 official pins
 - `{"type": "secrets", "value": 3}`: found 3 secret pins
-- `{"type": "season", "season": "2026-27"}`: completed that season's official pins
+- `{"type": "season", "season": "Fall 2026"}`: completed that season's official pins
 - `{"type": "pins", "pins": ["rand-cookie", "randwich"]}`: owns every pin listed
 - `{"type": "swaps", "value": 3}`: completed 3 swaps (counts once the backend is live)
 - `{"type": "groups", "value": 1}`: completed a swap with someone outside their own group (undergrad, grad, postdoc, faculty, staff). `3` means swaps with 3 other groups.
