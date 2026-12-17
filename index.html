@@ -279,8 +279,12 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 .vp-ios [data-vp-tabbar]{left:max(10px, calc((100% - 560px) / 2))!important;right:max(10px, calc((100% - 560px) / 2))!important;bottom:max(10px, calc(env(safe-area-inset-bottom, 0px) - 2px))!important;height:66px!important;padding:5px!important;border:0!important;border-radius:33px!important;background:var(--island)!important;-webkit-backdrop-filter:blur(24px) saturate(180%)!important;backdrop-filter:blur(24px) saturate(180%)!important;box-shadow:inset 0 1px 0 var(--island-edge),0 0 0 1px var(--edge),0 6px 20px rgba(0,0,0,.11)!important}
 .vp-ios [data-vp-tabbar]{z-index:6}
 /* iPhone fades content right under the clock: keep that zone solid and start each page just below it */
-.vp-ios [data-g="topcover"]{height:60px!important}
-.vp-ios [data-g="topbar"]{top:60px!important}
+.vp-ios [data-g="topcover"]{height:44px!important}
+.vp-ios [data-g="topbar"]{top:44px!important;height:40px!important}
+/* an open member profile / panel sits above the tab's condensed bar; the panel only scrolls up and down,
+   so a sideways swipe is always the swipe-back gesture */
+[data-vp-theme]:has([data-g="tabpanel"]:not([data-vp-ghost])) :is([data-g="topcover"],[data-g="topbar"]){z-index:auto!important}
+[data-g="tabpanel"],[data-g="fullpanel"]{overflow-x:hidden;touch-action:pan-y}
 .vp-ios #appscroll{padding-top:64px!important}
 .vp-ios [data-g="fullpanel"]{z-index:7}
 .vp-ios [data-vp-theme]:has([data-vp-in="vpSheet"],[data-vp-in="vpVeil"]) [data-vp-tabbar]{z-index:auto}
