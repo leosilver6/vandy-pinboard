@@ -13,7 +13,7 @@
 - Challenges run for the time each is designed for (1 week, 2 weeks or the whole season). The server records who finished while it ran (table `chdone`), so finishing can't be faked and badges stay after it ends. Officers can end one early; badges already earned stay.
 - Challenge badges are red pennants in the Awards grid, shown only to people who earned them (with the award celebration).
 - Server sends trade times (`tradeTimes`) instead of per-season counts, so seasons and challenge windows use the same data.
-- Wanted board option A is built but not live (waiting on Leo). Trading card: don't ship yet, Leo wants to tweak it. Corkboard: needs a workshop.
+- Wanted board option A is live: one card per pin, "I have extras" first, search, show all. Trading card: don't ship yet, Leo wants to tweak it. Corkboard: needs a workshop.
 
 **Next:** Wanted board redesign (mocks first); mocks of trading cards, pin encyclopedia and the 2.5D corkboard (art and org info coming from the admin team).
 

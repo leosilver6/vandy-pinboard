@@ -875,21 +875,49 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </sc-if>
 
 <sc-if value="{{ hasWanted }}" hint-placeholder-val="{{ false }}">
-<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 10px">Wanted board</div>
-<div style="display:flex;flex-direction:column;gap:8px">
-<sc-for list="{{ wantedRows }}" as="w" hint-placeholder-count="3">
-<div data-g="card" style="display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:20px;background:var(--card)">
-<div onClick="{{ w.openPin }}" style="width:46px;height:46px;flex:none;border-radius:13px;overflow:hidden;background:var(--surface);cursor:pointer"><sc-if value="{{ w.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ w.img }}" alt="{{ w.pinName }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
-<div onClick="{{ w.openPerson }}" style="flex:1;min-width:0;cursor:pointer">
-<div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ w.pinName }}</div>
-<div style="font-size:12px;color:var(--ink2)">{{ w.name }} is looking</div>
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin:22px 0 10px"><div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Wanted board</div><div style="font-size:12px;font-weight:700;color:var(--ink4)">{{ wantedSummary }}</div></div>
+<div style="position:relative;margin-bottom:10px">
+<div style="position:absolute;left:15px;top:0;bottom:0;display:flex;align-items:center;pointer-events:none;color:var(--ink4)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.3-4.3"></path></svg></div>
+<input value="{{ wantQ }}" onInput="{{ onWantQ }}" placeholder="Search wanted pins" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:100%;height:42px;box-sizing:border-box;padding:0 16px 0 40px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;outline:none">
 </div>
-<sc-if value="{{ w.canOffer }}" hint-placeholder-val="{{ false }}">
-<button onClick="{{ w.offer }}" style="flex:none;height:34px;padding:0 14px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">Offer mine</button>
+<sc-if value="{{ wantHasMine }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:7px;margin-bottom:12px">
+<sc-for list="{{ wantChips }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.pick }}" style="flex:none;height:32px;padding:0 13px;border-radius:999px;border:1.5px solid {{ c.border }};background:{{ c.bg }};color:{{ c.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ c.label }}</button></sc-for>
+</div>
+</sc-if>
+<div style="display:flex;flex-direction:column;gap:9px">
+<sc-for list="{{ wantedPins }}" as="w" hint-placeholder-count="3">
+<div data-g="card" style="border-radius:20px;background:{{ w.bg }};border:1.5px solid {{ w.border }};overflow:hidden">
+<div onClick="{{ w.toggle }}" style="display:flex;align-items:center;gap:12px;padding:11px 12px;cursor:pointer">
+<div style="width:52px;height:52px;flex:none;border-radius:14px;overflow:hidden;background:var(--surface)"><sc-if value="{{ w.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ w.img }}" alt="{{ w.pinName }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
+<div style="flex:1;min-width:0">
+<div style="font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ w.pinName }}</div>
+<div style="display:flex;align-items:center;gap:7px;margin-top:5px">
+<div style="display:flex"><sc-for list="{{ w.faces }}" as="f" hint-placeholder-count="3"><div style="width:24px;height:24px;flex:none;margin-left:{{ f.ml }};border-radius:999px;border:2px solid {{ f.edge }};overflow:hidden;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800"><sc-if value="{{ f.hasAv }}" hint-placeholder-val="{{ false }}"><img src="{{ f.av }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ f.noAv }}" hint-placeholder-val="{{ true }}">{{ f.initial }}</sc-if></div></sc-for></div>
+<div style="font-size:12px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ w.who }}</div>
+</div>
+</div>
+<sc-if value="{{ w.canOffer }}" hint-placeholder-val="{{ false }}"><div style="flex:none;height:34px;padding:0 14px;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:12.5px;font-weight:800;display:flex;align-items:center">{{ w.offerLabel }}</div></sc-if>
+<sc-if value="{{ w.noOffer }}" hint-placeholder-val="{{ true }}"><div style="flex:none;font-size:18px;color:var(--ink5);transform:rotate({{ w.rot }}deg);transition:transform .2s ease">›</div></sc-if>
+</div>
+<sc-if value="{{ w.open }}" hint-placeholder-val="{{ false }}">
+<div style="padding:0 12px 6px">
+<sc-for list="{{ w.people }}" as="pp" hint-placeholder-count="2">
+<div style="display:flex;align-items:center;gap:11px;padding:9px 0;border-top:1px solid var(--line2)">
+<div onClick="{{ pp.open }}" style="display:flex;align-items:center;gap:11px;flex:1;min-width:0;cursor:pointer">
+<div style="width:34px;height:34px;flex:none;border-radius:999px;overflow:hidden;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px"><sc-if value="{{ pp.hasAv }}" hint-placeholder-val="{{ false }}"><img src="{{ pp.av }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ pp.noAv }}" hint-placeholder-val="{{ true }}">{{ pp.initial }}</sc-if></div>
+<div style="min-width:0"><div style="font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ pp.name }}</div><div style="font-size:12px;color:var(--ink3)">{{ pp.sub }}</div></div>
+</div>
+<button onClick="{{ pp.act }}" style="flex:none;height:32px;padding:0 13px;border:{{ pp.btnBorder }};border-radius:999px;background:{{ pp.btnBg }};color:{{ pp.btnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">{{ pp.btnLabel }}</button>
+</div>
+</sc-for>
+</div>
 </sc-if>
 </div>
 </sc-for>
 </div>
+<sc-if value="{{ wantNoHits }}" hint-placeholder-val="{{ false }}"><div data-g="card" style="padding:14px 16px;border-radius:20px;background:var(--card);font-size:13px;color:var(--ink2)">Nobody is looking for that one.</div></sc-if>
+<sc-if value="{{ wantMore }}" hint-placeholder-val="{{ false }}"><button onClick="{{ showAllWanted }}" style="width:100%;height:42px;margin-top:4px;border:none;background:none;font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:800;color:var(--gold-deep);cursor:pointer">{{ wantMoreLabel }}</button></sc-if>
 </sc-if>
 
 <sc-if value="{{ noMembers }}" hint-placeholder-val="{{ false }}">
@@ -6252,16 +6280,49 @@ class Component extends DCLogic {
         return { id: p.id, name: p.name, img: p.img || "", hasImg: !!p.img, check: on, ring: on ? "var(--gold)" : "transparent",
           toggle: () => { const patch = { [key]: on ? list.filter(x => x !== p.id) : list.concat(p.id) }; if (key === "extras" && on) { const c = Object.assign({}, s.extraCounts || {}); delete c[p.id]; patch.extraCounts = c; } this.setState(patch, () => this.persist()); } };
       }) : [],
-      wantedRows: wanted.slice(0, 25).map(w => {
-        const p = BY_ID[w.id];
+      // Wanted board: one card per pin, with everyone who wants it. Pins you have extras of come first, then the most wanted.
+      ...(() => {
+        const byPin = {};
+        wanted.forEach(w => { (byPin[w.id] = byPin[w.id] || []).push(w.c); });
+        const mine = id => extras.indexOf(id) > -1;
+        let list = Object.keys(byPin).map(id => ({ id, p: BY_ID[id], people: byPin[id] }))
+          .sort((a, b) => (mine(b.id) - mine(a.id)) || (b.people.length - a.people.length) || a.p.name.localeCompare(b.p.name));
+        const nMine = list.filter(x => mine(x.id)).length;
+        const filt = nMine && s.wantFilter !== "all" ? "mine" : "all";
+        const q = (s.wantQ || "").trim().toLowerCase();
+        if (filt === "mine") list = list.filter(x => mine(x.id));
+        if (q) list = list.filter(x => x.p.name.toLowerCase().indexOf(q) > -1);
+        const LIMIT = 6, shown = s.wantAll || q ? list : list.slice(0, LIMIT);
+        const people = new Set(wanted.map(w => w.c.id)).size;
+        const chip = (k, l) => ({ label: l, pick: () => this.setState({ wantFilter: k, wantAll: false }), bg: filt === k ? "var(--gold)" : "var(--bg)", fg: filt === k ? "var(--on-gold)" : "var(--ink2)", border: filt === k ? "var(--gold)" : "var(--line)" });
         return {
-          name: w.c.name, pinName: p.name, img: p.img || "", hasImg: !!p.img,
-          canOffer: extras.indexOf(w.id) > -1,
-          offer: () => this.setState({ swapWith: w.c.id, swapGive: [w.id], swapGet: [] }),
-          openPin: () => this.setState({ pinId: w.id }),
-          openPerson: () => this.setState({ viewId: w.c.id })
+          wantedSummary: plural(Object.keys(byPin).length, "pin") + " · " + plural(people, "person").replace("persons", "people"),
+          wantQ: s.wantQ || "", onWantQ: e => this.setState({ wantQ: e.target.value }),
+          wantHasMine: nMine > 0, wantChips: [chip("mine", "I have extras · " + nMine), chip("all", "All")],
+          wantNoHits: !!q && !list.length,
+          wantMore: !s.wantAll && !q && list.length > LIMIT, wantMoreLabel: "Show all " + list.length, showAllWanted: () => this.setState({ wantAll: true }),
+          wantedPins: shown.map(x => {
+            const can = mine(x.id), open = s.wantOpen === x.id, n = x.people.length;
+            const edge = can ? "var(--gold-tint3)" : "var(--card)";
+            const faces = x.people.slice(0, n > 4 ? 3 : 4).map((c, i) => Object.assign({ ml: i ? "-7px" : "0", initial: c.name.charAt(0), edge }, this.avF(c)));
+            if (n > 4) faces.push({ ml: "-7px", initial: "+" + (n - 3), hasAv: false, noAv: true, edge });
+            return {
+              pinName: x.p.name, img: x.p.img || "", hasImg: !!x.p.img, faces,
+              who: n === 1 ? x.people[0].name.split(" ")[0] + " wants it" : n + " want it",
+              canOffer: can, noOffer: !can, offerLabel: n === 1 ? "Offer" : "Offer ▾", rot: open ? 90 : 0, open,
+              bg: can ? "var(--gold-tint3)" : "var(--card)", border: can ? "var(--gold-soft)" : "transparent",
+              toggle: () => (n === 1 && can) ? this.setState({ swapWith: x.people[0].id, swapGive: [x.id], swapGet: [] }) : this.setState({ wantOpen: open ? null : x.id }),
+              people: x.people.map(c => {
+                const has = (c.extras || []).filter(id => wants.indexOf(id) > -1).length;
+                return Object.assign({ name: c.name, initial: c.name.charAt(0), sub: has ? "Has " + has + " you're looking for" : "No extras you need",
+                  btnLabel: can ? "Offer" : "View", btnBg: can ? "var(--gold)" : "transparent", btnFg: can ? "var(--on-gold)" : "var(--gold-deep)", btnBorder: can ? "none" : "1.5px solid var(--line)",
+                  act: () => can ? this.setState({ swapWith: c.id, swapGive: [x.id], swapGet: (c.extras || []).filter(id => wants.indexOf(id) > -1).slice(0, 1) }) : this.setState({ viewId: c.id }),
+                  open: () => this.setState({ viewId: c.id }) }, this.avF(c));
+              })
+            };
+          })
         };
-      }),
+      })(),
       hasWanted: wanted.length > 0,
       noMembers: others.length === 0,
       noTradesYet: others.length > 0 && !perfect.length && !has.length && !wanted.length
