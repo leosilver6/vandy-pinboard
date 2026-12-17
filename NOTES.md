@@ -1,14 +1,15 @@
 # Vandy Pinboard: working notes
 
 ## Meeting prep (Dec 17) — start here
-- **Slide deck:** "Vandy Pinboard: Comms meeting", 26 slides (private link sent to Leo), screenshots retaken Dec 17. Part 1 highlights (Collect, Trade, Compete, Earn, the tour): each click reveals a point and rings that spot on the screenshot. Part 2 questions with side-by-side mockups. Part 3 ideas (seasons, challenges, four more). Then smaller questions and the owner / by-when table. Member count on slide 4: 10 members, 9 active this week.
+- **Slide deck:** "Vandy Pinboard: Comms meeting". The live link version is 34 slides (the next-steps slide was deleted on the deck page on Dec 17); the downloadable PowerPoint and PDF are 35 slides, with the next-steps table. Opens with a QR code to the app. Part 1 highlights (Collect, Trade, Compete, Earn, tour) reveal on click with numbered gold rings; Part 2 questions (art and spec sheet, colors, glass, design direction, ranking, posting, launch plan, Vanderbilt email); Part 3 ideas; then a feedback slide. Files made Dec 17: PowerPoint (fade transitions, click animations, speaker notes), a still PDF to share beforehand, and a fonts zip (Caprasimo, Figtree) for the PowerPoint. Live numbers used: 10 members, 9 active this week, 4 new this week, 123 pins logged this week, 1 swap completed.
 - **The questions, in order:**
   1. Art and branding: official art for every pin, the logo and an app icon (and by when)? Will they design the 15 award badges?
   2. Look and feel: today's navy/gold colors vs colors pulled from the pins, or an official palette? Keep Liquid Glass on iPhone, or one clean look for every phone?
   3. Ranking: rank by points or by pin count? Progress bar: pins collected or points to the next rank? Do the rank names fit?
   4. Posting and promoting: who posts new pins, drops and announcements, app or GroupMe first? How to promote the launch; will they design a share frame and launch poster?
   5. Ideas: semester seasons with a fresh leaderboard? Seasonal challenges, and who writes them?
-  - Smaller: drop announcement graphic, who sends new art each semester (format), rank emblems, and redesigning the app's icons (tab bar and award icons) to match the new art.
+  - Smaller: drop announcement graphic, who sends new art each semester (format), rank emblems, redesigning the app's icons (tab bar and award icons), and accessibility standards.
+  - Also asked on Dec 17: a launch date and plan; how to make the design feel less generic and more Vanderbilt; and a Vanderbilt-hosted club email address, or getting our sending Gmail recognized so sign-in codes skip quarantine.
 - **How ranking works today (for explaining it in the room):** both come from points (each pin 1–8 by rarity, +1 per trade or gift you give).
   - *Leaderboard place* (#1, #2…) compares you with the other members, so it can drop when someone else collects.
   - *Rank tier* (Bronze → Pin Warrior) is your points as a share of all the points you'd have if you owned every pin: Silver 20%, Gold 50%, Platinum 70%, Diamond 85%, Pin Warrior 95%. Other people don't change it, though values drift a little as rarity updates.
