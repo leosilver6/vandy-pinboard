@@ -552,12 +552,12 @@ export class Club {
         if (!this.emailOn()) fail(503, "Email codes aren't set up yet.");
         const email = this.checkEmail(body.email);
         const purpose = ["signup", "reset", "verify"].includes(body.purpose) ? body.purpose : "signup";
+        if (purpose === "signup" && this.row("SELECT email FROM skipcode WHERE email = ?", email)) return json({ ok: true, skip: true }); // officer-approved, no email code
         this.limit("code-ip:" + ip, 120, HOUR); this.limit("code:" + email, 5, HOUR);
         const u = this.row("SELECT id, verified FROM users WHERE email = ? AND deleted = 0", email);
         if (purpose === "signup" && u) fail(409, "There's already an account for " + email + ". Sign in instead.", { field: "email" });
         if (purpose === "reset" && !u) return json({ ok: true }); // don't reveal who has an account
         if (purpose === "verify") { const me = await this.auth(req); if (me.email !== email) fail(403, "That isn't your email."); if (me.verified) return json({ ok: true, verified: true }); }
-        if (purpose === "signup" && this.row("SELECT email FROM skipcode WHERE email = ?", email)) return json({ ok: true, skip: true }); // officer-approved, no email code
         await this.sendCode(email, purpose);
         return json({ ok: true });
       }
