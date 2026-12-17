@@ -51,6 +51,8 @@ pins/                 pin artwork (one .webp per pin)
 
 ### Start a new season
 Add it to the front of `"seasons"`, e.g. `"seasons": ["Fall 2027", "Spring 2027", "Fall 2026", "2025-26"]`. New pins use that season name.
+Each season starts on the first day of classes (registrar's undergraduate calendar) and runs until the next one starts.
+Put the date in `"seasonStarts"`, e.g. `"Fall 2027": "2027-08-25"`. Without one, the app guesses Aug 24 / Jan 10.
 
 ### Post a pin drop
 Add to `"drops"` (date is YEAR-MONTH-DAY, times are 24-hour):

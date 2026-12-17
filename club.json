@@ -2,6 +2,7 @@
   "_help": "Edit this file to update the app for everyone. Guide: see README.md, section 'Updating club content'.",
   "updated": "2026-12-17T19:04:26.723Z",
   "seasons": ["Spring 2027", "Fall 2026", "2025-26"],
+  "seasonStarts": {"2025-26": "2025-08-20", "Fall 2026": "2026-08-26", "Spring 2027": "2027-01-11"},
   "pins": [
     {"id": "home-sweet-home", "name": "Home Sweet Home", "season": "2025-26", "secret": false, "rarity": 1},
     {"id": "first-day-of-class", "name": "First Day of Class", "season": "2025-26", "secret": false, "rarity": 1},

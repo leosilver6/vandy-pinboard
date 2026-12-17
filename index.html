@@ -1018,12 +1018,6 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </button>
 </sc-for>
 </div>
-<sc-if value="{{ hasChBadges }}" hint-placeholder-val="{{ false }}">
-<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:0 0 12px">Challenge badges</div>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px">
-<sc-for list="{{ chBadges }}" as="cb2" hint-placeholder-count="2"><div style="display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:var(--gold-tint3);border:1.5px solid var(--gold-soft)"><span style="width:28px;height:28px;flex:none;border-radius:999px;background:var(--gold);color:var(--on-gold);display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ cb2.iconD }}"></path></svg></span><span style="font-size:12.5px;font-weight:800;color:var(--ink)">{{ cb2.title }}</span><span style="font-size:11.5px;font-weight:700;color:var(--ink4)">{{ cb2.season }}</span></div></sc-for>
-</div>
-</sc-if>
 
 <div style="display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 10px">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Looking for</div>
@@ -1980,7 +1974,7 @@ Only you see this
 <div style="height:10px"></div>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">Trading</div>
 <div style="background:var(--blue-tint2);border-radius:20px;padding:13px 16px;margin-bottom:18px;display:flex;align-items:center;gap:10px"><div style="flex:1;font-size:14.5px;font-weight:700;color:var(--navy-fg)">Each trade or gift you give</div><div style="font-family:'Caprasimo',serif;font-size:17px;color:var(--navy-fg)">+{{ ptsPerTrade }}</div></div>
-<sc-if value="{{ hasChallenges }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ hasChalPts }}" hint-placeholder-val="{{ false }}">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">Challenges</div>
 <div data-g="card" style="background:var(--card);border-radius:20px;padding:6px 16px;margin-bottom:18px">
 <sc-for list="{{ ptsChalList }}" as="pc" hint-placeholder-count="2"><div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line2)"><div style="flex:1;font-size:14.5px;font-weight:700">{{ pc.title }}</div><div style="font-family:'Caprasimo',serif;font-size:17px">{{ pc.pts }}</div></div></sc-for>
@@ -2204,7 +2198,7 @@ Only you see this
 </sc-if>
 <button onClick="{{ addChallenge }}" style="width:100%;height:48px;border:none;border-radius:999px;background:{{ ccBtnBg }};color:{{ ccBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer;margin-bottom:22px">Turn on challenge</button>
 </sc-if>
-<sc-if value="{{ ccChFull }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;color:var(--ink3);margin:0 4px 22px">Two at a time. Remove one to add another.</div></sc-if>
+<sc-if value="{{ ccChFull }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;color:var(--ink3);margin:0 4px 22px">Two at a time. End one to add another.</div></sc-if>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:6px">Seasons</div>
 <div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px">{{ ccSeasonList }}</div>
 <div style="display:flex;gap:9px;align-items:flex-start">
@@ -2856,7 +2850,7 @@ function ghFetch(token, path, opts) {
 }
 function formatClub(d) {
   const one = x => Array.isArray(x) ? "[" + x.map(one).join(", ") + "]" : (x && typeof x === "object") ? "{" + Object.keys(x).map(k => JSON.stringify(k) + ": " + one(x[k])).join(", ") + "}" : JSON.stringify(x === undefined ? null : x);
-  const order = ["_help", "updated", "github", "seasons", "pins", "awards", "challenges", "drops", "announcements"];
+  const order = ["_help", "updated", "github", "seasons", "seasonStarts", "pins", "awards", "challenges", "drops", "announcements"];
   const keys = order.filter(k => k in d).concat(Object.keys(d).filter(k => order.indexOf(k) === -1));
   const lines = keys.map(k => {
     const v = d[k];
@@ -3047,7 +3041,7 @@ function classYearList(cur) {
 }
 function memberFrom(u) {
   return { id: u.id, name: u.name || "Collector", handle: u.handle || "", classYear: u.classYear || "", instagram: u.instagram || "", favoritePin: u.favoritePin || null,
-    owned: new Set(u.owned || []), wants: u.wants || [], extras: u.extras || [], extraCounts: u.extraCounts || {}, officer: !!u.officer, traded: Number(u.traded || 0), tradedBy: u.tradedBy || {}, invites: Number(u.invites || 0), swaps: Number(u.swaps || 0), groups: Number(u.groups || 0) };
+    owned: new Set(u.owned || []), wants: u.wants || [], extras: u.extras || [], extraCounts: u.extraCounts || {}, officer: !!u.officer, traded: Number(u.traded || 0), tradeTimes: u.tradeTimes || [], chDone: u.chDone || {}, invites: Number(u.invites || 0), swaps: Number(u.swaps || 0), groups: Number(u.groups || 0) };
 }
 function pushSupported() { return !!(PUSH_BASE && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window); }
 function b64uToBytes(s) { s = String(s).replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
@@ -3075,36 +3069,42 @@ const TIERS = [
   { key: "Common", max: 1.01, pts: 1, color: "var(--ink2)", bg: "var(--line2)", ring: "#b4ada0" }
 ];
 // Season challenges. Officers turn on up to two at a time from this list (Control Center → More).
-// The app checks every one from data it already has, so nobody has to approve anything.
-// Finishing one earns its badge for that season and bonus points on that season's leaderboard.
+// Each runs for the time it's designed for (days), or the whole season (days: 0).
+// The server checks them and records who finished; finishing earns a challenge badge and bonus season points.
 const CHALLENGE_LIB = [
-  { id: "trade1", title: "First Trade", desc: "Make a trade this season", type: "trades", n: 1, pts: 3, icon: "swaps" },
-  { id: "trade3", title: "Deal Maker", desc: "Make 3 trades this season", type: "trades", n: 3, pts: 5, icon: "swaps" },
-  { id: "trade5", title: "Trade Spree", desc: "Make 5 trades this season", type: "trades", n: 5, pts: 8, icon: "swaps" },
-  { id: "trade10", title: "Trading Floor", desc: "Make 10 trades this season", type: "trades", n: 10, pts: 12, icon: "swaps" },
-  { id: "new1", title: "Fresh Pin", desc: "Collect a pin from this season", type: "newPins", n: 1, pts: 2, icon: "pins" },
-  { id: "new3", title: "Hat Trick", desc: "Collect 3 pins from this season", type: "newPins", n: 3, pts: 4, icon: "pins" },
-  { id: "new5", title: "High Five", desc: "Collect 5 pins from this season", type: "newPins", n: 5, pts: 6, icon: "pins" },
-  { id: "new10", title: "Perfect Ten", desc: "Collect 10 pins from this season", type: "newPins", n: 10, pts: 10, icon: "pins" },
-  { id: "newall", title: "Clean Sweep", desc: "Collect every official pin from this season", type: "newAll", pts: 15, icon: "star" },
-  { id: "secret1", title: "Secret Finder", desc: "Find a secret pin from this season", type: "newSecrets", n: 1, pts: 5, icon: "secrets" },
-  { id: "secret2", title: "In the Know", desc: "Find 2 secret pins from this season", type: "newSecrets", n: 2, pts: 8, icon: "secrets" },
-  { id: "rare2", title: "Rare Hunter", desc: "Collect 2 Rare or rarer pins from this season", type: "rare", n: 2, pts: 6, icon: "medal" },
-  { id: "pin", title: "Drop Day", desc: "Get the {pin}", type: "pin", pts: 5, icon: "flag" },
-  { id: "extras3", title: "Open for Business", desc: "List 3 extras to trade", type: "extras", n: 3, pts: 2, icon: "swaps" },
-  { id: "wants5", title: "Wish List", desc: "Add 5 pins to your want list", type: "wants", n: 5, pts: 2, icon: "heart" },
-  { id: "fav", title: "Show It Off", desc: "Pick a favorite pin for your profile", type: "fav", pts: 1, icon: "star" },
-  { id: "insta", title: "Get Social", desc: "Add your Instagram to your profile", type: "insta", pts: 1, icon: "camera" },
-  { id: "board20", title: "Twenty Strong", desc: "Have 20 pins on your board", type: "total", n: 20, pts: 3, icon: "pins" },
-  { id: "board35", title: "Thirty-Five Deep", desc: "Have 35 pins on your board", type: "total", n: 35, pts: 5, icon: "pins" },
-  { id: "board50", title: "Half Century Club", desc: "Have 50 pins on your board", type: "total", n: 50, pts: 8, icon: "pins" }
+  { id: "trade1", title: "Trade of the Week", desc: "Make a trade this week", type: "trades", n: 1, pts: 3, days: 7, icon: "swaps" },
+  { id: "trade3", title: "Deal Maker", desc: "Make 3 trades this season", type: "trades", n: 3, pts: 5, days: 0, icon: "swaps" },
+  { id: "trade5", title: "Trade Spree", desc: "Make 5 trades this season", type: "trades", n: 5, pts: 8, days: 0, icon: "swaps" },
+  { id: "trade10", title: "Trading Floor", desc: "Make 10 trades this season", type: "trades", n: 10, pts: 12, days: 0, icon: "swaps" },
+  { id: "groups1", title: "Across the Aisle", desc: "Trade with someone outside your group (undergrad, grad, faculty, staff)", type: "groups", n: 1, pts: 5, days: 0, icon: "bridge" },
+  { id: "new1", title: "Fresh Pin", desc: "Collect a pin from this season", type: "newPins", n: 1, pts: 2, days: 0, icon: "pins" },
+  { id: "new3", title: "Hat Trick", desc: "Collect 3 pins from this season", type: "newPins", n: 3, pts: 4, days: 0, icon: "pins" },
+  { id: "new5", title: "High Five", desc: "Collect 5 pins from this season", type: "newPins", n: 5, pts: 6, days: 0, icon: "pins" },
+  { id: "new10", title: "Perfect Ten", desc: "Collect 10 pins from this season", type: "newPins", n: 10, pts: 10, days: 0, icon: "pins" },
+  { id: "newall", title: "Clean Sweep", desc: "Collect every official pin from this season", type: "newAll", pts: 15, days: 0, icon: "star" },
+  { id: "secret1", title: "Secret Finder", desc: "Find a secret pin from this season", type: "newSecrets", n: 1, pts: 5, days: 0, icon: "secrets" },
+  { id: "secret2", title: "In the Know", desc: "Find 2 secret pins from this season", type: "newSecrets", n: 2, pts: 8, days: 0, icon: "secrets" },
+  { id: "pin", title: "Drop Day", desc: "Get the {pin} within a week", type: "pin", pts: 5, days: 7, icon: "flag" },
+  { id: "extras3", title: "Open for Business", desc: "List 3 extras to trade", type: "extras", n: 3, pts: 2, days: 14, icon: "swaps" },
+  { id: "wants5", title: "Wish List", desc: "Add 5 pins to your want list", type: "wants", n: 5, pts: 2, days: 14, icon: "heart" },
+  { id: "fav", title: "Show It Off", desc: "Pick a favorite pin for your profile", type: "fav", pts: 1, days: 14, icon: "star" },
+  { id: "insta", title: "Get Social", desc: "Add your Instagram to your profile", type: "insta", pts: 1, days: 14, icon: "camera" },
+  { id: "board20", title: "Twenty Strong", desc: "Have 20 pins on your board", type: "total", n: 20, pts: 3, days: 0, icon: "pins" },
+  { id: "board35", title: "Thirty-Five Deep", desc: "Have 35 pins on your board", type: "total", n: 35, pts: 5, days: 0, icon: "pins" },
+  { id: "board50", title: "Half Century Club", desc: "Have 50 pins on your board", type: "total", n: 50, pts: 8, days: 0, icon: "pins" }
 ];
 const CHALLENGE_MAX = 2;  // how many can run at once
+const libLength = l => l.days ? (l.days === 7 ? "1 week" : l.days === 14 ? "2 weeks" : l.days + " days") : "whole season";
+// a season's challenges (running or finished), from club.json; the record carries its own rules and dates
 function challengesFor(season, club) {
   return ((club || CLUB).challenges || []).filter(c => c && c.season === season).map(c => {
-    const lib = CHALLENGE_LIB.find(l => l.id === c.lib); if (!lib) return null;
-    const pin = c.pin && BY_ID[c.pin];
-    return Object.assign({}, lib, { key: c.id, lib: lib.id, season: c.season, pin: c.pin || null, desc: lib.desc.replace("{pin}", pin ? pin.name : "featured pin") });
+    const lib = CHALLENGE_LIB.find(l => l.id === c.lib) || {};
+    const x = Object.assign({}, lib, c, { key: c.id, lib: c.lib });
+    if (!x.type) return null;
+    const pin = x.pin && BY_ID[x.pin];
+    x.start = Number(c.start) || seasonStart(season); x.end = Number(c.end) || seasonEnd(season);
+    x.desc = String(x.desc || "").replace("{pin}", pin ? pin.name : "featured pin");
+    return x;
   }).filter(Boolean);
 }
 const TRADE_PTS = 1;  // points for each completed trade or gift you give (counted on the server, with anti-farming rules)
@@ -3165,22 +3165,21 @@ const OTHERS = []; // real collectors come from the cloud backend once it is con
 OTHERS.forEach(c => { c.owned = c.owned instanceof Set ? c.owned : buildOwned(c); c.wants = c.wants || []; c.extras = c.extras || []; });
 const ME_START = buildOwned({ o25:24, o26:6, s25:1, s26:1, seed:4242 });
 
-// Seasons: 2025–26 was one school-year season; from Fall 2026 each semester is its own (summer counts toward fall).
-// A season's leaderboard counts the pins released that season plus trades made during it. Same rule in the server.
-function seasonOf(t) {
-  const d = new Date(t - 6 * 3600e3);
-  if (d.getTime() < Date.UTC(2026, 5, 1)) return "2025-26";
-  return (d.getUTCMonth() >= 5 ? "Fall " : "Spring ") + d.getUTCFullYear();
-}
-function seasonStart(y) {
-  let m;
-  if ((m = /^(\d{4})-\d{2}$/.exec(y))) return Date.UTC(+m[1], 7, 1);
-  if ((m = /^Fall (\d{4})$/.exec(y))) return Date.UTC(+m[1], 5, 1);
-  if ((m = /^Spring (\d{4})$/.exec(y))) return Date.UTC(+m[1], 0, 1);
-  return 0;
-}
+// Seasons follow Vanderbilt's calendar: 2025–26 was one season; from Fall 2026 there's a fall and a spring season.
+// Each starts on the first day of classes (registrar's undergraduate calendar) and runs until the next one starts.
+// Officers can add or fix dates in club.json "seasonStarts"; later years fall back to about Aug 24 and Jan 10.
+const SEASON_STARTS = (() => {
+  const known = Object.assign({ "2025-26": "2025-08-20", "Fall 2026": "2026-08-26", "Spring 2027": "2027-01-11" }, CLUB.seasonStarts || {});
+  for (let y = 2027; y <= 2040; y++) { if (!known["Spring " + y]) known["Spring " + y] = y + "-01-10"; if (!known["Fall " + y]) known["Fall " + y] = y + "-08-24"; }
+  // a date is midnight in Nashville (about UTC-6)
+  return Object.keys(known).map(k => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(known[k]); return m ? [k, Date.UTC(+m[1], +m[2] - 1, +m[3], 6)] : null; }).filter(Boolean).sort((a, b) => a[1] - b[1]);
+})();
+function seasonOf(t) { let cur = SEASON_STARTS[0][0]; for (const [k, st] of SEASON_STARTS) { if (st <= t) cur = k; else break; } return cur; }
+function seasonStart(y) { const e = SEASON_STARTS.find(x => x[0] === y); return e ? e[1] : 0; }
+function seasonEnd(y) { const i = SEASON_STARTS.findIndex(x => x[0] === y); return i > -1 && SEASON_STARTS[i + 1] ? SEASON_STARTS[i + 1][1] : Infinity; }
 const seasonName = y => y === "Overall" ? "All time" : String(y).replace(/^(\d{4})-(\d{2})$/, "$1–$2") + " Season";
 function seasonNext(y) { const m = /^(Fall|Spring) (\d{4})$/.exec(y || ""); if (!m) return "Spring 2027"; return m[1] === "Fall" ? "Spring " + (+m[2] + 1) : "Fall " + m[2]; }
+const shortDate = t => new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/Chicago" });
 const CUR_SEASON = seasonOf(Date.now());
 // seasons that have started, newest first (a season shows up on its first day, before its first drop)
 const SEASONS = Array.from(new Set([CUR_SEASON].concat((CLUB.seasons || []).map(String), PINS.map(p => p.year)).filter(y => y && seasonStart(y) <= Date.now())))
@@ -3378,29 +3377,31 @@ class Component extends DCLogic {
   favImg(person) { const f = person && person.favoritePin && BY_ID[person.favoritePin]; return f && f.img && person.owned && person.owned.has(f.id) ? f.img : ""; }
   everyone() { return [this.me()].concat(OTHERS); }
 
-  tradedCount(person, year) {
-    if (year && year !== "Overall") {
-      const by = person && person.isMe ? (this.online() ? this.state.tradedBy : null) : person && person.tradedBy;
-      return Number((by || {})[year] || 0);
-    }
+  tradeTimesOf(person) { return (person && person.isMe ? (this.online() ? this.state.tradeTimes : null) : person && person.tradeTimes) || []; }
+  tradedCount(person, year, from, to) {
+    if (from != null) return this.tradeTimesOf(person).filter(t => t >= from && t < to).length;
+    if (year && year !== "Overall") { const a = seasonStart(year), b = seasonEnd(year); return this.tradeTimesOf(person).filter(t => t >= a && t < b).length; }
     if (person && person.isMe) return this.online() ? Number(this.state.tradedNet || 0) : 0;
     return Number((person && person.traded) || 0);
   }
   challengeProgress(person, ch) {
     const pool = PINS.filter(p => p.year === ch.season), own = id => person.owned.has(id);
     let cur = 0, tgt = ch.n || 1;
-    if (ch.type === "trades") cur = this.tradedCount(person, ch.season);
+    if (ch.type === "trades") cur = this.tradedCount(person, null, ch.start, ch.end);
+    else if (ch.type === "groups") cur = 0;  // only the server knows who you traded with and when
     else if (ch.type === "newPins") cur = pool.filter(p => own(p.id)).length;
     else if (ch.type === "newAll") { const o = pool.filter(p => !p.secret); tgt = Math.max(1, o.length); cur = o.length ? o.filter(p => own(p.id)).length : 0; }
     else if (ch.type === "newSecrets") cur = pool.filter(p => p.secret && own(p.id)).length;
-    else if (ch.type === "rare") { const rt = rarityTable(this.everyone()); cur = pool.filter(p => own(p.id) && ["Rare", "Epic", "Legendary"].indexOf(((rt[p.id] || {}).tier || {}).key) > -1).length; }
     else if (ch.type === "pin") cur = ch.pin && own(ch.pin) ? 1 : 0;
     else if (ch.type === "extras") cur = (person.extras || []).length;
     else if (ch.type === "wants") cur = (person.wants || []).length;
     else if (ch.type === "fav") cur = person.favoritePin && own(person.favoritePin) ? 1 : 0;
     else if (ch.type === "insta") cur = String(person.instagram || "").replace(/^@/, "").trim() ? 1 : 0;
     else if (ch.type === "total") cur = PINS.filter(p => own(p.id)).length;
-    return { cur: Math.min(cur, tgt), tgt, done: cur >= tgt };
+    // Finished = the server recorded it while the challenge ran. (Without the server, as in the demo, progress decides.)
+    const rec = person.isMe ? this.state.chDone : person.chDone;
+    const done = this.online() ? !!(rec && rec[ch.key]) : (cur >= tgt && Date.now() < ch.end);
+    return { cur: done ? tgt : Math.min(cur, tgt), tgt, done, live: Date.now() >= ch.start && Date.now() < ch.end };
   }
   statsFor(person, year) {
     const officials = year === "Overall" ? OFFICIAL : OFFICIAL.filter(p => p.year === year);
@@ -4156,13 +4157,15 @@ class Component extends DCLogic {
 
   // award badge look: shape + color by kind of award, an icon (or the % number), and a progress ring
   badgeLook(a) {
-    const KIND = { percent: "collect", count: "collect", secrets: "secret", swaps: "trade", groups: "trade", season: "season", pins: "set", invites: "set" };
+    const KIND = { percent: "collect", count: "collect", secrets: "secret", swaps: "trade", groups: "trade", season: "season", pins: "set", invites: "set", challenge: "challenge" };
     const LOOK = {
       collect: { f1: "#3a3d44", f2: "#121316", ink: "#f3d98a", ring: "#c19a2e", shape: "M41.3 6.0 Q50.0 1.0 58.7 6.0 L83.8 20.5 Q92.4 25.5 92.4 35.5 L92.4 64.5 Q92.4 74.5 83.8 79.5 L58.7 94.0 Q50.0 99.0 41.3 94.0 L16.2 79.5 Q7.6 74.5 7.6 64.5 L7.6 35.5 Q7.6 25.5 16.2 20.5 Z" },
       secret: { f1: "#3f5f7a", f2: "#17242f", ink: "#ffffff", ring: "#23384a", shape: "M41.4 5.5 Q50.0 3.0 58.6 5.5 L82.4 12.5 Q91.0 15.0 91.0 24.0 L91.0 37.0 Q91.0 46.0 87.7 54.4 L83.3 65.6 Q80.0 74.0 72.9 79.5 L57.1 91.5 Q50.0 97.0 42.9 91.5 L27.1 79.5 Q20.0 74.0 16.7 65.6 L12.3 54.4 Q9.0 46.0 9.0 37.0 L9.0 24.0 Q9.0 15.0 17.6 12.5 Z" },
       trade: { f1: "#5b9be6", f2: "#1f5aa6", ink: "#ffffff", ring: "#3b82d6", shape: "M50.0 0.0 Q57.9 5.2 67.1 3.0 Q72.8 10.6 82.1 11.7 Q84.9 20.8 93.3 25.0 Q92.8 34.4 99.2 41.3 Q95.5 50.0 99.2 58.7 Q92.8 65.6 93.3 75.0 Q84.9 79.2 82.1 88.3 Q72.8 89.4 67.1 97.0 Q57.9 94.8 50.0 100.0 Q42.1 94.8 32.9 97.0 Q27.3 89.4 17.9 88.3 Q15.1 79.2 6.7 75.0 Q7.2 65.6 0.8 58.7 Q4.5 50.0 0.8 41.3 Q7.2 34.4 6.7 25.0 Q15.1 20.8 17.9 11.7 Q27.2 10.6 32.9 3.0 Q42.1 5.2 50.0 0.0 Z" },
       season: { f1: "#5cbb7c", f2: "#22703f", ink: "#ffffff", ring: "#3f9d5f", shape: "M50.0 0.0 Q60.6 10.4 75.0 6.7 Q79.0 21.0 93.3 25.0 Q89.6 39.4 100.0 50.0 Q89.6 60.6 93.3 75.0 Q79.0 79.0 75.0 93.3 Q60.6 89.6 50.0 100.0 Q39.4 89.6 25.0 93.3 Q21.0 79.0 6.7 75.0 Q10.4 60.6 0.0 50.0 Q10.4 39.4 6.7 25.0 Q21.0 21.0 25.0 6.7 Q39.4 10.4 50.0 0.0 Z" },
-      set: { f1: "#a983e0", f2: "#5c3699", ink: "#ffffff", ring: "#8b5cc4", shape: "M41.5 8.5 Q50.0 0.0 58.5 8.5 L91.5 41.5 Q100.0 50.0 91.5 58.5 L58.5 91.5 Q50.0 100.0 41.5 91.5 L8.5 58.5 Q0.0 50.0 8.5 41.5 Z" }
+      set: { f1: "#a983e0", f2: "#5c3699", ink: "#ffffff", ring: "#8b5cc4", shape: "M41.5 8.5 Q50.0 0.0 58.5 8.5 L91.5 41.5 Q100.0 50.0 91.5 58.5 L58.5 91.5 Q50.0 100.0 41.5 91.5 L8.5 58.5 Q0.0 50.0 8.5 41.5 Z" },
+      // season challenges: a red enamel pennant with a swallowtail, only shown once earned
+      challenge: { f1: "#e8655a", f2: "#8f1f1a", ink: "#ffffff", ring: "#c8403a", shape: "M20 2 L80 2 Q88 2 88 10 L88 96 Q88 99 85.5 97.6 L50 78 L14.5 97.6 Q12 99 12 96 L12 10 Q12 2 20 2 Z" }
     };
     const ICON = BADGE_ICON;
     const kind = KIND[a.type] || "collect", on = a.earned;
@@ -4186,7 +4189,7 @@ class Component extends DCLogic {
       isText, notText: !isText, label: a.type === "percent" ? a.value + "%" : a.type === "season" ? (/^(Fall|Spring) /.test(String(a.season || "")) ? String(a.season).charAt(0) + "’" : "’") + String(a.season || "").slice(-2) : String(a.value || a.mark), iconD,
       status: on ? "Earned" : a.cur + " of " + a.tgt, statusColor: on ? (kind === "collect" ? "var(--gold-deep)" : L.ring) : "var(--ink3)",
       hasArt: !!a.image, noArt: !a.image, art: a.image || "", artFilter: on ? "drop-shadow(0 5px 9px rgba(22,24,28,.22))" : "grayscale(1) opacity(.45)",
-      kindName: { collect: "Collecting", secret: "Secret pins", trade: "Trading", season: "Seasons", set: "Pin sets" }[kind]
+      kindName: { collect: "Collecting", secret: "Secret pins", trade: "Trading", season: "Seasons", set: "Pin sets", challenge: "Season challenge" }[kind]
     };
   }
 
@@ -4222,13 +4225,18 @@ class Component extends DCLogic {
       else if (r.type === "invites") { tgt = Number(r.value || 1); cur = invites; }
       return { id: String(a.id || a.name), mark: String(a.mark || a.name.charAt(0)), name: String(a.name), req: String(a.description || ""), earned, cur: Math.min(cur, tgt), tgt, type: r.type, value: Number(r.value || 0), season: r.season || "", seasonIdx: (CLUB.seasons || []).slice().reverse().indexOf(String(r.season || "")), icon: a.icon || "", image: typeof a.image === "string" ? a.image : "" };
     });
+    // season challenge badges appear only for people who earned them
+    SEASONS.forEach(y => challengesFor(y).forEach(c => {
+      if (!this.challengeProgress(P, c).done) return;
+      list.push({ id: "ch-" + c.key, mark: c.title.charAt(0), name: c.title, req: c.desc + " · " + seasonName(y), earned: true, cur: 1, tgt: 1, type: "challenge", value: 0, season: y, seasonIdx: 0, icon: c.icon || "star", image: "", challenge: true });
+    }));
     // group badges by kind (collecting, secrets, seasons, pin sets, trading), easiest first within each kind
-    const KORD = { count: 0, percent: 0.5, secrets: 1, season: 2, pins: 3, invites: 3.5, swaps: 4, groups: 4.5 };
+    const KORD = { count: 0, percent: 0.5, secrets: 1, season: 2, pins: 3, invites: 3.5, swaps: 4, groups: 4.5, challenge: 6 };
     list.forEach((a, i) => { a._i = i; });
     list.sort((x, y) => ((KORD[x.type] ?? 5) - (KORD[y.type] ?? 5)) || (x.type === "season" && y.type === "season" ? 0 : x.tgt - y.tgt) || x._i - y._i);
     // rim metal by tier within each line; single awards and pin sets stay gold
     const lines = {};
-    list.forEach(a => { if (a.type !== "pins" && a.type !== "season" && a.type !== "invites") { const k = a.type === "percent" ? "count" : a.type; (lines[k] = lines[k] || []).push(a); } });
+    list.forEach(a => { if (a.type !== "pins" && a.type !== "season" && a.type !== "invites" && a.type !== "challenge") { const k = a.type === "percent" ? "count" : a.type; (lines[k] = lines[k] || []).push(a); } });
     Object.values(lines).forEach(g => g.forEach((a, i) => { const n = g.length, f = n < 2 ? 1 : i / (n - 1); a.metal = n === 1 ? "gold" : n === 2 ? (i ? "gold" : "silver") : f < 0.34 ? "bronze" : f < 0.67 ? "silver" : "gold"; }));
     return list.map(a => Object.assign(this.badgeLook(a), {
       id: a.id, mark: a.mark, name: a.name, req: a.req, earned: a.earned, locked: !a.earned,
@@ -4586,19 +4594,17 @@ class Component extends DCLogic {
   }
 
   challengeVals() {
-    const me = this.me(), chs = challengesFor(CUR_SEASON);
+    const me = this.me(), chs = challengesFor(CUR_SEASON).filter(c => Date.now() >= c.start && Date.now() < c.end);
     return {
       hasChallenges: chs.length > 0, chSeason: seasonName(CUR_SEASON),
       homeChallenges: chs.map(c => { const pr = this.challengeProgress(me, c); return {
-        title: c.title, desc: c.desc, reward: pr.done ? "Done · +" + c.pts + " pts" : "+" + c.pts + " pts",
+        title: c.title, desc: c.desc + (c.end < seasonEnd(c.season) ? " · ends " + shortDate(c.end - 1) : ""), reward: pr.done ? "Done · +" + c.pts + " pts" : "+" + c.pts + " pts",
         count: pr.done ? "✓" : pr.cur + "/" + pr.tgt, pctW: (100 * pr.cur / pr.tgt).toFixed(1) + "%",
         bg: pr.done ? "var(--gold-tint3)" : "var(--card)", iconD: BADGE_ICON[c.icon] || BADGE_ICON.star,
         iconBg: pr.done ? "var(--gold)" : "var(--surface)", iconFg: pr.done ? "var(--on-gold)" : "var(--ink3)", iconRing: pr.done ? "inset 0 0 0 2px rgba(255,255,255,.45), 0 2px 6px rgba(150,110,20,.3)" : "none"
       }; }),
-      // badges from finished challenges, newest season first
-      hasChBadges: SEASONS.some(y => challengesFor(y).some(c => this.challengeProgress(me, c).done)),
-      chBadges: SEASONS.flatMap(y => challengesFor(y).filter(c => this.challengeProgress(me, c).done).map(c => ({ title: c.title, season: seasonName(y).replace(/ Season$/, ""), iconD: BADGE_ICON[c.icon] || BADGE_ICON.star }))),
-      ptsChal: this.statsFor(me, CUR_SEASON).chPts, ptsChalList: chs.map(c => ({ title: c.title, pts: "+" + c.pts, done: this.challengeProgress(me, c).done }))
+      hasChalPts: challengesFor(CUR_SEASON).length > 0,
+      ptsChal: this.statsFor(me, CUR_SEASON).chPts, ptsChalList: challengesFor(CUR_SEASON).map(c => ({ title: c.title, pts: "+" + c.pts, done: this.challengeProgress(me, c).done }))
     };
   }
   notifVals() {
@@ -4924,7 +4930,7 @@ class Component extends DCLogic {
       const finish = () => { if (fin) return; fin = true; setTimeout(() => { done(); setTimeout(hide, 760); }, Math.max(0, 900 - (Date.now() - t0))); };
       if (this.online()) {
         this.syncAll();
-        apiCall("GET", "/me").then(r => { if (r.ok) this.setState({ verified: !!r.data.user.verified, officer: !!r.data.user.officer, tradedNet: Number(r.data.user.traded || 0), tradedBy: r.data.user.tradedBy || {}, invites: Number(r.data.user.invites || 0) }, () => this.persist()); }).then(finish, finish);
+        apiCall("GET", "/me").then(r => { if (r.ok) this.setState({ verified: !!r.data.user.verified, officer: !!r.data.user.officer, tradedNet: Number(r.data.user.traded || 0), tradeTimes: r.data.user.tradeTimes || [], chDone: r.data.user.chDone || {}, invites: Number(r.data.user.invites || 0) }, () => this.persist()); }).then(finish, finish);
         setTimeout(finish, 4000);
       } else finish();
     };
@@ -5370,7 +5376,7 @@ class Component extends DCLogic {
   applyUser(u, extra) {
     const patch = Object.assign({ uid: u.id, displayName: u.name, handle: u.handle, classYear: u.classYear || this.state.classYear, instagram: u.instagram || "",
       favoritePin: u.favoritePin || null, owned: new Set(u.owned || []), wants: u.wants || [], extras: u.extras || [], extraCounts: u.extraCounts || {},
-      history: Array.isArray(u.history) ? u.history : [], email: u.email, acctEmail: u.email, verified: !!u.verified, officer: !!u.officer, tradedNet: Number(u.traded || 0), tradedBy: u.tradedBy || {}, invites: Number(u.invites || 0), hasAccount: true, stage: "app", authBusy: false, authError: "" }, extra || {});
+      history: Array.isArray(u.history) ? u.history : [], email: u.email, acctEmail: u.email, verified: !!u.verified, officer: !!u.officer, tradedNet: Number(u.traded || 0), tradeTimes: u.tradeTimes || [], chDone: u.chDone || {}, invites: Number(u.invites || 0), hasAccount: true, stage: "app", authBusy: false, authError: "" }, extra || {});
     this._boardSig = JSON.stringify({ owned: u.owned, wants: u.wants, extras: u.extras, extraCounts: u.extraCounts, history: u.history, instagram: u.instagram || "", favoritePin: u.favoritePin || null, name: u.name, handle: u.handle, classYear: u.classYear });
     try { localStorage.removeItem("vp-dirty"); } catch (e) {}
     this.setState(patch, () => { this.persist(); this.linkPush(); this.syncAll(true); });
@@ -5385,7 +5391,7 @@ class Component extends DCLogic {
     this._boardTimer = setTimeout(() => {
       const body = this.boardBody(), sig2 = JSON.stringify(body);
       apiCall("PUT", "/me", body).then(r => {
-        if (r.ok) { this._boardSig = sig2; try { localStorage.removeItem("vp-dirty"); } catch (e) {} }
+        if (r.ok) { this._boardSig = sig2; try { localStorage.removeItem("vp-dirty"); } catch (e) {} if (r.data && r.data.user) { const cd = r.data.user.chDone || {}; if (JSON.stringify(cd) !== JSON.stringify(this.state.chDone || {})) this.setState({ chDone: cd }); } }
         else if (r.status === 409) { this._boardSig = sig2; this.setState({ toast: r.data.error || "That handle is taken." }); apiCall("GET", "/me").then(m => { if (m.ok) this.setState({ handle: m.data.user.handle }); }); }
         else if (r.status === 401) this.sessionEnded();
       });
@@ -6014,7 +6020,7 @@ class Component extends DCLogic {
       // seasons + awards
       ccSeasonList: seasons.length ? seasons.map(seasonName).join(" · ") : "No seasons yet.",
       ...(() => {
-        const act = challengesFor(CUR_SEASON, club), room = act.length < CHALLENGE_MAX;
+        const now = Date.now(), act = challengesFor(CUR_SEASON, club).filter(c => now < c.end), room = act.length < CHALLENGE_MAX;
         const libOpts = CHALLENGE_LIB.filter(l => !act.some(a => a.lib === l.id && l.type !== "pin"));
         const lib = libOpts.find(l => l.id === s.chLib) || libOpts[0] || CHALLENGE_LIB[0];
         const sp = pins.filter(p => p.season === CUR_SEASON), allP = sp.length ? sp : pins.slice().reverse();
@@ -6022,15 +6028,18 @@ class Component extends DCLogic {
         const everyone = this.everyone();
         return {
           ccChTitle: "Challenges · " + seasonName(CUR_SEASON), ccChNone: !act.length, ccChRoom: room, ccChFull: !room,
-          ccChActive: act.map(c => Object.assign({ title: c.title, pts: c.pts, desc: c.desc, done: everyone.filter(p => this.challengeProgress(p, c).done).length + " finished",
-            remove: confirm("ch" + c.key, () => this.ccSave(d => { d.challenges = (d.challenges || []).filter(x => x.id !== c.key); }, "Remove challenge: " + c.title).catch(() => {})) }, rm("ch" + c.key))),
-          ccChLib: libOpts.map(l => ({ v: l.id, label: l.title + " — " + l.desc.replace("{pin}", "a pin you pick") + " (+" + l.pts + ")" })),
+          ccChActive: act.map(c => Object.assign({ title: c.title, pts: c.pts, desc: c.desc + " · ends " + (c.end === seasonEnd(c.season) ? "with the season" : shortDate(c.end - 1)), done: everyone.filter(p => this.challengeProgress(p, c).done).length + " finished",
+            // ending early keeps the badges people already earned
+            remove: confirm("ch" + c.key, () => this.ccSave(d => { d.challenges = (d.challenges || []).map(x => x.id === c.key ? Object.assign({}, x, { end: Date.now() }) : x); }, "End challenge: " + c.title).catch(() => {})) }, rm("ch" + c.key), { rmLabel: s.ccConfirm === "ch" + c.key ? "Confirm" : "End now" })),
+          ccChLib: libOpts.map(l => ({ v: l.id, label: l.title + " — " + l.desc.replace("{pin}", "a pin you pick") + " · " + libLength(l) + " · +" + l.pts })),
           chLib: lib.id, onChLib: set("chLib"), chNeedsPin: lib.type === "pin",
           ccChPins: allP.map(p => ({ v: p.id, label: p.name })), chPin, onChPin: set("chPin"),
           addChallenge: () => {
             if (busy || !room) return;
             if (lib.type === "pin" && !chPin) return fail("Pick the featured pin.");
-            const rec = { id: "ch-" + Date.now().toString(36), lib: lib.id, season: CUR_SEASON, pin: lib.type === "pin" ? chPin : null };
+            // the record carries its rules and dates, so the server can check it and old ones keep working if the list changes
+            const t0 = Date.now(), end = lib.days ? Math.min(t0 + lib.days * 864e5, seasonEnd(CUR_SEASON)) : seasonEnd(CUR_SEASON);
+            const rec = { id: "ch-" + t0.toString(36), lib: lib.id, season: CUR_SEASON, title: lib.title, desc: lib.desc, type: lib.type, n: lib.n || 1, pts: lib.pts, icon: lib.icon, pin: lib.type === "pin" ? chPin : null, start: t0, end: isFinite(end) ? end : t0 + 180 * 864e5 };
             this.ccSave(d => { d.challenges = (d.challenges || []).concat(rec); }, "Start challenge: " + lib.title).then(() => this.setState({ chLib: "", chPin: "" })).catch(() => {});
           }
         };
