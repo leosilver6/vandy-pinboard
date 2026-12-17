@@ -236,6 +236,14 @@ async function sha256(text) { return b64u(await crypto.subtle.digest("SHA-256", 
 class HttpError extends Error { constructor(status, msg, extra) { super(msg); this.status = status; this.extra = extra; } }
 const fail = (status, msg, extra) => { throw new HttpError(status, msg, extra); };
 
+// Seasons: 2025–26 was one school-year season; from Fall 2026 each semester is its own (summer counts toward fall).
+// Same rule as seasonOf() in the app. Nashville time, roughly (UTC-6).
+function seasonOf(t) {
+  const d = new Date(t - 6 * 3600e3);
+  if (d.getTime() < Date.UTC(2026, 5, 1)) return "2025-26";
+  return (d.getUTCMonth() >= 5 ? "Fall " : "Spring ") + d.getUTCFullYear();
+}
+
 export class Club {
   constructor(ctx, env) {
     this.ctx = ctx; this.env = env; this.sql = ctx.storage.sql;
@@ -265,6 +273,7 @@ export class Club {
     q(`CREATE TABLE IF NOT EXISTS resets (uid TEXT PRIMARY KEY, code TEXT, expires INTEGER)`);
     q(`CREATE TABLE IF NOT EXISTS hits (k TEXT, t INTEGER)`);
     q(`CREATE TABLE IF NOT EXISTS board_history (uid TEXT, at INTEGER, owned TEXT, wants TEXT, extras TEXT, counts TEXT)`);  // earlier versions of each board, for restores
+    q(`CREATE TABLE IF NOT EXISTS skipcode (email TEXT PRIMARY KEY, added INTEGER)`);
     q(`CREATE TABLE IF NOT EXISTS codes (email TEXT, purpose TEXT, code TEXT, expires INTEGER, tries INTEGER DEFAULT 0, PRIMARY KEY (email, purpose))`);
     try { q(`ALTER TABLE users ADD COLUMN verified INTEGER DEFAULT 0`); } catch (e) {}
     try { q(`ALTER TABLE messages ADD COLUMN deleted INTEGER DEFAULT 0`); } catch (e) {}
@@ -272,6 +281,7 @@ export class Club {
     try { q(`ALTER TABLE swaps ADD COLUMN from_ok INTEGER DEFAULT 0`); } catch (e) {}   // both people confirm a swap
     try { q(`ALTER TABLE swaps ADD COLUMN to_ok INTEGER DEFAULT 0`); } catch (e) {}
     try { q(`ALTER TABLE users ADD COLUMN officer INTEGER DEFAULT 0`); } catch (e) {}
+    try { q(`ALTER TABLE users ADD COLUMN ref TEXT`); } catch (e) {}  // who invited them (their invite link)
     q(`CREATE INDEX IF NOT EXISTS hits_k ON hits(k, t)`);
   }
   rows(query, ...args) { return this.sql.exec(query, ...args).toArray(); }
@@ -293,7 +303,7 @@ export class Club {
     return { id: u.id, name: u.name, handle: u.handle, classYear: u.class_year, instagram: u.instagram || "", favoritePin: u.fav || null,
       owned: parse(u.owned, []), wants: parse(u.wants, []), extras: parse(u.extras, []), extraCounts: parse(u.counts, {}), verified, officer: !!u.officer, updated: u.updated };
   }
-  privateUser(u) { return Object.assign(this.publicUser(u), { email: u.email, history: parse(u.history, []), traded: (this.tradeCounts()[u.id] || 0) }); }
+  privateUser(u) { return Object.assign(this.publicUser(u), { email: u.email, history: parse(u.history, []), traded: (this.tradeCounts()[u.id] || 0), tradedBy: this._tcBy[u.id] || {}, invites: this.inviteCounts()[u.id] || 0 }); }
   // Trade points: each completed swap or gift earns 1 point for every person who gave at least one pin in it.
   // Anti-farming: a swap only counts for a giver if it moves a pin they haven't already earned a point for
   // giving to that same person, that isn't a pin they got from that person (no passing pins back and forth),
@@ -305,7 +315,7 @@ export class Club {
   }
   tradeCounts() {
     if (this._tc && Date.now() - this._tcAt < 15000) return this._tc;
-    const WEEK = 7 * 24 * 3600 * 1000, counts = {}, earned = {}, gotFrom = {}, pairLast = {};
+    const WEEK = 7 * 24 * 3600 * 1000, counts = {}, earned = {}, gotFrom = {}, pairLast = {}, by = {};
     const rows = this.rows("SELECT from_id, to_id, give, get, updated FROM swaps WHERE status = 'completed' ORDER BY updated ASC, id ASC");
     for (const w of rows) {
       const legs = [[w.from_id, w.to_id, parse(w.give, [])], [w.to_id, w.from_id, parse(w.get, [])]];
@@ -316,16 +326,23 @@ export class Club {
         const fresh = pins.filter(p => !mine.has(p + ">" + taker) && !bounced.has(p));
         const pair = [giver, taker].sort().join("|") + ":" + giver;
         if (fresh.length && !(pairLast[pair] && w.updated - pairLast[pair] < WEEK)) {
-          counts[giver] = (counts[giver] || 0) + 1; pairLast[pair] = w.updated; fresh.forEach(p => mine.add(p + ">" + taker));
+          counts[giver] = (counts[giver] || 0) + 1; pairLast[pair] = w.updated;
+          const b = by[giver] = by[giver] || {}, k = seasonOf(w.updated); b[k] = (b[k] || 0) + 1; fresh.forEach(p => mine.add(p + ">" + taker));
         }
         const g = gotFrom[taker + ">" + giver] = gotFrom[taker + ">" + giver] || new Set(); pins.forEach(p => g.add(p));
       }
     }
-    this._tc = counts; this._tcAt = Date.now(); return counts;
+    this._tc = counts; this._tcBy = by; this._tcAt = Date.now(); return counts;
   }
 
   // For showing a member's awards: completed swaps, and how many groups other than their own they've traded with.
   // Only counts go out, never who someone traded with.
+  // Friends who signed up from someone's invite link and have logged at least one pin (so empty accounts don't count).
+  inviteCounts() {
+    const out = {};
+    for (const r of this.rows("SELECT ref, owned FROM users WHERE deleted = 0 AND ref IS NOT NULL AND ref != ''")) if (parse(r.owned, []).length) out[r.ref] = (out[r.ref] || 0) + 1;
+    return out;
+  }
   awardStats() {
     if (this._as && Date.now() - this._asAt < 15000) return this._as;
     const grp = v => (typeof v === "number" || /^\d{4}$/.test(String(v || ""))) ? "undergrad" : (["grad", "postdoc", "faculty", "staff"].indexOf(v) > -1 ? v : "");
@@ -551,6 +568,7 @@ export class Club {
         if (!this.emailOn()) fail(503, "Email codes aren't set up yet.");
         const email = this.checkEmail(body.email);
         const purpose = ["signup", "reset", "verify"].includes(body.purpose) ? body.purpose : "signup";
+        if (purpose === "signup" && this.row("SELECT email FROM skipcode WHERE email = ?", email)) return json({ ok: true, skip: true }); // officer-approved, no email code
         this.limit("code-ip:" + ip, 120, HOUR); this.limit("code:" + email, 5, HOUR);
         const u = this.row("SELECT id, verified FROM users WHERE email = ? AND deleted = 0", email);
         if (purpose === "signup" && u) fail(409, "There's already an account for " + email + ". Sign in instead.", { field: "email" });
@@ -576,12 +594,18 @@ export class Club {
         const p = this.checkProfile(body);
         if (this.row("SELECT id FROM users WHERE email = ?", email)) fail(409, "There's already an account for " + email + ". Sign in instead.", { field: "email" });
         const verified = this.emailOn() && !body.migrating ? 1 : 0;
-        if (verified) await this.checkCode(email, "signup", body.code, true);
+        const skip = verified && this.row("SELECT email FROM skipcode WHERE email = ?", email);
+        if (skip) this.run("DELETE FROM skipcode WHERE email = ?", email); // one use
+        else if (verified) await this.checkCode(email, "signup", body.code, true);
         const id = rand(9), salt = rand(12), t = this.now(), bf = this.boardFields(body);
         this.run(`INSERT INTO users (id, email, pw, salt, name, handle, class_year, instagram, fav, owned, wants, extras, counts, history, created, updated, seen)
                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, id, email, await this.hashPw(pwKey, salt), salt, p.name, p.handle, p.classYear,
           bf.instagram, bf.fav, bf.owned, bf.wants, bf.extras, bf.counts, bf.history, t, t, t);
         if (verified) this.run("UPDATE users SET verified = 1 WHERE id = ?", id);
+        // who invited them: their invite link, or the @handle they typed
+        const refId = str(body.ref, 20), refH = str(body.refHandle, 40).replace(/^@?/, "@").toLowerCase();
+        const inviter = (refId && this.row("SELECT id FROM users WHERE id = ? AND deleted = 0", refId)) || (refH.length > 1 && this.row("SELECT id FROM users WHERE lower(handle) = ? AND deleted = 0", refH));
+        if (inviter && inviter.id !== id) this.run("UPDATE users SET ref = ? WHERE id = ?", inviter.id, id);
         return json({ token: await this.newSession(id), user: this.privateUser(this.row("SELECT * FROM users WHERE id = ?", id)) });
       }
       if (path === "/login" && m === "POST") {
@@ -653,8 +677,8 @@ export class Club {
           .filter(x => !x.deleted || since > 0);
         const blocks = this.rows("SELECT bid FROM blocks WHERE uid = ?", u.id).map(b => b.bid);
         const muted = this.rows("SELECT mid FROM mutes WHERE uid = ?", u.id).map(b => b.mid);
-        const tc = this.tradeCounts(), as = this.awardStats();
-        return json({ members: list.map(x => Object.assign(this.publicUser(x), x.deleted ? {} : { traded: tc[x.id] || 0, swaps: (as[x.id] || {}).swaps || 0, groups: (as[x.id] || {}).groups || 0 })), blocked: blocks, muted, now: Date.now() });
+        const tc = this.tradeCounts(), as = this.awardStats(), ic = this.inviteCounts();
+        return json({ members: list.map(x => Object.assign(this.publicUser(x), x.deleted ? {} : { traded: tc[x.id] || 0, tradedBy: this._tcBy[x.id] || {}, invites: ic[x.id] || 0, swaps: (as[x.id] || {}).swaps || 0, groups: (as[x.id] || {}).groups || 0 })), blocked: blocks, muted, now: Date.now() });
       }
       if (path === "/handle" && m === "GET") {
         const h = "@" + str(url.searchParams.get("h"), 21).toLowerCase().replace(/^@/, "");
@@ -845,6 +869,11 @@ export class Club {
             lastBackup: await this.env.PUSH.get("backup:last"),
             alerts
           } });
+        }
+        if (path === "/admin/skipcode" && m === "POST") { // let one Vanderbilt email sign up without the emailed code (quarantined mail)
+          const email = this.checkEmail(body.email);
+          this.run("INSERT OR REPLACE INTO skipcode (email, added) VALUES (?, ?)", email, this.now());
+          return json({ ok: true, email });
         }
         if ((mm = /^\/admin\/members\/([\w-]+)$/.exec(path)) && m === "DELETE") { this.removeUser(mm[1]); return json({ ok: true }); }
         if ((mm = /^\/admin\/members\/([\w-]+)\/verify$/.exec(path)) && m === "POST") {

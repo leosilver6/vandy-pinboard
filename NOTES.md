@@ -1,5 +1,15 @@
 # Vandy Pinboard: working notes
 
+## After the Dec 17 meeting: roadmap and what's built
+
+**Built Dec 17:**
+- **Seasons.** 2025–26 was one season; from Fall 2026 each semester is its own ("Fall 2026 Season", "Spring 2027 Season"; summer counts toward fall). A season's board counts the pins *released* that season plus trades made during it (Leo's pick). The leaderboard opens on the current season; the picker has past seasons and All time. Ranks, place and points on Home and Profile reset each season (in the tour). Member profiles have a season / All time switch (opened from a season board, they show that season). Pins that were "2026-27" are now "Fall 2026"; new pins in January go under "Spring 2027" (already in club.json).
+- **Season challenges.** 20 auto-checked challenges in `CHALLENGE_LIB` (index.html). Officers turn on up to 2 for the current season in Control Center → More; they show on Home with progress. Finishing one gives a challenge badge on Profile and bonus season points. Removing a challenge takes it away for everyone (no mid-season rotation yet).
+- **Crew Builder award** (replaced I Heart VU): invite 3 friends who join and log a pin. Invite link carries your id (`?ref=`); sign-up also has an optional "Invited by @handle" field, since the Home Screen app doesn't keep the link.
+- **Notifications:** opening a chat clears its message alerts in the bell; opening Trade → Requests clears swap-request alerts. Fixed: tapping a swap-request alert went to a Trade tab that didn't exist.
+
+**Next:** Wanted board redesign (mocks first); mocks of trading cards, pin encyclopedia and the 2.5D corkboard (art and org info coming from the admin team).
+
 ## Meeting prep (Dec 17) — start here
 - **Slide deck:** "Vandy Pinboard: Comms meeting". Live link, PowerPoint and PDF are all 34 slides: the "Who owns what" slide and the minute estimates were removed on Dec 17. Opens with a QR code to the app. Part 1 highlights (Collect, Trade, Compete, Earn, tour) reveal on click with numbered gold rings; Part 2 questions (art and spec sheet, colors, glass, design direction, ranking, posting, launch plan, Vanderbilt email); Part 3 ideas; then a feedback slide. Files made Dec 17: PowerPoint (fade transitions, click animations, speaker notes), a still PDF to share beforehand, and a fonts zip (Caprasimo, Figtree) for the PowerPoint. Live numbers used: 10 members, 9 active this week, 4 new this week, 123 pins logged this week, 1 swap completed.
 - **The questions, in order:**
