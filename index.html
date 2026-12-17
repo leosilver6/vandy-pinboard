@@ -402,35 +402,36 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </div>
 </div>
 <div style="flex:1;min-width:0">
-<div style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f3d98a;margin-bottom:12px">My collection</div>
+<div style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:{{ myRankBg }};color:{{ myRankFg }};font-size:12.5px;font-weight:800;margin-bottom:12px">{{ myRank }}</div>
 <div style="display:flex;gap:18px">
 <div><div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1">{{ myPct }}%</div><div style="font-size:12.5px;color:rgba(255,255,255,.7);margin-top:5px">collected</div></div>
-<div style="padding-left:18px;border-left:1px solid rgba(255,255,255,.16)"><div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1;color:#f3d98a">{{ mySecretOwned }}<span style="font-size:15px;color:rgba(243,217,138,.6)">/{{ mySecretTotal }}</span></div><div style="font-size:12.5px;color:rgba(255,255,255,.7);margin-top:5px">secret</div></div>
+<div style="padding-left:18px;border-left:1px solid rgba(255,255,255,.16)"><div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1;color:#f3d98a">{{ myScore }}</div><div style="font-size:12.5px;color:rgba(255,255,255,.7);margin-top:5px">points</div></div>
 </div>
 </div>
 </div>
 </div>
 
-<div onClick="{{ goLeaderboard }}" data-g="hero" style="background:{{ hsBg }};color:#ffffff;border-radius:24px;padding:14px 16px;margin-bottom:14px;cursor:pointer;box-shadow:var(--sh-hero, 0 6px 18px rgba(22,34,44,.18))">
-<div style="display:flex;align-items:center;gap:8px">
-<div style="flex:1;min-width:0;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f3d98a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ hsTag }}</div>
-<div style="flex:none;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:{{ hsClockFg }};white-space:nowrap"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2.5M9.5 2h5"></path></svg>{{ hsChip }}</div>
+<div onClick="{{ goLeaderboard }}" data-g="card" style="background:var(--card);border-radius:28px;padding:18px 20px;margin-bottom:14px;cursor:pointer;box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05))">
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px">
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Leaderboard</div>
+<div style="font-size:13px;font-weight:700;color:var(--gold-deep)">See all →</div>
 </div>
-<div style="display:flex;align-items:center;gap:10px;margin-top:10px">
-<div style="flex:none;font-family:'Caprasimo',serif;font-size:28px;line-height:1;color:{{ hsPlaceFg }}">{{ hsPlace }}</div>
-<div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ hsTitle }}</div><div style="font-size:12px;color:rgba(255,255,255,.65);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ hsSub }}</div></div>
-<div style="flex:none;padding:6px 14px;border-radius:999px;background:{{ hsRankBg }};color:{{ hsRankFg }};font-size:13px;font-weight:800">{{ hsRank }}</div>
+<div style="display:flex;align-items:baseline;gap:9px;margin-bottom:14px">
+<div style="font-family:'Caprasimo',serif;font-size:38px;line-height:1">#{{ myPlace }}</div>
+<div style="font-size:14px;color:var(--ink2)">of {{ boardCount }} collectors</div>
 </div>
-<sc-if value="{{ hsLive }}" hint-placeholder-val="{{ true }}">
-<div style="height:4px;border-radius:999px;background:rgba(255,255,255,.14);margin-top:12px;overflow:hidden"><div style="height:100%;border-radius:999px;background:rgba(255,255,255,.55);width:{{ hsElapsed }}"></div></div>
-<div style="display:flex;justify-content:space-between;margin-top:5px;font-size:11.5px;color:rgba(255,255,255,.6)"><span>{{ hsFrom }}</span><span>{{ hsTo }}</span></div>
+<sc-if value="{{ hasAhead }}" hint-placeholder-val="{{ true }}">
+<div onClick="{{ openAhead }}" style="display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:18px;background:var(--surface2);cursor:pointer">
+<div style="width:34px;height:34px;flex:none;border-radius:999px;overflow:hidden;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px"><sc-if value="{{ aheadHasFav }}" hint-placeholder-val="{{ false }}"><img src="{{ aheadFavImg }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ aheadNoFav }}" hint-placeholder-val="{{ true }}">{{ aheadInitial }}</sc-if></div>
+<div style="flex:1;min-width:0">
+<div style="font-size:14px;font-weight:700">{{ aheadName }}</div>
+<div style="font-size:12px;color:var(--ink2)">{{ aheadGap }}</div>
+</div>
+<div style="font-size:13px;font-weight:800;color:var(--ink3)">#{{ aheadPlace }}</div>
+</div>
 </sc-if>
-<sc-if value="{{ hsFinal }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14);font-size:12px">
-<sc-for list="{{ hsTop }}" as="t" hint-placeholder-count="3"><div style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b style="color:{{ t.color }}">{{ t.place }}</b> {{ t.name }}</div></sc-for>
 </div>
-</sc-if>
-</div>
+
 <div style="display:flex;gap:10px;margin-bottom:14px">
 <div onClick="{{ goCollection }}" style="flex:1;min-width:0;background:var(--surface);border-radius:24px;padding:16px 14px;cursor:pointer">
 <div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;color:var(--ink3)">Missing</div>
@@ -653,7 +654,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="display:flex;align-items:center;gap:14px">
 <sc-if value="{{ leadMeCoin }}" hint-placeholder-val="{{ false }}"><div style="position:relative;width:58px;height:58px;flex:none"><svg viewBox="0 0 100 100" width="58" height="58" aria-hidden="true" style="display:block;filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))"><defs><linearGradient id="lmc-r" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="{{ leadCoin.r1 }}"></stop><stop offset=".45" stop-color="{{ leadCoin.r2 }}"></stop><stop offset="1" stop-color="{{ leadCoin.r3 }}"></stop></linearGradient><linearGradient id="lmc-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c4257"></stop><stop offset="1" stop-color="#121d27"></stop></linearGradient></defs><path d="{{ leadCoin.shape }}" fill="url(#lmc-r)"></path><circle cx="50" cy="50" r="33" fill="url(#lmc-f)"></circle><circle cx="50" cy="50" r="29" fill="none" stroke="{{ leadCoin.r2 }}" stroke-opacity=".7" stroke-width="2"></circle></svg><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:24px;color:{{ leadCoin.r1 }}">{{ leadMePlace }}</div></div></sc-if><sc-if value="{{ leadMeNoCoin }}" hint-placeholder-val="{{ true }}"><div style="width:58px;height:58px;flex:none;border-radius:999px;background:{{ leadMeMedalBg }};color:{{ leadMeMedalFg }};display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:22px">#{{ leadMePlace }}</div></sc-if>
 <div style="flex:1;min-width:0">
-<div style="font-family:'Caprasimo',serif;font-size:20px;line-height:1.1">{{ leadMeTitle }}</div>
+<div style="font-family:'Caprasimo',serif;font-size:27px;line-height:1.05">{{ leadMeTitle }}</div>
 <div style="font-size:12.5px;line-height:1.4;color:rgba(255,255,255,.75);margin-top:4px">{{ leadMeSub }}</div>
 </div>
 </div>
@@ -1046,6 +1047,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </button>
 </sc-for>
 </div>
+<sc-if value="{{ awardsMore }}" hint-placeholder-val="{{ false }}"><button onClick="{{ toggleAwardsAll }}" data-g="glassbtn" style="width:100%;height:44px;margin:-8px 0 22px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">{{ awardsMoreLabel }}</button></sc-if>
 
 <div style="display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 10px">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Looking for</div>
@@ -3386,7 +3388,7 @@ class Component extends DCLogic {
   }, IS_NATIVE ? modeState(true) : {}, { native: IS_NATIVE, wants: [], extras: [], extraCounts: {}, scanned: [], scan: null, scanOpen: false, deleteOpen: false, deleteText: "", policyOpen: false });
 
   componentDidMount() {
-    this._clockT = setInterval(() => { if ((this.state.tab === "leaderboard" || this.state.tab === "home") && !document.hidden) this.setState({ clock: Date.now() }); }, 60000);
+    this._clockT = setInterval(() => { if (this.state.tab === "leaderboard" && !document.hidden) this.setState({ clock: Date.now() }); }, 60000);
     this._onResize = () => { const w = window.innerWidth; if (w !== this.state.vw) this.setState({ vw: w }); };
     window.addEventListener("resize", this._onResize); window.addEventListener("orientationchange", this._onResize); this._onResize();
     this._onScroll = () => {
@@ -4390,7 +4392,10 @@ class Component extends DCLogic {
       profRank: st.rank, profRankBg: RANK_BG[st.rank], profRankFg: RANK_COLOR[st.rank],
       profSecret: all.secretOwned, profSecretTotal: all.secretTotal, profPlace: place,
       awardsEarned: awards.filter(a => a.earned).length, awardsTotal: awards.length,
-      awardList: awards.map(a => Object.assign({}, a, { open: () => this.setState({ awardOpen: a.id }) })),
+      // your profile shows 12 awards; tap to see the rest
+      awardList: (s.awardsAll ? awards : awards.slice(0, 12)).map(a => Object.assign({}, a, { open: () => this.setState({ awardOpen: a.id }) })),
+      awardsMore: awards.length > 12, awardsMoreLabel: s.awardsAll ? "Show fewer" : "Show all " + awards.length + " awards",
+      toggleAwardsAll: () => this.setState({ awardsAll: !s.awardsAll }),
       ...(() => { const c = s.celebrate ? awards.find(a => a.id === s.celebrate) : null; return c ? { celebrateOn: true, cb: Object.assign({}, c, { gid: c.gid + "-cb" }),
         closeCelebrate: () => this.setState({ celebrate: null }), viewCelebrate: () => this.setState({ celebrate: null, awardOpen: c.id, tab: "profile", viewId: null }) }
         : { celebrateOn: false, cb: {}, closeCelebrate: () => this.setState({ celebrate: null }), viewCelebrate: () => {} }; })(),
@@ -4507,8 +4512,14 @@ class Component extends DCLogic {
         return {
           leadMePlace: mine ? mine.place : "–", leadMeMedalBg: md.bg, leadMeMedalFg: md.fg,
           leadMeCoin: !!mine && mine.place <= 3, leadMeNoCoin: !(mine && mine.place <= 3), leadCoin: mine && mine.place <= 3 ? { r1: PLACE_COIN[mine.place][0], r2: PLACE_COIN[mine.place][1], r3: PLACE_COIN[mine.place][2], shape: COIN_SHAPE } : {},
-          leadMeTitle: !mine || (mine.s.score <= 0 && ly !== "Overall" && Date.now() < seasonEnd(ly)) ? "No points yet" : (ly !== "Overall" && Date.now() >= seasonEnd(ly)) ? (mine.place === 1 ? "You finished first!" : "You finished #" + mine.place) : mine.place === 1 ? "You're in first!" : "You're #" + mine.place,
-          leadMeSub: !mine ? "" : (byScore ? unit(val(mine)) : val(mine) + "/" + mine.s.total + " official") + (ahead ? " · " + unit(Math.max(0, val(ahead) - val(mine))) + " behind " + ahead.person.name : "")
+          // the coin already shows the place, so the headline is the point count
+          leadMeTitle: unit(mine ? val(mine) : 0),
+          leadMeSub: (() => {
+            const ended = ly !== "Overall" && Date.now() >= seasonEnd(ly);
+            if (!mine || val(mine) <= 0) return ended ? "Final standings" : "Trade or collect to score";
+            if (ahead) return (ended ? "Finished " : "") + unit(Math.max(0, val(ahead) - val(mine))) + " behind " + ahead.person.name;
+            return ended ? "Finished in first place" : "In first place";
+          })()
         };
       })(),
       leadModes: [["score", "Top score"], ["pins", "Most pins"]].map(([k, l]) => ({ label: l, heroBg: (s.leadMode || "score") === k ? "#ffffff" : "transparent", heroFg: (s.leadMode || "score") === k ? "var(--navy)" : "rgba(255,255,255,.8)", bg: (s.leadMode || "score") === k ? "var(--card)" : "transparent", fg: (s.leadMode || "score") === k ? "var(--ink)" : "var(--ink3)", pick: () => this.setState({ leadMode: k }) })),
@@ -4606,25 +4617,6 @@ class Component extends DCLogic {
       goAwards: () => this.setState({ tab: "profile", viewId: null }, () => setTimeout(() => { const e = document.getElementById("vp-awards"); if (e) e.scrollIntoView({ block: "start", behavior: "smooth" }); }, 80)),
       mySecretOwned: st.secretOwned, mySecretTotal: st.secretTotal, myTraded: st.traded, goTrade: () => this.setState({ tab: "trade" }),
       myPlace: mine.place, boardCount: rows.length,
-      // Home season card (compact strip): this season's place, points, rank pill and countdown; during a break, the final standings
-      ...(() => {
-        const brk = inBreak(), nx = upcomingSeason(Date.now()), n = seasonNum(CUR_SEASON), a = seasonStart(CUR_SEASON), b = seasonEnd(CUR_SEASON);
-        const ord = k => k + (k % 100 >= 11 && k % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][k % 10] || "th");
-        const trades = this.tradedCount(me, CUR_SEASON), none = !brk && ss.score <= 0, short = untilText(b).replace(/ days$/, "d");
-        const pts = ss.score + " pt" + (ss.score === 1 ? "" : "s");
-        return {
-          hsBg: brk ? "linear-gradient(135deg, #2c4257, #16222c)" : "var(--navy)",
-          hsTag: "Season " + n + " · " + CUR_SEASON + (brk ? " · Final" : ""),
-          hsChip: brk ? (nx ? nx.replace(/ \d{4}$/, "") + " in " + untilText(seasonStart(nx)).replace(/ days$/, "d") : "Season over") : short + " left",
-          hsClockFg: brk || b - Date.now() < 3 * 864e5 ? "#f3d98a" : "#ffffff",
-          hsPlace: none ? "–" : "#" + mine.place, hsPlaceFg: brk && mine.place <= 3 ? PLACE_COIN[mine.place][1] : "#ffffff",
-          hsTitle: brk ? "You finished " + ord(mine.place) : none ? "No points yet" : pts,
-          hsSub: brk ? pts + " · " + trades + " trade" + (trades === 1 ? "" : "s") : none ? "Trade or collect to score" : ahead ? (ahead.s.score - ss.score) + " behind " + ahead.person.name : mine.place === 1 ? "You're in first!" : "",
-          hsLive: !brk, hsFinal: brk, hsRank: ss.rank, hsRankBg: RANK_BG[ss.rank], hsRankFg: RANK_COLOR[ss.rank],
-          hsElapsed: Math.max(2, Math.min(100, Math.round(100 * (Date.now() - a) / Math.max(1, b - a)))) + "%", hsFrom: shortDate(a), hsTo: shortDate(b - 1),
-          hsTop: rows.slice(0, 3).map(r => ({ place: r.place, name: r.person.isMe ? "You" : r.person.name, color: (PLACE_COIN[r.place] || PLACE_COIN[3])[0] }))
-        };
-      })(),
       hasAhead: !!ahead,
       aheadName: ahead ? ahead.person.name : "",
       aheadInitial: ahead ? ahead.person.name.charAt(0) : "",
