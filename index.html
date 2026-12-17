@@ -279,8 +279,8 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 .vp-ios [data-vp-tabbar]{left:max(10px, calc((100% - 560px) / 2))!important;right:max(10px, calc((100% - 560px) / 2))!important;bottom:max(10px, calc(env(safe-area-inset-bottom, 0px) - 2px))!important;height:66px!important;padding:5px!important;border:0!important;border-radius:33px!important;background:var(--island)!important;-webkit-backdrop-filter:blur(24px) saturate(180%)!important;backdrop-filter:blur(24px) saturate(180%)!important;box-shadow:inset 0 1px 0 var(--island-edge),0 0 0 1px var(--edge),0 6px 20px rgba(0,0,0,.11)!important}
 .vp-ios [data-vp-tabbar]{z-index:6}
 /* iPhone fades content right under the clock: keep that zone solid and start each page just below it */
-.vp-ios [data-g="topcover"]{height:44px!important}
-.vp-ios [data-g="topbar"]{top:44px!important;height:40px!important}
+.vp-ios [data-g="topcover"]{height:50px!important}
+.vp-ios [data-g="topbar"]{top:50px!important;height:40px!important}
 /* an open member profile / panel sits above the tab's condensed bar; the panel only scrolls up and down,
    so a sideways swipe is always the swipe-back gesture */
 [data-vp-theme]:has([data-g="tabpanel"]:not([data-vp-ghost])) :is([data-g="topcover"],[data-g="topbar"]){z-index:auto!important}
@@ -4646,6 +4646,7 @@ class Component extends DCLogic {
       }
     }, { passive: false });
     document.addEventListener("touchcancel", () => {
+      if (mode === "edge" && dx > 40 && this.backAction()) { const back = this.backAction(); if (el) { el.style.boxShadow = ""; settle(el, "translateX(105%)", back); } else back(); mode = null; el = null; return; }
       if (el) { el.style.boxShadow = ""; settle(el, mode === "sheet" ? "translateY(0)" : "translateX(0)"); }
       mode = null; el = null;
     }, { passive: true });
@@ -4656,7 +4657,7 @@ class Component extends DCLogic {
         if (dy > 110 || (fast && dy > 50)) settle(node, "translateY(110%)", () => this.setState(node.id === "vp-award-sheet" ? { awardOpen: null } : node.id === "vp-points-sheet" ? { pointsOpen: false } : { pinId: null }));
         else settle(node, "translateY(0)");
       } else if (mode === "edge") {
-        const back = this.backAction(), node = el, go = back && (dx > W() * 0.33 || (fast && dx > 60)) && Math.abs(dy) < 80;
+        const back = this.backAction(), node = el, go = back && dx > 40 && Math.abs(dy) < Math.max(80, dx);
         if (node) { node.style.boxShadow = ""; if (go) settle(node, "translateX(105%)", back); else settle(node, "translateX(0)"); }
         else if (go) back();
       }
