@@ -236,14 +236,6 @@ async function sha256(text) { return b64u(await crypto.subtle.digest("SHA-256", 
 class HttpError extends Error { constructor(status, msg, extra) { super(msg); this.status = status; this.extra = extra; } }
 const fail = (status, msg, extra) => { throw new HttpError(status, msg, extra); };
 
-// Seasons: 2025–26 was one school-year season; from Fall 2026 each semester is its own (summer counts toward fall).
-// Same rule as seasonOf() in the app. Nashville time, roughly (UTC-6).
-function seasonOf(t) {
-  const d = new Date(t - 6 * 3600e3);
-  if (d.getTime() < Date.UTC(2026, 5, 1)) return "2025-26";
-  return (d.getUTCMonth() >= 5 ? "Fall " : "Spring ") + d.getUTCFullYear();
-}
-
 export class Club {
   constructor(ctx, env) {
     this.ctx = ctx; this.env = env; this.sql = ctx.storage.sql;
@@ -282,6 +274,7 @@ export class Club {
     try { q(`ALTER TABLE swaps ADD COLUMN to_ok INTEGER DEFAULT 0`); } catch (e) {}
     try { q(`ALTER TABLE users ADD COLUMN officer INTEGER DEFAULT 0`); } catch (e) {}
     try { q(`ALTER TABLE users ADD COLUMN ref TEXT`); } catch (e) {}  // who invited them (their invite link)
+    q(`CREATE TABLE IF NOT EXISTS chdone (uid TEXT, ch TEXT, at INTEGER, PRIMARY KEY (uid, ch))`);  // season challenges finished
     q(`CREATE INDEX IF NOT EXISTS hits_k ON hits(k, t)`);
   }
   rows(query, ...args) { return this.sql.exec(query, ...args).toArray(); }
@@ -303,7 +296,7 @@ export class Club {
     return { id: u.id, name: u.name, handle: u.handle, classYear: u.class_year, instagram: u.instagram || "", favoritePin: u.fav || null,
       owned: parse(u.owned, []), wants: parse(u.wants, []), extras: parse(u.extras, []), extraCounts: parse(u.counts, {}), verified, officer: !!u.officer, updated: u.updated };
   }
-  privateUser(u) { return Object.assign(this.publicUser(u), { email: u.email, history: parse(u.history, []), traded: (this.tradeCounts()[u.id] || 0), tradedBy: this._tcBy[u.id] || {}, invites: this.inviteCounts()[u.id] || 0 }); }
+  privateUser(u) { return Object.assign(this.publicUser(u), { email: u.email, history: parse(u.history, []), traded: (this.tradeCounts()[u.id] || 0), tradeTimes: this._tcTimes[u.id] || [], invites: this.inviteCounts()[u.id] || 0, chDone: this.chDoneFor(u.id) }); }
   // Trade points: each completed swap or gift earns 1 point for every person who gave at least one pin in it.
   // Anti-farming: a swap only counts for a giver if it moves a pin they haven't already earned a point for
   // giving to that same person, that isn't a pin they got from that person (no passing pins back and forth),
@@ -315,7 +308,7 @@ export class Club {
   }
   tradeCounts() {
     if (this._tc && Date.now() - this._tcAt < 15000) return this._tc;
-    const WEEK = 7 * 24 * 3600 * 1000, counts = {}, earned = {}, gotFrom = {}, pairLast = {}, by = {};
+    const WEEK = 7 * 24 * 3600 * 1000, counts = {}, earned = {}, gotFrom = {}, pairLast = {}, times = {};
     const rows = this.rows("SELECT from_id, to_id, give, get, updated FROM swaps WHERE status = 'completed' ORDER BY updated ASC, id ASC");
     for (const w of rows) {
       const legs = [[w.from_id, w.to_id, parse(w.give, [])], [w.to_id, w.from_id, parse(w.get, [])]];
@@ -327,12 +320,12 @@ export class Club {
         const pair = [giver, taker].sort().join("|") + ":" + giver;
         if (fresh.length && !(pairLast[pair] && w.updated - pairLast[pair] < WEEK)) {
           counts[giver] = (counts[giver] || 0) + 1; pairLast[pair] = w.updated;
-          const b = by[giver] = by[giver] || {}, k = seasonOf(w.updated); b[k] = (b[k] || 0) + 1; fresh.forEach(p => mine.add(p + ">" + taker));
+          (times[giver] = times[giver] || []).push(w.updated);  // when each counted trade happened (for seasons and challenges) fresh.forEach(p => mine.add(p + ">" + taker));
         }
         const g = gotFrom[taker + ">" + giver] = gotFrom[taker + ">" + giver] || new Set(); pins.forEach(p => g.add(p));
       }
     }
-    this._tc = counts; this._tcBy = by; this._tcAt = Date.now(); return counts;
+    this._tc = counts; this._tcTimes = times; this._tcAt = Date.now(); return counts;
   }
 
   // For showing a member's awards: completed swaps, and how many groups other than their own they've traded with.
@@ -463,11 +456,49 @@ export class Club {
     }
     if (consume) this.run("DELETE FROM codes WHERE email = ? AND purpose = ?", email, purpose);
   }
+  // The club's content file (pins, seasons, challenges), cached for 10 minutes.
+  async club() {
+    if (this._club && this._club.until > Date.now()) return this._club.data;
+    let data = { pins: [], challenges: [] };
+    try { const r = await fetch((this.env.SITE || "").replace(/\/?$/, "/") + "club.json", { cf: { cacheTtl: 60 } }); if (r.ok) data = await r.json(); } catch (e) {}
+    this._club = { data, until: Date.now() + 10 * 60e3 }; return data;
+  }
   async pinNames() {
-    if (this._club && this._club.until > Date.now()) return this._club.names;
-    const names = {};
-    try { const r = await fetch((this.env.SITE || "").replace(/\/?$/, "/") + "club.json"); if (r.ok) (await r.json()).pins.forEach(p => { names[p.id] = p.name; }); } catch (e) {}
-    this._club = { names, until: Date.now() + HOUR }; return names;
+    const names = {}; ((await this.club()).pins || []).forEach(p => { names[p.id] = p.name; }); return names;
+  }
+  chDoneFor(uid) { const o = {}; this.rows("SELECT ch, at FROM chdone WHERE uid = ?", uid).forEach(r => { o[r.ch] = r.at; }); return o; }
+  chDoneAll() { const o = {}; this.rows("SELECT uid, ch, at FROM chdone").forEach(r => { (o[r.uid] = o[r.uid] || {})[r.ch] = r.at; }); return o; }
+  // Season challenges: while one is running, record when a member finishes it. Finished stays finished after it ends.
+  // Same rules as challengeProgress() in the app.
+  async checkChallenges(uid) {
+    const club = await this.club(), now = Date.now();
+    const live = (club.challenges || []).filter(c => c && c.id && c.type && (Number(c.start) || 0) <= now && now < (Number(c.end) || 0));
+    if (!live.length) return;
+    const u = this.row("SELECT * FROM users WHERE id = ? AND deleted = 0", uid); if (!u) return;
+    const done = this.chDoneFor(uid), owned = new Set(parse(u.owned, [])), pins = club.pins || [];
+    this.tradeCounts(); const times = this._tcTimes[uid] || [];
+    for (const c of live) {
+      if (done[c.id]) continue;
+      const pool = pins.filter(p => p.season === c.season), n = Number(c.n) || 1, inWin = t => t >= Number(c.start) && t < Number(c.end);
+      let ok = false;
+      if (c.type === "trades") ok = times.filter(inWin).length >= n;
+      else if (c.type === "newPins") ok = pool.filter(p => owned.has(p.id)).length >= n;
+      else if (c.type === "newAll") { const o = pool.filter(p => !p.secret); ok = o.length > 0 && o.every(p => owned.has(p.id)); }
+      else if (c.type === "newSecrets") ok = pool.filter(p => p.secret && owned.has(p.id)).length >= n;
+      else if (c.type === "pin") ok = !!c.pin && owned.has(c.pin);
+      else if (c.type === "extras") ok = parse(u.extras, []).length >= n;
+      else if (c.type === "wants") ok = parse(u.wants, []).length >= n;
+      else if (c.type === "fav") ok = !!u.fav && owned.has(u.fav);
+      else if (c.type === "insta") ok = !!String(u.instagram || "").replace(/^@/, "").trim();
+      else if (c.type === "total") ok = pins.filter(p => owned.has(p.id)).length >= n;
+      else if (c.type === "groups") {
+        const grp = v => (typeof v === "number" || /^\d{4}$/.test(String(v || ""))) ? "undergrad" : String(v || "");
+        const mine = grp(u.class_year);
+        ok = this.rows("SELECT s.updated, x.class_year FROM swaps s JOIN users x ON x.id = (CASE WHEN s.from_id = ? THEN s.to_id ELSE s.from_id END) WHERE s.status = 'completed' AND (s.from_id = ? OR s.to_id = ?)", uid, uid, uid)
+          .some(r => inWin(r.updated) && grp(r.class_year) && grp(r.class_year) !== mine);
+      }
+      if (ok) this.run("INSERT OR IGNORE INTO chdone (uid, ch, at) VALUES (?, ?, ?)", uid, c.id, now);
+    }
   }
   // When someone lists a new extra or starts looking for a pin, tell the members on the other side of that match.
   async matchAlerts(u, before, after) {
@@ -650,7 +681,7 @@ export class Club {
         if (mt) { const th = await sha256(mt[1]); const s = this.row("SELECT uid FROM sessions WHERE th = ?", th); this.run("DELETE FROM sessions WHERE th = ?", th); if (s && body.endpoint) this.run("DELETE FROM pushlinks WHERE sub = ?", (await sha(body.endpoint))); }
         return json({ ok: true });
       }
-      if (path === "/me" && m === "GET") { const u = await this.auth(req); return json({ user: this.privateUser(u) }); }
+      if (path === "/me" && m === "GET") { const u = await this.auth(req); await this.checkChallenges(u.id); return json({ user: this.privateUser(u) }); }
       if (path === "/me" && m === "PUT") {
         const u = await this.auth(req);
         const p = (body.name !== undefined || body.handle !== undefined) ? this.checkProfile({ name: body.name ?? u.name, handle: body.handle ?? u.handle, classYear: body.classYear ?? u.class_year }, u.id) : { name: u.name, handle: u.handle, classYear: u.class_year };
@@ -662,6 +693,7 @@ export class Club {
           const before = { extras: parse(u.extras, []), wants: parse(u.wants, []) }, after = { extras: parse(bf.extras, []), wants: parse(bf.wants, []) };
           this.ctx.waitUntil(this.matchAlerts(Object.assign({}, u, { name: p.name }), before, after).catch(() => {}));
         }
+        await this.checkChallenges(u.id);
         return json({ user: this.privateUser(this.row("SELECT * FROM users WHERE id = ?", u.id)) });
       }
       if (path === "/me" && m === "DELETE") { const u = await this.auth(req); this.removeUser(u.id); return json({ ok: true }); }
@@ -677,8 +709,8 @@ export class Club {
           .filter(x => !x.deleted || since > 0);
         const blocks = this.rows("SELECT bid FROM blocks WHERE uid = ?", u.id).map(b => b.bid);
         const muted = this.rows("SELECT mid FROM mutes WHERE uid = ?", u.id).map(b => b.mid);
-        const tc = this.tradeCounts(), as = this.awardStats(), ic = this.inviteCounts();
-        return json({ members: list.map(x => Object.assign(this.publicUser(x), x.deleted ? {} : { traded: tc[x.id] || 0, tradedBy: this._tcBy[x.id] || {}, invites: ic[x.id] || 0, swaps: (as[x.id] || {}).swaps || 0, groups: (as[x.id] || {}).groups || 0 })), blocked: blocks, muted, now: Date.now() });
+        const tc = this.tradeCounts(), as = this.awardStats(), ic = this.inviteCounts(), cd = this.chDoneAll();
+        return json({ members: list.map(x => Object.assign(this.publicUser(x), x.deleted ? {} : { traded: tc[x.id] || 0, tradeTimes: this._tcTimes[x.id] || [], chDone: cd[x.id] || {}, invites: ic[x.id] || 0, swaps: (as[x.id] || {}).swaps || 0, groups: (as[x.id] || {}).groups || 0 })), blocked: blocks, muted, now: Date.now() });
       }
       if (path === "/handle" && m === "GET") {
         const h = "@" + str(url.searchParams.get("h"), 21).toLowerCase().replace(/^@/, "");
@@ -762,6 +794,7 @@ export class Club {
           const col = mineIn ? "to_ok" : "from_ok", theirs = mineIn ? sw.from_ok : sw.to_ok;
           if (theirs) {
             this.run("UPDATE swaps SET " + col + " = 1, status = 'completed', updated = ? WHERE id = ?", this.now(), sw.id); this._tc = null; this._as = null;
+            await this.checkChallenges(u.id); await this.checkChallenges(other);
             await this.pushTo(other, { title: "Swap complete", body: u.name + " confirmed your swap. Your board is updated.", tag: "swap-" + sw.id, url: "./" });
             return json({ ok: true, status: "completed" });
           }
