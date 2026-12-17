@@ -15,6 +15,13 @@
 - Server sends trade times (`tradeTimes`) instead of per-season counts, so seasons and challenge windows use the same data.
 - Wanted board option A is live: one card per pin, "I have extras" first, search, show all. Trading card: don't ship yet, Leo wants to tweak it. Corkboard: needs a workshop.
 
+**Added Dec 17 (evening):**
+- 2025–26 split into **Fall 2025** (Season 1, ended with the Turkey Toss pin) and **Spring 2026** (Season 2, MLK Legacy through 2026 Graduation). Pins re-tagged; "2025–26 Collector" became "Fall 2025 Collector" + "Spring 2026 Collector". Seasons are numbered from Fall 2025 (Fall 2026 = 3, Spring 2027 = 4).
+- Final standings freeze: when a season ends, the server keeps a copy of every board (table `season_final`, taken by the minute tick within 2 weeks of the end) so that season's leaderboard never changes afterward. Ended seasons with a frozen board give each member who scored a finish badge in Awards ("Fall 2026 · Gold", "#1"–"#3" on top-3 badges).
+- Season reveal: full screen once per season the first time someone opens the app in it (not for brand-new members). Day-one push "Season N is live" and a last-day push ("Last day of Fall 2026"), both automatic from club.json seasonDates. A "Season N is live" note sits in the bell for 2 weeks.
+- New challenges: Pay It Forward (gift a pin on someone's want list), Wish Granted (get a pin off your want list this week), Bring a Buddy (a friend joins from your invite and logs a pin this week). Server records want-list pins at swap completion (table `wishes`).
+- Home season card: mocks A/B/C with the metal rank pill sent to Leo; waiting on his pick.
+
 **Next:** Wanted board redesign (mocks first); mocks of trading cards, pin encyclopedia and the 2.5D corkboard (art and org info coming from the admin team).
 
 ## Meeting prep (Dec 17) — start here

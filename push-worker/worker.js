@@ -88,6 +88,15 @@ function dueAlerts(club, sent, now) {
     if (now >= start && now < end && !sent["live:" + id])
       out.push({ key: "live:" + id, msg: { title: "Drop is live: " + pinName(d.pin), body: (d.place || "Happening now") + (d.note ? " · " + d.note : ""), tag: "drop-" + id, url: "./" } });
   }
+  // seasons: a heads-up on the last day, and "Season N is live" on day one (dates from club.json seasonDates)
+  const seasons = Object.keys(club.seasonDates || {}).map(k => [k].concat(club.seasonDates[k] || [])).filter(x => okDate(x[1]) && okDate(x[2])).sort((a, b) => (a[1] < b[1] ? -1 : 1));
+  seasons.forEach(([name, a, b], i) => {
+    const live = clubInstant(a, "09:00"), last = clubInstant(b, "10:00");
+    if (now >= live && now < live + 2 * 864e5 && !sent["season:" + name])
+      out.push({ key: "season:" + name, msg: { title: "Season " + (i + 1) + " is live", body: name + " starts today. Ranks just reset, so everyone starts even.", tag: "season-" + name, url: "./" } });
+    if (now >= last && now < last + 12 * 3600e3 && !sent["seasonend:" + name])
+      out.push({ key: "seasonend:" + name, msg: { title: "Last day of " + name, body: "Final standings lock at midnight. Get your last trades in!", tag: "seasonend-" + name, url: "./" } });
+  });
   for (const n of club.announcements || []) {
     if (!n || !n.push || !n.id || sent["news:" + n.id]) continue;
     if (okDate(n.date) && now - clubInstant(n.date, "00:00") > 3 * 864e5) continue; // don't send old news
@@ -147,6 +156,7 @@ async function tick(env) {
   }
   await weekly(env);
   try { await nightlyBackup(env); } catch (e) {}
+  try { await env.CLUB.get(env.CLUB.idFromName("club")).fetch("https://club/internal/season"); } catch (e) {}
   return sendBatch(env);
 }
 
@@ -275,6 +285,10 @@ export class Club {
     try { q(`ALTER TABLE users ADD COLUMN officer INTEGER DEFAULT 0`); } catch (e) {}
     try { q(`ALTER TABLE users ADD COLUMN ref TEXT`); } catch (e) {}  // who invited them (their invite link)
     q(`CREATE TABLE IF NOT EXISTS chdone (uid TEXT, ch TEXT, at INTEGER, PRIMARY KEY (uid, ch))`);  // season challenges finished
+    // pins someone got that were on their want list, recorded when a swap completes (gift = nothing came back)
+    // everyone's board at the moment a season ended, so its final standings stay fixed
+    q(`CREATE TABLE IF NOT EXISTS season_final (season TEXT, uid TEXT, owned TEXT, at INTEGER, PRIMARY KEY (season, uid))`);
+    q(`CREATE TABLE IF NOT EXISTS wishes (id INTEGER PRIMARY KEY AUTOINCREMENT, giver TEXT, taker TEXT, pin TEXT, gift INTEGER, at INTEGER)`);
     q(`CREATE INDEX IF NOT EXISTS hits_k ON hits(k, t)`);
   }
   rows(query, ...args) { return this.sql.exec(query, ...args).toArray(); }
@@ -468,6 +482,19 @@ export class Club {
   }
   chDoneFor(uid) { const o = {}; this.rows("SELECT ch, at FROM chdone WHERE uid = ?", uid).forEach(r => { o[r.ch] = r.at; }); return o; }
   chDoneAll() { const o = {}; this.rows("SELECT uid, ch, at FROM chdone").forEach(r => { (o[r.uid] = o[r.uid] || {})[r.ch] = r.at; }); return o; }
+  // When a season ends, keep a copy of every board (only seasons that ended in the last 2 weeks: older ones predate this).
+  async freezeSeasons() {
+    const club = await this.club(), now = Date.now(), done = [];
+    for (const [name, d] of Object.entries(club.seasonDates || {})) {
+      if (!okDate((d || [])[1])) continue;
+      const end = clubInstant(d[1], "00:00") + 864e5;  // end of the last day, Nashville
+      if (now < end || now - end > 14 * 864e5) continue;
+      if (this.row("SELECT COUNT(*) AS n FROM season_final WHERE season = ?", name).n) continue;
+      for (const u of this.rows("SELECT id, owned FROM users WHERE deleted = 0")) this.run("INSERT OR IGNORE INTO season_final (season, uid, owned, at) VALUES (?, ?, ?, ?)", name, u.id, u.owned || "[]", now);
+      done.push(name);
+    }
+    return { frozen: done };
+  }
   // Season challenges: while one is running, record when a member finishes it. Finished stays finished after it ends.
   // Same rules as challengeProgress() in the app.
   async checkChallenges(uid) {
@@ -497,6 +524,9 @@ export class Club {
         ok = this.rows("SELECT s.updated, x.class_year FROM swaps s JOIN users x ON x.id = (CASE WHEN s.from_id = ? THEN s.to_id ELSE s.from_id END) WHERE s.status = 'completed' AND (s.from_id = ? OR s.to_id = ?)", uid, uid, uid)
           .some(r => inWin(r.updated) && grp(r.class_year) && grp(r.class_year) !== mine);
       }
+      else if (c.type === "wishGift") ok = this.rows("SELECT at FROM wishes WHERE giver = ? AND gift = 1", uid).filter(r => inWin(r.at)).length >= n;
+      else if (c.type === "wishGot") ok = this.rows("SELECT at FROM wishes WHERE taker = ?", uid).filter(r => inWin(r.at)).length >= n;
+      else if (c.type === "buddy") ok = this.rows("SELECT created, owned FROM users WHERE ref = ? AND deleted = 0", uid).filter(r => inWin(r.created) && parse(r.owned, []).length).length >= n;
       if (ok) this.run("INSERT OR IGNORE INTO chdone (uid, ch, at) VALUES (?, ?, ?)", uid, c.id, now);
     }
   }
@@ -586,6 +616,7 @@ export class Club {
       const url = new URL(req.url);
       // Only the scheduled tick can reach this: public requests are forwarded here only under /api/.
       if (url.pathname === "/internal/weekly") return json(await this.weeklyDigest());
+      if (url.pathname === "/internal/season") return json(await this.freezeSeasons());
       if (url.pathname === "/internal/backup") return json(this.backupDump());
       const path = url.pathname.replace(/^\/api/, "");
       const m = req.method;
@@ -681,6 +712,12 @@ export class Club {
         if (mt) { const th = await sha256(mt[1]); const s = this.row("SELECT uid FROM sessions WHERE th = ?", th); this.run("DELETE FROM sessions WHERE th = ?", th); if (s && body.endpoint) this.run("DELETE FROM pushlinks WHERE sub = ?", (await sha(body.endpoint))); }
         return json({ ok: true });
       }
+      if (path === "/seasons/final" && m === "GET") {
+        await this.auth(req);
+        const out = {};
+        this.rows("SELECT season, uid, owned FROM season_final").forEach(r => { (out[r.season] = out[r.season] || {})[r.uid] = parse(r.owned, []); });
+        return json({ finals: out });
+      }
       if (path === "/me" && m === "GET") { const u = await this.auth(req); await this.checkChallenges(u.id); return json({ user: this.privateUser(u) }); }
       if (path === "/me" && m === "PUT") {
         const u = await this.auth(req);
@@ -694,6 +731,7 @@ export class Club {
           this.ctx.waitUntil(this.matchAlerts(Object.assign({}, u, { name: p.name }), before, after).catch(() => {}));
         }
         await this.checkChallenges(u.id);
+        if (u.ref) await this.checkChallenges(u.ref);  // their first pin may finish their inviter's Bring a Buddy
         return json({ user: this.privateUser(this.row("SELECT * FROM users WHERE id = ?", u.id)) });
       }
       if (path === "/me" && m === "DELETE") { const u = await this.auth(req); this.removeUser(u.id); return json({ ok: true }); }
@@ -794,6 +832,11 @@ export class Club {
           const col = mineIn ? "to_ok" : "from_ok", theirs = mineIn ? sw.from_ok : sw.to_ok;
           if (theirs) {
             this.run("UPDATE swaps SET " + col + " = 1, status = 'completed', updated = ? WHERE id = ?", this.now(), sw.id); this._tc = null; this._as = null;
+            const give = parse(sw.give, []), get = parse(sw.get, []), t = this.now();
+            for (const [giver, taker, pins, back] of [[sw.from_id, sw.to_id, give, get], [sw.to_id, sw.from_id, get, give]]) {
+              const tk = this.row("SELECT wants FROM users WHERE id = ?", taker), wants = tk ? parse(tk.wants, []) : [];
+              pins.filter(p => wants.indexOf(p) > -1).forEach(p => this.run("INSERT INTO wishes (giver, taker, pin, gift, at) VALUES (?, ?, ?, ?, ?)", giver, taker, p, back.length ? 0 : 1, t));
+            }
             await this.checkChallenges(u.id); await this.checkChallenges(other);
             await this.pushTo(other, { title: "Swap complete", body: u.name + " confirmed your swap. Your board is updated.", tag: "swap-" + sw.id, url: "./" });
             return json({ ok: true, status: "completed" });

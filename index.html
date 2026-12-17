@@ -2014,6 +2014,27 @@ Only you see this
 </div>
 </sc-if>
 
+<sc-if value="{{ revealOn }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;z-index:61;display:flex;flex-direction:column;align-items:center;padding:max(64px, calc(env(safe-area-inset-top) + 40px)) 26px max(28px, calc(env(safe-area-inset-bottom) + 18px));text-align:center;color:#ffffff;overflow:hidden;background:radial-gradient(120% 80% at 50% 30%, #34506a 0%, #16222c 70%);animation:vpVeil .35s ease both">
+<div aria-hidden="true" style="position:absolute;left:50%;top:200px;width:440px;height:440px;margin:-220px 0 0 -220px;border-radius:50%;background:repeating-conic-gradient(from 0deg, rgba(243,217,138,.16) 0deg 9deg, transparent 9deg 24deg);-webkit-mask:radial-gradient(circle, #000 25%, transparent 68%);mask:radial-gradient(circle, #000 25%, transparent 68%);animation:vpSpin 18s linear infinite"></div>
+<div style="position:relative;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#f3d98a;animation:vpRise .5s .1s ease both">{{ revealTag }}</div>
+<div style="position:relative;font-family:'Caprasimo',serif;font-size:50px;line-height:.98;margin-top:12px;animation:vpPop .7s .15s cubic-bezier(.2,1.4,.4,1) both">{{ revealName1 }}<br>{{ revealName2 }}</div>
+<div style="position:relative;font-size:13.5px;color:rgba(255,255,255,.72);margin-top:12px;animation:vpRise .5s .35s ease both">{{ revealDates }}</div>
+<sc-if value="{{ revealHasLast }}" hint-placeholder-val="{{ false }}">
+<div style="position:relative;width:100%;max-width:420px;margin-top:28px;padding:14px 16px;border-radius:20px;background:rgba(255,255,255,.08);text-align:left;animation:vpRise .5s .45s ease both">
+<div style="font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)">Last season</div>
+<div style="font-size:14.5px;font-weight:700;margin-top:4px">{{ revealLast }}</div>
+<div style="font-size:12.5px;color:rgba(255,255,255,.65);margin-top:2px">{{ revealLastSub }}</div>
+</div>
+</sc-if>
+<div style="position:relative;width:100%;max-width:420px;margin-top:10px;padding:14px 16px;border-radius:20px;background:rgba(255,255,255,.08);text-align:left;animation:vpRise .5s .55s ease both">
+<div style="font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)">This season</div>
+<sc-for list="{{ revealBits }}" as="rb" hint-placeholder-count="3"><div style="display:flex;gap:8px;font-size:13.5px;line-height:1.45;margin-top:6px"><span style="color:#f3d98a">•</span><span>{{ rb.text }}</span></div></sc-for>
+</div>
+<button onClick="{{ closeReveal }}" style="position:relative;margin-top:auto;width:100%;max-width:420px;height:52px;border:none;border-radius:999px;background:linear-gradient(180deg,#f3d98a,#c19a2e);color:#16181c;font-family:'Figtree',system-ui,sans-serif;font-size:15.5px;font-weight:800;cursor:pointer;animation:vpRise .5s .65s ease both">Let's go</button>
+</div>
+</sc-if>
+
 <sc-if value="{{ celebrateOn }}" hint-placeholder-val="{{ false }}">
 <div onClick="{{ closeCelebrate }}" style="position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;text-align:center;background:radial-gradient(120% 80% at 50% 40%, rgba(35,56,74,.92), rgba(12,18,24,.97));color:#ffffff;animation:vpVeil .3s ease both">
 <div style="position:relative;display:flex;align-items:center;justify-content:center;width:300px;height:300px">
@@ -3115,6 +3136,9 @@ const CHALLENGE_LIB = [
   { id: "trade3", title: "Deal Maker", desc: "Make 3 trades this season", type: "trades", n: 3, pts: 5, days: 0, icon: "swaps" },
   { id: "trade5", title: "Trade Spree", desc: "Make 5 trades this season", type: "trades", n: 5, pts: 8, days: 0, icon: "swaps" },
   { id: "trade10", title: "Trading Floor", desc: "Make 10 trades this season", type: "trades", n: 10, pts: 12, days: 0, icon: "swaps" },
+  { id: "payfwd", title: "Pay It Forward", desc: "Gift a pin that's on someone's want list", type: "wishGift", n: 1, pts: 5, days: 14, icon: "heart" },
+  { id: "wish", title: "Wish Granted", desc: "Get a pin off your want list this week", type: "wishGot", n: 1, pts: 3, days: 7, icon: "star" },
+  { id: "buddy", title: "Bring a Buddy", desc: "Invite a friend who joins and logs a pin this week", type: "buddy", n: 1, pts: 5, days: 7, icon: "invite" },
   { id: "groups1", title: "Across the Aisle", desc: "Trade with someone outside your group (undergrad, grad, faculty, staff)", type: "groups", n: 1, pts: 5, days: 0, icon: "bridge" },
   { id: "new1", title: "Fresh Pin", desc: "Collect a pin from this season", type: "newPins", n: 1, pts: 2, days: 0, icon: "pins" },
   { id: "new3", title: "Hat Trick", desc: "Collect 3 pins from this season", type: "newPins", n: 3, pts: 4, days: 0, icon: "pins" },
@@ -3193,9 +3217,9 @@ function pick(list, n, seed) {
 }
 function buildOwned(c) {
   return new Set([].concat(
-    pick(off("2025-26"), c.o25, c.seed),
+    pick(off("Fall 2025").concat(off("Spring 2026")), c.o25, c.seed),
     pick(off("Fall 2026"), c.o26, c.seed + 7),
-    pick(sec("2025-26"), c.s25, c.seed + 13),
+    pick(sec("Fall 2025").concat(sec("Spring 2026")), c.s25, c.seed + 13),
     pick(sec("Fall 2026"), c.s26, c.seed + 19)
   ));
 }
@@ -3204,24 +3228,30 @@ const OTHERS = []; // real collectors come from the cloud backend once it is con
 OTHERS.forEach(c => { c.owned = c.owned instanceof Set ? c.owned : buildOwned(c); c.wants = c.wants || []; c.extras = c.extras || []; });
 const ME_START = buildOwned({ o25:24, o26:6, s25:1, s26:1, seed:4242 });
 
-// Seasons follow Vanderbilt's undergraduate calendar (registrar). 2025–26 was one season; from Fall 2026 there's a
-// fall and a spring season. A season starts on the first day of classes; fall ends on the last exam day, spring on
+// Seasons follow Vanderbilt's undergraduate calendar (registrar): a fall and a spring season each year, numbered from
+// Fall 2025 (Season 1). Fall 2025 ended with the Turkey Toss pin; Spring 2026 ran from MLK Day to 2026 Graduation. A season starts on the first day of classes; fall ends on the last exam day, spring on
 // Commencement. Between seasons is a break: the last season's final standings show with a countdown to the next.
 // Officers add or fix dates in club.json "seasonDates"; years not listed fall back to about Aug 24–Dec 17 / Jan 10–May 12.
 const SEASON_DATES = (() => {
   const known = Object.assign({
-    "2025-26": ["2025-08-20", "2026-05-08"], "Fall 2026": ["2026-08-26", "2026-12-19"], "Spring 2027": ["2027-01-11", "2027-05-14"],
+    "Fall 2025": ["2025-08-20", "2025-12-13"], "Spring 2026": ["2026-01-19", "2026-05-08"], "Fall 2026": ["2026-08-26", "2026-12-19"], "Spring 2027": ["2027-01-11", "2027-05-14"],
     "Fall 2027": ["2027-08-25", "2027-12-18"], "Spring 2028": ["2028-01-10", "2028-05-12"], "Fall 2028": ["2028-08-23", "2028-12-16"], "Spring 2029": ["2029-01-08", "2029-05-11"]
   }, CLUB.seasonDates || {});
   for (let y = 2029; y <= 2040; y++) { if (!known["Fall " + y]) known["Fall " + y] = [y + "-08-24", y + "-12-17"]; if (!known["Spring " + (y + 1)]) known["Spring " + (y + 1)] = [(y + 1) + "-01-10", (y + 1) + "-05-12"]; }
   // dates are Nashville days (about UTC-6): a season runs from the start of its first day to the end of its last
-  const day = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], 6) : NaN; };
+  const day = d => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); if (!m) return NaN;
+    const g = Date.UTC(+m[1], +m[2] - 1, +m[3], 6);  // midnight CST; one hour later in daylight time
+    try { return g - (+new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hour: "numeric", hourCycle: "h23" }).format(g)) * 3600e3; } catch (e) { return g; }
+  };
   return Object.keys(known).map(k => [k, day(known[k][0]), day(known[k][1]) + 864e5]).filter(x => isFinite(x[1]) && isFinite(x[2])).sort((a, b) => a[1] - b[1]);
 })();
 // the season running at time t; during a break, the one that just ended
 function seasonOf(t) { let cur = SEASON_DATES[0][0]; for (const [k, a] of SEASON_DATES) { if (a <= t) cur = k; else break; } return cur; }
 function seasonStart(y) { const e = SEASON_DATES.find(x => x[0] === y); return e ? e[1] : 0; }
 function seasonEnd(y) { const e = SEASON_DATES.find(x => x[0] === y); return e ? e[2] : Infinity; }
+// Season 1 = Fall 2025
+const seasonNum = y => { const i = SEASON_DATES.findIndex(x => x[0] === y); return i > -1 ? i + 1 : 0; };
 function upcomingSeason(t) { const e = SEASON_DATES.find(x => x[1] > t); return e ? e[0] : ""; }
 const seasonName = y => y === "Overall" ? "All time" : String(y).replace(/^(\d{4})-(\d{2})$/, "$1–$2") + " Season";
 function seasonNext(y) { const m = /^(Fall|Spring) (\d{4})$/.exec(y || ""); if (!m) return "Spring 2027"; return m[1] === "Fall" ? "Spring " + (+m[2] + 1) : "Fall " + m[2]; }
@@ -3393,7 +3423,7 @@ class Component extends DCLogic {
           patch.owned = new Set(d.owned.map(String)); // keep ids not in today's list so a missing/old club.json never erases boards
           ["displayName", "handle", "classYear", "instagram", "favoritePin"].forEach(k => { if (d[k] !== undefined && d[k] !== null && d[k] !== "") patch[k] = d[k]; });
         }
-        ["themePref", "gridPref", "sortKey", "sortDir", "seenAwards", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "uid", "appliedSwaps", "archived", "lastRead", "verified", "emailOn", "bannerOff", "holdHintSeen", "kindSeen", "tourSeen", "officer", "muted", "pushOnDevice", "pushInviteOff", "seenNews", "wants", "extras", "extraCounts", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
+        ["themePref", "gridPref", "sortKey", "sortDir", "seenAwards", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "uid", "appliedSwaps", "archived", "lastRead", "verified", "emailOn", "bannerOff", "holdHintSeen", "kindSeen", "tourSeen", "revealSeen", "officer", "muted", "pushOnDevice", "pushInviteOff", "seenNews", "wants", "extras", "extraCounts", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
         if (d.hasAccount && d.pwHash) Object.assign(patch, { hasAccount: true, email: d.email || "", stage: "app" });
         
         this._lastSnap = raw;
@@ -3404,7 +3434,7 @@ class Component extends DCLogic {
   }
   snapshot(owned) {
     const s = this.state;
-    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, sortKey: s.sortKey || "", sortDir: s.sortDir || "", missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, uid: s.uid || null, archived: s.archived || {}, lastRead: s.lastRead || {}, verified: !!s.verified, emailOn: !!s.emailOn, appliedSwaps: s.appliedSwaps || [], bannerOff: s.bannerOff || "", holdHintSeen: !!s.holdHintSeen, kindSeen: !!s.kindSeen, tourSeen: s.tourSeen !== false, seenAwards: Array.isArray(s.seenAwards) ? s.seenAwards : null, officer: !!s.officer, muted: s.muted || [], pushOnDevice: !!s.pushOnDevice, pushInviteOff: !!s.pushInviteOff, seenNews: s.seenNews || [], wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {}, acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
+    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, sortKey: s.sortKey || "", sortDir: s.sortDir || "", missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, uid: s.uid || null, archived: s.archived || {}, lastRead: s.lastRead || {}, verified: !!s.verified, emailOn: !!s.emailOn, appliedSwaps: s.appliedSwaps || [], bannerOff: s.bannerOff || "", holdHintSeen: !!s.holdHintSeen, kindSeen: !!s.kindSeen, tourSeen: s.tourSeen !== false, revealSeen: s.revealSeen || "", seenAwards: Array.isArray(s.seenAwards) ? s.seenAwards : null, officer: !!s.officer, muted: s.muted || [], pushOnDevice: !!s.pushOnDevice, pushInviteOff: !!s.pushInviteOff, seenNews: s.seenNews || [], wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {}, acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
   }
   persist(owned) {
     if (this.state.blank && !this.state.native) return;
@@ -3441,7 +3471,7 @@ class Component extends DCLogic {
     const pool = PINS.filter(p => p.year === ch.season), own = id => person.owned.has(id);
     let cur = 0, tgt = ch.n || 1;
     if (ch.type === "trades") cur = this.tradedCount(person, null, ch.start, ch.end);
-    else if (ch.type === "groups") cur = 0;  // only the server knows who you traded with and when
+    else if (["groups", "wishGift", "wishGot", "buddy"].indexOf(ch.type) > -1) cur = 0;  // only the server knows these; it marks them done
     else if (ch.type === "newPins") cur = pool.filter(p => own(p.id)).length;
     else if (ch.type === "newAll") { const o = pool.filter(p => !p.secret); tgt = Math.max(1, o.length); cur = o.length ? o.filter(p => own(p.id)).length : 0; }
     else if (ch.type === "newSecrets") cur = pool.filter(p => p.secret && own(p.id)).length;
@@ -3456,12 +3486,18 @@ class Component extends DCLogic {
     const done = this.online() ? !!(rec && rec[ch.key]) : (cur >= tgt && Date.now() < ch.end);
     return { cur: done ? tgt : Math.min(cur, tgt), tgt, done, live: Date.now() >= ch.start && Date.now() < ch.end };
   }
+  // the board a season's standings use: once a season has ended, the copy the server kept at its end
+  boardFor(person, year) {
+    const f = year !== "Overall" && (this.state.finals || {})[year];
+    const ids = f && f[person.isMe ? this.state.uid : person.id];
+    return ids ? new Set(ids) : person.owned;
+  }
   statsFor(person, year) {
     const officials = year === "Overall" ? OFFICIAL : OFFICIAL.filter(p => p.year === year);
     const secrets = year === "Overall" ? SECRET : SECRET.filter(p => p.year === year);
-    const ownedOfficial = officials.filter(p => person.owned.has(p.id));
+    const own = this.boardFor(person, year), ownedOfficial = officials.filter(p => own.has(p.id));
     const rt = rarityTable(this.everyone());
-    const score = officials.concat(secrets).filter(p => person.owned.has(p.id)).reduce((n, p) => n + ((rt[p.id] || {}).pts || 0), 0);
+    const score = officials.concat(secrets).filter(p => own.has(p.id)).reduce((n, p) => n + ((rt[p.id] || {}).pts || 0), 0);
     const traded = this.tradedCount(person, year), pinPts = score;
     const pct = officials.length ? (ownedOfficial.length / officials.length) * 100 : 0;
     // Rank follows points (share of all the points on offer), so a higher score never has a lower rank.
@@ -3475,7 +3511,7 @@ class Component extends DCLogic {
     return {
       owned: ownedOfficial.length, total: officials.length, pct, rank, share, maxPts: offer, score: pinPts + traded * TRADE_PTS + chPts, pinPts, traded, tradePts: traded * TRADE_PTS, chPts,
       rarity: ownedOfficial.reduce((s, p) => s + (p.rarity || 0), 0),
-      secretOwned: secrets.filter(p => person.owned.has(p.id)).length,
+      secretOwned: secrets.filter(p => own.has(p.id)).length,
       secretTotal: secrets.length,
       perfect: officials.length > 0 && ownedOfficial.length === officials.length
     };
@@ -4210,7 +4246,7 @@ class Component extends DCLogic {
 
   // award badge look: shape + color by kind of award, an icon (or the % number), and a progress ring
   badgeLook(a) {
-    const KIND = { percent: "collect", count: "collect", secrets: "secret", swaps: "trade", groups: "trade", season: "season", pins: "set", invites: "set", challenge: "challenge" };
+    const KIND = { percent: "collect", count: "collect", secrets: "secret", swaps: "trade", groups: "trade", season: "season", pins: "set", invites: "set", challenge: "challenge", finish: "season" };
     const LOOK = {
       collect: { f1: "#3a3d44", f2: "#121316", ink: "#f3d98a", ring: "#c19a2e", shape: "M41.3 6.0 Q50.0 1.0 58.7 6.0 L83.8 20.5 Q92.4 25.5 92.4 35.5 L92.4 64.5 Q92.4 74.5 83.8 79.5 L58.7 94.0 Q50.0 99.0 41.3 94.0 L16.2 79.5 Q7.6 74.5 7.6 64.5 L7.6 35.5 Q7.6 25.5 16.2 20.5 Z" },
       secret: { f1: "#3f5f7a", f2: "#17242f", ink: "#ffffff", ring: "#23384a", shape: "M41.4 5.5 Q50.0 3.0 58.6 5.5 L82.4 12.5 Q91.0 15.0 91.0 24.0 L91.0 37.0 Q91.0 46.0 87.7 54.4 L83.3 65.6 Q80.0 74.0 72.9 79.5 L57.1 91.5 Q50.0 97.0 42.9 91.5 L27.1 79.5 Q20.0 74.0 16.7 65.6 L12.3 54.4 Q9.0 46.0 9.0 37.0 L9.0 24.0 Q9.0 15.0 17.6 12.5 Z" },
@@ -4225,12 +4261,12 @@ class Component extends DCLogic {
     // each season gets its own color, so different years never look the same
     const SEASON_COL = [["#5cbb7c", "#22703f", "#3f9d5f"], ["#4fb6c9", "#1d6878", "#2f93a6"], ["#e0835f", "#97391b", "#c85f39"], ["#d96a8f", "#8c2347", "#b8456b"], ["#8fa7e6", "#33479a", "#5b74c7"]];
     let L = LOOK[kind];
-    if (a.type === "season") { const c = SEASON_COL[Math.max(0, a.seasonIdx || 0) % SEASON_COL.length]; L = Object.assign({}, L, { f1: c[0], f2: c[1], ring: c[2] }); }
+    if (a.type === "season" || a.type === "finish") { const c = SEASON_COL[Math.max(0, a.seasonIdx || 0) % SEASON_COL.length]; L = Object.assign({}, L, { f1: c[0], f2: c[1], ring: c[2] }); }
     // tiers of the same line (10 / 25 / 50 pins, 3 / 8 secrets...) get bronze, silver and gold rims
     const METAL = { bronze: [["#f6d2ad", "#b8733f", "#6e3c1a"], ["#f3e6da", "#d8bba1", "#a98563"]], silver: [["#ffffff", "#c3cbd3", "#6f7a85"], ["#f6f7f8", "#d3d8dd", "#9ea7b0"]], gold: [["#fff1bf", "#d8ad45", "#8f6a14"], ["#f4efe2", "#dbcfaf", "#ad9a68"]] };
     const M = (METAL[a.metal] || METAL.gold)[on ? 0 : 1];
     const pick = a.icon && ICON[a.icon] ? ICON[a.icon] : "";
-    const isText = !pick && (a.type === "percent" || a.type === "count" || (a.type === "season" && /^(\d{4}-\d{2}|(Fall|Spring) \d{4})$/.test(String(a.season || ""))));
+    const isText = !pick && (a.type === "percent" || a.type === "count" || a.type === "finish" || (a.type === "season" && /^(\d{4}-\d{2}|(Fall|Spring) \d{4})$/.test(String(a.season || ""))));
     const iconD = pick || (a.type === "groups" ? (a.value > 1 ? ICON.compass : ICON.bridge) : a.type === "pins" && /rand|cookie|espresso|food|dining/i.test(a.name + " " + a.req) ? ICON.food : (ICON[a.type] || ICON.pins));
     const frac = on ? 1 : Math.max(0, Math.min(1, a.cur / Math.max(1, a.tgt))), C = 2 * Math.PI * 55;
     return {
@@ -4239,10 +4275,10 @@ class Component extends DCLogic {
       c1: on ? L.f1 : "#f7f4ee", c2: on ? L.f2 : "#e6e0d4", inkColor: on ? L.ink : "#aba291",
       shine: on ? ".22" : ".5", edge: on ? ".35" : ".7", drop: on ? "drop-shadow(0 5px 9px rgba(22,24,28,.22))" : "none",
       ringColor: L.ring, ringBg: "#e7e1d4", ringDash: (C * frac).toFixed(1) + " " + C.toFixed(1), ringOp: !on && frac > 0 ? "1" : "0", ringBgOp: on ? "0" : ".9",
-      isText, notText: !isText, label: a.type === "percent" ? a.value + "%" : a.type === "season" ? (/^(Fall|Spring) /.test(String(a.season || "")) ? String(a.season).charAt(0) + "’" : "’") + String(a.season || "").slice(-2) : String(a.value || a.mark), iconD,
+      isText, notText: !isText, label: a.type === "percent" ? a.value + "%" : a.type === "finish" ? a.mark : a.type === "season" ? (/^(Fall|Spring) /.test(String(a.season || "")) ? String(a.season).charAt(0) + "’" : "’") + String(a.season || "").slice(-2) : String(a.value || a.mark), iconD,
       status: on ? "Earned" : a.cur + " of " + a.tgt, statusColor: on ? (kind === "collect" ? "var(--gold-deep)" : L.ring) : "var(--ink3)",
       hasArt: !!a.image, noArt: !a.image, art: a.image || "", artFilter: on ? "drop-shadow(0 5px 9px rgba(22,24,28,.22))" : "grayscale(1) opacity(.45)",
-      kindName: { collect: "Collecting", secret: "Secret pins", trade: "Trading", season: "Seasons", set: "Pin sets", challenge: "Season challenge" }[kind]
+      kindName: a.type === "finish" ? "Season finish" : { collect: "Collecting", secret: "Secret pins", trade: "Trading", season: "Seasons", set: "Pin sets", challenge: "Season challenge" }[kind]
     };
   }
 
@@ -4278,18 +4314,27 @@ class Component extends DCLogic {
       else if (r.type === "invites") { tgt = Number(r.value || 1); cur = invites; }
       return { id: String(a.id || a.name), mark: String(a.mark || a.name.charAt(0)), name: String(a.name), req: String(a.description || ""), earned, cur: Math.min(cur, tgt), tgt, type: r.type, value: Number(r.value || 0), season: r.season || "", seasonIdx: (CLUB.seasons || []).slice().reverse().indexOf(String(r.season || "")), icon: a.icon || "", image: typeof a.image === "string" ? a.image : "" };
     });
+    // a badge for how you finished each season (once its final standings are locked), only if you scored
+    SEASONS.forEach(y => {
+      if (!(this.state.finals || {})[y]) return;
+      const rows = this.board(y, "score"), r = rows.find(x => x.person.id === P.id || (x.person.isMe && me));
+      if (!r || r.s.score <= 0) return;
+      const short = (/^(Fall|Spring) /.test(y) ? y.charAt(0) : "") + "’" + y.slice(-2);
+      list.push({ id: "fin-" + y, mark: r.place <= 3 ? "#" + r.place : short, name: y + " · " + r.s.rank, req: "Finished #" + r.place + " of " + rows.length + " in Season " + seasonNum(y), earned: true, cur: 1, tgt: 1, type: "finish", value: 0, season: y,
+        seasonIdx: (CLUB.seasons || []).slice().reverse().indexOf(y), icon: "", image: "", metal: r.s.rank === "Bronze" ? "bronze" : r.s.rank === "Silver" ? "silver" : "gold" });
+    });
     // season challenge badges appear only for people who earned them
     SEASONS.forEach(y => challengesFor(y).forEach(c => {
       if (!this.challengeProgress(P, c).done) return;
       list.push({ id: "ch-" + c.key, mark: c.title.charAt(0), name: c.title, req: c.desc + " · " + seasonName(y), earned: true, cur: 1, tgt: 1, type: "challenge", value: 0, season: y, seasonIdx: 0, icon: c.icon || "star", image: "", challenge: true });
     }));
     // group badges by kind (collecting, secrets, seasons, pin sets, trading), easiest first within each kind
-    const KORD = { count: 0, percent: 0.5, secrets: 1, season: 2, pins: 3, invites: 3.5, swaps: 4, groups: 4.5, challenge: 6 };
+    const KORD = { count: 0, percent: 0.5, secrets: 1, season: 2, pins: 3, invites: 3.5, swaps: 4, groups: 4.5, finish: 5.5, challenge: 6 };
     list.forEach((a, i) => { a._i = i; });
     list.sort((x, y) => ((KORD[x.type] ?? 5) - (KORD[y.type] ?? 5)) || (x.type === "season" && y.type === "season" ? 0 : x.tgt - y.tgt) || x._i - y._i);
     // rim metal by tier within each line; single awards and pin sets stay gold
     const lines = {};
-    list.forEach(a => { if (a.type !== "pins" && a.type !== "season" && a.type !== "invites" && a.type !== "challenge") { const k = a.type === "percent" ? "count" : a.type; (lines[k] = lines[k] || []).push(a); } });
+    list.forEach(a => { if (a.type !== "pins" && a.type !== "season" && a.type !== "invites" && a.type !== "challenge" && a.type !== "finish") { const k = a.type === "percent" ? "count" : a.type; (lines[k] = lines[k] || []).push(a); } });
     Object.values(lines).forEach(g => g.forEach((a, i) => { const n = g.length, f = n < 2 ? 1 : i / (n - 1); a.metal = n === 1 ? "gold" : n === 2 ? (i ? "gold" : "silver") : f < 0.34 ? "bronze" : f < 0.67 ? "silver" : "gold"; }));
     return list.map(a => Object.assign(this.badgeLook(a), {
       id: a.id, mark: a.mark, name: a.name, req: a.req, earned: a.earned, locked: !a.earned,
@@ -4654,6 +4699,28 @@ class Component extends DCLogic {
     };
   }
 
+  // New season reveal: full screen, once per season, the first time someone opens the app in it.
+  revealVals() {
+    const s = this.state, y = CUR_SEASON, t = Date.now();
+    const on = s.stage === "app" && s.tourSeen !== false && !inBreak() && s.revealSeen !== y && t - seasonStart(y) < 30 * 864e5 && !s.celebrate;
+    if (!on) return { revealOn: false };
+    const prev = SEASON_DATES[seasonNum(y) - 2] && SEASON_DATES[seasonNum(y) - 2][0];
+    let last = null;
+    if (prev && (s.finals || {})[prev]) { const rows = this.board(prev, "score"), r = rows.find(x => x.person.isMe); if (r && r.s.score > 0) last = { place: r.place, rank: r.s.rank, n: rows.length }; }
+    const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+    const chs = challengesFor(y).filter(c => t >= c.start && t < c.end).map(c => c.title);
+    const drop = DROPS.find(d => d.status !== "past");
+    const days = Math.round((seasonEnd(y) - seasonStart(y)) / 864e5);
+    const bits = ["Ranks and points start fresh"].concat(chs.length ? ["Challenges: " + chs.join(", ")] : [], drop ? ["Next drop: " + drop.date] : []);
+    const parts = y.split(" ");
+    return {
+      revealOn: true, revealTag: "Season " + seasonNum(y) + " is here", revealName1: parts[0], revealName2: parts.slice(1).join(" "),
+      revealDates: shortDate(seasonStart(y)) + " – " + shortDate(seasonEnd(y) - 1) + " · " + days + " days",
+      revealHasLast: !!last, revealLast: last ? "You finished " + ord(last.place) + " in " + prev + " · " + last.rank : "", revealLastSub: "Your season badge is in Awards.",
+      revealBits: bits.map(b => ({ text: b })),
+      closeReveal: () => this.setState({ revealSeen: y }, () => this.persist())
+    };
+  }
   challengeVals() {
     const me = this.me(), chs = challengesFor(CUR_SEASON).filter(c => Date.now() >= c.start && Date.now() < c.end);
     return {
@@ -4677,6 +4744,7 @@ class Component extends DCLogic {
       body: BY_ID[d.pin].name + " · " + d.date + ", " + d.time + (d.place ? " · " + d.place : ""), when: d.status === "live" ? "Now" : d.date
     }))).map(n => Object.assign({}, n, { unread: seen.indexOf(n.id) === -1, club: true }));
     const memberNotes = [];
+    if (!inBreak() && Date.now() - seasonStart(CUR_SEASON) < 14 * 864e5) clubNotes.unshift(Object.assign({ id: "season-" + CUR_SEASON, kind: "news", go: "lead", title: "Season " + seasonNum(CUR_SEASON) + " is live", body: CUR_SEASON + " runs " + shortDate(seasonStart(CUR_SEASON)) + " – " + shortDate(seasonEnd(CUR_SEASON) - 1) + ". Ranks just reset.", when: shortDate(seasonStart(CUR_SEASON)), club: true }, { unread: seen.indexOf("season-" + CUR_SEASON) === -1 }));
     if (this.online()) {
       const me = s.uid, blocked = s.blocked || [], nm = id => (OTHERS.find(c => c.id === id) || { name: "A collector" }).name;
       const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "now" : m < 60 ? m + "m" : m < 1440 ? Math.round(m / 60) + "h" : Math.round(m / 1440) + "d"; };
@@ -4721,6 +4789,7 @@ class Component extends DCLogic {
             if (n.club) markSeen([n.id]);
             const next = { notifs: (s.notifs || []).map(x => x.id === n.id ? Object.assign({}, x, { unread: false }) : x) };
             if (n.go === "drops") Object.assign(next, { notifOpen: false, dropsOpen: true });
+            if (n.go === "lead") Object.assign(next, { notifOpen: false, tab: "leaderboard", viewId: null });
             if (n.go === "requests") Object.assign(next, { notifOpen: false, tab: "trade", tradeTab: "inbox" });
             if (n.go === "messages") Object.assign(next, { notifOpen: false, tab: "trade", tradeTab: "messages", threadId: n.thread || null });
             this.setState(next);
@@ -5474,8 +5543,14 @@ class Component extends DCLogic {
       if (ib) { this._inboxSince = ib.since || 0; this.setState({ netMsgs: ib.messages || {}, netSwaps: ib.swaps || {}, netHelp: ib.help || {}, netTopics: ib.topics || {} }); }
     } catch (e) {}
   }
+  loadFinals() {
+    if (!this.online() || this._finalsAt && Date.now() - this._finalsAt < 10 * 60e3) return;
+    this._finalsAt = Date.now();
+    apiCall("GET", "/seasons/final").then(r => { if (r.ok && r.data && r.data.finals && JSON.stringify(r.data.finals) !== JSON.stringify(this.state.finals || {})) this.setState({ finals: r.data.finals }); });
+  }
   syncAll(full) {
     if (!this.online() || this._syncing) return;
+    this.loadFinals();
     this._syncing = true;
     const since = full ? 0 : (this._membersSince || 0), isince = full ? 0 : (this._inboxSince || 0);
     Promise.all([apiCall("GET", "/members?since=" + since), apiCall("GET", "/inbox?since=" + isince)]).then(([mr, ir]) => {
@@ -6474,7 +6549,7 @@ class Component extends DCLogic {
     const i = Math.min(Math.max(0, s.tourStep || 0), STEPS.length - 1);
     const st = STEPS[i];
     const show = k => { const x = STEPS[k]; const patch = { tourStep: k, tab: x.tab, viewId: null, pinId: null, threadId: null, notifOpen: false, settingsOpen: false, settingsSec: null }; if (x.trade) patch.tradeTab = x.trade; this.setState(patch); };
-    const end = () => this.setState({ tourSeen: true, tourStep: 0, tab: "home" }, () => this.persist());
+    const end = () => this.setState({ tourSeen: true, tourStep: 0, tab: "home", revealSeen: CUR_SEASON }, () => this.persist());
     return {
       tourOn: on, tourTitle: st.title, tourBody: st.body || "", tourHasBody: !!st.body,
       tourCount: (i + 1) + " of " + STEPS.length,
@@ -6628,7 +6703,7 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    return Object.assign({}, this.modeVals(), this.extraVals(), this.settingsVals(), this.pinVals(), this.notifVals(), this.challengeVals(), this.historyVals(), this.authVals(), this.appVals(), this.collVals(), this.leadVals(), this.tradeVals(), this.profileVals(), this.detailVals(), this.dropsVals(), this.swapVals(), this.dmVals(), this.wantVals(), this.compareVals(), this.shareVals(), this.ccVals(), this.backupVals(), this.pushVals(), this.netVals(), this.tourVals(), this.changePwVals(), { inviteFriends: () => this.inviteFriends(), fewMembers: OTHERS.length < 10 });
+    return Object.assign({}, this.modeVals(), this.extraVals(), this.settingsVals(), this.pinVals(), this.notifVals(), this.challengeVals(), this.revealVals(), this.historyVals(), this.authVals(), this.appVals(), this.collVals(), this.leadVals(), this.tradeVals(), this.profileVals(), this.detailVals(), this.dropsVals(), this.swapVals(), this.dmVals(), this.wantVals(), this.compareVals(), this.shareVals(), this.ccVals(), this.backupVals(), this.pushVals(), this.netVals(), this.tourVals(), this.changePwVals(), { inviteFriends: () => this.inviteFriends(), fewMembers: OTHERS.length < 10 });
   }
 }
 </script>
