@@ -649,6 +649,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <sc-for list="{{ leadSeasonOpts }}" as="yo" hint-placeholder-count="3"><option value="{{ yo.v }}">{{ yo.label }}</option></sc-for>
 </select>
 </div>
+<sc-if value="{{ hasCountdown }}" hint-placeholder-val="{{ false }}"><div style="flex:none;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:999px;background:{{ cdBg }};color:{{ cdFg }};font-size:12px;font-weight:800;white-space:nowrap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2.5M9.5 2h5"></path></svg>{{ countdown }}</div></sc-if>
 </div>
 <div style="display:flex;align-items:center;gap:14px">
 <sc-if value="{{ leadMeCoin }}" hint-placeholder-val="{{ false }}"><div style="position:relative;width:58px;height:58px;flex:none"><svg viewBox="0 0 100 100" width="58" height="58" aria-hidden="true" style="display:block;filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))"><defs><linearGradient id="lmc-r" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="{{ leadCoin.r1 }}"></stop><stop offset=".45" stop-color="{{ leadCoin.r2 }}"></stop><stop offset="1" stop-color="{{ leadCoin.r3 }}"></stop></linearGradient><linearGradient id="lmc-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c4257"></stop><stop offset="1" stop-color="#121d27"></stop></linearGradient></defs><path d="{{ leadCoin.shape }}" fill="url(#lmc-r)"></path><circle cx="50" cy="50" r="33" fill="url(#lmc-f)"></circle><circle cx="50" cy="50" r="29" fill="none" stroke="{{ leadCoin.r2 }}" stroke-opacity=".7" stroke-width="2"></circle></svg><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:24px;color:{{ leadCoin.r1 }}">{{ leadMePlace }}</div></div></sc-if><sc-if value="{{ leadMeNoCoin }}" hint-placeholder-val="{{ true }}"><div style="width:58px;height:58px;flex:none;border-radius:999px;background:{{ leadMeMedalBg }};color:{{ leadMeMedalFg }};display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:22px">#{{ leadMePlace }}</div></sc-if>
@@ -2888,7 +2889,7 @@ function ghFetch(token, path, opts) {
 }
 function formatClub(d) {
   const one = x => Array.isArray(x) ? "[" + x.map(one).join(", ") + "]" : (x && typeof x === "object") ? "{" + Object.keys(x).map(k => JSON.stringify(k) + ": " + one(x[k])).join(", ") + "}" : JSON.stringify(x === undefined ? null : x);
-  const order = ["_help", "updated", "github", "seasons", "seasonStarts", "pins", "awards", "challenges", "drops", "announcements"];
+  const order = ["_help", "updated", "github", "seasons", "seasonDates", "pins", "awards", "challenges", "drops", "announcements"];
   const keys = order.filter(k => k in d).concat(Object.keys(d).filter(k => order.indexOf(k) === -1));
   const lines = keys.map(k => {
     const v = d[k];
@@ -3203,22 +3204,35 @@ const OTHERS = []; // real collectors come from the cloud backend once it is con
 OTHERS.forEach(c => { c.owned = c.owned instanceof Set ? c.owned : buildOwned(c); c.wants = c.wants || []; c.extras = c.extras || []; });
 const ME_START = buildOwned({ o25:24, o26:6, s25:1, s26:1, seed:4242 });
 
-// Seasons follow Vanderbilt's calendar: 2025–26 was one season; from Fall 2026 there's a fall and a spring season.
-// Each starts on the first day of classes (registrar's undergraduate calendar) and runs until the next one starts.
-// Officers can add or fix dates in club.json "seasonStarts"; later years fall back to about Aug 24 and Jan 10.
-const SEASON_STARTS = (() => {
-  const known = Object.assign({ "2025-26": "2025-08-20", "Fall 2026": "2026-08-26", "Spring 2027": "2027-01-11" }, CLUB.seasonStarts || {});
-  for (let y = 2027; y <= 2040; y++) { if (!known["Spring " + y]) known["Spring " + y] = y + "-01-10"; if (!known["Fall " + y]) known["Fall " + y] = y + "-08-24"; }
-  // a date is midnight in Nashville (about UTC-6)
-  return Object.keys(known).map(k => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(known[k]); return m ? [k, Date.UTC(+m[1], +m[2] - 1, +m[3], 6)] : null; }).filter(Boolean).sort((a, b) => a[1] - b[1]);
+// Seasons follow Vanderbilt's undergraduate calendar (registrar). 2025–26 was one season; from Fall 2026 there's a
+// fall and a spring season. A season starts on the first day of classes; fall ends on the last exam day, spring on
+// Commencement. Between seasons is a break: the last season's final standings show with a countdown to the next.
+// Officers add or fix dates in club.json "seasonDates"; years not listed fall back to about Aug 24–Dec 17 / Jan 10–May 12.
+const SEASON_DATES = (() => {
+  const known = Object.assign({
+    "2025-26": ["2025-08-20", "2026-05-08"], "Fall 2026": ["2026-08-26", "2026-12-19"], "Spring 2027": ["2027-01-11", "2027-05-14"],
+    "Fall 2027": ["2027-08-25", "2027-12-18"], "Spring 2028": ["2028-01-10", "2028-05-12"], "Fall 2028": ["2028-08-23", "2028-12-16"], "Spring 2029": ["2029-01-08", "2029-05-11"]
+  }, CLUB.seasonDates || {});
+  for (let y = 2029; y <= 2040; y++) { if (!known["Fall " + y]) known["Fall " + y] = [y + "-08-24", y + "-12-17"]; if (!known["Spring " + (y + 1)]) known["Spring " + (y + 1)] = [(y + 1) + "-01-10", (y + 1) + "-05-12"]; }
+  // dates are Nashville days (about UTC-6): a season runs from the start of its first day to the end of its last
+  const day = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], 6) : NaN; };
+  return Object.keys(known).map(k => [k, day(known[k][0]), day(known[k][1]) + 864e5]).filter(x => isFinite(x[1]) && isFinite(x[2])).sort((a, b) => a[1] - b[1]);
 })();
-function seasonOf(t) { let cur = SEASON_STARTS[0][0]; for (const [k, st] of SEASON_STARTS) { if (st <= t) cur = k; else break; } return cur; }
-function seasonStart(y) { const e = SEASON_STARTS.find(x => x[0] === y); return e ? e[1] : 0; }
-function seasonEnd(y) { const i = SEASON_STARTS.findIndex(x => x[0] === y); return i > -1 && SEASON_STARTS[i + 1] ? SEASON_STARTS[i + 1][1] : Infinity; }
+// the season running at time t; during a break, the one that just ended
+function seasonOf(t) { let cur = SEASON_DATES[0][0]; for (const [k, a] of SEASON_DATES) { if (a <= t) cur = k; else break; } return cur; }
+function seasonStart(y) { const e = SEASON_DATES.find(x => x[0] === y); return e ? e[1] : 0; }
+function seasonEnd(y) { const e = SEASON_DATES.find(x => x[0] === y); return e ? e[2] : Infinity; }
+function upcomingSeason(t) { const e = SEASON_DATES.find(x => x[1] > t); return e ? e[0] : ""; }
 const seasonName = y => y === "Overall" ? "All time" : String(y).replace(/^(\d{4})-(\d{2})$/, "$1–$2") + " Season";
 function seasonNext(y) { const m = /^(Fall|Spring) (\d{4})$/.exec(y || ""); if (!m) return "Spring 2027"; return m[1] === "Fall" ? "Spring " + (+m[2] + 1) : "Fall " + m[2]; }
 const shortDate = t => new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/Chicago" });
 const CUR_SEASON = seasonOf(Date.now());
+const inBreak = () => Date.now() >= seasonEnd(CUR_SEASON);  // between seasons
+// "12 days", "2d 5h", "3h 20m": how long until t
+function untilText(t) {
+  const m = Math.max(0, Math.round((t - Date.now()) / 60000)), h = Math.floor(m / 60), d = Math.floor(h / 24);
+  return d >= 3 ? d + " days" : d >= 1 ? d + "d " + (h % 24) + "h" : h >= 1 ? h + "h " + (m % 60) + "m" : Math.max(1, m) + "m";
+}
 // seasons that have started, newest first (a season shows up on its first day, before its first drop)
 const SEASONS = Array.from(new Set([CUR_SEASON].concat((CLUB.seasons || []).map(String), PINS.map(p => p.year)).filter(y => y && seasonStart(y) <= Date.now())))
   .sort((a, b) => seasonStart(b) - seasonStart(a));
@@ -3343,6 +3357,7 @@ class Component extends DCLogic {
   }, IS_NATIVE ? modeState(true) : {}, { native: IS_NATIVE, wants: [], extras: [], extraCounts: {}, scanned: [], scan: null, scanOpen: false, deleteOpen: false, deleteText: "", policyOpen: false });
 
   componentDidMount() {
+    this._clockT = setInterval(() => { if (this.state.tab === "leaderboard" && !document.hidden) this.setState({ clock: Date.now() }); }, 60000);
     this._onResize = () => { const w = window.innerWidth; if (w !== this.state.vw) this.setState({ vw: w }); };
     window.addEventListener("resize", this._onResize); window.addEventListener("orientationchange", this._onResize); this._onResize();
     this._onScroll = () => {
@@ -4448,11 +4463,19 @@ class Component extends DCLogic {
         return {
           leadMePlace: mine ? mine.place : "–", leadMeMedalBg: md.bg, leadMeMedalFg: md.fg,
           leadMeCoin: !!mine && mine.place <= 3, leadMeNoCoin: !(mine && mine.place <= 3), leadCoin: mine && mine.place <= 3 ? { r1: PLACE_COIN[mine.place][0], r2: PLACE_COIN[mine.place][1], r3: PLACE_COIN[mine.place][2], shape: COIN_SHAPE } : {},
-          leadMeTitle: !mine ? "Collect pins to join" : mine.place === 1 ? "You're in first!" : "You're #" + mine.place,
+          leadMeTitle: !mine ? "Collect pins to join" : (ly !== "Overall" && Date.now() >= seasonEnd(ly)) ? (mine.place === 1 ? "You finished first!" : "You finished #" + mine.place) : mine.place === 1 ? "You're in first!" : "You're #" + mine.place,
           leadMeSub: !mine ? "" : (byScore ? unit(val(mine)) : val(mine) + "/" + mine.s.total + " official") + (ahead ? " · " + unit(Math.max(0, val(ahead) - val(mine))) + " behind " + ahead.person.name : "")
         };
       })(),
       leadModes: [["score", "Top score"], ["pins", "Most pins"]].map(([k, l]) => ({ label: l, heroBg: (s.leadMode || "score") === k ? "#ffffff" : "transparent", heroFg: (s.leadMode || "score") === k ? "var(--navy)" : "rgba(255,255,255,.8)", bg: (s.leadMode || "score") === k ? "var(--card)" : "transparent", fg: (s.leadMode || "score") === k ? "var(--ink)" : "var(--ink3)", pick: () => this.setState({ leadMode: k }) })),
+      // Fortnite-style clock: time left in the season, or during a break, time until the next one starts
+      ...(() => {
+        const now = Date.now(), end = seasonEnd(ly), nx = upcomingSeason(now);
+        if (ly === "Overall") return { hasCountdown: false };
+        if (now < end && now >= seasonStart(ly)) return { hasCountdown: true, countdown: "Ends in " + untilText(end), cdBg: end - now < 3 * 864e5 ? "var(--gold)" : "rgba(255,255,255,.14)", cdFg: end - now < 3 * 864e5 ? "var(--on-gold)" : "#ffffff" };
+        if (ly === CUR_SEASON && nx) return { hasCountdown: true, countdown: nx.replace(/ \d{4}$/, "") + " starts in " + untilText(seasonStart(nx)), cdBg: "var(--gold)", cdFg: "var(--on-gold)" };
+        return { hasCountdown: true, countdown: "Final", cdBg: "rgba(255,255,255,.14)", cdFg: "#ffffff" };
+      })(),
       leadSeasonLabel: seasonName(ly), leadSeasonVal: ly, leadSeasonShort: ly.replace(/^(\d{4})-(\d{2})$/, "$1–$2"),
       leadSeasonOpts: SEASONS.concat("Overall").map(y => ({ v: y, label: seasonName(y) })),
       onLeadSeason: e => this.setState({ leadYear: e.target.value }),
@@ -6073,15 +6096,17 @@ class Component extends DCLogic {
       // seasons + awards
       ccSeasonList: seasons.length ? seasons.map(seasonName).join(" · ") : "No seasons yet.",
       ...(() => {
-        const now = Date.now(), act = challengesFor(CUR_SEASON, club).filter(c => now < c.end), room = act.length < CHALLENGE_MAX;
+        // during a break, new challenges are set up for the next season and start on its first day
+        const now = Date.now(), chSeason = inBreak() ? (upcomingSeason(now) || CUR_SEASON) : CUR_SEASON;
+        const act = challengesFor(chSeason, club).concat(chSeason !== CUR_SEASON ? challengesFor(CUR_SEASON, club) : []).filter(c => now < c.end), room = act.length < CHALLENGE_MAX;
         const libOpts = CHALLENGE_LIB.filter(l => !act.some(a => a.lib === l.id && l.type !== "pin"));
         const lib = libOpts.find(l => l.id === s.chLib) || libOpts[0] || CHALLENGE_LIB[0];
-        const sp = pins.filter(p => p.season === CUR_SEASON), allP = sp.length ? sp : pins.slice().reverse();
+        const sp = pins.filter(p => p.season === chSeason), allP = sp.length ? sp : pins.slice().reverse();
         const chPin = allP.some(p => p.id === s.chPin) ? s.chPin : (allP[0] || {}).id || "";
         const everyone = this.everyone();
         return {
-          ccChTitle: "Challenges · " + seasonName(CUR_SEASON), ccChNone: !act.length, ccChRoom: room, ccChFull: !room,
-          ccChActive: act.map(c => Object.assign({ title: c.title, pts: c.pts, desc: c.desc + " · ends " + (c.end === seasonEnd(c.season) ? "with the season" : shortDate(c.end - 1)), done: everyone.filter(p => this.challengeProgress(p, c).done).length + " finished",
+          ccChTitle: "Challenges · " + seasonName(chSeason), ccChNone: !act.length, ccChRoom: room, ccChFull: !room,
+          ccChActive: act.map(c => Object.assign({ title: c.title, pts: c.pts, desc: c.desc + (c.start > now ? " · starts " + shortDate(c.start) : "") + " · ends " + (c.end === seasonEnd(c.season) ? "with the season" : shortDate(c.end - 1)), done: everyone.filter(p => this.challengeProgress(p, c).done).length + " finished",
             // ending early keeps the badges people already earned
             remove: confirm("ch" + c.key, () => this.ccSave(d => { d.challenges = (d.challenges || []).map(x => x.id === c.key ? Object.assign({}, x, { end: Date.now() }) : x); }, "End challenge: " + c.title).catch(() => {})) }, rm("ch" + c.key), { rmLabel: s.ccConfirm === "ch" + c.key ? "Confirm" : "End now" })),
           ccChLib: libOpts.map(l => ({ v: l.id, label: l.title + " — " + l.desc.replace("{pin}", "a pin you pick") + " · " + libLength(l) + " · +" + l.pts })),
@@ -6091,8 +6116,8 @@ class Component extends DCLogic {
             if (busy || !room) return;
             if (lib.type === "pin" && !chPin) return fail("Pick the featured pin.");
             // the record carries its rules and dates, so the server can check it and old ones keep working if the list changes
-            const t0 = Date.now(), end = lib.days ? Math.min(t0 + lib.days * 864e5, seasonEnd(CUR_SEASON)) : seasonEnd(CUR_SEASON);
-            const rec = { id: "ch-" + t0.toString(36), lib: lib.id, season: CUR_SEASON, title: lib.title, desc: lib.desc, type: lib.type, n: lib.n || 1, pts: lib.pts, icon: lib.icon, pin: lib.type === "pin" ? chPin : null, start: t0, end: isFinite(end) ? end : t0 + 180 * 864e5 };
+            const t0 = Math.max(Date.now(), seasonStart(chSeason)), end = lib.days ? Math.min(t0 + lib.days * 864e5, seasonEnd(chSeason)) : seasonEnd(chSeason);
+            const rec = { id: "ch-" + Date.now().toString(36), lib: lib.id, season: chSeason, title: lib.title, desc: lib.desc, type: lib.type, n: lib.n || 1, pts: lib.pts, icon: lib.icon, pin: lib.type === "pin" ? chPin : null, start: t0, end: isFinite(end) ? end : t0 + 180 * 864e5 };
             this.ccSave(d => { d.challenges = (d.challenges || []).concat(rec); }, "Start challenge: " + lib.title).then(() => this.setState({ chLib: "", chPin: "" })).catch(() => {});
           }
         };

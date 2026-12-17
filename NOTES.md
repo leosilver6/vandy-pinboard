@@ -9,7 +9,7 @@
 - **Notifications:** opening a chat clears its message alerts in the bell; opening Trade → Requests clears swap-request alerts. Fixed: tapping a swap-request alert went to a Trade tab that didn't exist.
 
 **Changed later Dec 17 (Leo's feedback):**
-- Season dates follow Vanderbilt's registrar calendar: Fall 2026 started Aug 26, 2026; Spring 2027 starts Jan 11, 2027. Each season runs until the next one starts (club.json `seasonStarts`).
+- Season dates follow Vanderbilt's registrar undergraduate calendar (club.json `seasonDates`, through Spring 2029): a season starts on the first day of classes; fall ends on the last exam day, spring on Commencement. Fall 2026: Aug 26–Dec 19; Spring 2027: Jan 11–May 14. Between seasons is a break: Ranks shows the final standings ("You finished #3") and counts down to the next season; during the season it shows "Ends in …" (gold in the last 3 days). Trades during a break count only toward All time. Challenges turned on during a break start on the next season's first day.
 - Challenges run for the time each is designed for (1 week, 2 weeks or the whole season). The server records who finished while it ran (table `chdone`), so finishing can't be faked and badges stay after it ends. Officers can end one early; badges already earned stay.
 - Challenge badges are red pennants in the Awards grid, shown only to people who earned them (with the award celebration).
 - Server sends trade times (`tradeTimes`) instead of per-season counts, so seasons and challenge windows use the same data.
