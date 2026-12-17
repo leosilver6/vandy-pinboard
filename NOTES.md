@@ -1,7 +1,7 @@
 # Vandy Pinboard: working notes
 
 ## Meeting prep (Dec 17) — start here
-- **Slide deck:** "Vandy Pinboard: Comms meeting" (19 slides, private link sent to Leo). Recap (~8 min), questions (~18 min), next steps (~4 min). Every question slide shows side-by-side mockups and ends with one plain question. Clean test account only. Screenshots retaken Dec 16 (before the later Dec 16 changes like metal rank pills, the tier bar and the new tour); member count filled in (10 members, 9 active this week, as of Dec 16).
+- **Slide deck:** "Vandy Pinboard: Comms meeting", 26 slides (private link sent to Leo), screenshots retaken Dec 17. Part 1 highlights (Collect, Trade, Compete, Earn, the tour): each click reveals a point and rings that spot on the screenshot. Part 2 questions with side-by-side mockups. Part 3 ideas (seasons, challenges, four more). Then smaller questions and the owner / by-when table. Member count on slide 4: 10 members, 9 active this week.
 - **The questions, in order:**
   1. Art and branding: official art for every pin, the logo and an app icon (and by when)? Will they design the 15 award badges?
   2. Look and feel: today's navy/gold colors vs colors pulled from the pins, or an official palette? Keep Liquid Glass on iPhone, or one clean look for every phone?
