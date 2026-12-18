@@ -498,30 +498,34 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 12px">Season challenges</div>
 <div style="display:flex;flex-direction:column;gap:10px">
 <sc-for list="{{ homeChallenges }}" as="ch" hint-placeholder-count="2">
-<div data-g="card" style="display:flex;gap:13px;align-items:center;padding:14px 16px;border-radius:24px;background:{{ ch.bg }};box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05))">
-<div style="width:46px;height:46px;flex:none;border-radius:999px;background:{{ ch.iconBg }};color:{{ ch.iconFg }};display:flex;align-items:center;justify-content:center;box-shadow:{{ ch.iconRing }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ ch.iconD }}"></path></svg></div>
+<div style="display:flex;gap:13px;align-items:center;padding:12px 14px 12px 12px;border-radius:18px;background:var(--bg);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)">
+<div style="position:relative;width:42px;height:50px;flex:none"><svg viewBox="0 0 100 112" width="42" height="50" aria-hidden="true" style="display:block"><defs><linearGradient id="{{ ch.gid }}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{ ch.c1 }}"></stop><stop offset="1" stop-color="{{ ch.c2 }}"></stop></linearGradient></defs><path d="M14 4 L86 4 Q94 4 94 12 L94 104 L50 84 L6 104 L6 12 Q6 4 14 4Z" fill="#d8ad45"></path><path d="M18 11 L82 11 Q87 11 87 16 L87 92 L50 75 L13 92 L13 16 Q13 11 18 11Z" fill="url(#{{ ch.gid }})"></path></svg><div style="position:absolute;left:0;right:0;top:9px;text-align:center;font-family:'Caprasimo',serif;font-size:{{ ch.markSize }};line-height:1.2;color:#ffffff">{{ ch.count }}</div></div>
 <div style="flex:1;min-width:0">
-<div style="display:flex;align-items:baseline;gap:8px"><div style="flex:1;min-width:0;font-size:14.5px;font-weight:800;line-height:1.25">{{ ch.title }}</div><div style="flex:none;font-size:12px;font-weight:800;color:var(--gold-deep)">{{ ch.reward }}</div></div>
+<div style="font-family:'Caprasimo',serif;font-size:17px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ ch.title }}</div>
 <div style="font-size:12.5px;line-height:1.35;color:var(--ink2);margin-top:2px">{{ ch.desc }}</div>
-<div style="display:flex;align-items:center;gap:9px;margin-top:8px"><div style="flex:1;height:6px;border-radius:999px;background:var(--surface);overflow:hidden"><div style="height:100%;border-radius:999px;background:var(--gold);width:{{ ch.pctW }}"></div></div><div style="flex:none;font-size:11.5px;font-weight:800;color:var(--ink3)">{{ ch.count }}</div></div>
+<div style="display:flex;gap:4px;margin-top:8px"><sc-for list="{{ ch.steps }}" as="st" hint-placeholder-count="3"><div style="flex:1;height:7px;border-radius:2px;background:{{ st.bg }}"></div></sc-for></div>
 </div>
+<div style="flex:none;align-self:flex-start;font-family:'Caprasimo',serif;font-size:15px;color:var(--gold-deep);white-space:nowrap">{{ ch.reward }}</div>
 </div>
 </sc-for>
 </div>
 </sc-if>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 12px">Next pin drop</div>
 <sc-if value="{{ hasNextDrop }}" hint-placeholder-val="{{ false }}">
-<div onClick="{{ openDrops }}" data-g="card" style="display:flex;gap:14px;padding:16px;border-radius:26px;background:var(--card);cursor:pointer;box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05))">
-<div style="width:74px;height:74px;flex:none;border-radius:18px;overflow:hidden;background:var(--surface)">
-<sc-if value="{{ nextDropHasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ nextDropImg }}" alt="{{ nextDropName }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+<div onClick="{{ openDrops }}" style="position:relative;display:flex;align-items:stretch;min-height:92px;border-radius:18px;overflow:hidden;background:#16181c;color:#ffffff;cursor:pointer;box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.12))">
+<div style="width:76px;flex:none;background:var(--gold);color:#16181c;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0;border-right:2px dashed #16181c">
+<div style="font-size:11px;font-weight:900;letter-spacing:.14em">{{ dropMon }}</div>
+<div style="font-family:'Caprasimo',serif;font-size:32px;line-height:1">{{ dropDay }}</div>
+<div style="font-size:11px;font-weight:800;letter-spacing:.06em">{{ dropWd }}</div>
 </div>
-<div style="flex:1;min-width:0">
-<div style="display:inline-block;padding:2px 9px;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:9.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin-bottom:6px">{{ nextDropStatus }}</div>
-<div style="font-size:15px;font-weight:800;line-height:1.2">{{ nextDropName }}</div>
-<div style="font-size:12px;color:var(--ink2);margin-top:4px">{{ nextDropDate }} · {{ nextDropTime }}</div>
-<div style="font-size:12px;color:var(--ink4);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ nextDropPlace }}</div>
+<div style="flex:1;min-width:0;padding:12px 10px 12px 14px;display:flex;flex-direction:column;justify-content:center">
+<div style="font-size:10px;font-weight:900;letter-spacing:.16em;color:#f3d98a;white-space:nowrap">{{ dropTag }}</div>
+<div style="font-family:'Caprasimo',serif;font-size:20px;line-height:1.15;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ nextDropName }}</div>
+<div style="font-size:12px;color:rgba(255,255,255,.72);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ dropWhere }}</div>
 </div>
-<div style="align-self:center;font-size:18px;color:var(--ink5)">›</div>
+<div style="width:70px;height:70px;flex:none;align-self:center;margin-right:12px;border-radius:999px;overflow:hidden;border:3px solid #f3d98a;background:var(--surface)"><sc-if value="{{ nextDropHasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ nextDropImg }}" alt="{{ nextDropName }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
+<div aria-hidden="true" style="position:absolute;left:67px;top:-9px;width:18px;height:18px;border-radius:999px;background:var(--bg)"></div>
+<div aria-hidden="true" style="position:absolute;left:67px;bottom:-9px;width:18px;height:18px;border-radius:999px;background:var(--bg)"></div>
 </div>
 </sc-if>
 <sc-if value="{{ noNextDrop }}" hint-placeholder-val="{{ true }}">
@@ -2302,6 +2306,15 @@ Only you see this
 </sc-if>
 <sc-if value="{{ ccChFull }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;color:var(--ink3);margin:0 4px 22px">Two at a time. End one to add another.</div></sc-if>
 </sc-if>
+<sc-if value="{{ ccOnRanks }}" hint-placeholder-val="{{ false }}">
+<div data-g="card" style="padding:14px 16px;border-radius:20px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:14px">Season points each rank takes. Everyone starts at Bronze and ranks reset each season. Season points come from this season's pins, trades and gifts, and challenges.</div>
+<div data-g="card" style="background:var(--card);border-radius:20px;padding:6px 16px;margin-bottom:14px">
+<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line2)"><span style="flex:1"><span style="display:inline-block;padding:3px 11px;border-radius:999px;background:linear-gradient(116deg,#a86b38 0%,#e7b588 38%,#b9773f 55%,#8c5a2b 100%);color:#ffffff;font-size:12px;font-weight:800">Bronze</span></span><span style="font-size:13.5px;font-weight:700;color:var(--ink3)">Start</span></div>
+<sc-for list="{{ ccRankRows }}" as="rr" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line2)"><span style="flex:1"><span style="display:inline-block;padding:3px 11px;border-radius:999px;background:{{ rr.bg }};color:{{ rr.fg }};font-size:12px;font-weight:800">{{ rr.rank }}</span></span><input type="number" inputmode="numeric" min="1" value="{{ rr.val }}" onInput="{{ rr.onVal }}" aria-label="{{ rr.rank }} points" style="width:84px;height:40px;box-sizing:border-box;padding:0 12px;font:inherit;font-size:16px;text-align:right;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;outline:none"><span style="font-size:13px;color:var(--ink3)">pts</span></div></sc-for>
+</div>
+<button onClick="{{ saveRanks }}" style="width:100%;height:50px;border:none;border-radius:999px;background:{{ ccBtnBg }};color:{{ ccBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">Save rank goals</button>
+<button onClick="{{ resetRanks }}" data-g="glassbtn" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">Use the suggested goals</button>
+</sc-if>
 <sc-if value="{{ ccOnSeasons }}" hint-placeholder-val="{{ false }}">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:6px">Seasons</div>
 <div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px">{{ ccSeasonList }}</div>
@@ -2956,7 +2969,7 @@ function ghFetch(token, path, opts) {
 }
 function formatClub(d) {
   const one = x => Array.isArray(x) ? "[" + x.map(one).join(", ") + "]" : (x && typeof x === "object") ? "{" + Object.keys(x).map(k => JSON.stringify(k) + ": " + one(x[k])).join(", ") + "}" : JSON.stringify(x === undefined ? null : x);
-  const order = ["_help", "updated", "github", "seasons", "seasonDates", "pins", "awards", "challenges", "drops", "announcements"];
+  const order = ["_help", "updated", "github", "seasons", "seasonDates", "rankPoints", "pins", "awards", "challenges", "drops", "announcements"];
   const keys = order.filter(k => k in d).concat(Object.keys(d).filter(k => order.indexOf(k) === -1));
   const lines = keys.map(k => {
     const v = d[k];
@@ -3980,6 +3993,12 @@ class Component extends DCLogic {
       openDrops: () => this.setState({ dropsOpen: true }),
       closeDrops: () => this.setState({ dropsOpen: false }),
       nextDropName: np ? np.name : "", nextDropDate: next ? next.date : "",
+      // the ticket stub: month, day and weekday, then where and when on one line
+      ...(() => {
+        const m = next && /^(\d{4})-(\d{2})-(\d{2})$/.exec(next.isoDate || ""), d = m ? new Date(+m[1], +m[2] - 1, +m[3], 12) : null;
+        return { dropMon: d ? d.toLocaleDateString("en-US", { month: "short" }).toUpperCase() : "", dropDay: d ? String(d.getDate()) : "", dropWd: d ? d.toLocaleDateString("en-US", { weekday: "short" }).toUpperCase() : "",
+          dropTag: next && next.status === "live" ? "LIVE NOW" : "ADMIT ONE", dropWhere: next ? [next.time, next.place].filter(Boolean).join(" · ") : "" };
+      })(),
       nextDropPlace: next ? next.place : "", nextDropTime: next ? next.time : "",
       nextDropImg: np && np.img ? np.img : "", nextDropHasImg: !!(np && np.img),
       nextDropStatus: next ? label[next.status] : "",
@@ -4874,7 +4893,10 @@ class Component extends DCLogic {
     return {
       hasChallenges: chs.length > 0, chSeason: seasonName(CUR_SEASON),
       homeChallenges: chs.map(c => { const pr = this.challengeProgress(me, c); return {
-        title: c.title, desc: c.desc + (c.end < seasonEnd(c.season) ? " · ends " + shortDate(c.end - 1) : ""), reward: pr.done ? "Done · +" + c.pts + " pts" : "+" + c.pts + " pts",
+        title: c.title, desc: c.desc + (c.end < seasonEnd(c.season) ? " · ends " + shortDate(c.end - 1) : ""), reward: pr.done ? "✓ +" + c.pts : "+" + c.pts,
+        gid: "chp-" + c.key, c1: pr.done ? "#f3d98a" : "#e8655a", c2: pr.done ? "#b8901e" : "#8f1f1a", markSize: (pr.done ? "✓" : pr.cur + "/" + pr.tgt).length > 4 ? "11px" : (pr.done ? "✓" : pr.cur + "/" + pr.tgt).length > 3 ? "13px" : "18px",
+        // one step per item when it's a small count, otherwise ten equal steps
+        steps: Array.from({ length: Math.min(pr.tgt, 10) }, (_, k) => ({ bg: (k + 1) <= Math.round(pr.cur * Math.min(pr.tgt, 10) / pr.tgt) ? "var(--gold)" : "var(--surface)" })),
         count: pr.done ? "✓" : pr.cur + "/" + pr.tgt, pctW: (100 * pr.cur / pr.tgt).toFixed(1) + "%",
         bg: pr.done ? "var(--gold-tint3)" : "var(--card)", iconD: BADGE_ICON[c.icon] || BADGE_ICON.star,
         iconBg: pr.done ? "var(--gold)" : "var(--surface)", iconFg: pr.done ? "var(--on-gold)" : "var(--ink3)", iconRing: pr.done ? "inset 0 0 0 2px rgba(255,255,255,.45), 0 2px 6px rgba(150,110,20,.3)" : "none"
@@ -6076,18 +6098,38 @@ class Component extends DCLogic {
         const st = s.adm_stats || {}, nowT = Date.now();
         const running = challengesFor(CUR_SEASON, club).filter(c => nowT >= c.start && nowT < c.end).length;
         const upcoming = (club.drops || []).filter(d => d && d.status !== "past").length;
-        const IC = { news: "M3 11l18-5v12L3 14v-3zM11.6 16.8a3 3 0 1 1-5.8-1.6", drops: "M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z", pins: BADGE_ICON.pins, awards: BADGE_ICON.medal, chal: BADGE_ICON.flag, seasons: BADGE_ICON.season, members: "M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75", reports: "M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7", help: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01", team: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" };
+        const IC = { news: "M3 11l18-5v12L3 14v-3zM11.6 16.8a3 3 0 1 1-5.8-1.6", drops: "M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z", pins: BADGE_ICON.pins, awards: BADGE_ICON.medal, chal: BADGE_ICON.flag, seasons: BADGE_ICON.season, members: "M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75", reports: "M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7", help: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01", team: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z", ranks: "M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3" };
         const T = (k, label, sub, badge, tone) => ({ label, sub, pick: () => go(k), iconD: IC[k], hasBadge: !!badge, badge: badge || "", iconBg: tone === "gold" ? "var(--gold-tint2)" : tone === "blue" ? "var(--blue-tint2)" : "var(--surface)", iconFg: tone === "gold" ? "var(--gold-deep)" : tone === "blue" ? "var(--navy-fg)" : "var(--ink2)" });
         const groups = [
           { title: "Post", items: [T("news", "News", "Announcements and alerts", 0, "gold"), T("drops", "Drops", upcoming ? upcoming + " upcoming" : "Schedule a pin drop", 0, "gold")] },
-          { title: "Club content", items: [T("pins", "Pins", (club.pins || []).length + " pins", 0, "blue"), T("chal", "Challenges", running ? running + " running" : "None running", 0, "blue"), T("awards", "Awards", (club.awards || []).length + " awards", 0, "blue"), T("seasons", "Seasons", seasonName(CUR_SEASON), 0, "blue")] }
+          { title: "Club content", items: [T("pins", "Pins", (club.pins || []).length + " pins", 0, "blue"), T("chal", "Challenges", running ? running + " running" : "None running", 0, "blue"), T("awards", "Awards", (club.awards || []).length + " awards", 0, "blue"), T("seasons", "Seasons", seasonName(CUR_SEASON), 0, "blue"), T("ranks", "Ranks", "Pin Warrior at " + (RANKS[0] || [50])[0] + " pts", 0, "blue")] }
         ];
         if (API) groups.push({ title: "People", items: [T("members", "Members", st.members != null ? st.members + " members" : "Who's joined", 0), T("reports", "Reports", "Flagged messages", st.openReports || 0), T("help", "Help", "Member questions", st.helpWaiting || 0), T("team", "Team", "Officers and access", 0)] });
         else groups.push({ title: "People", items: [T("team", "Team", "Officers and access", 0)] });
-        const names = { news: "News", drops: "Drops", pins: "Pins", chal: "Challenges", awards: "Awards", seasons: "Seasons", members: "Members", reports: "Reports", help: "Help", team: "Team" };
+        const names = { news: "News", drops: "Drops", pins: "Pins", chal: "Challenges", awards: "Awards", seasons: "Seasons", ranks: "Ranks", members: "Members", reports: "Reports", help: "Help", team: "Team" };
         return { ccGroups: groups, ccOnHome: !names[tab], ccInSection: !!names[tab], ccSecTitle: names[tab] || "", ccGoHome: () => this.setState({ ccTab: "home", ccError: "", ccConfirm: null }) };
       })(),
-      ccOnNews: tab === "news", ccOnDrops: tab === "drops", ccOnPins: tab === "pins", ccOnChal: tab === "chal", ccOnSeasons: tab === "seasons", ccOnAwards: tab === "awards", ccOnTeam: tab === "team",
+      ccOnNews: tab === "news", ccOnDrops: tab === "drops", ccOnPins: tab === "pins", ccOnChal: tab === "chal", ccOnSeasons: tab === "seasons", ccOnAwards: tab === "awards", ccOnRanks: tab === "ranks",
+      // Ranks: the season points each rank takes (saved in club.json "rankPoints")
+      ...(() => {
+        const ORDER = ["Silver", "Gold", "Platinum", "Diamond", "Pin Warrior"], DEF = { "Silver": 5, "Gold": 12, "Platinum": 22, "Diamond": 35, "Pin Warrior": 50 };
+        const saved = Object.assign({}, DEF, club.rankPoints || {}), draft = s.rkDraft || saved;
+        return {
+          ccRankRows: ORDER.map(r => ({ rank: r, bg: RANK_BG[r], fg: RANK_COLOR[r], val: String(draft[r] ?? ""), onVal: e => this.setState({ rkDraft: Object.assign({}, draft, { [r]: e.target.value }), ccError: "" }) })),
+          ccRankChanged: !!s.rkDraft,
+          saveRanks: () => {
+            if (busy) return;
+            const out = {}; let prev = 0;
+            for (const r of ORDER) {
+              const v = Math.round(Number(draft[r]));
+              if (!isFinite(v) || v <= prev) return fail(r + " needs more points than the rank below it.");
+              out[r] = prev = v;
+            }
+            this.ccSave(d => { d.rankPoints = out; }, "Rank goals: " + ORDER.map(r => r + " " + out[r]).join(", ")).then(() => this.setState({ rkDraft: null })).catch(() => {});
+          },
+          resetRanks: () => this.setState({ rkDraft: Object.assign({}, DEF), ccError: "" })
+        };
+      })(), ccOnTeam: tab === "team",
       ccHasServer: !!API, ccNoServerNote: !API,
       ccOnMembers: tab === "members", ccOnReports: tab === "reports", ccOnHelp: tab === "help",
       admLoading: !!s.admLoading,
