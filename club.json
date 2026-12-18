@@ -1,6 +1,6 @@
 {
   "_help": "Edit this file to update the app for everyone. Guide: see README.md, section 'Updating club content'.",
-  "updated": "2026-12-18T07:34:17.280Z",
+  "updated": "2026-12-18T07:34:25.672Z",
   "seasons": ["Spring 2027", "Fall 2026", "Spring 2026", "Fall 2025"],
   "seasonDates": {"Fall 2025": ["2025-08-20", "2025-12-13"], "Spring 2026": ["2026-01-19", "2026-05-08"], "Fall 2026": ["2026-08-26", "2026-12-19"], "Spring 2027": ["2027-01-11", "2027-05-14"], "Fall 2027": ["2027-08-25", "2027-12-18"], "Spring 2028": ["2028-01-10", "2028-05-12"], "Fall 2028": ["2028-08-23", "2028-12-16"], "Spring 2029": ["2029-01-08", "2029-05-11"]},
   "pins": [
@@ -81,7 +81,6 @@
     {"id": "a1797383577958", "mark": "B", "name": "Bookworm", "description": "For the readers and writers", "rule": {"type": "pins", "pins": ["southern-festival-books-2025", "southern-festival-books-2026", "writing-studio"]}, "icon": "book", "customDescription": true},
     {"id": "sq3", "mark": "3", "name": "Acorn Down", "icon": "acorn", "description": "Own 3 of these 9 pins", "rule": {"type": "pins", "pins": ["first-day-of-class", "institute-national-security", "nyc-launch-party", "turkey-toss", "rand-cookie", "class-of-2030", "staff-advisory-council", "family-weekend-songwriters", "fall-2026-semester"], "value": 3}},
     {"id": "sq6", "mark": "6", "name": "Aw Nuts!", "icon": "acorn", "description": "Own 6 of these 9 pins", "rule": {"type": "pins", "pins": ["first-day-of-class", "institute-national-security", "nyc-launch-party", "turkey-toss", "rand-cookie", "class-of-2030", "staff-advisory-council", "family-weekend-songwriters", "fall-2026-semester"], "value": 6}},
-    {"id": "sqall", "mark": "K", "name": "Squirrel King", "icon": "acorn", "description": "Own every squirrel pin", "rule": {"type": "pins", "pins": ["first-day-of-class", "institute-national-security", "nyc-launch-party", "turkey-toss", "rand-cookie", "class-of-2030", "staff-advisory-council", "family-weekend-songwriters", "fall-2026-semester"]}},
     {"id": "love", "mark": "L", "name": "I Heart VU", "icon": "heart", "description": "Own all 8 of these pins", "rule": {"type": "pins", "pins": ["home-sweet-home", "vandy-cares", "nyc-launch-party", "housing", "dare-to-espresso", "2026-graduation", "get-connected", "reunion-homecoming-2026"]}},
     {"id": "tree", "mark": "T", "name": "Tree Hugger", "icon": "leaf", "description": "Own every plant pin", "rule": {"type": "pins", "pins": ["arbor-day", "dare-to-grow", "aava", "move-crew", "basic-sciences-10"]}},
     {"id": "sight", "mark": "S", "name": "Sightseer", "icon": "globe", "description": "Own every travel and places pin", "rule": {"type": "pins", "pins": ["nyc-launch-party", "study-abroad", "new-york-grand-opening-nasdaq", "volleyball-anchor-down-midtown", "get-connected", "parking-services"]}},
