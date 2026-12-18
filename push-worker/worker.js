@@ -284,6 +284,11 @@ export class Club {
     try { q(`ALTER TABLE swaps ADD COLUMN to_ok INTEGER DEFAULT 0`); } catch (e) {}
     try { q(`ALTER TABLE users ADD COLUMN officer INTEGER DEFAULT 0`); } catch (e) {}
     try { q(`ALTER TABLE users ADD COLUMN ref TEXT`); } catch (e) {}  // who invited them (their invite link)
+    // membership number: given once at sign-up and never reused (accounts from before this get numbers in the order they joined)
+    try { q(`ALTER TABLE users ADD COLUMN member_no INTEGER`); } catch (e) {}
+    { const todo = [...q(`SELECT id FROM users WHERE member_no IS NULL AND deleted = 0 ORDER BY created, id`)];
+      let n = ([...q(`SELECT MAX(member_no) AS n FROM users`)][0] || {}).n || 0;
+      todo.forEach(r => this.sql.exec(`UPDATE users SET member_no = ? WHERE id = ?`, ++n, r.id)); }
     q(`CREATE TABLE IF NOT EXISTS chdone (uid TEXT, ch TEXT, at INTEGER, PRIMARY KEY (uid, ch))`);  // season challenges finished
     // pins someone got that were on their want list, recorded when a swap completes (gift = nothing came back)
     // everyone's board at the moment a season ended, so its final standings stay fixed
@@ -309,15 +314,7 @@ export class Club {
     const verified = !!u.verified;
     return { id: u.id, name: u.name, handle: u.handle, classYear: u.class_year, instagram: u.instagram || "", favoritePin: u.fav || null,
       owned: parse(u.owned, []), wants: parse(u.wants, []), extras: parse(u.extras, []), extraCounts: parse(u.counts, {}), verified, officer: !!u.officer, updated: u.updated,
-      joined: u.created, memberNo: this.memberNo(u.id) };
-  }
-  // Membership numbers: the order people joined (deleted accounts keep their number, so nobody's changes).
-  memberNo(id) {
-    if (!this._mn || Date.now() - this._mnAt > 60000 || !(id in this._mn)) {
-      const m = {}; this.rows("SELECT id FROM users ORDER BY created, id").forEach((r, i) => { m[r.id] = i + 1; });
-      this._mn = m; this._mnAt = Date.now();
-    }
-    return this._mn[id] || 0;
+      joined: u.created, memberNo: u.member_no || 0 };
   }
   privateUser(u) { return Object.assign(this.publicUser(u), { email: u.email, history: parse(u.history, []), traded: (this.tradeCounts()[u.id] || 0), tradeTimes: this._tcTimes[u.id] || [], invites: this.inviteCounts()[u.id] || 0, chDone: this.chDoneFor(u.id) }); }
   // Trade points: each completed swap or gift earns 1 point for every person who gave at least one pin in it.
@@ -673,6 +670,7 @@ export class Club {
                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, id, email, await this.hashPw(pwKey, salt), salt, p.name, p.handle, p.classYear,
           bf.instagram, bf.fav, bf.owned, bf.wants, bf.extras, bf.counts, bf.history, t, t, t);
         if (verified) this.run("UPDATE users SET verified = 1 WHERE id = ?", id);
+        this.run("UPDATE users SET member_no = (SELECT COALESCE(MAX(member_no), 0) + 1 FROM users) WHERE id = ?", id);
         // who invited them: their invite link, or the @handle they typed
         const refId = str(body.ref, 20), refH = str(body.refHandle, 40).replace(/^@?/, "@").toLowerCase();
         const inviter = (refId && this.row("SELECT id FROM users WHERE id = ? AND deleted = 0", refId)) || (refH.length > 1 && this.row("SELECT id FROM users WHERE lower(handle) = ? AND deleted = 0", refH));
