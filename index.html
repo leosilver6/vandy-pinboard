@@ -502,7 +502,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </div>
 </sc-if>
 <sc-if value="{{ hasChallenges }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;align-items:baseline;justify-content:space-between;margin:22px 0 12px"><div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Season challenges</div><div style="font-size:12px;font-weight:700;color:var(--ink4)">{{ chSeason }}</div></div>
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 12px">Season challenges</div>
 <div style="display:flex;flex-direction:column;gap:10px">
 <sc-for list="{{ homeChallenges }}" as="ch" hint-placeholder-count="2">
 <div data-g="card" style="display:flex;gap:13px;align-items:center;padding:14px 16px;border-radius:24px;background:{{ ch.bg }};box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05))">
@@ -836,7 +836,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </sc-if>
 </div>
 
-<button onClick="{{ openCompare }}" data-g="glassbtn" style="width:100%;height:46px;margin-top:12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">Swap in person</button>
+<button onClick="{{ openCompare }}" data-g="glassbtn" style="width:100%;height:46px;margin-top:12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">Compare boards with someone nearby</button>
 
 <sc-if value="{{ hasPerfect }}" hint-placeholder-val="{{ false }}">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 10px">Perfect swaps</div>
@@ -946,9 +946,13 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="padding:0 max(20px, calc((100% - 700px) / 2));animation:vpTabIn .16s linear both">
 <div data-g="hero" style="background:var(--navy);color:#ffffff;border-radius:28px;padding:18px 18px 16px;margin-bottom:16px;box-shadow:var(--sh-hero, 0 6px 18px rgba(22,34,44,.18))">
 <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+<div style="position:relative;flex:none">
 <div style="width:66px;height:66px;flex:none;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.12);color:#ffffff;display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:26px;box-shadow:0 0 0 3px var(--gold)">
 <sc-if value="{{ profHasAvatar }}" hint-placeholder-val="{{ false }}"><img src="{{ profAvatar }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
 <sc-if value="{{ profNoAvatar }}" hint-placeholder-val="{{ true }}"><span>{{ profInitial }}</span></sc-if>
+</div>
+<sc-if value="{{ myHasMedal }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openMyMedals }}" aria-label="Season finishes" style="position:absolute;right:-6px;bottom:-6px;width:28px;height:28px;padding:0;border:2px solid var(--navy);border-radius:999px;background:{{ myMedalBg }};color:{{ myMedalFg }};font-family:'Caprasimo',serif;font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.35)">{{ myMedalN }}</button>
+<sc-if value="{{ myMedalMulti }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;right:-12px;top:-5px;min-width:20px;height:18px;padding:0 4px;border-radius:999px;background:#ffffff;color:var(--navy);font-size:10.5px;font-weight:800;line-height:18px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.3);pointer-events:none">×{{ myMedalCount }}</span></sc-if></sc-if>
 </div>
 <div style="flex:1;min-width:0">
 <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><div style="font-family:'Caprasimo',serif;font-size:23px;line-height:1.05">{{ profName }}</div><sc-if value="{{ profOfficer }}" hint-placeholder-val="{{ false }}"><span style="flex:none;padding:1px 7px;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase">Admin</span></sc-if></div>
@@ -958,9 +962,9 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <button onClick="{{ toggleEdit }}" style="flex:none;align-self:flex-start;height:32px;padding:0 13px;border:none;border-radius:999px;background:rgba(255,255,255,.14);color:#ffffff;font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">Edit</button>
 </div>
 <div style="display:flex;gap:8px;margin-bottom:14px">
+<div style="flex:1;background:rgba(255,255,255,.1);border-radius:18px;padding:12px 8px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">{{ profOwned }}</div><div style="font-size:11.5px;color:rgba(255,255,255,.65);margin-top:5px">Official</div></div>
+<div style="flex:1;background:rgba(255,255,255,.1);border-radius:18px;padding:12px 8px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">{{ profSecret }}</div><div style="font-size:11.5px;color:rgba(255,255,255,.65);margin-top:5px">Secret</div></div>
 <div style="flex:1;background:rgba(255,255,255,.1);border-radius:18px;padding:12px 8px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">#{{ profPlace }}</div><div style="font-size:11.5px;color:rgba(255,255,255,.65);margin-top:5px">Rank</div></div>
-<div style="flex:1;background:rgba(255,255,255,.1);border-radius:18px;padding:12px 8px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">{{ profOwned }}/{{ profTotal }}</div><div style="font-size:11.5px;color:rgba(255,255,255,.65);margin-top:5px">Official</div></div>
-<div style="flex:1;background:rgba(255,255,255,.1);border-radius:18px;padding:12px 8px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">{{ profSecret }}/{{ profSecretTotal }}</div><div style="font-size:11.5px;color:rgba(255,255,255,.65);margin-top:5px">Secret</div></div>
 <div onClick="{{ openPoints }}" style="cursor:pointer;flex:1;background:var(--gold);color:var(--on-gold);border-radius:18px;padding:12px 8px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">{{ profScore }}</div><div style="font-size:11.5px;color:rgba(22,24,28,.7);margin-top:5px">Points</div></div>
 </div>
 <div style="font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55);margin:0 2px 8px">{{ profSeason }}</div>
@@ -1180,7 +1184,10 @@ Only you see this
 <div style="font-size:13px;color:var(--ink4);margin-top:3px">{{ detailHandle }}{{ detailClass }}</div>
 <sc-if value="{{ detailHasInsta }}" hint-placeholder-val="{{ false }}"><a href="{{ detailInstaUrl }}" target="_blank" rel="noopener" style="display:inline-block;font-size:13px;font-weight:700;color:var(--gold-deep);margin-top:3px;text-decoration:none">{{ detailInsta }}</a></sc-if>
 </div>
+<div style="flex:none;display:flex;flex-direction:column;align-items:center;gap:7px">
+<sc-if value="{{ detailHasMedal }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openDetailMedals }}" aria-label="Season finishes" style="position:relative;width:26px;height:26px;padding:0;border:none;border-radius:999px;background:{{ detailMedalBg }};color:{{ detailMedalFg }};font-family:'Caprasimo',serif;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 4px rgba(22,24,28,.3)">{{ detailMedalN }}</button></sc-if>
 <div style="flex:none;padding:5px 12px;border-radius:999px;background:{{ detailRankBg }};color:{{ detailRankFg }};font-size:12px;font-weight:800">{{ detailRank }}</div>
+</div>
 </div>
 
 <div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:12px">
@@ -1348,7 +1355,7 @@ Only you see this
 </sc-if>
 
 <sc-if value="{{ pinSecret }}" hint-placeholder-val="{{ false }}">
-<div style="padding:12px 15px;border-radius:20px;background:var(--navy);color:var(--blue-tint3);font-size:12.5px;line-height:1.45;margin-bottom:14px">Secret pin · bonus points</div>
+<div style="padding:12px 15px;border-radius:20px;background:var(--navy);color:var(--blue-tint3);font-size:12.5px;line-height:1.45;margin-bottom:14px">Secret pin · usually rarer, so worth more points</div>
 </sc-if>
 
 <div style="display:flex;gap:10px;margin-bottom:14px">
@@ -1992,6 +1999,21 @@ Only you see this
 </div><div style="font-size:12.5px;font-weight:800;line-height:1.2;text-align:center">{{ mb.name }}</div></div></sc-for>
 </div>
 <button onClick="{{ closeMemberAwards }}" data-g="glassbtn" style="width:100%;height:48px;margin-top:24px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Close</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ medalSheetOn }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;z-index:41">
+<div onClick="{{ closeMedals }}" data-g="veil" style="position:absolute;inset:0;background:rgba(22,24,28,.44);animation:vpVeil .3s ease both"></div>
+<div data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;max-height:80%;overflow-y:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 24px 30px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
+<div style="width:42px;height:4.5px;border-radius:999px;background:var(--line);margin:0 auto 18px"></div>
+<div style="font-family:'Caprasimo',serif;font-size:25px;line-height:1.1">{{ medalTitle }}</div>
+<div style="font-size:13px;color:var(--ink3);margin:5px 0 14px">Top 3 season finishes</div>
+<div data-g="card" style="background:var(--card);border-radius:20px;padding:4px 16px;margin-bottom:18px">
+<sc-for list="{{ medalList }}" as="md" hint-placeholder-count="2"><div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line2)"><span style="width:30px;height:30px;flex:none;border-radius:999px;background:{{ md.bg }};color:{{ md.fg }};font-family:'Caprasimo',serif;font-size:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 4px rgba(22,24,28,.25)">{{ md.n }}</span><div style="flex:1;font-size:14.5px;font-weight:700">{{ md.place }}</div><div style="font-size:13px;color:var(--ink3)">{{ md.season }}</div></div></sc-for>
+</div>
+<button onClick="{{ closeMedals }}" data-g="glassbtn" style="width:100%;height:48px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Close</button>
 </div>
 </div>
 </sc-if>
@@ -3498,6 +3520,37 @@ class Component extends DCLogic {
     const done = this.online() ? !!(rec && rec[ch.key]) : (cur >= tgt && Date.now() < ch.end);
     return { cur: done ? tgt : Math.min(cur, tgt), tgt, done, live: Date.now() >= ch.start && Date.now() < ch.end };
   }
+  // Top-3 season finishes, from locked (frozen) seasons only, starting with Spring 2027.
+  medalsFor(person) {
+    const from = seasonStart("Spring 2027"), out = [];
+    SEASONS.forEach(y => {
+      if (seasonStart(y) < from || !(this.state.finals || {})[y]) return;
+      const r = this.board(y, "score").find(x => person.isMe ? x.person.isMe : x.person.id === person.id);
+      if (r && r.place <= 3 && r.s.score > 0) out.push({ season: y, place: r.place });
+    });
+    return out;
+  }
+  medalLook(place) {
+    const c = { 1: ["#fff1bf", "#d8ad45", "#8f6a14", "#3e2f05"], 2: ["#ffffff", "#c9d0d7", "#7c8792", "#2a2e33"], 3: ["#f6d2ad", "#c27d47", "#7a4420", "#2f1706"] }[place] || [];
+    return { bg: "radial-gradient(circle at 35% 30%, " + c[0] + ", " + c[1] + " 55%, " + c[2] + ")", fg: c[3] };
+  }
+  medalVals() {
+    const s = this.state, ord = n => n + (["th", "st", "nd", "rd"][n] || "th");
+    const best = list => list.slice().sort((a, b) => a.place - b.place || seasonStart(b.season) - seasonStart(a.season))[0];
+    const mine = this.medalsFor(this.me()), mb = best(mine);
+    const who = s.medalsFor === "me" ? this.me() : this.everyone().find(p => p.id === s.medalsFor);
+    const det = s.viewId ? this.everyone().find(p => p.id === s.viewId) : null, dl = det && !det.isMe ? this.medalsFor(det) : [], db = best(dl);
+    const list = who ? this.medalsFor(who).sort((a, b) => seasonStart(b.season) - seasonStart(a.season)) : [];
+    return {
+      myHasMedal: !!mb, myMedalN: mb ? mb.place : "", myMedalBg: mb ? this.medalLook(mb.place).bg : "", myMedalFg: mb ? this.medalLook(mb.place).fg : "",
+      myMedalMulti: mine.length > 1, myMedalCount: mine.length, openMyMedals: () => this.setState({ medalsFor: "me" }),
+      detailHasMedal: !!db, detailMedalN: db ? db.place : "", detailMedalBg: db ? this.medalLook(db.place).bg : "", detailMedalFg: db ? this.medalLook(db.place).fg : "",
+      openDetailMedals: () => this.setState({ medalsFor: det.id }),
+      medalSheetOn: !!who && list.length > 0, medalTitle: who ? (who.isMe ? "Your medals" : who.name.split(" ")[0] + "’s medals") : "",
+      medalList: list.map(m => Object.assign({ n: m.place, place: ord(m.place) + " place", season: m.season }, this.medalLook(m.place))),
+      closeMedals: () => this.setState({ medalsFor: null })
+    };
+  }
   // the board a season's standings use: once a season has ended, the copy the server kept at its end
   boardFor(person, year) {
     const f = year !== "Overall" && (this.state.finals || {})[year];
@@ -3820,11 +3873,11 @@ class Component extends DCLogic {
         pick: () => this.setState({ ownFilter: f })
       })),
       collEmpty: pool.length === 0,
-      seasonLabel: s.year === "Overall" ? "All years" : seasonName(s.year), seasonVal: s.year,
-      seasonOpts: YEARS.map(y => ({ v: y, label: y === "Overall" ? "All years" : seasonName(y) })),
+      seasonLabel: s.year === "Overall" ? "All time" : seasonName(s.year), seasonVal: s.year,
+      seasonOpts: YEARS.map(y => ({ v: y, label: y === "Overall" ? "All time" : seasonName(y) })),
       onSeason: e => this.setState({ year: e.target.value }),
       yearChips: YEARS.map(y => ({
-        label: y === "Overall" ? "All years" : y,
+        label: y === "Overall" ? "All time" : y,
         bg: s.year === y ? "var(--card)" : "transparent",
         fg: s.year === y ? "var(--ink)" : "var(--ink3)",
         pick: () => this.setState({ year: y })
@@ -4328,7 +4381,7 @@ class Component extends DCLogic {
     });
     // a badge for how you finished each season (once its final standings are locked), only if you scored
     SEASONS.forEach(y => {
-      if (!(this.state.finals || {})[y]) return;
+      if (!(this.state.finals || {})[y] || seasonStart(y) < seasonStart("Spring 2027")) return;
       const rows = this.board(y, "score"), r = rows.find(x => x.person.id === P.id || (x.person.isMe && me));
       if (!r || r.s.score <= 0) return;
       const short = (/^(Fall|Spring) /.test(y) ? y.charAt(0) : "") + "’" + y.slice(-2);
@@ -6370,7 +6423,7 @@ class Component extends DCLogic {
     return {
       cmpOpen: !!s.cmpOpen,
       cmpShow: stage === "show", cmpScan: stage === "scan", cmpResult: stage === "result" && !!o,
-      cmpTitle: stage === "result" && o ? "You and " + o.name : "Swap in person",
+      cmpTitle: stage === "result" && o ? "You and " + o.name : "Compare boards",
       cmpQr: s.cmpQr || "", cmpHasQr: !!s.cmpQr, cmpNoQr: !s.cmpQr,
       cmpMyName: s.displayName || "You",
       cmpMySummary: wants.length + " looking for · " + extras.reduce((n, id) => n + ((s.extraCounts || {})[id] || 1), 0) + " extras",
@@ -6526,7 +6579,7 @@ class Component extends DCLogic {
       pinStatusBg: have ? "var(--gold)" : "var(--surface)",
       pinStatusFg: have ? "var(--on-gold)" : "var(--ink3)",
       ...(() => { const r = rarityTable(this.everyone())[p.id] || { tier: TIERS[2], pts: 3, share: 0 }; return {
-        pinRarity: r.pts + " pt" + (r.pts === 1 ? "" : "s"), pinRarityLabel: r.tier.key + (r.live ? "" : " · settling"),
+        pinRarity: r.pts + " pt" + (r.pts === 1 ? "" : "s"), pinRarityLabel: r.tier.key + (r.live ? "" : " · may change"),
         pinTierBg: r.tier.ring + "1f", pinTierFg: r.tier.key === "Common" ? "var(--ink3)" : r.tier.ring,
         pinHolderPct: Math.round(r.share * 100) }; })(),
       pinHolders: count, pinBoardCount: total,
@@ -6744,7 +6797,7 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    return Object.assign({}, this.modeVals(), this.extraVals(), this.settingsVals(), this.pinVals(), this.notifVals(), this.challengeVals(), this.revealVals(), this.historyVals(), this.authVals(), this.appVals(), this.collVals(), this.leadVals(), this.tradeVals(), this.profileVals(), this.detailVals(), this.dropsVals(), this.swapVals(), this.dmVals(), this.wantVals(), this.compareVals(), this.shareVals(), this.ccVals(), this.backupVals(), this.pushVals(), this.netVals(), this.tourVals(), this.changePwVals(), { inviteFriends: () => this.inviteFriends(), fewMembers: OTHERS.length < 10 });
+    return Object.assign({}, this.modeVals(), this.extraVals(), this.settingsVals(), this.pinVals(), this.notifVals(), this.challengeVals(), this.revealVals(), this.medalVals(), this.historyVals(), this.authVals(), this.appVals(), this.collVals(), this.leadVals(), this.tradeVals(), this.profileVals(), this.detailVals(), this.dropsVals(), this.swapVals(), this.dmVals(), this.wantVals(), this.compareVals(), this.shareVals(), this.ccVals(), this.backupVals(), this.pushVals(), this.netVals(), this.tourVals(), this.changePwVals(), { inviteFriends: () => this.inviteFriends(), fewMembers: OTHERS.length < 10 });
   }
 }
 </script>
