@@ -87,9 +87,6 @@
     {"id": "ch-mxs419ze", "lib": "extras3", "season": "Fall 2026", "title": "Open for Business", "desc": "List 3 extras to trade", "type": "extras", "n": 3, "pts": 2, "icon": "swaps", "pin": null, "start": 1797545258186, "end": 1798754858186}
   ],
   "drops": [],
-  "announcements": [
-    {"id": "n1797293552825", "date": "2026-12-14", "title": "New Pins Updated", "body": "In this test version I have added some place holders for new pins. I am also testing announcements. Thank you :)", "push": true},
-    {"id": "n1797534266723", "date": "2026-12-17", "title": "Test Pin Drop", "body": "", "push": true}
-  ],
+  "announcements": [],
   "push": "https://pinboard-push.vandypinboard.workers.dev"
 }
