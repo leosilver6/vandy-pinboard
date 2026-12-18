@@ -498,7 +498,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 12px">Season challenges</div>
 <div style="display:flex;flex-direction:column;gap:10px">
 <sc-for list="{{ homeChallenges }}" as="ch" hint-placeholder-count="2">
-<div style="display:flex;gap:13px;align-items:center;padding:12px 14px 12px 12px;border-radius:18px;background:var(--bg);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)">
+<div style="display:flex;gap:13px;align-items:center;padding:12px 14px 12px 12px;border-radius:18px;background:var(--bg);border:1.5px solid var(--ink);box-shadow:2px 2px 0 rgba(22,24,28,.55)">
 <div style="position:relative;width:42px;height:50px;flex:none"><svg viewBox="0 0 100 112" width="42" height="50" aria-hidden="true" style="display:block"><defs><linearGradient id="{{ ch.gid }}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{ ch.c1 }}"></stop><stop offset="1" stop-color="{{ ch.c2 }}"></stop></linearGradient></defs><path d="M14 4 L86 4 Q94 4 94 12 L94 104 L50 84 L6 104 L6 12 Q6 4 14 4Z" fill="#d8ad45"></path><path d="M18 11 L82 11 Q87 11 87 16 L87 92 L50 75 L13 92 L13 16 Q13 11 18 11Z" fill="url(#{{ ch.gid }})"></path></svg><div style="position:absolute;left:0;right:0;top:9px;text-align:center;font-family:'Caprasimo',serif;font-size:{{ ch.markSize }};line-height:1.2;color:#ffffff">{{ ch.count }}</div></div>
 <div style="flex:1;min-width:0">
 <div style="font-family:'Caprasimo',serif;font-size:17px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ ch.title }}</div>
@@ -512,21 +512,21 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </sc-if>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 12px">Next pin drop</div>
 <sc-if value="{{ hasNextDrop }}" hint-placeholder-val="{{ false }}">
-<div onClick="{{ openDrops }}" style="position:relative;display:flex;align-items:stretch;min-height:92px;border-radius:18px;overflow:hidden;background:#16181c;color:#ffffff;cursor:pointer;box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.12))">
+<div onClick="{{ openDropDetail }}" style="position:relative;display:flex;align-items:stretch;min-height:96px;border-radius:18px;overflow:hidden;background:#16181c;color:#ffffff;cursor:pointer;filter:drop-shadow(0 3px 8px rgba(22,24,28,.16));-webkit-mask:radial-gradient(circle 9px at 77px 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 9px at 77px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;mask:radial-gradient(circle 9px at 77px 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 9px at 77px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat">
 <div style="width:76px;flex:none;background:var(--gold);color:#16181c;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0;border-right:2px dashed #16181c">
 <div style="font-size:11px;font-weight:900;letter-spacing:.14em">{{ dropMon }}</div>
 <div style="font-family:'Caprasimo',serif;font-size:32px;line-height:1">{{ dropDay }}</div>
 <div style="font-size:11px;font-weight:800;letter-spacing:.06em">{{ dropWd }}</div>
 </div>
-<div style="flex:1;min-width:0;padding:12px 10px 12px 14px;display:flex;flex-direction:column;justify-content:center">
+<div style="flex:1;min-width:0;padding:11px 10px 11px 14px;display:flex;flex-direction:column;justify-content:center">
 <div style="font-size:10px;font-weight:900;letter-spacing:.16em;color:#f3d98a;white-space:nowrap">{{ dropTag }}</div>
-<div style="font-family:'Caprasimo',serif;font-size:20px;line-height:1.15;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ nextDropName }}</div>
-<div style="font-size:12px;color:rgba(255,255,255,.72);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ dropWhere }}</div>
+<div style="font-family:'Caprasimo',serif;font-size:{{ dropNameSize }};line-height:1.12;margin-top:3px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ nextDropName }}</div>
+<div style="font-size:11.5px;line-height:1.35;color:rgba(255,255,255,.75);margin-top:4px">{{ nextDropTime }}</div>
+<div style="font-size:11.5px;line-height:1.35;color:rgba(255,255,255,.75);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ nextDropPlace }}</div>
 </div>
-<div style="width:70px;height:70px;flex:none;align-self:center;margin-right:12px;border-radius:999px;overflow:hidden;border:3px solid #f3d98a;background:var(--surface)"><sc-if value="{{ nextDropHasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ nextDropImg }}" alt="{{ nextDropName }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
-<div aria-hidden="true" style="position:absolute;left:67px;top:-9px;width:18px;height:18px;border-radius:999px;background:var(--bg)"></div>
-<div aria-hidden="true" style="position:absolute;left:67px;bottom:-9px;width:18px;height:18px;border-radius:999px;background:var(--bg)"></div>
+<div style="width:64px;height:64px;flex:none;align-self:center;margin-right:12px;border-radius:999px;overflow:hidden;border:3px solid #f3d98a;background:var(--surface)"><sc-if value="{{ nextDropHasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ nextDropImg }}" alt="{{ nextDropName }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
 </div>
+<button onClick="{{ openDrops }}" style="display:block;margin:8px 0 0 auto;border:none;background:none;padding:2px 4px;font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;color:var(--gold-deep);cursor:pointer">All drops →</button>
 </sc-if>
 <sc-if value="{{ noNextDrop }}" hint-placeholder-val="{{ true }}">
 <a href="https://groupme.com/join_group/113953985/wTyqZvW5" target="_blank" rel="noopener" data-g="card" style="display:flex;gap:14px;align-items:center;padding:16px;border-radius:26px;background:var(--card);color:var(--ink);text-decoration:none;box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05))">
@@ -1992,6 +1992,38 @@ Only you see this
 </div>
 </sc-if>
 
+<sc-if value="{{ ddOn }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;z-index:44">
+<div onClick="{{ closeDropDetail }}" data-g="veil" style="position:absolute;inset:0;background:rgba(22,24,28,.44);animation:vpVeil .3s ease both"></div>
+<div data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;max-height:90%;overflow-y:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 24px 30px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
+<div style="width:42px;height:4.5px;border-radius:999px;background:var(--line);margin:0 auto 18px"></div>
+<div style="display:flex;gap:14px;align-items:center;margin-bottom:16px">
+<div style="width:86px;height:86px;flex:none;border-radius:999px;overflow:hidden;border:3px solid #f3d98a;background:var(--surface)"><sc-if value="{{ ddHasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ ddImg }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
+<div style="flex:1;min-width:0">
+<div style="font-size:10.5px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep)">{{ ddTag }}</div>
+<div style="font-family:'Caprasimo',serif;font-size:24px;line-height:1.1;margin-top:3px;overflow-wrap:anywhere">{{ ddName }}</div>
+</div>
+</div>
+<div data-g="card" style="background:var(--card);border-radius:20px;padding:4px 16px;margin-bottom:14px">
+<div style="display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line2)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold-deep)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"></path></svg><div style="font-size:14px;font-weight:700;line-height:1.4">{{ ddWhen }}</div></div>
+<sc-if value="{{ ddHasPlace }}" hint-placeholder-val="{{ true }}"><div style="display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line2)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold-deep)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px" aria-hidden="true"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"></path></svg><div style="font-size:14px;font-weight:700;line-height:1.4">{{ ddPlace }}</div></div></sc-if>
+<sc-if value="{{ ddHasNote }}" hint-placeholder-val="{{ false }}"><div style="padding:11px 0;font-size:13.5px;line-height:1.5;color:var(--ink2)">{{ ddNote }}</div></sc-if>
+</div>
+<sc-if value="{{ ddCanCal }}" hint-placeholder-val="{{ true }}"><button onClick="{{ ddCal }}" style="width:100%;height:48px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer;margin-bottom:18px">Add to calendar</button></sc-if>
+<sc-if value="{{ ddHasOrg }}" hint-placeholder-val="{{ false }}">
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">The organization</div>
+<div data-g="card" style="background:var(--card);border-radius:20px;padding:14px 16px;margin-bottom:18px">
+<div style="font-family:'Caprasimo',serif;font-size:19px;line-height:1.15">{{ ddOrg }}</div>
+<sc-if value="{{ ddHasAbout }}" hint-placeholder-val="{{ false }}"><div style="font-size:13.5px;line-height:1.55;color:var(--ink2);margin-top:6px;white-space:pre-wrap">{{ ddOrgAbout }}</div></sc-if>
+<sc-if value="{{ ddHasUrl }}" hint-placeholder-val="{{ false }}"><a href="{{ ddUrl }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:12px;height:38px;padding:0 15px;border-radius:999px;background:var(--navy);color:#ffffff;font-size:13px;font-weight:800;text-decoration:none">Visit {{ ddHost }} ↗</a></sc-if>
+</div>
+</sc-if>
+<button onClick="{{ ddAllDrops }}" data-g="glassbtn" style="width:100%;height:46px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer;margin-bottom:9px">See all drops</button>
+<button onClick="{{ closeDropDetail }}" data-g="glassbtn" style="width:100%;height:46px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">Close</button>
+</div>
+</div>
+</sc-if>
+
 <sc-if value="{{ nvOn }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0;z-index:45">
 <div onClick="{{ closeNotifView }}" data-g="veil" style="position:absolute;inset:0;background:rgba(22,24,28,.44);animation:vpVeil .3s ease both"></div>
@@ -2243,6 +2275,12 @@ Only you see this
 </div>
 <label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Pin name</label>
 <input value="{{ pName }}" onInput="{{ onPName }}" placeholder="Spring Fling" style="width:100%;height:50px;box-sizing:border-box;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px">
+<label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Organization <span style="text-transform:none;letter-spacing:0;font-weight:600;color:var(--ink4)">(optional)</span></label>
+<input value="{{ pOrg }}" onInput="{{ onPOrg }}" placeholder="Vanderbilt Campus Dining" style="width:100%;height:50px;box-sizing:border-box;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px">
+<label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">About the organization <span style="text-transform:none;letter-spacing:0;font-weight:600;color:var(--ink4)">(optional)</span></label>
+<textarea value="{{ pOrgAbout }}" onInput="{{ onPOrgAbout }}" rows="3" placeholder="Who they are and what the pin celebrates." style="width:100%;box-sizing:border-box;padding:12px 16px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:20px;outline:none;resize:vertical;margin-bottom:14px"></textarea>
+<label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Their website <span style="text-transform:none;letter-spacing:0;font-weight:600;color:var(--ink4)">(optional)</span></label>
+<input value="{{ pOrgUrl }}" onInput="{{ onPOrgUrl }}" placeholder="https://…" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:100%;height:50px;box-sizing:border-box;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px">
 <label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Season</label>
 <div style="display:flex;gap:7px;margin-bottom:14px">
 <sc-for list="{{ pSeasonChips }}" as="c" hint-placeholder-count="4">
@@ -2930,7 +2968,9 @@ const CLUB = (window.__CLUB && Array.isArray(window.__CLUB.pins)) ? window.__CLU
 const PINS = CLUB.pins.filter(p => p && p.id && p.name).map(p => ({
   id: String(p.id), name: String(p.name), year: String(p.season || ""), secret: !!p.secret,
   rarity: (typeof p.rarity === "number") ? p.rarity : null,
-  img: p.image === null ? null : (typeof p.image === "string" && p.image ? p.image : "pins/" + p.id + ".webp")
+  img: p.image === null ? null : (typeof p.image === "string" && p.image ? p.image : "pins/" + p.id + ".webp"),
+  // the organization the pin highlights (officers fill these in Control Center → Pins)
+  org: String(p.org || "").slice(0, 80), orgAbout: String(p.orgAbout || "").slice(0, 1200), orgUrl: /^https:\/\/\S+\.\S+/.test(p.orgUrl || "") ? String(p.orgUrl) : ""
 }));
 const BY_ID = {}; PINS.forEach(p => { BY_ID[p.id] = p; });
 const OFFICIAL = PINS.filter(p => !p.secret);
@@ -3997,11 +4037,30 @@ class Component extends DCLogic {
       ...(() => {
         const m = next && /^(\d{4})-(\d{2})-(\d{2})$/.exec(next.isoDate || ""), d = m ? new Date(+m[1], +m[2] - 1, +m[3], 12) : null;
         return { dropMon: d ? d.toLocaleDateString("en-US", { month: "short" }).toUpperCase() : "", dropDay: d ? String(d.getDate()) : "", dropWd: d ? d.toLocaleDateString("en-US", { weekday: "short" }).toUpperCase() : "",
-          dropTag: next && next.status === "live" ? "LIVE NOW" : "ADMIT ONE", dropWhere: next ? [next.time, next.place].filter(Boolean).join(" · ") : "" };
+          dropTag: next && next.status === "live" ? "LIVE NOW" : "ADMIT ONE", dropWhere: next ? [next.time, next.place].filter(Boolean).join(" · ") : "",
+          // long pin names get a smaller size (and up to two lines) so the whole name fits
+          dropNameSize: !np ? "19px" : np.name.length <= 16 ? "20px" : np.name.length <= 26 ? "17px" : "15px",
+          openDropDetail: () => { if (next) this.setState({ dropDetail: next.id }); } };
       })(),
       nextDropPlace: next ? next.place : "", nextDropTime: next ? next.time : "",
       nextDropImg: np && np.img ? np.img : "", nextDropHasImg: !!(np && np.img),
       nextDropStatus: next ? label[next.status] : "",
+      // Event details: tap the ticket. The drop, plus the organization the pin highlights.
+      ...(() => {
+        const d = s.dropDetail ? DROPS.find(x => x.id === s.dropDetail) : null, p = d ? BY_ID[d.pin] : null;
+        const host = (() => { try { return p && p.orgUrl ? new URL(p.orgUrl).hostname.replace(/^www\./, "") : ""; } catch (e) { return ""; } })();
+        return {
+          ddOn: !!(d && p), ddName: p ? p.name : "", ddImg: p && p.img ? p.img : "", ddHasImg: !!(p && p.img),
+          ddTag: d ? (d.status === "live" ? "Live now" : d.status === "past" ? "Past drop" : "Pin drop") : "", ddWhen: d ? d.date + (d.time ? " · " + d.time : "") : "",
+          ddPlace: d ? d.place || "" : "", ddHasPlace: !!(d && d.place), ddNote: d ? d.note || "" : "", ddHasNote: !!(d && d.note),
+          ddHasOrg: !!(p && (p.org || p.orgAbout || p.orgUrl)), ddOrg: p ? p.org || "About this pin" : "", ddOrgAbout: p ? p.orgAbout : "", ddHasAbout: !!(p && p.orgAbout),
+          ddHasUrl: !!(p && p.orgUrl), ddUrl: p ? p.orgUrl : "", ddHost: host,
+          ddCanCal: !!(d && d.status !== "past"),
+          ddCal: () => { if (d) this._calFor(d); },
+          closeDropDetail: () => this.setState({ dropDetail: null }),
+          ddAllDrops: () => this.setState({ dropDetail: null, dropsOpen: true })
+        };
+      })(),
       dropRows: DROPS.map(d => {
         const p = BY_ID[d.pin];
         const on = s.reminders.indexOf(d.id) > -1;
@@ -4015,7 +4074,14 @@ class Component extends DCLogic {
           remindFg: "var(--gold-deep)",
           remindBorder: "var(--line)",
           filter: s.owned.has(p.id) ? "none" : this.missingFilter(),
-          toggleRemind: () => {
+          toggleRemind: () => this._calFor(d)
+        };
+      })
+    };
+  }
+  // Add a drop to the phone's calendar (with an alert an hour before)
+  _calFor(d) {
+    const p = BY_ID[d.pin]; if (!p) return;
             const text = icsFor(d, p.name), name = slugify("pin-drop-" + p.name) + ".ics";
             const file = new File([text], name, { type: "text/calendar" });
             const open = () => { window.location.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(text); };
@@ -4024,10 +4090,6 @@ class Component extends DCLogic {
             if (ios && navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], title: "Pin drop: " + p.name }).catch(open);
             else if (ios) open();
             else { const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
-          }
-        };
-      })
-    };
   }
 
   swapVals() {
@@ -6068,7 +6130,7 @@ class Component extends DCLogic {
     const ghCall = (method, path, body) => ghFetch(token, "/repos/" + (repo ? repo.o + "/" + repo.r : "") + path, Object.assign({ method }, body ? { body: JSON.stringify(body) } : {}));
     const aPins = s.aPins || [];
     const resetAward = { aEdit: null, aName: "", aMark: "", aValue: "", aType: "count", aPins: [], aSeason: "", aIcon: "", aDesc: "", aArt: null, aArtGone: false };
-    const resetPin = { pEdit: null, pName: "", pSecret: false, pRarity: 1, pImg: null, pSeason: "" };
+    const resetPin = { pEdit: null, pName: "", pSecret: false, pRarity: 1, pImg: null, pSeason: "", pOrg: "", pOrgAbout: "", pOrgUrl: "" };
     return {
       officerSub: signedIn ? "Signed in · Control Center" : "Admins only",
       ccSignedIn: signedIn, ccSignedOut: !signedIn, ccUser: user || "officer",
@@ -6361,10 +6423,13 @@ class Component extends DCLogic {
       pRarityChips: [[1, "Common"], [1.5, "Rare"], [2, "Very rare"], [null, "Not sure"]].map(([v, l]) => chip(pRarity === v, l, () => this.setState({ pRarity: v }))),
       pTypeChips: [[false, "Official"], [true, "Secret"]].map(([v, l]) => chip(!!s.pSecret === v, l, () => this.setState({ pSecret: v }))),
       cancelPinEdit: () => this.setState(resetPin),
+      pOrg: s.pOrg || "", onPOrg: set("pOrg"), pOrgAbout: s.pOrgAbout || "", onPOrgAbout: set("pOrgAbout"), pOrgUrl: s.pOrgUrl || "", onPOrgUrl: set("pOrgUrl"),
       savePin: () => {
         if (busy) return;
         const name = (s.pName || "").trim();
         if (!name) return fail("Give the pin a name.");
+        const org = (s.pOrg || "").trim(), orgAbout = (s.pOrgAbout || "").trim(), orgUrl = (s.pOrgUrl || "").trim();
+        if (orgUrl && !/^https:\/\/\S+\.\S+/.test(orgUrl)) return fail("Websites need to start with https://");
         if (!pSeason) return fail("Start a season first (More tab).");
         let id = s.pEdit;
         if (!id) { const b = slugify(name); id = b; let k = 2; while (pins.some(p => p.id === id)) id = b + "-" + k++; }
@@ -6375,6 +6440,9 @@ class Component extends DCLogic {
           const ex = d.pins.find(p => p.id === id);
           const entry = ex || { id };
           entry.name = name; entry.season = pSeason; entry.secret = !!s.pSecret; entry.rarity = pRarity;
+          if (org) entry.org = org; else delete entry.org;
+          if (orgAbout) entry.orgAbout = orgAbout; else delete entry.orgAbout;
+          if (orgUrl) entry.orgUrl = orgUrl; else delete entry.orgUrl;
           if (img) { if (img.ext === "webp" && !ex) delete entry.image; else entry.image = "pins/" + id + "." + img.ext + (ex ? "?v=" + Date.now() : ""); }
           else if (!ex) entry.image = null;
           if (!ex) d.pins.push(entry);
@@ -6385,7 +6453,7 @@ class Component extends DCLogic {
       ccPinRows: pins.slice().reverse().map(p => Object.assign({
         title: p.name, sub: p.season + " · " + (p.secret ? "Secret" : "Official") + " · " + ((r => r ? r.tier.key + " (" + r.pts + " pts)" : "")(rarityTable(this.everyone())[p.id])) + (s.adm_pins ? (q => " · owned by " + q.owned + " · wanted by " + q.wanted + " · " + q.extras + " extra" + (q.extras === 1 ? "" : "s"))(Object.assign({ owned: 0, wanted: 0, extras: 0 }, (s.adm_pins.pins || {})[p.id] || {})) : ""),
         img: pinImg(p), hasImg: !!pinImg(p), canEdit: true, editLabel: "Edit",
-        edit: () => this.setState({ pEdit: p.id, pName: p.name, pSeason: p.season, pSecret: !!p.secret, pRarity: typeof p.rarity === "number" ? p.rarity : null, pImg: null, ccError: "" }),
+        edit: () => this.setState({ pEdit: p.id, pName: p.name, pSeason: p.season, pSecret: !!p.secret, pRarity: typeof p.rarity === "number" ? p.rarity : null, pImg: null, pOrg: p.org || "", pOrgAbout: p.orgAbout || "", pOrgUrl: p.orgUrl || "", ccError: "" }),
         remove: confirm("p" + p.id, () => this.ccSave(d => { d.pins = (d.pins || []).filter(x => x.id !== p.id); d.drops = (d.drops || []).filter(x => x.pin !== p.id); (d.awards || []).forEach(a => { if (a.rule && Array.isArray(a.rule.pins)) a.rule.pins = a.rule.pins.filter(x => x !== p.id); }); }, "Remove pin: " + p.name).catch(() => {}))
       }, rm("p" + p.id))),
       // seasons + awards
