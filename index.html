@@ -393,37 +393,29 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </sc-if>
 
 <sc-if value="{{ notFirstRun }}" hint-placeholder-val="{{ true }}">
-<div onClick="{{ goCollection }}" data-g="hero" style="background:var(--navy);color:#ffffff;border-radius:28px;padding:22px 20px;margin-bottom:14px;cursor:pointer;box-shadow:var(--sh-hero, 0 6px 18px rgba(22,34,44,.18))">
-<div style="display:flex;align-items:center;gap:20px">
-<div style="width:126px;height:126px;flex:none;border-radius:999px;padding:11px;background:conic-gradient(var(--gold) {{ pctDeg }}, rgba(255,255,255,.14) 0)">
-<div style="width:100%;height:100%;border-radius:999px;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center">
-<div style="font-family:'Caprasimo',serif;font-size:31px;line-height:1">{{ myOwned }}</div>
-<div style="font-size:12px;font-weight:600;color:rgba(255,255,255,.6);margin-top:2px">pins</div>
+<div onClick="{{ openPoints }}" data-g="hero" style="background:var(--navy);color:#ffffff;border-radius:28px;padding:20px;margin-bottom:14px;cursor:pointer;box-shadow:var(--sh-hero, 0 6px 18px rgba(22,34,44,.18))">
+<div style="display:flex;align-items:center;gap:22px">
+<div style="width:120px;height:120px;flex:none;border-radius:999px;padding:10px;background:{{ hubRing }}">
+<div style="width:100%;height:100%;border-radius:999px;background:var(--navy);display:flex;align-items:center;justify-content:center;text-align:center">
+<div style="font-family:'Caprasimo',serif;font-size:{{ hubRankSize }};line-height:1.05;color:{{ hubRankColor }}">{{ myRank }}</div>
 </div>
 </div>
 <div style="flex:1;min-width:0">
-<div style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f3d98a;margin-bottom:12px">My collection</div>
-<div style="display:flex;gap:18px">
-<div><div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1">{{ myPct }}%</div><div style="font-size:12.5px;color:rgba(255,255,255,.7);margin-top:5px">collected</div></div>
-<div style="padding-left:18px;border-left:1px solid rgba(255,255,255,.16)"><div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1;color:#f3d98a">{{ mySecretOwned }}<span style="font-size:15px;color:rgba(243,217,138,.6)">/{{ mySecretTotal }}</span></div><div style="font-size:12.5px;color:rgba(255,255,255,.7);margin-top:5px">secret</div></div>
+<div style="font-family:'Caprasimo',serif;font-size:40px;line-height:1;color:#f3d98a">{{ myScore }} <span style="font-size:17px;color:rgba(243,217,138,.7)">{{ hubPtsWord }}</span></div>
+<div style="font-size:13.5px;color:rgba(255,255,255,.72);margin-top:7px">{{ hubNext }}</div>
 </div>
 </div>
 </div>
-</div>
-
 <div onClick="{{ goLeaderboard }}" data-g="card" style="background:var(--card);border-radius:28px;padding:18px 20px;margin-bottom:14px;cursor:pointer;box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05))">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
 <div style="min-width:0;font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ stTag }}</div>
 <div style="flex:none;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:999px;background:{{ stChipBg }};color:{{ stChipFg }};font-size:12px;font-weight:800;white-space:nowrap"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2.5M9.5 2h5"></path></svg>{{ stChip }}</div>
 </div>
-<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+<div style="display:flex;align-items:center;gap:12px">
 <div style="flex:none;font-family:'Caprasimo',serif;font-size:38px;line-height:1">{{ stPlace }}</div>
-<sc-if value="{{ stLive }}" hint-placeholder-val="{{ true }}"><div style="flex:1;min-width:0;font-family:'Caprasimo',serif;font-size:26px;line-height:1;color:var(--gold-deep)">{{ stPts }}</div></sc-if>
-<sc-if value="{{ stBreak }}" hint-placeholder-val="{{ false }}"><div style="flex:1;min-width:0;font-size:14px;line-height:1.3;color:var(--ink2)">{{ stLine }}</div></sc-if>
-<div style="flex:none;padding:5px 12px;border-radius:999px;background:{{ myRankBg }};color:{{ myRankFg }};font-size:12px;font-weight:800">{{ myRank }}</div>
-</div>
+<sc-if value="{{ stShowLine }}" hint-placeholder-val="{{ false }}"><div style="flex:1;min-width:0;font-size:14px;line-height:1.3;color:var(--ink2)">{{ stLine }}</div></sc-if>
 <sc-if value="{{ stAhead }}" hint-placeholder-val="{{ true }}">
-<div onClick="{{ openAhead }}" style="display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:18px;background:var(--surface2);cursor:pointer">
+<div onClick="{{ openAhead }}" style="flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:16px;background:var(--surface2);cursor:pointer">
 <div style="width:34px;height:34px;flex:none;border-radius:999px;overflow:hidden;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px"><sc-if value="{{ aheadHasFav }}" hint-placeholder-val="{{ false }}"><img src="{{ aheadFavImg }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ aheadNoFav }}" hint-placeholder-val="{{ true }}">{{ aheadInitial }}</sc-if></div>
 <div style="flex:1;min-width:0">
 <div style="font-size:14px;font-weight:700">{{ aheadName }}</div>
@@ -432,12 +424,13 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="font-size:13px;font-weight:800;color:var(--ink3)">#{{ aheadPlace }}</div>
 </div>
 </sc-if>
+</div>
 <sc-if value="{{ stLive }}" hint-placeholder-val="{{ true }}">
-<div style="height:5px;border-radius:999px;background:var(--surface);overflow:hidden;margin-top:14px"><div style="height:100%;border-radius:999px;background:var(--gold);width:{{ stElapsed }}"></div></div>
+<div style="height:5px;border-radius:999px;background:var(--surface);overflow:hidden;margin-top:16px"><div style="height:100%;border-radius:999px;background:var(--gold);width:{{ stElapsed }}"></div></div>
 <div style="display:flex;justify-content:space-between;margin-top:5px;font-size:11.5px;color:var(--ink4)"><span>{{ stFrom }}</span><span>{{ stTo }}</span></div>
 </sc-if>
 <sc-if value="{{ stBreak }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;gap:6px;padding-top:11px;border-top:1px solid var(--line);font-size:12.5px">
+<div style="display:flex;gap:6px;margin-top:14px;padding-top:11px;border-top:1px solid var(--line);font-size:12.5px">
 <sc-for list="{{ stTop }}" as="t" hint-placeholder-count="3"><div style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b style="color:{{ t.color }}">{{ t.place }}</b> {{ t.name }}</div></sc-for>
 </div>
 </sc-if>
@@ -967,12 +960,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="flex:1;background:rgba(255,255,255,.1);border-radius:18px;padding:12px 8px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">#{{ profPlace }}</div><div style="font-size:11.5px;color:rgba(255,255,255,.65);margin-top:5px">Rank</div></div>
 <div onClick="{{ openPoints }}" style="cursor:pointer;flex:1;background:var(--gold);color:var(--on-gold);border-radius:18px;padding:12px 8px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">{{ profScore }}</div><div style="font-size:11.5px;color:rgba(22,24,28,.7);margin-top:5px">Points</div></div>
 </div>
-<div style="font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55);margin:0 2px 8px">{{ profSeason }}</div>
-<div style="display:flex;align-items:center;gap:10px">
-<div style="flex:none;padding:4px 11px;border-radius:999px;background:{{ profRankBg }};color:{{ profRankFg }};font-size:11.5px;font-weight:800">{{ profRank }}</div>
-<div style="flex:1;min-width:0"><div style="height:8px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden"><div style="height:100%;border-radius:999px;background:var(--gold);width:{{ tierPct }}%"></div></div></div>
-<div style="flex:none;padding:4px 11px;border-radius:999px;border:1.5px solid rgba(255,255,255,.28);color:rgba(255,255,255,.8);font-size:11.5px;font-weight:800">{{ tierNext }}</div>
-</div>
+
 </div>
 
 <sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}">
@@ -1354,9 +1342,6 @@ Only you see this
 <button onClick="{{ pinToggle }}" style="width:100%;height:50px;margin:0 0 14px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">Mark as collected</button>
 </sc-if>
 
-<sc-if value="{{ pinSecret }}" hint-placeholder-val="{{ false }}">
-<div style="padding:12px 15px;border-radius:20px;background:var(--navy);color:var(--blue-tint3);font-size:12.5px;line-height:1.45;margin-bottom:14px">Secret pin · usually rarer, so worth more points</div>
-</sc-if>
 
 <div style="display:flex;gap:10px;margin-bottom:14px">
 <div style="flex:1;background:{{ pinTierBg }};border:2px solid {{ pinRing }};border-radius:22px;padding:13px 14px;text-align:center">
@@ -2051,6 +2036,10 @@ Only you see this
 <sc-for list="{{ ptsTiers }}" as="t" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line2)"><div style="width:13px;height:13px;border-radius:50%;flex:none;background:{{ t.ring }};box-shadow:inset 0 -1.5px 1.5px rgba(0,0,0,.2),inset 0 1px 1px rgba(255,255,255,.55),0 0 0 1px rgba(0,0,0,.08)"></div><div style="flex:1;font-size:14.5px;font-weight:700">{{ t.key }}</div><div style="font-family:'Caprasimo',serif;font-size:17px">{{ t.pts }}</div></div></sc-for>
 </div>
 <div style="height:10px"></div>
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">Ranks this season</div>
+<div data-g="card" style="background:var(--card);border-radius:20px;padding:6px 16px;margin-bottom:18px">
+<sc-for list="{{ ptsRanks }}" as="rk" hint-placeholder-count="6"><div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line2)"><div style="flex:1"><span style="display:inline-block;padding:3px 11px;border-radius:999px;background:{{ rk.bg }};color:{{ rk.fg }};font-size:12px;font-weight:800">{{ rk.rank }}</span></div><div style="font-family:'Caprasimo',serif;font-size:16px">{{ rk.pts }}</div></div></sc-for>
+</div>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">Trading</div>
 <div style="background:var(--blue-tint2);border-radius:20px;padding:13px 16px;margin-bottom:18px;display:flex;align-items:center;gap:10px"><div style="flex:1;font-size:14.5px;font-weight:700;color:var(--navy-fg)">Each trade or gift you give</div><div style="font-family:'Caprasimo',serif;font-size:17px;color:var(--navy-fg)">+{{ ptsPerTrade }}</div></div>
 <sc-if value="{{ hasChalPts }}" hint-placeholder-val="{{ false }}">
@@ -3340,8 +3329,22 @@ function untilText(t) {
 const SEASONS = Array.from(new Set([CUR_SEASON].concat((CLUB.seasons || []).map(String), PINS.map(p => p.year)).filter(y => y && seasonStart(y) <= Date.now())))
   .sort((a, b) => seasonStart(b) - seasonStart(a));
 const YEARS = ["Overall"].concat(SEASONS);
-const RANKS = [[0.95,"Pin Warrior"],[0.85,"Diamond"],[0.70,"Platinum"],[0.50,"Gold"],[0.20,"Silver"],[0,"Bronze"]];
+// Ranks are fixed season-point goals (officers can change them in club.json "rankPoints"). They reset each season.
+// Season points = pins released this season + trades and gifts you give (any pin) + challenge bonuses.
+const RANKS = (() => {
+  const d = Object.assign({ "Silver": 10, "Gold": 25, "Platinum": 45, "Diamond": 70, "Pin Warrior": 100 }, CLUB.rankPoints || {});
+  return [["Pin Warrior", d["Pin Warrior"]], ["Diamond", d["Diamond"]], ["Platinum", d["Platinum"]], ["Gold", d["Gold"]], ["Silver", d["Silver"]], ["Bronze", 0]].map(([r, v]) => [Math.max(0, Number(v) || 0), r]);
+})();
+const rankFor = pts => (RANKS.find(([t]) => pts >= t) || [0, "Bronze"])[1];
+// how far into the current rank: { next, need, pct } (next is "" at the top rank)
+function rankProgress(pts) {
+  const i = RANKS.findIndex(([t]) => pts >= t), cur = RANKS[i] || [0, "Bronze"], up = i > 0 ? RANKS[i - 1] : null;
+  if (!up) return { next: "", need: 0, pct: 100 };
+  return { next: up[1], need: Math.max(1, up[0] - pts), pct: Math.max(0, Math.min(100, Math.round(100 * (pts - cur[0]) / Math.max(1, up[0] - cur[0])))) };
+}
 // Rank pills: polished metal (a diagonal shine). "116deg" marks them for the shared edge/shadow rule in CSS.
+// Home ring: the rank's metal (four stops along the ring) and a text color that reads on navy
+const RANK_METAL = { "Bronze": ["#c27d47", "#e7b588", "#b9773f", "#8c5a2b", "#e7b588"], "Silver": ["#9aa0a8", "#f5f6f8", "#b6bbc2", "#8b9097", "#e6e9ed"], "Gold": ["#b8901e", "#f8e39a", "#cfa431", "#9c7d1c", "#f3d98a"], "Platinum": ["#8ea4b6", "#f1f6fa", "#a9bccb", "#7d94a8", "#dfe9f1"], "Diamond": ["#5f9fca", "#e3f3ff", "#86bde3", "#3f79a3", "#bfe2fb"], "Pin Warrior": ["#c19a2e", "#fff1bf", "#d8ad45", "#8f6a14", "#f3d27a"] };
 const RANK_COLOR = { "Bronze":"#ffffff", "Silver":"#2a2e33", "Gold":"#3e2f05", "Platinum":"#1f3344", "Diamond":"#0e2a3f", "Pin Warrior":"#f3d27a" };
 const RANK_BG = { "Bronze":"linear-gradient(116deg,#a86b38 0%,#e7b588 38%,#b9773f 55%,#8c5a2b 100%)", "Silver":"linear-gradient(116deg,#9aa0a8 0%,#f5f6f8 40%,#b6bbc2 58%,#8b9097 100%)", "Gold":"linear-gradient(116deg,#b8901e 0%,#f8e39a 40%,#cfa431 58%,#9c7d1c 100%)", "Platinum":"linear-gradient(116deg,#8ea4b6 0%,#f1f6fa 40%,#a9bccb 58%,#7d94a8 100%)", "Diamond":"linear-gradient(116deg,#5f9fca 0%,#e3f3ff 38%,#86bde3 56%,#3f79a3 100%)", "Pin Warrior":"linear-gradient(116deg,#1d2a36 0%,#3a5166 40%,#1d2a36 60%,#111a21 100%)" };
 
@@ -3612,8 +3615,8 @@ class Component extends DCLogic {
     const chs = year === "Overall" ? [] : challengesFor(year), chPts = chs.filter(c => this.challengeProgress(person, c).done).reduce((n, c) => n + c.pts, 0);
     const offer = maxPts + chs.reduce((n, c) => n + c.pts, 0);
     const share = offer ? Math.min(1, (pinPts + traded * TRADE_PTS + chPts) / offer) : 0;
-    let rank = "Bronze";
-    for (const [t, r] of RANKS) { if (share >= t) { rank = r; break; } }
+    // your rank always comes from this season's points (all-time totals would push everyone to the top)
+    const rank = year === "Overall" ? this.statsFor(person, CUR_SEASON).rank : rankFor(pinPts + traded * TRADE_PTS + chPts);
     return {
       owned: ownedOfficial.length, total: officials.length, pct, rank, share, maxPts: offer, score: pinPts + traded * TRADE_PTS + chPts, pinPts, traded, tradePts: traded * TRADE_PTS, chPts,
       rarity: ownedOfficial.reduce((s, p) => s + (p.rarity || 0), 0),
@@ -4484,9 +4487,9 @@ class Component extends DCLogic {
       profScore: st.score, profSeason: seasonName(CUR_SEASON),
       pointsSheet: !!s.pointsOpen, memberAwardsOpen: !!s.memberAwardsOpen && s.memberAwardsOpen === s.viewId, closeMemberAwards: () => this.setState({ memberAwardsOpen: null }), openPoints: () => this.setState({ pointsOpen: true }), closePoints: () => this.setState({ pointsOpen: false }),
       ptsTotal: st.score, ptsPins: st.pinPts, ptsTrade: st.tradePts, ptsPerTrade: TRADE_PTS,
-      ...(() => { const up = RANKS.slice().reverse().find(([t]) => t > st.share); const need = up ? Math.max(1, Math.ceil(up[0] * st.maxPts - st.score)) : 0;
-        const cur = RANKS.find(([t]) => t <= st.share) || [0], lo = cur[0] * st.maxPts, hi = up ? up[0] * st.maxPts : st.maxPts;
-        return { tierNext: up ? up[1] : "Top rank", tierPct: up ? Math.max(2, Math.min(100, Math.round((st.score - lo) / Math.max(1, hi - lo) * 100))) : 100 }; })(),
+      ...(() => { const rp = rankProgress(st.score); return { tierNext: rp.next || "Top rank", tierPct: Math.max(2, rp.pct) }; })(),
+      // the points sheet lists what each rank takes
+      ptsRanks: RANKS.slice().reverse().map(([t, r]) => ({ rank: r, bg: RANK_BG[r], fg: RANK_COLOR[r], pts: t ? t + " pts" : "Start" })),
       ptsTiers: TIERS.slice().reverse().map((t, i, a) => ({ key: t.key, pts: t.pts + " pt" + (t.pts === 1 ? "" : "s"), ring: t.ring, who: i === 0 ? "most own it" : i === a.length - 1 ? "almost no one" : "" })),
       profName: me.name, profOfficer: !!s.officer, profHandle: me.handle, profClass: classLabel(me.classYear) || "Collector",
       profInstagram: s.instagram,
@@ -4722,6 +4725,15 @@ class Component extends DCLogic {
       goAwards: () => this.setState({ tab: "profile", viewId: null }, () => setTimeout(() => { const e = document.getElementById("vp-awards"); if (e) e.scrollIntoView({ block: "start", behavior: "smooth" }); }, 80)),
       mySecretOwned: st.secretOwned, mySecretTotal: st.secretTotal, myTraded: st.traded, goTrade: () => this.setState({ tab: "trade" }),
       myPlace: mine.place, boardCount: rows.length,
+      // Home's navy card: a ring in your rank's metal, filling toward the next rank; season points and what's left beside it
+      ...(() => {
+        const rp = rankProgress(ss.score), M = RANK_METAL[ss.rank] || RANK_METAL.Bronze, f = Math.max(rp.pct, ss.score > 0 ? 3 : 0);
+        return {
+          hubRing: "conic-gradient(" + M[0] + " 0%, " + M[1] + " " + (f * .4).toFixed(1) + "%, " + M[2] + " " + (f * .75).toFixed(1) + "%, " + M[3] + " " + f + "%, rgba(255,255,255,.14) " + f + "%)",
+          hubRankColor: M[4], hubRankSize: ss.rank.length > 8 ? "17px" : "21px", hubPtsWord: ss.score === 1 ? "pt" : "pts",
+          hubNext: rp.next ? rp.need + " to " + rp.next : "Top rank"
+        };
+      })(),
       // Season tracker on the Leaderboard card: season, countdown and how far through it; during a break, the final standings
       ...(() => {
         const brk = inBreak(), nx = upcomingSeason(Date.now()), a = seasonStart(CUR_SEASON), b = seasonEnd(CUR_SEASON), late = !brk && b - Date.now() < 3 * 864e5;
@@ -4730,7 +4742,8 @@ class Component extends DCLogic {
           stTag: "Season " + seasonNum(CUR_SEASON) + " · " + (brk ? "Final" : CUR_SEASON),
           stChip: brk ? (nx ? nx.replace(/ \d{4}$/, "") + " in " + untilText(seasonStart(nx)).replace(/ days$/, "d") : "Season over") : untilText(b).replace(/ days$/, "d") + " left",
           stChipBg: brk || late ? "var(--gold)" : "var(--navy)", stChipFg: brk || late ? "var(--on-gold)" : "#ffffff",
-          stLine: brk ? "You finished " + ord(mine.place) + " in " + CUR_SEASON : "of " + rows.length + " collectors · " + ss.score + " pt" + (ss.score === 1 ? "" : "s"),
+          stShowLine: brk || !(ss.score > 0 && rows.length > 1),
+          stLine: brk ? "You finished " + ord(mine.place) + " in " + CUR_SEASON : ss.score <= 0 ? "No points yet. Trade or collect " + CUR_SEASON + " pins to score." : rows.length <= 1 ? "In first place" : "of " + rows.length + " collectors · " + ss.score + " pt" + (ss.score === 1 ? "" : "s"),
           stPlace: !brk && ss.score <= 0 ? "–" : "#" + mine.place, stPts: ss.score + " pt" + (ss.score === 1 ? "" : "s"),
           stAhead: !brk && !!(ahead || (ss.score > 0 && rows.some(r => r.place > mine.place))), stLive: !brk, stBreak: brk,
           stElapsed: Math.max(2, Math.min(100, Math.round(100 * (Date.now() - a) / Math.max(1, b - a)))) + "%", stFrom: shortDate(a), stTo: shortDate(b - 1),
@@ -6650,7 +6663,7 @@ class Component extends DCLogic {
       pinStatusBg: have ? "var(--gold)" : "var(--surface)",
       pinStatusFg: have ? "var(--on-gold)" : "var(--ink3)",
       ...(() => { const r = rarityTable(this.everyone())[p.id] || { tier: TIERS[2], pts: 3, share: 0 }; return {
-        pinRarity: r.pts + " pt" + (r.pts === 1 ? "" : "s"), pinRarityLabel: r.tier.key + (r.live ? "" : " · may change"),
+        pinRarity: r.pts + " pt" + (r.pts === 1 ? "" : "s"), pinRarityLabel: r.tier.key,
         pinTierBg: r.tier.ring + "1f", pinTierFg: r.tier.key === "Common" ? "var(--ink3)" : r.tier.ring,
         pinHolderPct: Math.round(r.share * 100) }; })(),
       pinHolders: count, pinBoardCount: total,
