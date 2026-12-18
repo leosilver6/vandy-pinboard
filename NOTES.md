@@ -166,6 +166,12 @@
   9. **Rights and credit.** Confirm the club can use the art in the app and in shared images; how they want
      to be credited (e.g., on the About screen).
 
+## Later (don't build yet)
+- **Live pin board (corkboard).** Still being designed; open questions for Leo first.
+- **Trading cards.** On hold until Leo sends his changes.
+- **Home Screen widgets** (needs a real App Store app; the Home Screen web app can't do widgets). Ideas: countdown to the next drop, your rank and points, season countdown.
+- **Membership card in Apple Wallet.** Needs an Apple Developer account ($99/year), so it waits for the App Store. The card already has what a pass needs: name, member number, "Since" season, QR code.
+
 ## Waiting on
 - Official pin art for all pins (the 15 newest pins use temporary photos).
 - Club logo and official color palette (to replace the placeholder app icon, loading screen and share cards).
