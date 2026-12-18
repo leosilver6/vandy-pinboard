@@ -977,7 +977,9 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div class="fl"><sc-if value="{{ profHasNo }}" hint-placeholder-val="{{ false }}"><div><div class="k">MEMBER NO.</div><div class="no">{{ profNo }}</div></div></sc-if><sc-if value="{{ profHasSince }}" hint-placeholder-val="{{ false }}"><div><div class="k">SINCE</div><div class="sn">{{ profSince }}</div></div></sc-if></div>
 <div class="cr"><button class="qr" onClick="{{ openCompare }}" aria-label="Show my code to compare boards"><sc-if value="{{ profHasQr }}" hint-placeholder-val="{{ false }}"><img src="{{ profQr }}" alt=""></sc-if><sc-if value="{{ profNoQr }}" hint-placeholder-val="{{ true }}"><div class="qq"></div></sc-if></button></div>
 </div>
-<div style="display:flex;justify-content:flex-end;margin:-2px 2px 10px"><button onClick="{{ toggleEdit }}" style="border:none;background:none;padding:4px 2px;font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:800;color:var(--gold-deep);cursor:pointer">Edit profile</button></div>
+<div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:12px">
+<sc-for list="{{ profViewOpts }}" as="pv" hint-placeholder-count="2"><button onClick="{{ pv.pick }}" style="flex:1;height:38px;border:none;border-radius:999px;background:{{ pv.bg }};color:{{ pv.fg }};box-shadow:{{ pv.sh }};font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">{{ pv.label }}</button></sc-for>
+</div>
 <div data-g="hero" style="display:flex;gap:7px;margin-bottom:16px;padding:10px;border-radius:24px;background:var(--navy);color:#ffffff;box-shadow:var(--sh-hero, 0 6px 18px rgba(22,34,44,.18))">
 <div style="flex:1;background:rgba(255,255,255,.1);border-radius:16px;padding:12px 4px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">{{ profOwned }}</div><div style="font-size:11.5px;color:rgba(255,255,255,.65);margin-top:5px">Official</div></div>
 <div style="flex:1;background:rgba(255,255,255,.1);border-radius:16px;padding:12px 4px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">{{ profSecret }}</div><div style="font-size:11.5px;color:rgba(255,255,255,.65);margin-top:5px">Secret</div></div>
@@ -1819,6 +1821,7 @@ Only you see this
 </sc-if>
 <sc-if value="{{ sec_acct.open }}" hint-placeholder-val="{{ false }}">
 <div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
+<button onClick="{{ editFromSettings }}" style="width:100%;height:46px;margin:6px 0 12px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Edit profile</button>
 <sc-if value="{{ needsBackupCode }}" hint-placeholder-val="{{ false }}">
 <div style="font-size:13px;font-weight:800;margin-bottom:4px">Back up my board</div>
 <div style="font-size:12.5px;line-height:1.45;color:var(--ink2);margin-bottom:10px">Move your board to a new phone.</div>
@@ -2001,7 +2004,7 @@ Only you see this
 <div id="vp-points-sheet" data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;max-height:88%;overflow-y:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 24px 30px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
 <div style="width:42px;height:4.5px;border-radius:999px;background:var(--line);margin:0 auto 18px"></div>
 <div style="font-family:'Caprasimo',serif;font-size:27px;line-height:1.1">How points work</div>
-<div style="font-size:13px;color:var(--ink3);margin-top:5px">{{ profSeason }} · points and ranks reset each season</div>
+<div style="font-size:13px;color:var(--ink3);margin-top:5px">{{ ptsSub }}</div>
 <div style="display:flex;gap:10px;margin:16px 0 20px">
 <div style="flex:1;background:var(--gold);color:var(--on-gold);border-radius:18px;padding:12px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:24px;line-height:1">{{ ptsTotal }}</div><div style="font-size:12px;margin-top:4px;color:rgba(22,24,28,.7)">Your points</div></div>
 <div style="flex:1;background:var(--surface);border-radius:18px;padding:12px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:24px;line-height:1">{{ ptsPins }}</div><div style="font-size:12px;margin-top:4px;color:var(--ink3)">from pins</div></div>
@@ -2013,7 +2016,7 @@ Only you see this
 </div>
 <div style="font-size:12.5px;line-height:1.45;color:var(--ink3);margin:0 4px 6px">Rarer pins are worth more. A pin's rarity can change as more members collect it, so its points can too.</div>
 <div style="height:10px"></div>
-<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">Ranks this season</div>
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">{{ ptsRanksTitle }}</div>
 <div data-g="card" style="background:var(--card);border-radius:20px;padding:6px 16px;margin-bottom:18px">
 <sc-for list="{{ ptsRanks }}" as="rk" hint-placeholder-count="6"><div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line2)"><div style="flex:1"><span style="display:inline-block;padding:3px 11px;border-radius:999px;background:{{ rk.bg }};color:{{ rk.fg }};font-size:12px;font-weight:800">{{ rk.rank }}</span></div><div style="font-family:'Caprasimo',serif;font-size:16px">{{ rk.pts }}</div></div></sc-for>
 </div>
@@ -4531,17 +4534,18 @@ class Component extends DCLogic {
     const s = this.state;
     const me = this.me();
     const st = this.statsFor(me, CUR_SEASON), all = this.statsFor(me, "Overall"); // rank, place and points reset each season
-    const place = this.board(CUR_SEASON).find(r => r.person.isMe).place;
+    const pAll = s.profView === "all", py = pAll ? "Overall" : CUR_SEASON;
+    const place = this.board(py).find(r => r.person.isMe).place;
     const fav = s.favoritePin && s.owned.has(s.favoritePin) ? BY_ID[s.favoritePin] : null;
     const awards = this.awards();
     return {
-      profScore: st.score, profSeason: seasonName(CUR_SEASON),
+      profScore: (pAll ? all : st).score, profSeason: seasonName(CUR_SEASON), ptsSub: pAll ? "All time · these points never reset" : seasonName(CUR_SEASON) + " · points and ranks reset each season", ptsRanksTitle: pAll ? "All-time ranks" : "Ranks this season",
       pointsSheet: !!s.pointsOpen, memberAwardsOpen: !!s.memberAwardsOpen && s.memberAwardsOpen === s.viewId, closeMemberAwards: () => this.setState({ memberAwardsOpen: null }), openPoints: () => this.setState({ pointsOpen: true }), closePoints: () => this.setState({ pointsOpen: false }),
-      ptsTotal: st.score, ptsPins: st.pinPts, ptsTrade: st.tradePts, ptsPerTrade: TRADE_PTS,
+      ptsTotal: (pAll ? all : st).score, ptsPins: (pAll ? all : st).pinPts, ptsTrade: (pAll ? all : st).tradePts, ptsPerTrade: TRADE_PTS,
       ...(() => { const rp = rankProgress(st.score); return { tierNext: rp.next || "Top rank", tierPct: Math.max(2, rp.pct) }; })(),
       // the points sheet lists what each rank takes
       ptsAllGoals: RANKS_ALL.slice(0, -1).reverse().map(([t, r]) => r + " " + t).join(" · "),
-      ptsRanks: RANKS.slice().reverse().map(([t, r]) => ({ rank: r, bg: RANK_BG[r], fg: RANK_COLOR[r], pts: t ? t + " pts" : "Start" })),
+      ptsRanks: (pAll ? RANKS_ALL : RANKS).slice().reverse().map(([t, r]) => ({ rank: r, bg: RANK_BG[r], fg: RANK_COLOR[r], pts: t ? t + " pts" : "Start" })),
       ptsTiers: TIERS.slice().reverse().map((t, i, a) => ({ key: t.key, pts: t.pts + " pt" + (t.pts === 1 ? "" : "s"), ring: t.ring, who: i === 0 ? "most own it" : i === a.length - 1 ? "almost no one" : "" })),
       profName: me.name, profOfficer: !!s.officer, profHandle: me.handle, profClass: classLabel(me.classYear) || "Collector",
       profInstagram: s.instagram, profHasInsta: !!s.instagram,
@@ -4551,9 +4555,10 @@ class Component extends DCLogic {
       profInitial: me.name.charAt(0).toUpperCase(),
       profAvatar: fav ? fav.img : "", profHasAvatar: !!fav, profNoAvatar: !fav,
       profFavName: fav ? fav.name : "No favorite pin yet",
-      profOwned: all.owned, profTotal: all.total, profPct: all.pct.toFixed(0),
+      profOwned: (pAll ? all : st).owned, profTotal: all.total, profPct: all.pct.toFixed(0),
       profRank: st.rank, profRankBg: RANK_BG[st.rank], profRankFg: RANK_COLOR[st.rank],
-      profSecret: all.secretOwned, profSecretTotal: all.secretTotal, profPlace: place,
+      profSecret: (pAll ? all : st).secretOwned, profSecretTotal: all.secretTotal, profPlace: place,
+      profViewOpts: [["season", seasonName(CUR_SEASON)], ["all", "All time"]].map(([k, l]) => { const on = (s.profView || "season") === k; return { label: l, bg: on ? "var(--bg)" : "transparent", fg: on ? "var(--ink)" : "var(--ink3)", sh: on ? "0 1px 4px rgba(22,24,28,.12)" : "none", pick: () => this.setState({ profView: k }) }; }),
       awardsEarned: awards.filter(a => a.earned).length, awardsTotal: awards.length,
       // your profile shows 9 awards: earned ones first (similar awards side by side), the ones still in progress after; tap to see the rest
       ...(() => {
@@ -4780,10 +4785,10 @@ class Component extends DCLogic {
       pctDeg: st.pct.toFixed(1) + "%",
       myOwned: st.owned, myTotal: st.total, myPct: st.pct.toFixed(0),
       myRank: ss.rank, myRankBg: RANK_BG[ss.rank], myRankFg: RANK_COLOR[ss.rank], myScore: ss.score,
-      myMissing: (st.total - st.owned) + (st.secretTotal - st.secretOwned),
+      myMissing: (ss.total - ss.owned) + (ss.secretTotal - ss.secretOwned),  // this season, like the rest of Home
       ...(aw => ({ myAwardsEarned: aw.filter(a => a.earned).length, myAwardsTotal: aw.length }))(this.awards()),
       goAwards: () => this.setState({ tab: "profile", viewId: null }, () => setTimeout(() => { const e = document.getElementById("vp-awards"); if (e) e.scrollIntoView({ block: "start", behavior: "smooth" }); }, 80)),
-      mySecretOwned: st.secretOwned, mySecretTotal: st.secretTotal, myTraded: st.traded, goTrade: () => this.setState({ tab: "trade" }),
+      mySecretOwned: st.secretOwned, mySecretTotal: st.secretTotal, myTraded: ss.traded, goTrade: () => this.setState({ tab: "trade" }),
       myPlace: mine.place, boardCount: rows.length,
       // Home's navy card: a ring in your rank's metal, filling toward the next rank; season points and what's left beside it
       ...(() => {
@@ -6936,6 +6941,7 @@ class Component extends DCLogic {
       blockedSub: nb === 0 ? "No one blocked" : nb + " blocked",
       backendLive, notifPrefsLive: false,
       acctSub: s.hasAccount ? (s.email || s.handle || "Signed in") : "Not signed in",
+      editFromSettings: () => this.setState({ settingsOpen: false, settingsSec: null, tab: "profile", editing: true }),
       // Settings opens on a menu of topics, grouped like Control Center; each opens on its own with a way back
       ...(() => {
         const names = { look: "Appearance", alerts: "Notifications", blocked: "Blocked collectors", help: "Questions & help", about: "Privacy & about", officer: "Admin tools", acct: "Account" };
