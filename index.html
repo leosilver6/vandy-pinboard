@@ -414,8 +414,12 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </sc-if>
 
 <sc-if value="{{ notFirstRun }}" hint-placeholder-val="{{ true }}">
-<div onClick="{{ openPoints }}" data-g="hero" style="background:var(--navy);color:#ffffff;border-radius:28px;padding:20px;margin-bottom:14px;cursor:pointer;box-shadow:var(--sh-hero, 0 6px 18px rgba(22,34,44,.18))">
-<div style="display:flex;align-items:center;gap:22px">
+<div data-g="hero" style="background:var(--navy);color:#ffffff;border-radius:28px;padding:18px 20px;margin-bottom:14px;box-shadow:var(--sh-hero, 0 6px 18px rgba(22,34,44,.18))">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px">
+<div style="min-width:0;font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:rgba(255,255,255,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ stTag }}</div>
+<div style="flex:none;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:999px;background:{{ stChipBg }};color:{{ stChipFg }};font-size:12px;font-weight:800;white-space:nowrap"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2.5M9.5 2h5"></path></svg>{{ stChip }}</div>
+</div>
+<div onClick="{{ openPoints }}" style="display:flex;align-items:center;gap:22px;cursor:pointer">
 <div style="position:relative;width:120px;height:120px;flex:none">
 <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true" style="position:absolute;inset:0;display:block;overflow:visible">
 <defs><linearGradient id="vp-hub-metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{ hubM1 }}"></stop><stop offset=".45" stop-color="{{ hubM2 }}"></stop><stop offset="1" stop-color="{{ hubM3 }}"></stop></linearGradient></defs>
@@ -431,34 +435,29 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="font-size:13.5px;color:rgba(255,255,255,.72);margin-top:7px">{{ hubNext }}</div>
 </div>
 </div>
-</div>
-<div onClick="{{ goLeaderboard }}" data-g="card" style="background:var(--card);border-radius:28px;padding:18px 20px;margin-bottom:14px;cursor:pointer;box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05))">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
-<div style="min-width:0;font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ stTag }}</div>
-<div style="flex:none;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:999px;background:{{ stChipBg }};color:{{ stChipFg }};font-size:12px;font-weight:800;white-space:nowrap"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2.5M9.5 2h5"></path></svg>{{ stChip }}</div>
-</div>
-<div style="display:flex;align-items:center;gap:12px">
-<div style="flex:none;font-family:'Caprasimo',serif;font-size:38px;line-height:1">{{ stPlace }}</div>
-<sc-if value="{{ stShowLine }}" hint-placeholder-val="{{ false }}"><div style="flex:1;min-width:0;font-size:14px;line-height:1.3;color:var(--ink2)">{{ stLine }}</div></sc-if>
+<div onClick="{{ goLeaderboard }}" style="display:flex;align-items:center;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);cursor:pointer">
+<div style="flex:none;font-family:'Caprasimo',serif;font-size:34px;line-height:1">{{ stPlace }}</div>
+<sc-if value="{{ stShowLine }}" hint-placeholder-val="{{ false }}"><div style="flex:1;min-width:0;font-size:14px;line-height:1.3;color:rgba(255,255,255,.8)">{{ stLine }}</div></sc-if>
 <sc-if value="{{ stAhead }}" hint-placeholder-val="{{ true }}">
-<div onClick="{{ openAhead }}" style="flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:16px;background:var(--surface2);cursor:pointer">
+<div onClick="{{ openAhead }}" style="flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:16px;background:rgba(255,255,255,.1);cursor:pointer">
 <div style="width:34px;height:34px;flex:none;border-radius:999px;overflow:hidden;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px"><sc-if value="{{ aheadHasFav }}" hint-placeholder-val="{{ false }}"><img src="{{ aheadFavImg }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ aheadNoFav }}" hint-placeholder-val="{{ true }}">{{ aheadInitial }}</sc-if></div>
 <div style="flex:1;min-width:0">
 <div style="font-size:14px;font-weight:700">{{ aheadName }}</div>
-<div style="font-size:12px;color:var(--ink2)">{{ aheadGap }}</div>
+<div style="font-size:12px;color:rgba(255,255,255,.7)">{{ aheadGap }}</div>
 </div>
-<div style="font-size:13px;font-weight:800;color:var(--ink3)">#{{ aheadPlace }}</div>
+<div style="font-size:13px;font-weight:800;color:rgba(255,255,255,.65)">#{{ aheadPlace }}</div>
 </div>
 </sc-if>
 </div>
 <sc-if value="{{ stLive }}" hint-placeholder-val="{{ true }}">
-<div style="height:5px;border-radius:999px;background:var(--surface);overflow:hidden;margin-top:16px"><div style="height:100%;border-radius:999px;background:var(--gold);width:{{ stElapsed }}"></div></div>
-<div style="display:flex;justify-content:space-between;margin-top:5px;font-size:11.5px;color:var(--ink4)"><span>{{ stFrom }}</span><span>{{ stTo }}</span></div>
+<div style="height:5px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:16px"><div style="height:100%;border-radius:999px;background:var(--gold);width:{{ stElapsed }}"></div></div>
+<div style="display:flex;justify-content:space-between;margin-top:5px;font-size:11.5px;color:rgba(255,255,255,.6)"><span>{{ stFrom }}</span><span>{{ stTo }}</span></div>
 </sc-if>
 <sc-if value="{{ stBreak }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;gap:6px;margin-top:14px;padding-top:11px;border-top:1px solid var(--line);font-size:12.5px">
+<div style="display:flex;gap:6px;margin-top:14px;padding-top:11px;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px">
 <sc-for list="{{ stTop }}" as="t" hint-placeholder-count="3"><div style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b style="color:{{ t.color }}">{{ t.place }}</b> {{ t.name }}</div></sc-for>
 </div>
+<div style="font-size:12px;line-height:1.4;color:rgba(255,255,255,.65);margin-top:9px">Between seasons, new pins and trades count toward All time.</div>
 </sc-if>
 </div>
 
@@ -982,7 +981,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div data-g="hero" style="display:flex;gap:7px;margin-bottom:16px;padding:10px;border-radius:24px;background:var(--navy);color:#ffffff;box-shadow:var(--sh-hero, 0 6px 18px rgba(22,34,44,.18))">
 <div style="flex:1;background:rgba(255,255,255,.1);border-radius:16px;padding:12px 4px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">{{ profOwned }}</div><div style="font-size:11.5px;color:rgba(255,255,255,.65);margin-top:5px">Official</div></div>
 <div style="flex:1;background:rgba(255,255,255,.1);border-radius:16px;padding:12px 4px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">{{ profSecret }}</div><div style="font-size:11.5px;color:rgba(255,255,255,.65);margin-top:5px">Secret</div></div>
-<div style="flex:1;background:rgba(255,255,255,.1);border-radius:16px;padding:12px 4px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">#{{ profPlace }}</div><div style="font-size:11.5px;color:rgba(255,255,255,.65);margin-top:5px">Rank</div></div>
+<div style="flex:1;background:rgba(255,255,255,.1);border-radius:16px;padding:12px 4px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">#{{ profPlace }}</div><div style="font-size:11.5px;color:rgba(255,255,255,.65);margin-top:5px">Place</div></div>
 <div onClick="{{ openPoints }}" style="cursor:pointer;flex:1;background:var(--gold);color:var(--on-gold);border-radius:16px;padding:12px 4px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">{{ profScore }}</div><div style="font-size:11.5px;color:rgba(22,24,28,.7);margin-top:5px">Points</div></div>
 </div>
 
@@ -2012,11 +2011,13 @@ Only you see this
 <div data-g="card" style="background:var(--card);border-radius:20px;padding:6px 16px;margin-bottom:8px">
 <sc-for list="{{ ptsTiers }}" as="t" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line2)"><div style="width:13px;height:13px;border-radius:50%;flex:none;background:{{ t.ring }};box-shadow:inset 0 -1.5px 1.5px rgba(0,0,0,.2),inset 0 1px 1px rgba(255,255,255,.55),0 0 0 1px rgba(0,0,0,.08)"></div><div style="flex:1;font-size:14.5px;font-weight:700">{{ t.key }}</div><div style="font-family:'Caprasimo',serif;font-size:17px">{{ t.pts }}</div></div></sc-for>
 </div>
+<div style="font-size:12.5px;line-height:1.45;color:var(--ink3);margin:0 4px 6px">Rarer pins are worth more. A pin's rarity can change as more members collect it, so its points can too.</div>
 <div style="height:10px"></div>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">Ranks this season</div>
 <div data-g="card" style="background:var(--card);border-radius:20px;padding:6px 16px;margin-bottom:18px">
 <sc-for list="{{ ptsRanks }}" as="rk" hint-placeholder-count="6"><div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line2)"><div style="flex:1"><span style="display:inline-block;padding:3px 11px;border-radius:999px;background:{{ rk.bg }};color:{{ rk.fg }};font-size:12px;font-weight:800">{{ rk.rank }}</span></div><div style="font-family:'Caprasimo',serif;font-size:16px">{{ rk.pts }}</div></div></sc-for>
 </div>
+<div style="font-size:12.5px;line-height:1.45;color:var(--ink3);margin:-8px 4px 18px">The All time leaderboard has its own goals on all-time points: {{ ptsAllGoals }}.</div>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">Trading</div>
 <div style="background:var(--blue-tint2);border-radius:20px;padding:13px 16px;margin-bottom:18px;display:flex;align-items:center;gap:10px"><div style="flex:1;font-size:14.5px;font-weight:700;color:var(--navy-fg)">Each trade or gift you give</div><div style="font-family:'Caprasimo',serif;font-size:17px;color:var(--navy-fg)">+{{ ptsPerTrade }}</div></div>
 <sc-if value="{{ hasChalPts }}" hint-placeholder-val="{{ false }}">
@@ -2293,6 +2294,14 @@ Only you see this
 </div>
 <button onClick="{{ saveRanks }}" style="width:100%;height:50px;border:none;border-radius:999px;background:{{ ccBtnBg }};color:{{ ccBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">Save rank goals</button>
 <button onClick="{{ resetRanks }}" data-g="glassbtn" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">Use the suggested goals</button>
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:26px 2px 10px">All time</div>
+<div data-g="card" style="padding:14px 16px;border-radius:20px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:14px">All-time points each rank takes, for the All time leaderboard. They never reset.</div>
+<div data-g="card" style="background:var(--card);border-radius:20px;padding:6px 16px;margin-bottom:14px">
+<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line2)"><span style="flex:1"><span style="display:inline-block;padding:3px 11px;border-radius:999px;background:linear-gradient(116deg,#a86b38 0%,#e7b588 38%,#b9773f 55%,#8c5a2b 100%);color:#ffffff;font-size:12px;font-weight:800">Bronze</span></span><span style="font-size:13.5px;font-weight:700;color:var(--ink3)">Start</span></div>
+<sc-for list="{{ ccRankRowsAll }}" as="rr" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line2)"><span style="flex:1"><span style="display:inline-block;padding:3px 11px;border-radius:999px;background:{{ rr.bg }};color:{{ rr.fg }};font-size:12px;font-weight:800">{{ rr.rank }}</span></span><input type="number" inputmode="numeric" min="1" value="{{ rr.val }}" onInput="{{ rr.onVal }}" aria-label="{{ rr.rank }} points" style="width:84px;height:40px;box-sizing:border-box;padding:0 12px;font:inherit;font-size:16px;text-align:right;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;outline:none"><span style="font-size:13px;color:var(--ink3)">pts</span></div></sc-for>
+</div>
+<button onClick="{{ saveRanksAll }}" style="width:100%;height:50px;border:none;border-radius:999px;background:{{ ccBtnBg }};color:{{ ccBtnFg }};font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">Save all-time goals</button>
+<button onClick="{{ resetRanksAll }}" data-g="glassbtn" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer">Use the suggested goals</button>
 </sc-if>
 <sc-if value="{{ ccOnSeasons }}" hint-placeholder-val="{{ false }}">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:6px">Seasons</div>
@@ -2950,7 +2959,7 @@ function ghFetch(token, path, opts) {
 }
 function formatClub(d) {
   const one = x => Array.isArray(x) ? "[" + x.map(one).join(", ") + "]" : (x && typeof x === "object") ? "{" + Object.keys(x).map(k => JSON.stringify(k) + ": " + one(x[k])).join(", ") + "}" : JSON.stringify(x === undefined ? null : x);
-  const order = ["_help", "updated", "github", "seasons", "seasonDates", "rankPoints", "pins", "awards", "challenges", "drops", "announcements"];
+  const order = ["_help", "updated", "github", "seasons", "seasonDates", "rankPoints", "rankPointsAll", "pins", "awards", "challenges", "drops", "announcements"];
   const keys = order.filter(k => k in d).concat(Object.keys(d).filter(k => order.indexOf(k) === -1));
   const lines = keys.map(k => {
     const v = d[k];
@@ -3342,6 +3351,12 @@ const RANKS = (() => {
   return [["Pin Warrior", d["Pin Warrior"]], ["Diamond", d["Diamond"]], ["Platinum", d["Platinum"]], ["Gold", d["Gold"]], ["Silver", d["Silver"]], ["Bronze", 0]].map(([r, v]) => [Math.max(0, Number(v) || 0), r]);
 })();
 const rankFor = pts => (RANKS.find(([t]) => pts >= t) || [0, "Bronze"])[1];
+// All time has its own fixed goals (like trophy tiers): the margins stay put, your all-time points move you between them
+const RANKS_ALL = (() => {
+  const d = Object.assign({ "Silver": 15, "Gold": 35, "Platinum": 60, "Diamond": 90, "Pin Warrior": 130 }, CLUB.rankPointsAll || {});
+  return [["Pin Warrior", d["Pin Warrior"]], ["Diamond", d["Diamond"]], ["Platinum", d["Platinum"]], ["Gold", d["Gold"]], ["Silver", d["Silver"]], ["Bronze", 0]].map(([r, v]) => [Math.max(0, Number(v) || 0), r]);
+})();
+const rankForAll = pts => (RANKS_ALL.find(([t]) => pts >= t) || [0, "Bronze"])[1];
 // how far into the current rank: { next, need, pct } (next is "" at the top rank)
 function rankProgress(pts) {
   const i = RANKS.findIndex(([t]) => pts >= t), cur = RANKS[i] || [0, "Bronze"], up = i > 0 ? RANKS[i - 1] : null;
@@ -3621,8 +3636,8 @@ class Component extends DCLogic {
     const chs = year === "Overall" ? [] : challengesFor(year), chPts = chs.filter(c => this.challengeProgress(person, c).done).reduce((n, c) => n + c.pts, 0);
     const offer = maxPts + chs.reduce((n, c) => n + c.pts, 0);
     const share = offer ? Math.min(1, (pinPts + traded * TRADE_PTS + chPts) / offer) : 0;
-    // your rank always comes from this season's points (all-time totals would push everyone to the top)
-    const rank = year === "Overall" ? this.statsFor(person, CUR_SEASON).rank : rankFor(pinPts + traded * TRADE_PTS + chPts);
+    // season boards use the season goals; All time uses its own, higher goals on all-time points
+    const rank = year === "Overall" ? rankForAll(pinPts + traded * TRADE_PTS + chPts) : rankFor(pinPts + traded * TRADE_PTS + chPts);
     return {
       owned: ownedOfficial.length, total: officials.length, pct, rank, share, maxPts: offer, score: pinPts + traded * TRADE_PTS + chPts, pinPts, traded, tradePts: traded * TRADE_PTS, chPts,
       rarity: ownedOfficial.reduce((s, p) => s + (p.rarity || 0), 0),
@@ -4525,6 +4540,7 @@ class Component extends DCLogic {
       ptsTotal: st.score, ptsPins: st.pinPts, ptsTrade: st.tradePts, ptsPerTrade: TRADE_PTS,
       ...(() => { const rp = rankProgress(st.score); return { tierNext: rp.next || "Top rank", tierPct: Math.max(2, rp.pct) }; })(),
       // the points sheet lists what each rank takes
+      ptsAllGoals: RANKS_ALL.slice(0, -1).reverse().map(([t, r]) => r + " " + t).join(" · "),
       ptsRanks: RANKS.slice().reverse().map(([t, r]) => ({ rank: r, bg: RANK_BG[r], fg: RANK_COLOR[r], pts: t ? t + " pts" : "Start" })),
       ptsTiers: TIERS.slice().reverse().map((t, i, a) => ({ key: t.key, pts: t.pts + " pt" + (t.pts === 1 ? "" : "s"), ring: t.ring, who: i === 0 ? "most own it" : i === a.length - 1 ? "almost no one" : "" })),
       profName: me.name, profOfficer: !!s.officer, profHandle: me.handle, profClass: classLabel(me.classYear) || "Collector",
@@ -4790,13 +4806,13 @@ class Component extends DCLogic {
         return {
           stTag: "Season " + seasonNum(CUR_SEASON) + " · " + (brk ? "Final" : CUR_SEASON),
           stChip: brk ? (nx ? nx.replace(/ \d{4}$/, "") + " in " + untilText(seasonStart(nx)).replace(/ days$/, "d") : "Season over") : untilText(b).replace(/ days$/, "d") + " left",
-          stChipBg: brk || late ? "var(--gold)" : "var(--navy)", stChipFg: brk || late ? "var(--on-gold)" : "#ffffff",
+          stChipBg: brk || late ? "var(--gold)" : "rgba(255,255,255,.12)", stChipFg: brk || late ? "var(--on-gold)" : "#f3d98a",
           stShowLine: brk || !(ss.score > 0 && rows.length > 1),
           stLine: brk ? "You finished " + ord(mine.place) + " in " + CUR_SEASON : ss.score <= 0 ? "No points yet. Trade or collect " + CUR_SEASON + " pins to score." : rows.length <= 1 ? "In first place" : "of " + rows.length + " collectors · " + ss.score + " pt" + (ss.score === 1 ? "" : "s"),
           stPlace: !brk && ss.score <= 0 ? "–" : "#" + mine.place, stPts: ss.score + " pt" + (ss.score === 1 ? "" : "s"),
           stAhead: !brk && !!(ahead || (ss.score > 0 && rows.some(r => r.place > mine.place))), stLive: !brk, stBreak: brk,
           stElapsed: Math.max(2, Math.min(100, Math.round(100 * (Date.now() - a) / Math.max(1, b - a)))) + "%", stFrom: shortDate(a), stTo: shortDate(b - 1),
-          stTop: rows.slice(0, 3).map(r => ({ place: r.place, name: r.person.isMe ? "You" : r.person.name, color: ({ 1: "#b8901e", 2: "#7c8792", 3: "#a86b38" })[r.place] || "#a86b38" }))
+          stTop: rows.slice(0, 3).map(r => ({ place: r.place, name: r.person.isMe ? "You" : r.person.name, color: ({ 1: "#f3d98a", 2: "#d7dde3", 3: "#e7b588" })[r.place] || "#a86b38" }))
         };
       })(),
       // the race row: who's just ahead of you and by how much; in first place, who's right behind you
@@ -4922,7 +4938,7 @@ class Component extends DCLogic {
     return {
       hasChallenges: chs.length > 0, chSeason: seasonName(CUR_SEASON),
       homeChallenges: chs.map(c => { const pr = this.challengeProgress(me, c); return {
-        title: c.title, desc: c.desc + (c.end < seasonEnd(c.season) ? " · ends " + shortDate(c.end - 1) : ""), reward: "+" + c.pts,
+        title: c.title, desc: c.desc + (c.end < seasonEnd(c.season) ? " · ends " + shortDate(c.end - 1) : ""), reward: "+" + c.pts + " pts",
         gid: "chp-" + c.key, c1: pr.done ? "#f3d98a" : "#e8655a", c2: pr.done ? "#b8901e" : "#8f1f1a", markSize: (pr.done ? "✓" : pr.cur + "/" + pr.tgt).length > 4 ? "11px" : (pr.done ? "✓" : pr.cur + "/" + pr.tgt).length > 3 ? "13px" : "18px",
         // one step per item when it's a small count, otherwise ten equal steps
         steps: Array.from({ length: Math.min(pr.tgt, 10) }, (_, k) => ({ bg: (k + 1) <= Math.round(pr.cur * Math.min(pr.tgt, 10) / pr.tgt) ? "var(--gold)" : "var(--surface)" })),
@@ -6185,7 +6201,21 @@ class Component extends DCLogic {
             }
             this.ccSave(d => { d.rankPoints = out; }, "Rank goals: " + ORDER.map(r => r + " " + out[r]).join(", ")).then(() => this.setState({ rkDraft: null })).catch(() => {});
           },
-          resetRanks: () => this.setState({ rkDraft: Object.assign({}, DEF), ccError: "" })
+          resetRanks: () => this.setState({ rkDraft: Object.assign({}, DEF), ccError: "" }),
+          ...(() => {
+            const DEFA = { "Silver": 15, "Gold": 35, "Platinum": 60, "Diamond": 90, "Pin Warrior": 130 };
+            const savedA = Object.assign({}, DEFA, club.rankPointsAll || {}), dA = s.rkDraftAll || savedA;
+            return {
+              ccRankRowsAll: ORDER.map(r => ({ rank: r, bg: RANK_BG[r], fg: RANK_COLOR[r], val: String(dA[r] ?? ""), onVal: e => this.setState({ rkDraftAll: Object.assign({}, dA, { [r]: e.target.value }), ccError: "" }) })),
+              saveRanksAll: () => {
+                if (busy) return;
+                const out = {}; let prev = 0;
+                for (const r of ORDER) { const v = Math.round(Number(dA[r])); if (!isFinite(v) || v <= prev) return fail(r + " needs more points than the rank below it."); out[r] = prev = v; }
+                this.ccSave(d => { d.rankPointsAll = out; }, "All-time rank goals: " + ORDER.map(r => r + " " + out[r]).join(", ")).then(() => this.setState({ rkDraftAll: null })).catch(() => {});
+              },
+              resetRanksAll: () => this.setState({ rkDraftAll: Object.assign({}, DEFA), ccError: "" })
+            };
+          })()
         };
       })(), ccOnTeam: tab === "team",
       ccHasServer: !!API, ccNoServerNote: !API,
@@ -6824,7 +6854,7 @@ class Component extends DCLogic {
     const STEPS = [
       { tab: "home", title: "Welcome to Pinboard", body: "Track every pin you own, trade your extras and see how you stack up against the club." },
       { tab: "collection", title: "Your collection", body: "Tap any pin to mark it as yours. Gray ones are still missing.", target: "pin" },
-      { tab: "trade", trade: "matches", title: "Trading made easy", body: "List the pins you want and your extras. We'll match you with people who can swap.", target: "addwant" },
+      { tab: "trade", trade: "matches", title: "Trading made easy", body: "List the pins you want and your extras. Send someone a swap, meet up in person, and you both tap \"We met and swapped\" to finish it.", target: "addwant" },
       { tab: "leaderboard", title: "Seasons", body: "Each semester is a new season. Only that season's new pins and trades count, and ranks reset. Tap anyone to see their board.", target: "tab:Ranks" },
       { tab: "profile", title: "Your member card", body: "Tap the code on your card to compare boards in person. Tap Points to see how close you are to the next rank.", target: "points" },
       { tab: "home", title: "Never miss a drop", body: "Get a heads-up for new pins, messages and swap offers.", target: "bell" },
