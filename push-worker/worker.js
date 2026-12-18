@@ -918,8 +918,8 @@ export class Club {
       if (path.startsWith("/admin/")) {
         const off = await this.officer(req);
         if (path === "/admin/members" && m === "GET") {
-          const list = this.rows("SELECT id, email, name, handle, class_year, owned, created, seen, verified, officer FROM users WHERE deleted = 0 ORDER BY created DESC");
-          return json({ members: list.map(x => ({ id: x.id, email: x.email, name: x.name, handle: x.handle, classYear: x.class_year, pins: parse(x.owned, []).length, created: x.created, seen: x.seen, verified: !!x.verified, officer: !!x.officer })), admin: off.admin });
+          const list = this.rows("SELECT id, email, name, handle, class_year, owned, created, seen, verified, officer, member_no FROM users WHERE deleted = 0 ORDER BY created DESC");
+          return json({ members: list.map(x => ({ id: x.id, email: x.email, name: x.name, handle: x.handle, classYear: x.class_year, pins: parse(x.owned, []).length, created: x.created, seen: x.seen, verified: !!x.verified, officer: !!x.officer, memberNo: x.member_no || 0 })), admin: off.admin });
         }
         if (path === "/admin/pins" && m === "GET") {
           const pins = {};
