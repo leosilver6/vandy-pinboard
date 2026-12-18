@@ -767,7 +767,16 @@ export class Club {
         const help = this.rows("SELECT id, kind, body, reply, created, replied FROM help WHERE by_id = ? AND (created >= ? OR replied >= ?) ORDER BY id", u.id, since, since);
         const topics = this.rows("SELECT * FROM topics WHERE (a = ? OR b = ?) AND updated >= ?", u.id, u.id, since)
           .map(x => ({ with: x.a === u.id ? x.b : x.a, pin: x.pin || null, at: x.updated }));
-        return json({ messages, swaps, help, topics, now: Date.now() });
+        // officers also get what's waiting on them: unanswered help and open reports (gone once handled)
+        let queue = null;
+        if (u.officer) {
+          const nm = id => { const x = this.row("SELECT name FROM users WHERE id = ?", id); return x && x.name ? x.name : "A member"; };
+          queue = {
+            help: this.rows("SELECT id, by_id, kind, body, created FROM help WHERE reply IS NULL ORDER BY id DESC LIMIT 50").map(h => ({ id: h.id, kind: h.kind || "Question", body: h.body, name: nm(h.by_id), at: h.created })),
+            reports: this.rows("SELECT id, reason, created FROM reports WHERE status = 'open' ORDER BY id DESC LIMIT 50").map(r => ({ id: r.id, reason: r.reason || "Report", at: r.created }))
+          };
+        }
+        return json({ messages, swaps, help, topics, queue, now: Date.now() });
       }
       if (path === "/topic" && m === "POST") {
         const u = await this.auth(req);
