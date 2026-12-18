@@ -398,7 +398,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="width:126px;height:126px;flex:none;border-radius:999px;padding:11px;background:conic-gradient(var(--gold) {{ pctDeg }}, rgba(255,255,255,.14) 0)">
 <div style="width:100%;height:100%;border-radius:999px;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center">
 <div style="font-family:'Caprasimo',serif;font-size:31px;line-height:1">{{ myOwned }}</div>
-<div style="font-size:12px;font-weight:600;color:rgba(255,255,255,.6);margin-top:2px">of {{ myTotal }}</div>
+<div style="font-size:12px;font-weight:600;color:rgba(255,255,255,.6);margin-top:2px">pins</div>
 </div>
 </div>
 <div style="flex:1;min-width:0">
@@ -4638,18 +4638,23 @@ class Component extends DCLogic {
           stChipBg: brk || late ? "var(--gold)" : "var(--navy)", stChipFg: brk || late ? "var(--on-gold)" : "#ffffff",
           stLine: brk ? "You finished " + ord(mine.place) + " in " + CUR_SEASON : "of " + rows.length + " collectors · " + ss.score + " pt" + (ss.score === 1 ? "" : "s"),
           stPlace: !brk && ss.score <= 0 ? "–" : "#" + mine.place, stPts: ss.score + " pt" + (ss.score === 1 ? "" : "s"),
-          stAhead: !brk && !!ahead, stLive: !brk, stBreak: brk,
+          stAhead: !brk && !!(ahead || (ss.score > 0 && rows.some(r => r.place > mine.place))), stLive: !brk, stBreak: brk,
           stElapsed: Math.max(2, Math.min(100, Math.round(100 * (Date.now() - a) / Math.max(1, b - a)))) + "%", stFrom: shortDate(a), stTo: shortDate(b - 1),
           stTop: rows.slice(0, 3).map(r => ({ place: r.place, name: r.person.isMe ? "You" : r.person.name, color: ({ 1: "#b8901e", 2: "#7c8792", 3: "#a86b38" })[r.place] || "#a86b38" }))
         };
       })(),
-      hasAhead: !!ahead,
-      aheadName: ahead ? ahead.person.name : "",
-      aheadInitial: ahead ? ahead.person.name.charAt(0) : "",
-      aheadFavImg: ahead ? this.favImg(ahead.person) : "", aheadHasFav: !!(ahead && this.favImg(ahead.person)), aheadNoFav: !(ahead && this.favImg(ahead.person)),
-      openAhead: () => { if (ahead) this.setState({ viewId: ahead.person.id }); },
-      aheadPlace: ahead ? ahead.place : "",
-      aheadGap: !ahead ? "" : (ahead.s.score - ss.score) + " pt" + (ahead.s.score - ss.score === 1 ? "" : "s") + " ahead of you",
+      // the race row: who's just ahead of you and by how much; in first place, who's right behind you
+      ...(() => {
+        const behind = !ahead && ss.score > 0 ? rows.find(r => r.place > mine.place) : null, near = ahead || behind;
+        const gap = near ? Math.abs(near.s.score - ss.score) : 0;
+        return {
+          hasAhead: !!near, aheadName: near ? near.person.name : "", aheadInitial: near ? near.person.name.charAt(0) : "",
+          aheadFavImg: near ? this.favImg(near.person) : "", aheadHasFav: !!(near && this.favImg(near.person)), aheadNoFav: !(near && this.favImg(near.person)),
+          openAhead: () => { if (near) this.setState({ viewId: near.person.id }); },
+          aheadPlace: near ? near.place : "",
+          aheadGap: !near ? "" : ahead ? gap + " pt" + (gap === 1 ? "" : "s") + " ahead of you" : (gap ? gap + " pt" + (gap === 1 ? "" : "s") + " behind you" : "Tied with you")
+        };
+      })(),
       latest: PINS.filter(p => p.year === (SEASONS.find(y => PINS.some(q => q.year === y)) || SEASONS[0])).slice().reverse().slice(0, 6).map(p => ({
         img: p.img, name: p.name, hasImg: !!p.img, filter: tint(p.id),
         status: s.owned.has(p.id) ? "In your board" : (p.secret ? "Secret · missing" : "Missing"),
