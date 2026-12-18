@@ -4414,7 +4414,7 @@ class Component extends DCLogic {
       shine: on ? ".22" : ".5", edge: on ? ".35" : ".7", drop: on ? "drop-shadow(0 5px 9px rgba(22,24,28,.22))" : "none",
       ringColor: L.ring, ringBg: "#e7e1d4", ringDash: (C * frac).toFixed(1) + " " + C.toFixed(1), ringOp: !on && frac > 0 ? "1" : "0", ringBgOp: on ? "0" : ".9",
       isText, notText: !isText, label: a.type === "percent" ? a.value + "%" : a.type === "finish" ? a.mark : a.type === "season" ? (/^(Fall|Spring) /.test(String(a.season || "")) ? String(a.season).charAt(0) + "’" : "’") + String(a.season || "").slice(-2) : String(a.value || a.mark), iconD,
-      status: on ? "Earned" : a.cur + " of " + a.tgt, statusColor: on ? (kind === "collect" ? "var(--gold-deep)" : L.ring) : "var(--ink3)",
+      status: on ? "" : a.cur + " of " + a.tgt, statusColor: on ? (kind === "collect" ? "var(--gold-deep)" : L.ring) : "var(--ink3)",
       hasArt: !!a.image, noArt: !a.image, art: a.image || "", artFilter: on ? "drop-shadow(0 5px 9px rgba(22,24,28,.22))" : "grayscale(1) opacity(.45)",
       kindName: a.type === "finish" ? "Season finish" : { collect: "Collecting", secret: "Secret pins", trade: "Trading", season: "Seasons", set: "Pin sets", challenge: "Season challenge" }[kind]
     };
@@ -4468,8 +4468,9 @@ class Component extends DCLogic {
     }));
     // group badges by kind (collecting, secrets, seasons, pin sets, trading), easiest first within each kind
     const KORD = { count: 0, percent: 0.5, secrets: 1, season: 2, pins: 3, invites: 3.5, swaps: 4, groups: 4.5, finish: 5.5, challenge: 6 };
-    list.forEach((a, i) => { a._i = i; });
-    list.sort((x, y) => ((KORD[x.type] ?? 5) - (KORD[y.type] ?? 5)) || (x.type === "season" && y.type === "season" ? 0 : x.tgt - y.tgt) || x._i - y._i);
+    const setKey = {};
+    list.forEach((a, i) => { a._i = i; if (a.type === "pins") { const k = ((CLUB.awards || []).find(x => String(x.id || x.name) === a.id) || { rule: {} }).rule.pins; const key = JSON.stringify((k || []).slice().sort()); a._set = key in setKey ? setKey[key] : (setKey[key] = i); } });
+    list.sort((x, y) => ((KORD[x.type] ?? 5) - (KORD[y.type] ?? 5)) || (x.type === "pins" && y.type === "pins" ? (x._set - y._set) || (x.tgt - y.tgt) : 0) || (x.type === "season" && y.type === "season" ? 0 : x.tgt - y.tgt) || x._i - y._i);
     // rim metal by tier within each line; single awards and pin sets stay gold
     const lines = {};
     list.forEach(a => { if (a.type !== "pins" && a.type !== "season" && a.type !== "invites" && a.type !== "challenge" && a.type !== "finish") { const k = a.type === "percent" ? "count" : a.type; (lines[k] = lines[k] || []).push(a); } });
@@ -4532,10 +4533,9 @@ class Component extends DCLogic {
       profRank: st.rank, profRankBg: RANK_BG[st.rank], profRankFg: RANK_COLOR[st.rank],
       profSecret: all.secretOwned, profSecretTotal: all.secretTotal, profPlace: place,
       awardsEarned: awards.filter(a => a.earned).length, awardsTotal: awards.length,
-      // your profile shows 9 awards: the newest you've earned first, the ones still in progress after; tap to see the rest
+      // your profile shows 9 awards: earned ones first (similar awards side by side), the ones still in progress after; tap to see the rest
       ...(() => {
-        const seen = s.seenAwards || [], when = a => { const i = seen.indexOf(a.id); return i < 0 ? -1 : i; };
-        const sorted = awards.filter(a => a.earned).sort((x, y) => when(y) - when(x)).concat(awards.filter(a => !a.earned));
+        const sorted = awards.filter(a => a.earned).concat(awards.filter(a => !a.earned));
         return { awardList: (s.awardsAll ? sorted : sorted.slice(0, 9)).map(a => Object.assign({}, a, { open: () => this.setState({ awardOpen: a.id }) })) };
       })(),
       awardsMore: awards.length > 9, awardsMoreLabel: s.awardsAll ? "Show fewer" : "Show all " + awards.length + " awards",
@@ -4767,11 +4767,11 @@ class Component extends DCLogic {
       ...(() => {
         const rp = rankProgress(ss.score), M = RANK_METAL[ss.rank] || RANK_METAL.Bronze, f = Math.max(rp.pct, ss.score > 0 ? 3 : 0);
         return {
-          // Apple Watch-style ring: opens at the top, rounded ends; fills toward the next rank (full at the top rank)
-          ...(() => { const T = 2 * Math.PI, gap = .16, R = 50, pt = t => (60 + R * Math.sin(t)).toFixed(2) + " " + (60 - R * Math.cos(t)).toFixed(2);
+          // Apple Watch-style ring: starts at 12 o'clock with rounded ends and loops back to the top at the next rank (a full circle at the top rank)
+          ...(() => { const T = 2 * Math.PI, R = 50, pt = t => (60 + R * Math.sin(t)).toFixed(2) + " " + (60 - R * Math.cos(t)).toFixed(2);
             const arc = (a0, a1) => "M" + pt(a0) + " A" + R + " " + R + " 0 " + (a1 - a0 > Math.PI ? 1 : 0) + " 1 " + pt(a1);
-            const end = gap + (T - 2 * gap) * Math.min(1, f / 100);
-            return { hubM1: M[0], hubM2: M[1], hubM3: M[3], hubTrack: arc(gap, T - gap), hubFill: arc(gap, Math.max(end, gap + .001)), hubHasFill: f > 0 }; })(),
+            const full = "M60 10 A50 50 0 1 1 60 110 A50 50 0 1 1 60 10", end = T * Math.min(1, f / 100);
+            return { hubM1: M[0], hubM2: M[1], hubM3: M[3], hubTrack: full, hubFill: f >= 100 ? full : arc(0, Math.max(end, .001)), hubHasFill: f > 0 }; })(),
           // size the rank so its longest word fits inside the ring ("Pin Warrior" goes on two lines)
           hubRankColor: M[4], hubRankSize: Math.min(20, Math.floor(70 / (0.62 * Math.max(...ss.rank.split(" ").map(w => w.length))))) + "px", hubPtsWord: ss.score === 1 ? "pt" : "pts",
           hubNext: rp.next ? rp.need + " to " + rp.next : "Top rank"
