@@ -3332,7 +3332,7 @@ const YEARS = ["Overall"].concat(SEASONS);
 // Ranks are fixed season-point goals (officers can change them in club.json "rankPoints"). They reset each season.
 // Season points = pins released this season + trades and gifts you give (any pin) + challenge bonuses.
 const RANKS = (() => {
-  const d = Object.assign({ "Silver": 10, "Gold": 25, "Platinum": 45, "Diamond": 70, "Pin Warrior": 100 }, CLUB.rankPoints || {});
+  const d = Object.assign({ "Silver": 5, "Gold": 12, "Platinum": 22, "Diamond": 35, "Pin Warrior": 50 }, CLUB.rankPoints || {});  // re-check with Leo once ~30 members have logged boards
   return [["Pin Warrior", d["Pin Warrior"]], ["Diamond", d["Diamond"]], ["Platinum", d["Platinum"]], ["Gold", d["Gold"]], ["Silver", d["Silver"]], ["Bronze", 0]].map(([r, v]) => [Math.max(0, Number(v) || 0), r]);
 })();
 const rankFor = pts => (RANKS.find(([t]) => pts >= t) || [0, "Bronze"])[1];

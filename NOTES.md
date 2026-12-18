@@ -22,6 +22,8 @@
 - New challenges: Pay It Forward (gift a pin on someone's want list), Wish Granted (get a pin off your want list this week), Bring a Buddy (a friend joins from your invite and logs a pin this week). Server records want-list pins at swap completion (table `wishes`).
 - Home (Dec 18): the navy card is all-time only (ring, "My collection", % collected, secret pins). The cream card is the season tracker: "Season 3 · Fall 2026" + countdown chip (navy; gold in the last 3 days), your place, your season points (big, gold) and the metal rank pill, the person just ahead and by how much (in first place: who's right behind you), and a thin bar for how far through the season. The ring shows "8 pins" (no "of 48"). During a break: "Season 3 · Final", "You finished 2nd in Fall 2026", the top 3, "Spring in 24d". Nothing repeats on Home. Ranks header leads with your points. Profile shows 12 awards with "Show all" (member profiles unchanged).
 
+**Ranks (draft, Dec 18):** fixed season-point goals: Silver 5, Gold 12, Platinum 22, Diamond 35, Pin Warrior 50 (club.json "rankPoints" overrides). With 11 members, every Fall 2026 pin is worth about 39 points. **Re-check these with Leo next semester once ~30 members have logged their boards.**
+
 **Next:** Wanted board redesign (mocks first); mocks of trading cards, pin encyclopedia and the 2.5D corkboard (art and org info coming from the admin team).
 
 ## Meeting prep (Dec 17) — start here
