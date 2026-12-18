@@ -22,6 +22,15 @@
 - New challenges: Pay It Forward (gift a pin on someone's want list), Wish Granted (get a pin off your want list this week), Bring a Buddy (a friend joins from your invite and logs a pin this week). Server records want-list pins at swap completion (table `wishes`).
 - Home (Dec 18): the navy card is all-time only (ring, "My collection", % collected, secret pins). The cream card is the season tracker: "Season 3 · Fall 2026" + countdown chip (navy; gold in the last 3 days), your place, your season points (big, gold) and the metal rank pill, the person just ahead and by how much (in first place: who's right behind you), and a thin bar for how far through the season. The ring shows "8 pins" (no "of 48"). During a break: "Season 3 · Final", "You finished 2nd in Fall 2026", the top 3, "Spring in 24d". Nothing repeats on Home. Ranks header leads with your points. Profile shows 12 awards with "Show all" (member profiles unchanged).
 
+**Live Dec 18:**
+- Sound effects (made by a friend of Leo's): `app/sounds/award.mp3` (award earned or rank up, with a "Rank up!" message), `notify.mp3` (the bell count goes up while the app is open), `pin.mp3` (adding a pin). Settings → Notifications → Sound effects turns them off (saved on the phone, `vp-sfx`).
+- Settings is a tile menu like Control Center: You (Appearance, Notifications, Blocked), Club (GroupMe, Help, App tour), More (Privacy & about, Admin tools, Account); each opens on its own with "← Settings".
+- Home: rank name in the ring sizes to fit ("Pin Warrior" on two lines). No drop announced → a blank ticket ("Date ? TBA", links to GroupMe). Challenge reward is just "+2". Newest pins show no status text; secret pins have the Secret badge. Profile shows 9 awards: newest earned first, in-progress after. Member profiles no longer preview awards.
+- Pin-set awards can ask for "N of these pins" (Control Center → Awards, "How many", blank = all). New: Acorn Down (3 of 9 squirrel pins), Aw Nuts! (6), Squirrel King (all), True Love (heart pins), Tree Hugger (plant pins, incl. the Basic Sciences microbiology pin), Sightseer (travel and places). Pins picked by Claude; Leo edits them in Control Center. New squirrel/heart/plant/places pins must be added to these awards by hand.
+- Member numbers: stored at sign-up (`users.member_no`), never reused; existing accounts numbered in join order (Leo is no. 1). Sent as `memberNo` and `joined`.
+
+**In design (Dec 18):** membership card on Profile (and the same size card on member profiles). Leo didn't like the first version (stretched, not card-like; Instagram and "Since" lines felt off), so it's back to mockups. The ring markers (start tick, end knob) were turned down too; ring is back to the plain metal ring while new options are mocked.
+
 **Ranks (draft, Dec 18):** fixed season-point goals: Silver 5, Gold 12, Platinum 22, Diamond 35, Pin Warrior 50 (club.json "rankPoints" overrides). With 11 members, every Fall 2026 pin is worth about 39 points. **Re-check these with Leo next semester once ~30 members have logged their boards.**
 
 **Next:** Wanted board redesign (mocks first); mocks of trading cards, pin encyclopedia and the 2.5D corkboard (art and org info coming from the admin team).
@@ -159,6 +168,12 @@
      added the same week they drop).
   9. **Rights and credit.** Confirm the club can use the art in the app and in shared images; how they want
      to be credited (e.g., on the About screen).
+
+## Later (don't build yet)
+- **Live pin board (corkboard).** Still being designed; open questions for Leo first.
+- **Trading cards.** On hold until Leo sends his changes.
+- **Home Screen widgets** (needs a real App Store app; the Home Screen web app can't do widgets). Ideas: countdown to the next drop, your rank and points, season countdown.
+- **Membership card in Apple Wallet.** Needs an Apple Developer account ($99/year), so it waits for the App Store. The card already has what a pass needs: name, member number, "Since" season, QR code.
 
 ## Waiting on
 - Official pin art for all pins (the 15 newest pins use temporary photos).

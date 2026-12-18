@@ -397,7 +397,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="display:flex;align-items:center;gap:22px">
 <div style="width:120px;height:120px;flex:none;border-radius:999px;padding:10px;background:{{ hubRing }}">
 <div style="width:100%;height:100%;border-radius:999px;background:var(--navy);display:flex;align-items:center;justify-content:center;text-align:center">
-<div style="font-family:'Caprasimo',serif;font-size:{{ hubRankSize }};line-height:1.05;color:{{ hubRankColor }}">{{ myRank }}</div>
+<div style="font-family:'Caprasimo',serif;font-size:{{ hubRankSize }};line-height:1.08;color:{{ hubRankColor }};max-width:74px">{{ myRank }}</div>
 </div>
 </div>
 <div style="flex:1;min-width:0">
@@ -529,15 +529,18 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <button onClick="{{ openDrops }}" style="display:block;margin:8px 0 0 auto;border:none;background:none;padding:2px 4px;font-family:'Figtree',system-ui,sans-serif;font-size:12.5px;font-weight:800;color:var(--gold-deep);cursor:pointer">All drops →</button>
 </sc-if>
 <sc-if value="{{ noNextDrop }}" hint-placeholder-val="{{ true }}">
-<a href="https://groupme.com/join_group/113953985/wTyqZvW5" target="_blank" rel="noopener" data-g="card" style="display:flex;gap:14px;align-items:center;padding:16px;border-radius:26px;background:var(--card);color:var(--ink);text-decoration:none;box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05))">
-<div style="width:52px;height:52px;flex:none;border-radius:16px;background:var(--surface);color:var(--gold-deep);display:flex;align-items:center;justify-content:center">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 14v-3z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path></svg>
+<a href="https://groupme.com/join_group/113953985/wTyqZvW5" target="_blank" rel="noopener" aria-label="No drop announced yet. Join the club GroupMe to hear first." style="position:relative;display:flex;align-items:stretch;min-height:96px;border-radius:18px;overflow:hidden;background:#16181c;color:#ffffff;text-decoration:none;cursor:pointer;filter:drop-shadow(0 3px 8px rgba(22,24,28,.16));-webkit-mask:radial-gradient(circle 9px at 77px 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 9px at 77px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;mask:radial-gradient(circle 9px at 77px 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 9px at 77px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat">
+<div style="width:76px;flex:none;background:var(--gold);color:#16181c;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0;border-right:2px dashed #16181c">
+<div style="font-size:11px;font-weight:900;letter-spacing:.14em">DATE</div>
+<div style="font-family:'Caprasimo',serif;font-size:32px;line-height:1">?</div>
+<div style="font-size:11px;font-weight:800;letter-spacing:.06em">TBA</div>
 </div>
-<div style="flex:1;min-width:0">
-<div style="font-size:15px;font-weight:800;line-height:1.2">No drop announced yet</div>
-<div style="font-size:12.5px;line-height:1.4;color:var(--ink2);margin-top:4px">Join the club GroupMe to hear first.</div>
+<div style="flex:1;min-width:0;padding:11px 10px 11px 14px;display:flex;flex-direction:column;justify-content:center">
+<div style="font-size:10px;font-weight:900;letter-spacing:.16em;color:#f3d98a;white-space:nowrap">COMING SOON</div>
+<div style="font-family:'Caprasimo',serif;font-size:19px;line-height:1.12;margin-top:3px">No drop announced yet</div>
+<div style="font-size:11.5px;line-height:1.35;color:rgba(255,255,255,.75);margin-top:4px">Join the GroupMe to hear first ↗</div>
 </div>
-<div style="align-self:center;font-size:18px;color:var(--ink5)">›</div>
+<div style="width:64px;height:64px;flex:none;align-self:center;margin-right:12px;border-radius:999px;border:3px dashed rgba(243,217,138,.55);box-sizing:border-box"></div>
 </a>
 </sc-if>
 
@@ -545,9 +548,9 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;margin:0 -20px;padding-left:20px;padding-right:20px">
 <sc-for list="{{ latest }}" as="pin" hint-placeholder-count="5">
 <div onClick="{{ pin.open }}" style="width:118px;flex:none;cursor:pointer">
-<div style="width:118px;height:118px;border-radius:20px;overflow:hidden;background:var(--surface);filter:{{ pin.filter }};box-shadow:var(--sh-tile, 0 2px 8px rgba(22,24,28,.08))"><sc-if value="{{ pin.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ pin.img }}" alt="{{ pin.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
+<div style="position:relative;width:118px;height:118px;border-radius:20px;overflow:hidden;background:var(--surface);box-shadow:var(--sh-tile, 0 2px 8px rgba(22,24,28,.08))"><sc-if value="{{ pin.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ pin.img }}" alt="{{ pin.name }}" style="width:100%;height:100%;object-fit:cover;display:block;filter:{{ pin.filter }}"></sc-if>
+<sc-if value="{{ pin.secret }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;top:7px;left:7px;display:inline-flex;align-items:center;gap:3px;padding:3px 7px 3px 6px;border-radius:999px;background:linear-gradient(160deg,#34506a,#16222c);box-shadow:inset 0 0 0 1.5px #d8ad45, 0 2px 5px rgba(22,24,28,.3);color:#f3d98a;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;pointer-events:none"><svg viewBox="0 0 24 24" aria-hidden="true" style="flex:none;width:10px;height:10px"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="#f3d98a"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#f3d98a" stroke-width="2.6" stroke-linecap="round"></path></svg>Secret</div></sc-if></div>
 <div style="font-size:12.5px;font-weight:700;line-height:1.25;margin-top:8px">{{ pin.name }}</div>
-<div style="font-size:12px;color:var(--ink4);margin-top:2px">{{ pin.status }}</div>
 </div>
 </sc-for>
 </div>
@@ -832,6 +835,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="font-size:12.5px;line-height:1.45;color:var(--ink2)">None yet</div>
 </sc-if>
 </div>
+
 
 <button onClick="{{ openCompare }}" data-g="glassbtn" style="width:100%;height:46px;margin-top:12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">Compare boards with someone nearby</button>
 
@@ -1200,26 +1204,7 @@ Only you see this
 <div style="font-size:12.5px;color:var(--ink2);flex:1">Secret pins <strong style="color:var(--ink)">{{ detailSecret }}/{{ detailSecretTotal }}</strong></div>
 <div style="font-size:12.5px;color:var(--ink2)"><strong style="color:var(--gold-deep)">{{ detailScore }}</strong> pts</div>
 </div>
-<sc-if value="{{ detailHasAwards }}" hint-placeholder-val="{{ false }}">
-<button onClick="{{ openMemberAwards }}" style="width:100%;display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 0 0;border:none;border-top:1px solid rgba(22,24,28,.1);background:none;cursor:pointer;font-family:'Figtree',system-ui,sans-serif;color:var(--ink);text-align:left">
-<div style="display:flex;align-items:center;gap:4px">
-<sc-for list="{{ detailAwardStrip }}" as="mb" hint-placeholder-count="5"><div style="position:relative;width:42px;height:42px;flex:none">
-<sc-if value="{{ mb.hasArt }}" hint-placeholder-val="{{ false }}"><img src="{{ mb.art }}" alt="" style="position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(22,24,28,.25))"></sc-if>
-<sc-if value="{{ mb.noArt }}" hint-placeholder-val="{{ true }}"><svg viewBox="-3 -3 106 106" width="42" height="42" aria-hidden="true" style="display:block;overflow:visible;filter:drop-shadow(0 2px 3px rgba(22,24,28,.28))">
-<defs><linearGradient id="{{ mb.mid }}-r" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="{{ mb.r1 }}"></stop><stop offset=".45" stop-color="{{ mb.r2 }}"></stop><stop offset="1" stop-color="{{ mb.r3 }}"></stop></linearGradient><linearGradient id="{{ mb.mid }}-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{ mb.c1 }}"></stop><stop offset="1" stop-color="{{ mb.c2 }}"></stop></linearGradient><clipPath id="{{ mb.mid }}-c"><path d="{{ mb.shapeD }}" transform="translate(50 50) scale(.8) translate(-50 -50)"></path></clipPath></defs>
-<path d="{{ mb.shapeD }}" fill="url(#{{ mb.mid }}-r)" transform="translate(50 50) scale(.94) translate(-50 -50)"></path>
-<path d="{{ mb.shapeD }}" fill="url(#{{ mb.mid }}-f)" transform="translate(50 50) scale(.8) translate(-50 -50)"></path>
-<rect x="-10" y="-10" width="120" height="56" fill="#ffffff" opacity="{{ mb.shine }}" clip-path="url(#{{ mb.mid }}-c)"></rect>
-<path d="{{ mb.shapeD }}" fill="none" stroke="#ffffff" stroke-opacity="{{ mb.edge }}" stroke-width="1.4" transform="translate(50 50) scale(.74) translate(-50 -50)"></path>
-<sc-if value="{{ mb.notText }}" hint-placeholder-val="{{ true }}"><g transform="translate(32 32) scale(1.5)"><path d="{{ mb.iconD }}" fill="none" stroke="{{ mb.inkColor }}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></g></sc-if>
-</svg></sc-if>
-<sc-if value="{{ mb.isText }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:{{ mb.miniFont }};letter-spacing:-.02em;line-height:1;color:{{ mb.inkColor }};pointer-events:none">{{ mb.label }}</div></sc-if>
-</div></sc-for>
-</div>
-<div style="flex:1;min-width:0;font-size:13px;font-weight:800">{{ detailAwardCount }}</div>
-<div style="font-size:17px;color:var(--ink5)">›</div>
-</button>
-</sc-if>
+
 </div>
 
 <sc-if value="{{ detailNotMe }}" hint-placeholder-val="{{ true }}">
@@ -1677,17 +1662,25 @@ Only you see this
 
 <sc-if value="{{ settingsOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:8;background:var(--bg);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:56px max(20px, calc((100% - 700px) / 2)) 40px;box-sizing:border-box;animation:vpPanel .38s cubic-bezier(.32,.72,0,1) both">
-<button onClick="{{ toggleSettings }}" data-g="back" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(22,24,28,.08),0 4px 14px rgba(22,24,28,.08);border:1px solid var(--line2);font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Profile</button>
-<div style="font-family:'Caprasimo',serif;font-size:30px;line-height:1.05;margin-bottom:16px">Settings</div>
-<div data-g="card" style="background:var(--card);border-radius:26px;overflow:hidden;box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05));padding-top:4px">
-<sc-if value="{{ notifPrefsLive }}" hint-placeholder-val="{{ false }}">
-<button onClick="{{ sec_notifs.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
-<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--gold-tint2);color:var(--gold-deep);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
-<div style="flex:1;min-width:0">
-<div style="font-size:14.5px;font-weight:700">Notifications</div>
-</div>
-<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_notifs.rot }}deg);transition:transform .2s ease">›</div>
+<button onClick="{{ setBack }}" data-g="back" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(22,24,28,.08),0 4px 14px rgba(22,24,28,.08);border:1px solid var(--line2);font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">{{ setBackLabel }}</button>
+<sc-if value="{{ setOnMenu }}" hint-placeholder-val="{{ true }}"><div style="font-family:'Caprasimo',serif;font-size:30px;line-height:1.05;margin-bottom:16px">Settings</div></sc-if>
+<sc-if value="{{ setOnMenu }}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{ setGroups }}" as="g" hint-placeholder-count="3">
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:4px 2px 9px">{{ g.title }}</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:18px">
+<sc-for list="{{ g.items }}" as="t" hint-placeholder-count="3">
+<button onClick="{{ t.pick }}" data-g="card" style="display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:96px;padding:13px 12px;border:none;border-radius:20px;background:var(--card);box-shadow:var(--sh-card, 0 2px 8px rgba(22,24,28,.05));font-family:'Figtree',system-ui,sans-serif;color:var(--ink);text-align:left;cursor:pointer">
+<span style="width:36px;height:36px;border-radius:11px;background:{{ t.iconBg }};color:{{ t.iconFg }};display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ t.iconD }}"></path></svg></span>
+<span style="display:block;font-size:13.5px;font-weight:800;line-height:1.2;overflow-wrap:anywhere">{{ t.label }}</span>
 </button>
+</sc-for>
+</div>
+</sc-for>
+</sc-if>
+<sc-if value="{{ setInSec }}" hint-placeholder-val="{{ false }}">
+<div style="font-family:'Caprasimo',serif;font-size:22px;line-height:1.1;margin-bottom:14px">{{ setSecTitle }}</div>
+<div data-g="card" style="background:var(--card);border-radius:26px;overflow:hidden;box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05));padding:10px 0 2px">
+<sc-if value="{{ notifPrefsLive }}" hint-placeholder-val="{{ false }}">
 <sc-if value="{{ sec_notifs.open }}" hint-placeholder-val="{{ false }}">
 <div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
 <sc-for list="{{ notifPrefList }}" as="p" hint-placeholder-count="5">
@@ -1704,15 +1697,15 @@ Only you see this
 </div>
 </sc-if>
 </sc-if>
-<sc-if value="{{ pushAvailable }}" hint-placeholder-val="{{ false }}">
-<button onClick="{{ sec_alerts.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
-<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--gold-tint2);color:var(--gold-deep);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
-<div style="flex:1;min-width:0">
-<div style="font-size:14.5px;font-weight:700">Lock-screen alerts</div>
-<div style="font-size:12px;color:var(--ink3);margin-top:1px">{{ pushSub }}</div>
+<sc-if value="{{ sec_alerts.open }}" hint-placeholder-val="{{ false }}">
+<div style="margin:2px 12px 12px;padding:4px 14px 6px;border-radius:18px;background:var(--bg)">
+<div onClick="{{ toggleSfx }}" role="switch" aria-checked="{{ sfxOnAttr }}" style="display:flex;align-items:center;gap:12px;padding:11px 0;cursor:pointer">
+<div style="flex:1;min-width:0"><div style="font-size:13.5px;font-weight:700">Sound effects</div><div style="font-size:12px;line-height:1.35;color:var(--ink3);margin-top:1px">Awards, new notifications, adding pins</div></div>
+<div style="width:46px;height:28px;flex:none;border-radius:999px;background:{{ sfxTrack }};padding:3px;box-sizing:border-box;display:flex;justify-content:{{ sfxAlign }};transition:background-color .18s ease"><div style="width:22px;height:22px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(22,24,28,.25)"></div></div>
 </div>
-<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_alerts.rot }}deg);transition:transform .2s ease">›</div>
-</button>
+</div>
+</sc-if>
+<sc-if value="{{ pushAvailable }}" hint-placeholder-val="{{ false }}">
 <sc-if value="{{ sec_alerts.open }}" hint-placeholder-val="{{ false }}">
 <div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
 <sc-if value="{{ pushIsOn }}" hint-placeholder-val="{{ false }}">
@@ -1731,13 +1724,6 @@ Only you see this
 </div>
 </sc-if>
 </sc-if>
-<button onClick="{{ sec_look.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
-<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--blue-tint);color:var(--navy-fg);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1.2"/><circle cx="17.5" cy="10.5" r="1.2"/><circle cx="8.5" cy="7.5" r="1.2"/><circle cx="6.5" cy="12.5" r="1.2"/><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A5.7 5.7 0 0 0 22 9.8C22 5.5 17.5 2 12 2z"/></svg></div>
-<div style="flex:1;min-width:0">
-<div style="font-size:14.5px;font-weight:700">Appearance</div>
-</div>
-<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_look.rot }}deg);transition:transform .2s ease">›</div>
-</button>
 <sc-if value="{{ sec_look.open }}" hint-placeholder-val="{{ false }}">
 <div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin:12px 0 7px">Theme</div>
@@ -1760,15 +1746,6 @@ Only you see this
 </div>
 </div>
 </sc-if>
-<div style="height:6px;margin-top:6px;border-top:1px solid var(--line2)"></div>
-<button onClick="{{ sec_blocked.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
-<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--surface);color:var(--ink2);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div>
-<div style="flex:1;min-width:0">
-<div style="font-size:14.5px;font-weight:700">Blocked collectors</div>
-<div style="font-size:12px;color:var(--ink3);margin-top:1px">{{ blockedSub }}</div>
-</div>
-<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_blocked.rot }}deg);transition:transform .2s ease">›</div>
-</button>
 <sc-if value="{{ sec_blocked.open }}" hint-placeholder-val="{{ false }}">
 <div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
 <sc-if value="{{ hasBlocked }}" hint-placeholder-val="{{ false }}">
@@ -1788,14 +1765,6 @@ Only you see this
 </div>
 </sc-if>
 <sc-if value="{{ backendLive }}" hint-placeholder-val="{{ false }}">
-<button onClick="{{ sec_help.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
-<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--blue-tint);color:var(--navy-fg);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></div>
-<div style="flex:1;min-width:0">
-<div style="font-size:14.5px;font-weight:700">Questions & help</div>
-<div style="font-size:12px;color:var(--ink3);margin-top:1px">Message the officers</div>
-</div>
-<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_help.rot }}deg);transition:transform .2s ease">›</div>
-</button>
 <sc-if value="{{ sec_help.open }}" hint-placeholder-val="{{ false }}">
 <div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
 <div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px;text-wrap:pretty">Ask an officer anything, suggest a pin, or flag a problem with the app.</div>
@@ -1809,29 +1778,6 @@ Only you see this
 </div>
 </sc-if>
 </sc-if>
-<a href="https://groupme.com/join_group/113953985/wTyqZvW5" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:11px 16px;color:var(--ink);text-decoration:none;font-family:'Figtree',system-ui,sans-serif">
-<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--gold-tint2);color:var(--gold-deep);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg></div>
-<div style="flex:1;min-width:0">
-<div style="font-size:14.5px;font-weight:700">Club GroupMe</div>
-<div style="font-size:12px;color:var(--ink3);margin-top:1px">Drop news and questions</div>
-</div>
-<div style="flex:none;color:var(--ink4);font-size:14px;font-weight:800">↗</div>
-</a>
-<div style="height:6px;margin-top:6px;border-top:1px solid var(--line2)"></div>
-<button onClick="{{ tourReplay }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
-<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--gold-tint2);color:var(--gold-deep);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg></div>
-<div style="flex:1;min-width:0">
-<div style="font-size:14.5px;font-weight:700">App tour</div>
-</div>
-<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800">›</div>
-</button>
-<button onClick="{{ sec_about.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
-<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--blue-tint);color:var(--navy-fg);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-<div style="flex:1;min-width:0">
-<div style="font-size:14.5px;font-weight:700">Privacy & about</div>
-</div>
-<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_about.rot }}deg);transition:transform .2s ease">›</div>
-</button>
 <sc-if value="{{ sec_about.open }}" hint-placeholder-val="{{ false }}">
 <div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
 <div style="display:flex;flex-direction:column;gap:9px;padding:8px 0 14px">
@@ -1844,14 +1790,6 @@ Only you see this
 <div style="font-size:12.5px;color:var(--ink4);text-align:center;margin-top:12px">Vandy Pinboard · Version {{ appVersion }}</div>
 </div>
 </sc-if>
-<button onClick="{{ sec_officer.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
-<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--navy);color:var(--blue-tint3);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2"/><path d="M16 7l3 3"/></svg></div>
-<div style="flex:1;min-width:0">
-<div style="font-size:14.5px;font-weight:700">Admin tools</div>
-<div style="font-size:12px;color:var(--ink3);margin-top:1px">{{ officerSub }}</div>
-</div>
-<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_officer.rot }}deg);transition:transform .2s ease">›</div>
-</button>
 <sc-if value="{{ sec_officer.open }}" hint-placeholder-val="{{ false }}">
 <div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
 <sc-if value="{{ ccSignedIn }}" hint-placeholder-val="{{ false }}">
@@ -1869,15 +1807,6 @@ Only you see this
 </sc-if>
 </div>
 </sc-if>
-<div style="height:6px;margin-top:6px;border-top:1px solid var(--line2)"></div>
-<button onClick="{{ sec_acct.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer">
-<div style="width:34px;height:34px;flex:none;border-radius:11px;background:var(--panel);color:var(--panel-fg);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
-<div style="flex:1;min-width:0">
-<div style="font-size:14.5px;font-weight:700">Account</div>
-<div style="font-size:12px;color:var(--ink3);margin-top:1px">{{ acctSub }}</div>
-</div>
-<div style="flex:none;color:var(--ink4);font-size:15px;font-weight:800;transform:rotate({{ sec_acct.rot }}deg);transition:transform .2s ease">›</div>
-</button>
 <sc-if value="{{ sec_acct.open }}" hint-placeholder-val="{{ false }}">
 <div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
 <sc-if value="{{ needsBackupCode }}" hint-placeholder-val="{{ false }}">
@@ -1924,6 +1853,7 @@ Only you see this
 </sc-if><div style="height:8px"></div>
 
 </div>
+</sc-if>
 </div>
 </sc-if>
 
@@ -2376,7 +2306,7 @@ Only you see this
 <option value="invites">invites friends who join</option>
 <option value="groups">trades with other groups (grad, staff…)</option>
 </select>
-<sc-if value="{{ aNeedsValue }}" hint-placeholder-val="{{ true }}"><label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">{{ aValueLabel }}</label><input type="number" inputmode="numeric" value="{{ aValue }}" onInput="{{ onAValue }}" placeholder="10" style="width:100%;height:50px;box-sizing:border-box;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px"></sc-if>
+<sc-if value="{{ aNeedsValue }}" hint-placeholder-val="{{ true }}"><label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">{{ aValueLabel }}</label><input type="number" inputmode="numeric" value="{{ aValue }}" onInput="{{ onAValue }}" placeholder="{{ aValueHint }}" style="width:100%;height:50px;box-sizing:border-box;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px"></sc-if>
 <sc-if value="{{ aNeedsPins }}" hint-placeholder-val="{{ false }}"><label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Pins · {{ aPinCount }} chosen</label>
 <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:14px">
 <sc-for list="{{ aPinTiles }}" as="p" hint-placeholder-count="10">
@@ -3084,8 +3014,8 @@ function dropInfo(d) {
     calEnd: st ? (en ? b : a + 7200000) : 0, allDay: !st, isoDate: d.date, date: dateLabel,
     time: (t1 && t2 ? t1 + " – " + t2 : (t1 || "All day")) + (t1 && awayAt(a) ? " CT" : "") };
 }
-const BADGE_ICON = {invite: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M22 11h-6", secrets: "M2.6 17.4A2 2 0 0 0 2 18.8V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.2a2 2 0 0 0 1.4-.6l.8-.8a6.5 6.5 0 1 0-4-4zM16.5 7.5h.01", season: "M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 16l2 2 4-4", swaps: "M11 17l2 2a1 1 0 1 0 3-3M14 14l2.5 2.5a1 1 0 1 0 3-3l-3.9-3.9a3 3 0 0 0-4.2 0l-.9.9a1 1 0 1 1-3-3l2.8-2.8a5.8 5.8 0 0 1 7.1-.9l.5.3a2 2 0 0 0 1.4.3L21 4M21 3l1 11h-2M3 3L2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8", bridge: "M2 17.5h20M6.5 17.5V5M17.5 17.5V5M6.5 6.5C8 11 10 13 12 13s4-2 5.5-6.5M2 11c2 0 3.5-1.5 4.5-4.5M17.5 6.5c1 3 2.5 4.5 4.5 4.5M9.5 17.5v-6M12 17.5V13M14.5 17.5v-6", compass: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z", food: "M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7", pins: "M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z", star: "M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z", heart: "M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z", book: "M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z", music: "M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z", medal: "M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM8.21 13.89L7 23l5-3 5 3-1.21-9.12", flag: "M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7", camera: "M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z", globe: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"};
-const BADGE_ICON_NAMES = { invite: "Person plus", swaps: "Handshake", secrets: "Key", season: "Calendar", pins: "Pins", food: "Food", bridge: "Bridge", compass: "Compass", star: "Star", heart: "Heart", book: "Book", music: "Music", medal: "Medal", flag: "Flag", camera: "Camera", globe: "Globe" };
+const BADGE_ICON = {leaf: "M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10zM2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12", acorn: "M12 2v3M4.5 9.5C4.5 7 7.9 5 12 5s7.5 2 7.5 4.5h-15zM6 9.5c.3 5.6 2.6 9.6 6 12 3.4-2.4 5.7-6.4 6-12", invite: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M22 11h-6", secrets: "M2.6 17.4A2 2 0 0 0 2 18.8V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.2a2 2 0 0 0 1.4-.6l.8-.8a6.5 6.5 0 1 0-4-4zM16.5 7.5h.01", season: "M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 16l2 2 4-4", swaps: "M11 17l2 2a1 1 0 1 0 3-3M14 14l2.5 2.5a1 1 0 1 0 3-3l-3.9-3.9a3 3 0 0 0-4.2 0l-.9.9a1 1 0 1 1-3-3l2.8-2.8a5.8 5.8 0 0 1 7.1-.9l.5.3a2 2 0 0 0 1.4.3L21 4M21 3l1 11h-2M3 3L2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8", bridge: "M2 17.5h20M6.5 17.5V5M17.5 17.5V5M6.5 6.5C8 11 10 13 12 13s4-2 5.5-6.5M2 11c2 0 3.5-1.5 4.5-4.5M17.5 6.5c1 3 2.5 4.5 4.5 4.5M9.5 17.5v-6M12 17.5V13M14.5 17.5v-6", compass: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z", food: "M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7", pins: "M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z", star: "M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z", heart: "M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z", book: "M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z", music: "M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z", medal: "M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM8.21 13.89L7 23l5-3 5 3-1.21-9.12", flag: "M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7", camera: "M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z", globe: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"};
+const BADGE_ICON_NAMES = { leaf: "Leaf", acorn: "Acorn", invite: "Person plus", swaps: "Handshake", secrets: "Key", season: "Calendar", pins: "Pins", food: "Food", bridge: "Bridge", compass: "Compass", star: "Star", heart: "Heart", book: "Book", music: "Music", medal: "Medal", flag: "Flag", camera: "Camera", globe: "Globe" };
 // A photo for an announcement: keeps its shape, longest side at most 1200px.
 function fitImage(file) {
   return new Promise((res, rej) => {
@@ -3119,6 +3049,18 @@ function squareImage(file, keepAlpha) {
   });
 }
 const _scripts = {};
+// Sound effects (made for the club): award unlocked or rank up, a new notification, a pin added.
+const SFX = { award: "app/sounds/award.mp3", notify: "app/sounds/notify.mp3", pin: "app/sounds/pin.mp3" };
+const _sfx = {};
+const sfxOn = () => { try { return localStorage.getItem("vp-sfx") !== "off"; } catch (e) { return true; } };
+function playSfx(k) {
+  if (!sfxOn() || !SFX[k]) return;
+  try { const a = _sfx[k] || (_sfx[k] = new Audio(SFX[k])); a.currentTime = 0; const pr = a.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) {}
+}
+// iPhone only lets a page play sound after a tap, so get the sounds ready on the first touch
+document.addEventListener("pointerdown", () => {
+  Object.keys(SFX).forEach(k => { try { const a = _sfx[k] || (_sfx[k] = new Audio(SFX[k])); a.preload = "auto"; a.load(); } catch (e) {} });
+}, { once: true, capture: true });
 function loadScript(src) {
   if (!_scripts[src]) _scripts[src] = new Promise((res, rej) => {
     const el = document.createElement("script"); el.src = src;
@@ -3216,7 +3158,7 @@ function classYearList(cur) {
 }
 function memberFrom(u) {
   return { id: u.id, name: u.name || "Collector", handle: u.handle || "", classYear: u.classYear || "", instagram: u.instagram || "", favoritePin: u.favoritePin || null,
-    owned: new Set(u.owned || []), wants: u.wants || [], extras: u.extras || [], extraCounts: u.extraCounts || {}, officer: !!u.officer, traded: Number(u.traded || 0), tradeTimes: u.tradeTimes || [], chDone: u.chDone || {}, invites: Number(u.invites || 0), swaps: Number(u.swaps || 0), groups: Number(u.groups || 0) };
+    owned: new Set(u.owned || []), wants: u.wants || [], extras: u.extras || [], extraCounts: u.extraCounts || {}, officer: !!u.officer, traded: Number(u.traded || 0), tradeTimes: u.tradeTimes || [], chDone: u.chDone || {}, invites: Number(u.invites || 0), joined: Number(u.joined || 0), memberNo: Number(u.memberNo || 0), swaps: Number(u.swaps || 0), groups: Number(u.groups || 0) };
 }
 function pushSupported() { return !!(PUSH_BASE && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window); }
 function b64uToBytes(s) { s = String(s).replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
@@ -3554,7 +3496,7 @@ class Component extends DCLogic {
           patch.owned = new Set(d.owned.map(String)); // keep ids not in today's list so a missing/old club.json never erases boards
           ["displayName", "handle", "classYear", "instagram", "favoritePin"].forEach(k => { if (d[k] !== undefined && d[k] !== null && d[k] !== "") patch[k] = d[k]; });
         }
-        ["themePref", "gridPref", "sortKey", "sortDir", "seenAwards", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "uid", "appliedSwaps", "archived", "lastRead", "verified", "emailOn", "bannerOff", "holdHintSeen", "kindSeen", "tourSeen", "revealSeen", "officer", "muted", "pushOnDevice", "pushInviteOff", "seenNews", "wants", "extras", "extraCounts", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
+        ["themePref", "gridPref", "sortKey", "sortDir", "seenAwards", "missLook", "notifPrefs", "blocked", "history", "reminders", "scanned", "banner", "uid", "appliedSwaps", "archived", "lastRead", "verified", "emailOn", "bannerOff", "holdHintSeen", "kindSeen", "tourSeen", "revealSeen", "officer", "joined", "memberNo", "muted", "pushOnDevice", "pushInviteOff", "seenNews", "wants", "extras", "extraCounts", "acctEmail", "pwSalt", "pwHash"].forEach(k => { if (d[k] !== undefined) patch[k] = d[k]; });
         if (d.hasAccount && d.pwHash) Object.assign(patch, { hasAccount: true, email: d.email || "", stage: "app" });
         
         this._lastSnap = raw;
@@ -3565,7 +3507,7 @@ class Component extends DCLogic {
   }
   snapshot(owned) {
     const s = this.state;
-    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, sortKey: s.sortKey || "", sortDir: s.sortDir || "", missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, uid: s.uid || null, archived: s.archived || {}, lastRead: s.lastRead || {}, verified: !!s.verified, emailOn: !!s.emailOn, appliedSwaps: s.appliedSwaps || [], bannerOff: s.bannerOff || "", holdHintSeen: !!s.holdHintSeen, kindSeen: !!s.kindSeen, tourSeen: s.tourSeen !== false, revealSeen: s.revealSeen || "", seenAwards: Array.isArray(s.seenAwards) ? s.seenAwards : null, officer: !!s.officer, muted: s.muted || [], pushOnDevice: !!s.pushOnDevice, pushInviteOff: !!s.pushInviteOff, seenNews: s.seenNews || [], wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {}, acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
+    return JSON.stringify({ v: 1, owned: [...(owned || s.owned)], displayName: s.displayName, handle: s.handle, classYear: s.classYear, instagram: s.instagram, favoritePin: s.favoritePin, hasAccount: s.hasAccount, email: s.email, themePref: s.themePref, gridPref: s.gridPref, sortKey: s.sortKey || "", sortDir: s.sortDir || "", missLook: s.missLook, notifPrefs: s.notifPrefs, blocked: s.blocked, history: s.history, reminders: s.reminders, scanned: s.scanned, banner: s.banner, uid: s.uid || null, archived: s.archived || {}, lastRead: s.lastRead || {}, verified: !!s.verified, emailOn: !!s.emailOn, appliedSwaps: s.appliedSwaps || [], bannerOff: s.bannerOff || "", holdHintSeen: !!s.holdHintSeen, kindSeen: !!s.kindSeen, tourSeen: s.tourSeen !== false, revealSeen: s.revealSeen || "", joined: s.joined || 0, memberNo: s.memberNo || 0, seenAwards: Array.isArray(s.seenAwards) ? s.seenAwards : null, officer: !!s.officer, muted: s.muted || [], pushOnDevice: !!s.pushOnDevice, pushInviteOff: !!s.pushInviteOff, seenNews: s.seenNews || [], wants: s.wants || [], extras: s.extras || [], extraCounts: s.extraCounts || {}, acctEmail: s.acctEmail || "", pwSalt: s.pwSalt || "", pwHash: s.pwHash || "" });
   }
   persist(owned) {
     if (this.state.blank && !this.state.native) return;
@@ -3707,6 +3649,7 @@ class Component extends DCLogic {
     const extraCounts = Object.assign({}, this.state.extraCounts || {}); if (!owned.has(id)) delete extraCounts[id];
     const before = { owned: this.state.owned, scanned: this.state.scanned, wants: this.state.wants, extras: this.state.extras, extraCounts: this.state.extraCounts };
     const toast = (owned.has(id) ? "Added " : "Removed ") + BY_ID[id].name;
+    if (owned.has(id)) playSfx("pin");
     this.persist(owned);
     this.setState({ owned, scanned, wants, extras, extraCounts, toast, toastUndo: { toast, before } });
   }
@@ -4487,7 +4430,7 @@ class Component extends DCLogic {
       else if (r.type === "secrets") earned = st.secretOwned >= Number(r.value || 1);
       else if (r.type === "season") earned = this.statsFor(P, String(r.season)).perfect;
       else if (r.type === "swaps") earned = swapsDone >= Number(r.value || 1);
-      else if (r.type === "pins") earned = (r.pins || []).length > 0 && (r.pins || []).every(id => owned.has(id));
+      else if (r.type === "pins") earned = (r.pins || []).length > 0 && (r.pins || []).filter(id => owned.has(id)).length >= Math.min(Number(r.value) || Infinity, (r.pins || []).length);
       else if (r.type === "count") earned = PINS.filter(p => owned.has(p.id) && !p.secret).length >= Number(r.value || 1);
       else if (r.type === "groups") earned = otherGroups >= Number(r.value || 1);
       else if (r.type === "invites") earned = invites >= Number(r.value || 1);
@@ -4498,7 +4441,7 @@ class Component extends DCLogic {
       else if (r.type === "secrets") { tgt = Number(r.value || 1); cur = st.secretOwned; }
       else if (r.type === "season") { const ss = this.statsFor(P, String(r.season)); tgt = ss.total || 1; cur = ss.owned; }
       else if (r.type === "swaps") { tgt = Number(r.value || 1); cur = swapsDone; }
-      else if (r.type === "pins") { tgt = (r.pins || []).length || 1; cur = (r.pins || []).filter(id => owned.has(id)).length; }
+      else if (r.type === "pins") { tgt = Math.min(Number(r.value) || Infinity, (r.pins || []).length) || 1; cur = (r.pins || []).filter(id => owned.has(id)).length; }
       else if (r.type === "count") { tgt = Number(r.value || 1); cur = PINS.filter(p => owned.has(p.id) && !p.secret).length; }
       else if (r.type === "groups") { tgt = Number(r.value || 1); cur = otherGroups; }
       else if (r.type === "invites") { tgt = Number(r.value || 1); cur = invites; }
@@ -4573,7 +4516,10 @@ class Component extends DCLogic {
       ptsRanks: RANKS.slice().reverse().map(([t, r]) => ({ rank: r, bg: RANK_BG[r], fg: RANK_COLOR[r], pts: t ? t + " pts" : "Start" })),
       ptsTiers: TIERS.slice().reverse().map((t, i, a) => ({ key: t.key, pts: t.pts + " pt" + (t.pts === 1 ? "" : "s"), ring: t.ring, who: i === 0 ? "most own it" : i === a.length - 1 ? "almost no one" : "" })),
       profName: me.name, profOfficer: !!s.officer, profHandle: me.handle, profClass: classLabel(me.classYear) || "Collector",
-      profInstagram: s.instagram,
+      profInstagram: s.instagram, profHasInsta: !!s.instagram,
+      profHasSince: !!s.joined, profSince: s.joined ? seasonOf(s.joined) : "",
+      profHasNo: !!s.memberNo, profNo: "VPCC-" + String(s.memberNo || 0).padStart(4, "0"),
+      profQr: this._cardQr || "", profHasQr: !!this._cardQr, profNoQr: !this._cardQr,
       profInitial: me.name.charAt(0).toUpperCase(),
       profAvatar: fav ? fav.img : "", profHasAvatar: !!fav, profNoAvatar: !fav,
       profFavName: fav ? fav.name : "No favorite pin yet",
@@ -4581,9 +4527,13 @@ class Component extends DCLogic {
       profRank: st.rank, profRankBg: RANK_BG[st.rank], profRankFg: RANK_COLOR[st.rank],
       profSecret: all.secretOwned, profSecretTotal: all.secretTotal, profPlace: place,
       awardsEarned: awards.filter(a => a.earned).length, awardsTotal: awards.length,
-      // your profile shows 12 awards; tap to see the rest
-      awardList: (s.awardsAll ? awards : awards.slice(0, 12)).map(a => Object.assign({}, a, { open: () => this.setState({ awardOpen: a.id }) })),
-      awardsMore: awards.length > 12, awardsMoreLabel: s.awardsAll ? "Show fewer" : "Show all " + awards.length + " awards",
+      // your profile shows 9 awards: the newest you've earned first, the ones still in progress after; tap to see the rest
+      ...(() => {
+        const seen = s.seenAwards || [], when = a => { const i = seen.indexOf(a.id); return i < 0 ? -1 : i; };
+        const sorted = awards.filter(a => a.earned).sort((x, y) => when(y) - when(x)).concat(awards.filter(a => !a.earned));
+        return { awardList: (s.awardsAll ? sorted : sorted.slice(0, 9)).map(a => Object.assign({}, a, { open: () => this.setState({ awardOpen: a.id }) })) };
+      })(),
+      awardsMore: awards.length > 9, awardsMoreLabel: s.awardsAll ? "Show fewer" : "Show all " + awards.length + " awards",
       toggleAwardsAll: () => this.setState({ awardsAll: !s.awardsAll }),
       ...(() => { const c = s.celebrate ? awards.find(a => a.id === s.celebrate) : null; return c ? { celebrateOn: true, cb: Object.assign({}, c, { gid: c.gid + "-cb" }),
         closeCelebrate: () => this.setState({ celebrate: null }), viewCelebrate: () => this.setState({ celebrate: null, awardOpen: c.id, tab: "profile", viewId: null }) }
@@ -4654,6 +4604,8 @@ class Component extends DCLogic {
     return {
       detailName: person.name, detailHandle: person.handle, detailHasFav: !!(person.favoritePin && BY_ID[person.favoritePin]), detailFav: person.favoritePin && BY_ID[person.favoritePin] ? BY_ID[person.favoritePin].name : "", detailOfficer: !!person.officer,
       detailInitial: person.name.charAt(0).toUpperCase(), detailAvatar: this.favImg(person), detailHasAvatar: !!this.favImg(person), detailNoAvatar: !this.favImg(person),
+      detailHasSince: !!person.joined, detailSince: person.joined ? seasonOf(person.joined) : "",
+      detailHasNo: !!person.memberNo, detailNo: "VPCC-" + String(person.memberNo || 0).padStart(4, "0"),
       ...(ig => ({ detailHasInsta: !!ig, detailInsta: "@" + ig, detailInstaUrl: "https://instagram.com/" + encodeURIComponent(ig) }))(String(person.instagram || "").trim().replace(/^@/, "").replace(/[^A-Za-z0-9._]/g, "")),
       detailBoardLabel: person.isMe ? "Your board" : "Their board",
       detailClass: classLabel(person.classYear) ? " · " + classLabel(person.classYear) : "",
@@ -4811,7 +4763,8 @@ class Component extends DCLogic {
         const rp = rankProgress(ss.score), M = RANK_METAL[ss.rank] || RANK_METAL.Bronze, f = Math.max(rp.pct, ss.score > 0 ? 3 : 0);
         return {
           hubRing: "conic-gradient(" + M[0] + " 0%, " + M[1] + " " + (f * .4).toFixed(1) + "%, " + M[2] + " " + (f * .75).toFixed(1) + "%, " + M[3] + " " + f + "%, rgba(255,255,255,.14) " + f + "%)",
-          hubRankColor: M[4], hubRankSize: ss.rank.length > 8 ? "17px" : "21px", hubPtsWord: ss.score === 1 ? "pt" : "pts",
+          // size the rank so its longest word fits inside the ring ("Pin Warrior" goes on two lines)
+          hubRankColor: M[4], hubRankSize: Math.min(20, Math.floor(70 / (0.62 * Math.max(...ss.rank.split(" ").map(w => w.length))))) + "px", hubPtsWord: ss.score === 1 ? "pt" : "pts",
           hubNext: rp.next ? rp.need + " to " + rp.next : "Top rank"
         };
       })(),
@@ -4845,8 +4798,7 @@ class Component extends DCLogic {
       })(),
       latest: PINS.filter(p => p.year === (SEASONS.find(y => PINS.some(q => q.year === y)) || SEASONS[0])).slice().reverse().slice(0, 6).map(p => ({
         img: p.img, name: p.name, hasImg: !!p.img, filter: tint(p.id),
-        status: s.owned.has(p.id) ? "In your board" : (p.secret ? "Secret · missing" : "Missing"),
-        open: () => this.setState({ pinId: p.id })
+        secret: !!p.secret, open: () => this.setState({ pinId: p.id })
       })),
       goHome: () => this.stopCamera() || this.setState({ cmpOpen: false, scanOpen: false, scan: null, deleteOpen: false, policyOpen: false, tab: "home", viewId: null, dropsOpen: false, notifOpen: false, threadId: null, swapWith: null, pinId: null, picker: null, safety: null, editing: false, settingsSec: null }),
       goCollection: () => this.setState({ tab: "collection", viewId: null }),
@@ -4955,7 +4907,7 @@ class Component extends DCLogic {
     return {
       hasChallenges: chs.length > 0, chSeason: seasonName(CUR_SEASON),
       homeChallenges: chs.map(c => { const pr = this.challengeProgress(me, c); return {
-        title: c.title, desc: c.desc + (c.end < seasonEnd(c.season) ? " · ends " + shortDate(c.end - 1) : ""), reward: pr.done ? "✓ +" + c.pts : "+" + c.pts,
+        title: c.title, desc: c.desc + (c.end < seasonEnd(c.season) ? " · ends " + shortDate(c.end - 1) : ""), reward: "+" + c.pts,
         gid: "chp-" + c.key, c1: pr.done ? "#f3d98a" : "#e8655a", c2: pr.done ? "#b8901e" : "#8f1f1a", markSize: (pr.done ? "✓" : pr.cur + "/" + pr.tgt).length > 4 ? "11px" : (pr.done ? "✓" : pr.cur + "/" + pr.tgt).length > 3 ? "13px" : "18px",
         // one step per item when it's a small count, otherwise ten equal steps
         steps: Array.from({ length: Math.min(pr.tgt, 10) }, (_, k) => ({ bg: (k + 1) <= Math.round(pr.cur * Math.min(pr.tgt, 10) / pr.tgt) ? "var(--gold)" : "var(--surface)" })),
@@ -5067,7 +5019,7 @@ class Component extends DCLogic {
     const earned = this.awards().filter(a => a.earned).map(a => a.id);
     if (!Array.isArray(s.seenAwards)) { this.setState({ seenAwards: earned }, () => this.persist()); return; }
     const fresh = earned.filter(id => s.seenAwards.indexOf(id) === -1);
-    if (fresh.length) this.setState({ celebrate: fresh[0], seenAwards: s.seenAwards.concat(fresh) }, () => this.persist());
+    if (fresh.length) { playSfx("award"); this.setState({ celebrate: fresh[0], seenAwards: s.seenAwards.concat(fresh) }, () => this.persist()); }
   }
 
   // installed app: the strip behind the status bar matches the app background (white / dark), not the desktop backdrop
@@ -5103,7 +5055,7 @@ class Component extends DCLogic {
     if (s.threadId) return () => this.setState({ threadId: null, draft: "", draftError: "", subjPick: false });
     if (s.notifOpen) return () => this.setState({ notifOpen: false });
     if (s.dropsOpen) return () => this.setState({ dropsOpen: false });
-    if (s.settingsOpen) return () => this.setState({ settingsOpen: false });
+    if (s.settingsOpen) return () => this.setState(s.settingsSec ? { settingsSec: null } : { settingsOpen: false });
     if (s.viewId) return () => this.setState({ viewId: null });
     return null;
   }
@@ -5308,7 +5260,7 @@ class Component extends DCLogic {
       const finish = () => { if (fin) return; fin = true; setTimeout(() => { done(); setTimeout(hide, 760); }, Math.max(0, 900 - (Date.now() - t0))); };
       if (this.online()) {
         this.syncAll();
-        apiCall("GET", "/me").then(r => { if (r.ok) this.setState({ verified: !!r.data.user.verified, officer: !!r.data.user.officer, tradedNet: Number(r.data.user.traded || 0), tradeTimes: r.data.user.tradeTimes || [], chDone: r.data.user.chDone || {}, invites: Number(r.data.user.invites || 0) }, () => this.persist()); }).then(finish, finish);
+        apiCall("GET", "/me").then(r => { if (r.ok) this.setState({ verified: !!r.data.user.verified, officer: !!r.data.user.officer, tradedNet: Number(r.data.user.traded || 0), tradeTimes: r.data.user.tradeTimes || [], chDone: r.data.user.chDone || {}, invites: Number(r.data.user.invites || 0), joined: Number(r.data.user.joined || 0), memberNo: Number(r.data.user.memberNo || 0) }, () => this.persist()); }).then(finish, finish);
         setTimeout(finish, 4000);
       } else finish();
     };
@@ -5377,7 +5329,22 @@ class Component extends DCLogic {
     Object.assign(svg.style, { left: tx + "px", top: ay + "px", transform: low ? "none" : "rotate(180deg)", opacity: "1" });
   }
 
+  // the small code on your membership card (same code the Compare screen shows big)
+  cardQr() {
+    const s = this.state;
+    if (s.stage !== "app" || s.tab !== "profile") return;
+    const wants = (s.wants || []).filter(id => BY_ID[id] && !s.owned.has(id)), extras = (s.extras || []).filter(id => BY_ID[id] && s.owned.has(id));
+    const code = encodeCompare(s.displayName, s.owned, wants, extras);
+    if (code === this._cardCode) return;
+    this._cardCode = code;
+    loadScript("app/vendor/qrcode.js").then(() => {
+      if (this._cardCode !== code) return;
+      const q = window.qrcode(0, "M"); q.addData(code); q.make();
+      this._cardQr = q.createDataURL(4, 1); this.setState({ cardQrAt: Date.now() });
+    }).catch(() => { this._cardCode = ""; });
+  }
   componentDidUpdate() {
+    this.cardQr();
     if (this._tourTarget != null) { clearTimeout(this._tourT); this.placeTour(); this._tourT = setTimeout(() => this.placeTour(), 380); }
     const snap = this._tabSnap; this._tabSnap = null;
     if (snap && snap.parent.isConnected) {
@@ -5392,6 +5359,15 @@ class Component extends DCLogic {
     this.syncShell();
     this.checkNewAwards();
     const s = this.state;
+    if (s.stage === "app" && Date.now() - (this._bootAt || (this._bootAt = Date.now())) > 6000 && (s.owned !== this._rkO || s.tradeTimes !== this._rkT || s.chDone !== this._rkC)) { this._rkO = s.owned; this._rkT = s.tradeTimes; this._rkC = s.chDone; try {
+      // remember this season's rank on the phone, so a rank-up plays the award sound once (even if it happened while the app was closed)
+      const rk = this.statsFor(this.me(), CUR_SEASON).rank, i = RANKS.findIndex(x => x[1] === rk), key = "vp-rank";
+      if (i !== this._rankI) {
+        const prev = (localStorage.getItem(key) || "").split("|");
+        if (prev[0] === CUR_SEASON && i > -1 && i < Number(prev[1])) { playSfx("award"); setTimeout(() => this.setState({ toast: "Rank up! You're " + rk + " now" }), 0); }
+        if (i > -1) localStorage.setItem(key, CUR_SEASON + "|" + i);
+        this._rankI = i;
+      } } catch (e) {} }
     this.syncAppBadge();
     if (s.threadId) {
       const t = this.online() ? this.threadsFromNet().find(x => x.id === s.threadId) : (s.threads || []).find(x => x.id === s.threadId);
@@ -5754,7 +5730,7 @@ class Component extends DCLogic {
   applyUser(u, extra) {
     const patch = Object.assign({ uid: u.id, displayName: u.name, handle: u.handle, classYear: u.classYear || this.state.classYear, instagram: u.instagram || "",
       favoritePin: u.favoritePin || null, owned: new Set(u.owned || []), wants: u.wants || [], extras: u.extras || [], extraCounts: u.extraCounts || {},
-      history: Array.isArray(u.history) ? u.history : [], email: u.email, acctEmail: u.email, verified: !!u.verified, officer: !!u.officer, tradedNet: Number(u.traded || 0), tradeTimes: u.tradeTimes || [], chDone: u.chDone || {}, invites: Number(u.invites || 0), hasAccount: true, stage: "app", authBusy: false, authError: "" }, extra || {});
+      history: Array.isArray(u.history) ? u.history : [], email: u.email, acctEmail: u.email, verified: !!u.verified, officer: !!u.officer, tradedNet: Number(u.traded || 0), tradeTimes: u.tradeTimes || [], chDone: u.chDone || {}, invites: Number(u.invites || 0), joined: Number(u.joined || 0), memberNo: Number(u.memberNo || 0), hasAccount: true, stage: "app", authBusy: false, authError: "" }, extra || {});
     this._boardSig = JSON.stringify({ owned: u.owned, wants: u.wants, extras: u.extras, extraCounts: u.extraCounts, history: u.history, instagram: u.instagram || "", favoritePin: u.favoritePin || null, name: u.name, handle: u.handle, classYear: u.classYear });
     try { localStorage.removeItem("vp-dirty"); } catch (e) {}
     this.setState(patch, () => { this.persist(); this.linkPush(); this.syncAll(true); });
@@ -5911,7 +5887,9 @@ class Component extends DCLogic {
   }
   syncAppBadge() {
     const n = this.badgeTotal();
-    if (n === this._badgeN) return; this._badgeN = n;
+    if (n === this._badgeN) return;
+    if (this._badgeN != null && n > this._badgeN) playSfx("notify");  // something new arrived while the app is open
+    this._badgeN = n;
     try {
       if (navigator.setAppBadge) { if (n > 0) navigator.setAppBadge(n).catch(() => {}); else if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {}); }
       if (window.caches) caches.open("pinboard-badge").then(c => c.put("count", new Response(String(n)))).catch(() => {});
@@ -6496,7 +6474,7 @@ class Component extends DCLogic {
       aName: s.aName || "", onAName: set("aName"), aDesc: s.aDesc || "", onADesc: set("aDesc"),
       aDescHint: (() => { const t = aType, v = Math.round(Number(s.aValue)) || 0;
         if (t === "season") return "Complete the " + seasonName(s.aSeason || seasons[0]).replace(/ Season$/, "") + " official set";
-        if (t === "pins") { const n = aPins.map(pinName); return n.length < 2 ? "Own every pin you pick below" : "Own " + (n.length > 3 ? n.length + " specific pins" : n.slice(0, -1).join(", ") + " and " + n.slice(-1)); }
+        if (t === "pins") { const n = aPins.map(pinName); if (v >= 1 && v < n.length) return "Own " + v + " of these " + n.length + " pins"; return n.length < 2 ? "Own every pin you pick below" : "Own " + (n.length > 3 ? "all " + n.length + " of these pins" : n.slice(0, -1).join(", ") + " and " + n.slice(-1)); }
         if (!v) return "Written for you from the rule";
         return t === "percent" ? "Collect " + v + "% of the official catalog" : t === "swaps" ? "Complete " + v + " swap" + (v === 1 ? "" : "s") : t === "invites" ? "Invite " + v + " friend" + (v === 1 ? "" : "s") + " who join and log a pin" : t === "groups" ? (v === 1 ? "Trade with someone outside your group" : "Trade with collectors from " + v + " other groups") : t === "secrets" ? "Find " + v + " secret pin" + (v === 1 ? "" : "s") : "Own " + v + " official pin" + (v === 1 ? "" : "s"); })(),
       ...(() => {
@@ -6517,11 +6495,11 @@ class Component extends DCLogic {
         };
       })(),
       aType, onAType: set("aType"), aValue: s.aValue || "", onAValue: set("aValue"),
-      aNeedsValue: aType !== "season" && aType !== "pins", aNeedsSeason: aType === "season", aNeedsPins: aType === "pins",
+      aNeedsValue: aType !== "season", aValueHint: aType === "pins" ? "All" : "10", aNeedsSeason: aType === "season", aNeedsPins: aType === "pins",
       aEditing, aFormTitle: aEditing ? "Edit award" : "New award", cancelAwardEdit: () => this.setState(resetAward),
       aPinCount: aPins.length,
       aPinTiles: aType === "pins" ? pins.map(p => { const on = aPins.indexOf(p.id) > -1; return { id: p.id, name: p.name, img: pinImg(p), hasImg: !!pinImg(p), check: on, ring: on ? "var(--gold)" : "transparent", toggle: () => this.setState({ aPins: on ? aPins.filter(x => x !== p.id) : aPins.concat(p.id) }) }; }) : [],
-      aValueLabel: aType === "percent" ? "Percent (1–100)" : aType === "swaps" ? "Number of swaps" : aType === "invites" ? "Number of friends" : aType === "groups" ? "Number of other groups (1–4)" : aType === "secrets" ? "Number of secret pins" : "Number of official pins",
+      aValueLabel: aType === "pins" ? "How many of the pins below (blank = all)" : aType === "percent" ? "Percent (1–100)" : aType === "swaps" ? "Number of swaps" : aType === "invites" ? "Number of friends" : aType === "groups" ? "Number of other groups (1–4)" : aType === "secrets" ? "Number of secret pins" : "Number of official pins",
       aSeasonChips: seasons.slice(0, 4).map(y => chip((s.aSeason || seasons[0]) === y, y, () => this.setState({ aSeason: y }))),
       saveAward: () => {
         if (busy) return;
@@ -6532,8 +6510,10 @@ class Component extends DCLogic {
         else if (aType === "pins") {
           if (aPins.length < 2) return fail("Pick at least 2 pins.");
           rule = { type: "pins", pins: aPins.slice() };
-          const names = aPins.map(pinName);
-          desc = "Own " + (names.length > 3 ? names.length + " specific pins" : names.slice(0, -1).join(", ") + " and " + names.slice(-1));
+          const names = aPins.map(pinName), v = Math.round(Number(s.aValue)) || 0;
+          if (s.aValue && !(v >= 1)) return fail("Enter how many, or leave it blank for all.");
+          if (v >= 1 && v < names.length) { rule.value = v; desc = "Own " + v + " of these " + names.length + " pins"; }
+          else desc = "Own " + (names.length > 3 ? "all " + names.length + " of these pins" : names.slice(0, -1).join(", ") + " and " + names.slice(-1));
         }
         else {
           const v = Math.round(Number(s.aValue));
@@ -6898,7 +6878,7 @@ class Component extends DCLogic {
     return {
       themeAttr: theme === "system" ? "" : theme,
       settingsOpen: !!s.settingsOpen, settingsRot: 0,
-      toggleSettings: () => this.setState({ settingsOpen: !s.settingsOpen }),
+      toggleSettings: () => this.setState({ settingsOpen: !s.settingsOpen, settingsSec: null }),
       sec_notifs: sec("notifs"), sec_look: sec("look"), sec_blocked: sec("blocked"),
       sec_help: sec("help"), sec_officer: sec("officer"), sec_alerts: sec("alerts"), sec_group: sec("group"), sec_acct: sec("acct"), sec_about: sec("about"),
       themeOpts: seg([["system", "System"], ["light", "Light"], ["dark", "Dark"]], theme, "themePref"),
@@ -6907,7 +6887,36 @@ class Component extends DCLogic {
       noBlocked: nb === 0,
       blockedSub: nb === 0 ? "No one blocked" : nb + " blocked",
       backendLive, notifPrefsLive: false,
-      acctSub: s.hasAccount ? (s.email || s.handle || "Signed in") : "Not signed in"
+      acctSub: s.hasAccount ? (s.email || s.handle || "Signed in") : "Not signed in",
+      // Settings opens on a menu of topics, grouped like Control Center; each opens on its own with a way back
+      ...(() => {
+        const names = { look: "Appearance", alerts: "Notifications", blocked: "Blocked collectors", help: "Questions & help", about: "Privacy & about", officer: "Admin tools", acct: "Account" };
+        const IC = {
+          look: "M12 3a9 9 0 0 0 0 18c1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3zM7.5 12.5h.01M9.5 7.5h.01M14.5 7.5h.01",
+          alerts: "M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0",
+          blocked: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM5.6 5.6l12.8 12.8",
+          group: "M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.1A8 8 0 1 1 21 12z",
+          help: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01",
+          tour: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z",
+          about: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z",
+          officer: "M7.5 20a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM10.7 12.3 21 2M16 7l3 3",
+          acct: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0"
+        };
+        const tone = { gold: ["var(--gold-tint2)", "var(--gold-deep)"], blue: ["var(--blue-tint)", "var(--navy-fg)"], gray: ["var(--surface)", "var(--ink2)"], navy: ["var(--navy)", "var(--blue-tint3)"] };
+        const T = (k, label, t, pick) => ({ label, iconD: IC[k], iconBg: tone[t][0], iconFg: tone[t][1], pick: pick || (() => this.setState({ settingsSec: k })) });
+        const club = [T("group", "Club GroupMe", "gold", () => { try { window.open("https://groupme.com/join_group/113953985/wTyqZvW5", "_blank", "noopener"); } catch (e) {} })];
+        if (backendLive) club.push(T("help", "Help", "blue"));
+        club.push(T("tour", "App tour", "gold", () => this.setState({ tourSeen: false, tourStep: 0, tab: "home", settingsOpen: false, settingsSec: null })));
+        const groups = [
+          { title: "You", items: [T("look", "Appearance", "blue"), T("alerts", "Notifications", "gold"), T("blocked", "Blocked", "gray")] },
+          { title: "Club", items: club },
+          { title: "More", items: [T("about", "Privacy & about", "blue"), T("officer", "Admin tools", "navy"), T("acct", "Account", "gray")] }
+        ];
+        const k = s.settingsSec;
+        return { setGroups: groups, setOnMenu: !names[k], setInSec: !!names[k], setSecTitle: names[k] || "", setBackLabel: names[k] ? "← Settings" : "← Profile", setBack: () => this.setState(names[k] ? { settingsSec: null } : { settingsOpen: false, settingsSec: null }) };
+      })(),
+      ...(on => ({ sfxTrack: on ? "var(--gold)" : "var(--line)", sfxAlign: on ? "flex-end" : "flex-start", sfxOnAttr: on ? "true" : "false",
+        toggleSfx: () => { try { localStorage.setItem("vp-sfx", on ? "off" : "on"); } catch (e) {} if (!on) setTimeout(() => playSfx("pin"), 0); this.setState({ sfxAt: Date.now() }); } }))(sfxOn())
     };
   }
 
