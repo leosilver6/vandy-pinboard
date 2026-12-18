@@ -979,11 +979,11 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div class="cr"><button class="qr" onClick="{{ openCompare }}" aria-label="Show my code to compare boards"><sc-if value="{{ profHasQr }}" hint-placeholder-val="{{ false }}"><img src="{{ profQr }}" alt=""></sc-if><sc-if value="{{ profNoQr }}" hint-placeholder-val="{{ true }}"><div class="qq"></div></sc-if></button></div>
 </div>
 <div style="display:flex;justify-content:flex-end;margin:-2px 2px 10px"><button onClick="{{ toggleEdit }}" style="border:none;background:none;padding:4px 2px;font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:800;color:var(--gold-deep);cursor:pointer">Edit profile</button></div>
-<div style="display:flex;gap:7px;margin-bottom:16px">
-<div data-g="card" style="flex:1;background:var(--card);border-radius:16px;padding:11px 4px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:20px;line-height:1">{{ profOwned }}</div><div style="font-size:11px;color:var(--ink3);margin-top:5px">Official</div></div>
-<div data-g="card" style="flex:1;background:var(--card);border-radius:16px;padding:11px 4px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:20px;line-height:1">{{ profSecret }}</div><div style="font-size:11px;color:var(--ink3);margin-top:5px">Secret</div></div>
-<div data-g="card" style="flex:1;background:var(--card);border-radius:16px;padding:11px 4px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:20px;line-height:1">#{{ profPlace }}</div><div style="font-size:11px;color:var(--ink3);margin-top:5px">Rank</div></div>
-<div onClick="{{ openPoints }}" style="cursor:pointer;flex:1;background:var(--gold);color:var(--on-gold);border-radius:16px;padding:11px 4px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:20px;line-height:1">{{ profScore }}</div><div style="font-size:11px;color:rgba(22,24,28,.7);margin-top:5px">Points</div></div>
+<div data-g="hero" style="display:flex;gap:7px;margin-bottom:16px;padding:10px;border-radius:24px;background:var(--navy);color:#ffffff;box-shadow:var(--sh-hero, 0 6px 18px rgba(22,34,44,.18))">
+<div style="flex:1;background:rgba(255,255,255,.1);border-radius:16px;padding:12px 4px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">{{ profOwned }}</div><div style="font-size:11.5px;color:rgba(255,255,255,.65);margin-top:5px">Official</div></div>
+<div style="flex:1;background:rgba(255,255,255,.1);border-radius:16px;padding:12px 4px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">{{ profSecret }}</div><div style="font-size:11.5px;color:rgba(255,255,255,.65);margin-top:5px">Secret</div></div>
+<div style="flex:1;background:rgba(255,255,255,.1);border-radius:16px;padding:12px 4px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">#{{ profPlace }}</div><div style="font-size:11.5px;color:rgba(255,255,255,.65);margin-top:5px">Rank</div></div>
+<div onClick="{{ openPoints }}" style="cursor:pointer;flex:1;background:var(--gold);color:var(--on-gold);border-radius:16px;padding:12px 4px;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1">{{ profScore }}</div><div style="font-size:11.5px;color:rgba(22,24,28,.7);margin-top:5px">Points</div></div>
 </div>
 
 <sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}">
@@ -1200,20 +1200,20 @@ Only you see this
 <div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:12px">
 <sc-for list="{{ detailSeasons }}" as="ds" hint-placeholder-count="2"><button onClick="{{ ds.pick }}" style="flex:1;height:34px;border:none;border-radius:999px;background:{{ ds.bg }};color:{{ ds.fg }};font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:700;cursor:pointer">{{ ds.label }}</button></sc-for>
 </div>
-<div data-g="card" style="background:var(--card);border-radius:26px;padding:18px 20px;margin-bottom:16px;box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05))">
+<div data-g="hero" style="background:var(--navy);color:#ffffff;border-radius:26px;padding:18px 20px;margin-bottom:16px;box-shadow:var(--sh-hero, 0 6px 18px rgba(22,34,44,.18))">
 <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:12px">
 <div>
-<div style="font-family:'Caprasimo',serif;font-size:27px;line-height:1">{{ detailOwned }} <span style="font-size:16px;color:var(--ink4)">/ {{ detailTotal }}</span></div>
+<div style="font-family:'Caprasimo',serif;font-size:27px;line-height:1">{{ detailOwned }} <span style="font-size:16px;color:rgba(255,255,255,.6)">/ {{ detailTotal }}</span></div>
 </div>
 <div style="text-align:right">
 <div style="font-family:'Caprasimo',serif;font-size:27px;line-height:1">#{{ detailPlace }}</div>
 </div>
 </div>
-<div style="height:9px;border-radius:999px;background:var(--surface);overflow:hidden"><div style="height:100%;border-radius:999px;background:var(--blue-l);width:{{ detailPctW }}"></div></div>
-<div style="display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:13px;border-top:1px solid rgba(22,24,28,.1)">
-<div style="display:flex;color:var(--ink3)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="4" y="11" width="16" height="10" rx="2.5"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></div>
-<div style="font-size:12.5px;color:var(--ink2);flex:1">Secret pins <strong style="color:var(--ink)">{{ detailSecret }}/{{ detailSecretTotal }}</strong></div>
-<div style="font-size:12.5px;color:var(--ink2)"><strong style="color:var(--gold-deep)">{{ detailScore }}</strong> pts</div>
+<div style="height:9px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden"><div style="height:100%;border-radius:999px;background:var(--gold);width:{{ detailPctW }}"></div></div>
+<div style="display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:13px;border-top:1px solid rgba(255,255,255,.14)">
+<div style="display:flex;color:rgba(255,255,255,.7)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="4" y="11" width="16" height="10" rx="2.5"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></div>
+<div style="font-size:12.5px;color:rgba(255,255,255,.75);flex:1">Secret pins <strong style="color:#ffffff">{{ detailSecret }}/{{ detailSecretTotal }}</strong></div>
+<div style="font-size:12.5px;color:rgba(255,255,255,.75)"><strong style="color:#f3d98a">{{ detailScore }}</strong> pts</div>
 </div>
 
 </div>
@@ -5778,7 +5778,9 @@ class Component extends DCLogic {
   loadNetCache() {
     try {
       const m = JSON.parse(localStorage.getItem("vp-members") || "null");
-      if (m && Array.isArray(m.list)) { OTHERS.length = 0; m.list.forEach(u => { if (!u.deleted) OTHERS.push(memberFrom(u)); }); this._membersSince = m.since || 0; this._memberRaw = m.list; }
+      if (m && Array.isArray(m.list)) { OTHERS.length = 0; m.list.forEach(u => { if (!u.deleted) OTHERS.push(memberFrom(u)); }); this._membersSince = m.since || 0; this._memberRaw = m.list;
+        // saved before member numbers existed: fetch everyone again once so cards show their number and join season
+        if (m.list.some(u => !u.deleted && !("memberNo" in u))) this._membersSince = 0; }
       const ib = JSON.parse(localStorage.getItem("vp-inbox") || "null");
       if (ib) { this._inboxSince = ib.since || 0; this.setState({ netMsgs: ib.messages || {}, netSwaps: ib.swaps || {}, netHelp: ib.help || {}, netTopics: ib.topics || {} }); }
     } catch (e) {}
