@@ -2003,6 +2003,22 @@ Only you see this
 </div>
 </sc-if>
 
+<sc-if value="{{ nvOn }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;z-index:45">
+<div onClick="{{ closeNotifView }}" data-g="veil" style="position:absolute;inset:0;background:rgba(22,24,28,.44);animation:vpVeil .3s ease both"></div>
+<div data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;max-height:88%;overflow-y:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 24px 30px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
+<div style="width:42px;height:4.5px;border-radius:999px;background:var(--line);margin:0 auto 18px"></div>
+<div style="font-size:12px;font-weight:700;color:var(--ink4);margin-bottom:6px">{{ nvWhen }}</div>
+<div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1.1;margin-bottom:14px;text-wrap:pretty">{{ nvTitle }}</div>
+<sc-if value="{{ nvHasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ nvImg }}" alt="" style="display:block;width:100%;max-height:420px;object-fit:contain;border-radius:20px;background:var(--surface);margin-bottom:14px"></sc-if>
+<sc-if value="{{ nvHasAsked }}" hint-placeholder-val="{{ false }}"><div style="padding:12px 14px;border-radius:16px;background:var(--surface);font-size:13.5px;line-height:1.5;color:var(--ink2);margin-bottom:12px"><div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink4);margin-bottom:4px">You asked</div>{{ nvAsked }}</div></sc-if>
+<div style="font-size:15px;line-height:1.55;color:var(--ink);white-space:pre-wrap;margin-bottom:18px">{{ nvBody }}</div>
+<sc-if value="{{ nvHasLink }}" hint-placeholder-val="{{ false }}"><a href="{{ nvLink }}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:7px;height:48px;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:14.5px;font-weight:800;text-decoration:none;margin-bottom:10px">Open {{ nvLinkLabel }} ↗</a></sc-if>
+<button onClick="{{ closeNotifView }}" data-g="glassbtn" style="width:100%;height:48px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Close</button>
+</div>
+</div>
+</sc-if>
+
 <sc-if value="{{ medalSheetOn }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0;z-index:41">
 <div onClick="{{ closeMedals }}" data-g="veil" style="position:absolute;inset:0;background:rgba(22,24,28,.44);animation:vpVeil .3s ease both"></div>
@@ -2152,6 +2168,13 @@ Only you see this
 <input value="{{ nTitle }}" onInput="{{ onNTitle }}" placeholder="General meeting Thursday" style="width:100%;height:50px;box-sizing:border-box;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px">
 <label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Message</label>
 <textarea value="{{ nBody }}" onInput="{{ onNBody }}" rows="3" placeholder="7 PM in Sarratt 189. New pin reveal!" style="width:100%;box-sizing:border-box;padding:12px 16px;font:inherit;font-size:16px;line-height:1.4;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:22px;outline:none;resize:none;margin-bottom:14px"></textarea>
+<label style="display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px">Link <span style="text-transform:none;letter-spacing:0;font-weight:600;color:var(--ink4)">(optional)</span></label>
+<input value="{{ nLink }}" onInput="{{ onNLink }}" placeholder="https://…" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:100%;height:50px;box-sizing:border-box;padding:0 18px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-bottom:14px">
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+<sc-if value="{{ nHasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ nImgPreview }}" alt="" style="width:64px;height:64px;flex:none;border-radius:14px;object-fit:cover;background:var(--surface)"></sc-if>
+<label style="display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:13.5px;font-weight:800;cursor:pointer">{{ nImgLabel }}<input type="file" accept="image/*" onChange="{{ onNImg }}" style="display:none"></label>
+<sc-if value="{{ nHasImg }}" hint-placeholder-val="{{ false }}"><button onClick="{{ removeNImg }}" style="height:40px;padding:0 14px;border:none;border-radius:999px;background:var(--surface);color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:800;cursor:pointer">Remove</button></sc-if>
+</div>
 <sc-if value="{{ ccPushAvailable }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;gap:7px;margin-bottom:14px">
 <sc-for list="{{ nPushChips }}" as="c" hint-placeholder-count="2">
@@ -3021,6 +3044,22 @@ function dropInfo(d) {
 }
 const BADGE_ICON = {invite: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M22 11h-6", secrets: "M2.6 17.4A2 2 0 0 0 2 18.8V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.2a2 2 0 0 0 1.4-.6l.8-.8a6.5 6.5 0 1 0-4-4zM16.5 7.5h.01", season: "M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 16l2 2 4-4", swaps: "M11 17l2 2a1 1 0 1 0 3-3M14 14l2.5 2.5a1 1 0 1 0 3-3l-3.9-3.9a3 3 0 0 0-4.2 0l-.9.9a1 1 0 1 1-3-3l2.8-2.8a5.8 5.8 0 0 1 7.1-.9l.5.3a2 2 0 0 0 1.4.3L21 4M21 3l1 11h-2M3 3L2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8", bridge: "M2 17.5h20M6.5 17.5V5M17.5 17.5V5M6.5 6.5C8 11 10 13 12 13s4-2 5.5-6.5M2 11c2 0 3.5-1.5 4.5-4.5M17.5 6.5c1 3 2.5 4.5 4.5 4.5M9.5 17.5v-6M12 17.5V13M14.5 17.5v-6", compass: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z", food: "M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7", pins: "M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z", star: "M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z", heart: "M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z", book: "M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z", music: "M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z", medal: "M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM8.21 13.89L7 23l5-3 5 3-1.21-9.12", flag: "M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7", camera: "M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z", globe: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"};
 const BADGE_ICON_NAMES = { invite: "Person plus", swaps: "Handshake", secrets: "Key", season: "Calendar", pins: "Pins", food: "Food", bridge: "Bridge", compass: "Compass", star: "Star", heart: "Heart", book: "Book", music: "Music", medal: "Medal", flag: "Flag", camera: "Camera", globe: "Globe" };
+// A photo for an announcement: keeps its shape, longest side at most 1200px.
+function fitImage(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, 1200 / Math.max(im.width, im.height)), w = Math.round(im.width * k), h = Math.round(im.height * k);
+      const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+      const c = cv.getContext("2d"); c.fillStyle = "#ffffff"; c.fillRect(0, 0, w, h); c.drawImage(im, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      const done = (blob, ext) => { const fr = new FileReader(); fr.onload = () => res({ dataUrl: fr.result, b64: String(fr.result).split(",")[1], ext }); fr.onerror = rej; fr.readAsDataURL(blob); };
+      cv.toBlob(b => { if (b && b.type === "image/webp") done(b, "webp"); else cv.toBlob(j => j ? done(j, "jpg") : rej(new Error("encode")), "image/jpeg", 0.85); }, "image/webp", 0.85);
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); rej(new Error("decode")); };
+    im.src = url;
+  });
+}
 function squareImage(file, keepAlpha) {
   return new Promise((res, rej) => {
     const url = URL.createObjectURL(file), im = new Image();
@@ -3322,7 +3361,9 @@ const DROPS = (CLUB.drops || []).map((d, i) => {
   .sort((x, y) => ({ live: 0, upcoming: 1, past: 2 }[x.status] - { live: 0, upcoming: 1, past: 2 }[y.status]) || (x.status === "past" ? y.when - x.when : x.when - y.when));
 const NEWS = (CLUB.announcements || []).filter(n => n && (n.title || n.body)).map((n, i) => ({
   id: "news-" + (n.id ? n.id : (n.date || i) + "-" + String(n.title || "").slice(0, 20)), kind: "news", title: String(n.title || "Club news"), body: String(n.body || ""),
-  when: /^\d{4}-\d{2}-\d{2}$/.test(n.date || "") ? new Date(n.date + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "", go: null
+  when: /^\d{4}-\d{2}-\d{2}$/.test(n.date || "") ? new Date(n.date + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "", go: "view",
+  img: typeof n.image === "string" && /^news\/[\w.-]+$/.test(n.image) ? n.image : "", link: /^https:\/\//.test(n.link || "") ? String(n.link) : "",
+  longWhen: /^\d{4}-\d{2}-\d{2}$/.test(n.date || "") ? new Date(n.date + "T12:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }) : ""
 })).reverse();
 const BLOCKED = ["fuck","fucking","fucker","shit","bullshit","bitch","ass","asshole","bastard","dick","piss","cunt","whore","slut","damn","crap","hell","retard","retarded","stupid","idiot","idiotic","dumb","ugly","loser","trash","freak","jerk","moron","moronic","pathetic","worthless","scum","nasty","gross","suck","sucks","shut up","kill yourself","kys","hate you","i hate you","screw you","go away","nobody likes you"];
 const RESERVED = ["admin","administrator","moderator","mod","vpcc","vpccofficial","vanderbilt","vanderbiltpinclub","official","support","staff","officer","help"];
@@ -4849,7 +4890,14 @@ class Component extends DCLogic {
         if (w.to === me && w.status === "pending" && blocked.indexOf(w.from) === -1) memberNotes.push({ id: "s-" + w.id + "-p", kind: "swap", title: "Swap request from " + nm(w.from), body: "Tap to accept or decline.", when: ago(w.updated), go: "requests", t: w.updated });
         if (w.from === me && w.status === "accepted") memberNotes.push({ id: "s-" + w.id + "-a", kind: "swap", title: nm(w.to) + " accepted your swap", body: "Message them to pick a time.", when: ago(w.updated), go: "messages", thread: "t-" + w.to, t: w.updated });
       });
-      Object.values(s.netHelp || {}).forEach(h => { if (h.reply) memberNotes.push({ id: "h-" + h.id, kind: "news", title: "An officer replied", body: h.reply, when: ago(h.replied), go: null, t: h.replied }); });
+      // an officer's reply stays in the bell until you've read it
+      Object.values(s.netHelp || {}).forEach(h => { if (h.reply && seen.indexOf("h-" + h.id) === -1) memberNotes.push({ id: "h-" + h.id, kind: "news", title: "An officer replied", body: h.reply, asked: h.body, when: ago(h.replied), go: "view", t: h.replied }); });
+      // officers: what's waiting on them; each one leaves the bell once it's answered or resolved
+      const q = s.officer && s.netQueue;
+      if (q) {
+        (q.help || []).forEach(h => memberNotes.push({ id: "oq-h-" + h.id, kind: "officer", title: (h.kind || "Question") + " from " + h.name, body: h.body, when: ago(h.at), go: "cc-help", t: h.at }));
+        (q.reports || []).forEach(r => memberNotes.push({ id: "oq-r-" + r.id, kind: "officer", title: "New report", body: r.reason + " · tap to review", when: ago(r.at), go: "cc-reports", t: r.at }));
+      }
       memberNotes.sort((a, b) => b.t - a.t);
     }
     const lr = s.lastRead || {};
@@ -4857,14 +4905,15 @@ class Component extends DCLogic {
     const list = clubNotes.concat(s.notifs || []);
     const markSeen = ids => this.setState({ seenNews: Array.from(new Set(seen.concat(ids))).slice(-200) }, () => this.persist());
     const prefs = s.notifPrefs || {};
-    const kindPref = { drop: "drops", swap: "swaps", msg: "messages", news: "news" };
+    const kindPref = { drop: "drops", swap: "swaps", msg: "messages", news: "news" };  // officer alerts always show
     const shown = list.filter(n => prefs[kindPref[n.kind]] !== false);
     const unread = shown.filter(n => n.unread).length;
     const look = {
       drop: { mark: "◉", bg: "var(--gold)", fg: "var(--on-gold)" },
       swap: { mark: "↔", bg: "var(--blue-tint)", fg: "var(--navy)" },
       msg: { mark: "M", bg: "var(--surface)", fg: "var(--ink2)" },
-      news: { mark: "", bg: "#16181c", fg: "#ffffff" }
+      news: { mark: "", bg: "#16181c", fg: "#ffffff" },
+      officer: { mark: "!", bg: "var(--navy)", fg: "#f3d98a" }
     };
     return {
       hasUnread: unread > 0, unreadCount: unread,
@@ -4873,6 +4922,12 @@ class Component extends DCLogic {
       closeNotifs: () => this.setState({ notifOpen: false }),
       markAllRead: () => { markSeen(clubNotes.map(n => n.id)); this.setState({ notifs: (s.notifs || []).map(n => Object.assign({}, n, { unread: false })) }); },
       notifEmpty: shown.length === 0,
+      // full view of an announcement or an officer's reply
+      nvOn: !!s.notifView, nvTitle: (s.notifView || {}).title || "", nvWhen: (s.notifView || {}).when || "", nvBody: (s.notifView || {}).body || "",
+      nvHasAsked: !!(s.notifView || {}).asked, nvAsked: (s.notifView || {}).asked || "",
+      nvHasImg: !!(s.notifView || {}).img, nvImg: (s.notifView || {}).img || "", nvHasLink: !!(s.notifView || {}).link, nvLink: (s.notifView || {}).link || "",
+      nvLinkLabel: (() => { try { return new URL((s.notifView || {}).link).hostname.replace(/^www\./, ""); } catch (e) { return "Open link"; } })(),
+      closeNotifView: () => this.setState({ notifView: null }),
       notifList: shown.map(n => {
         const l = look[n.kind];
         return {
@@ -4884,6 +4939,8 @@ class Component extends DCLogic {
             const next = { notifs: (s.notifs || []).map(x => x.id === n.id ? Object.assign({}, x, { unread: false }) : x) };
             if (n.go === "drops") Object.assign(next, { notifOpen: false, dropsOpen: true });
             if (n.go === "lead") Object.assign(next, { notifOpen: false, tab: "leaderboard", viewId: null });
+            if (n.go === "view") Object.assign(next, { notifView: { title: n.title, when: n.longWhen || n.when, body: n.body, asked: n.asked || "", img: n.img || "", link: n.link || "" } });
+            if (n.go === "cc-help" || n.go === "cc-reports") { const k = n.go.slice(3); Object.assign(next, { notifOpen: false, ccOpen: true, ccTab: k, ccConfirm: null }); setTimeout(() => { this.ccLoad(); this.admLoad(k); }, 0); }
             if (n.go === "requests") Object.assign(next, { notifOpen: false, tab: "trade", tradeTab: "inbox" });
             if (n.go === "messages") Object.assign(next, { notifOpen: false, tab: "trade", tradeTab: "messages", threadId: n.thread || null });
             this.setState(next);
@@ -5670,7 +5727,7 @@ class Component extends DCLogic {
         ir.data.swaps.forEach(w => { swaps[w.id] = w; });
         ir.data.help.forEach(h => { help[h.id] = h; });
         this._inboxSince = Math.max(0, (ir.data.now || Date.now()) - 120000);
-        Object.assign(patch, { netMsgs: msgs, netSwaps: swaps, netHelp: help, netTopics: topics });
+        Object.assign(patch, { netMsgs: msgs, netSwaps: swaps, netHelp: help, netTopics: topics, netQueue: ir.data.queue || null });
         try { localStorage.setItem("vp-inbox", JSON.stringify({ since: this._inboxSince, messages: msgs, swaps, help, topics })); } catch (e) {}
       }
       this.setState(patch, () => this.applyCompletedSwaps());
@@ -6162,26 +6219,40 @@ class Component extends DCLogic {
       ccSaveLabel: saveLabel, ccBtnBg: busy ? "var(--surface4)" : "var(--gold)", ccBtnFg: busy ? "var(--ink5)" : "var(--on-gold)",
       // announcements
       nEditing, nFormTitle: nEditing ? "Edit announcement" : "New announcement",
-      cancelNewsEdit: () => this.setState({ nEdit: null, nTitle: "", nBody: "" }),
+      cancelNewsEdit: () => this.setState({ nEdit: null, nTitle: "", nBody: "", nLink: "", nImg: null, nImgGone: false }),
       ccPushAvailable: !!PUSH_BASE && !nEditing,
       nPushChips: [[true, "Also send as alert"], [false, "Bell only"]].map(([v, l]) => chip((s.nPush !== false) === v, l, () => this.setState({ nPush: v }))),
       nTitle: s.nTitle || "", nBody: s.nBody || "", onNTitle: set("nTitle"), onNBody: set("nBody"),
+      nLink: s.nLink || "", onNLink: set("nLink"),
+      ...(() => {
+        const ex = s.nEdit ? (club.announcements || []).find(x => x.id === s.nEdit) : null, old = ex && ex.image && !s.nImgGone ? ex.image : "";
+        const prev = s.nImg ? s.nImg.dataUrl : old;
+        return { nHasImg: !!prev, nImgPreview: prev, nImgLabel: prev ? "Change photo" : "Add a photo",
+          onNImg: e => { const file = e.target.files && e.target.files[0]; if (!file) return; fitImage(file).then(img => this.setState({ nImg: img, nImgGone: false, ccError: "" })).catch(() => fail("Couldn't read that photo. Try a JPG or PNG.")); },
+          removeNImg: () => this.setState({ nImg: null, nImgGone: true }) };
+      })(),
       postNews: () => {
         if (busy) return;
-        const title = (s.nTitle || "").trim(), body = (s.nBody || "").trim();
+        const title = (s.nTitle || "").trim(), body = (s.nBody || "").trim(), link = (s.nLink || "").trim();
         if (!title) return fail("Give the announcement a title.");
-        const editId = s.nEdit;
+        if (link && !/^https:\/\/[^\s]+\.[^\s]+/.test(link)) return fail("Links need to start with https://");
+        const editId = s.nEdit, id = editId || "n" + Date.now();
+        const img = s.nImg, path = img ? "news/" + id + "-" + Date.now().toString(36) + "." + img.ext : null;
         this.ccSave(d => {
           d.announcements = d.announcements || [];
           const ex = editId ? d.announcements.find(x => x.id === editId) : null;
-          if (ex) { ex.title = title; ex.body = body; } else d.announcements.push(Object.assign({ id: "n" + Date.now(), date: todayISO(), title, body }, PUSH_BASE && s.nPush !== false ? { push: true } : {}));
-        }, (editId ? "Edit announcement: " : "Announcement: ") + title)
-          .then(() => this.setState({ nTitle: "", nBody: "", nEdit: null })).catch(() => {});
+          const rec = ex || Object.assign({ id, date: todayISO() }, PUSH_BASE && s.nPush !== false ? { push: true } : {});
+          rec.title = title; rec.body = body;
+          if (link) rec.link = link; else delete rec.link;
+          if (path) rec.image = path; else if (s.nImgGone) delete rec.image;
+          if (!ex) d.announcements.push(rec);
+        }, (editId ? "Edit announcement: " : "Announcement: ") + title, path ? [{ path, b64: img.b64 }] : [])
+          .then(() => this.setState({ nTitle: "", nBody: "", nLink: "", nImg: null, nImgGone: false, nEdit: null })).catch(() => {});
       },
       ccNoNews: !(club.announcements || []).length,
       ccNewsRows: (club.announcements || []).map((n, i) => Object.assign({
         title: n.title || "Announcement", sub: (n.date ? n.date + " · " : "") + (n.body || ""), canEdit: !!n.id, editLabel: "Edit", hasImg: false,
-        edit: () => this.setState({ nEdit: n.id, nTitle: n.title || "", nBody: n.body || "", ccError: "" }),
+        edit: () => this.setState({ nEdit: n.id, nTitle: n.title || "", nBody: n.body || "", nLink: n.link || "", nImg: null, nImgGone: false, ccError: "" }),
         remove: confirm("n" + i, () => this.ccSave(d => { d.announcements = (d.announcements || []).filter(x => !(x.id === n.id && x.title === n.title)); }, "Remove announcement: " + (n.title || "")).catch(() => {}))
       }, rm("n" + i))).reverse(),
       // drops
