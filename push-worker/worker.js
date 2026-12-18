@@ -308,7 +308,16 @@ export class Club {
     if (u.deleted) return { id: u.id, deleted: true, updated: u.updated };
     const verified = !!u.verified;
     return { id: u.id, name: u.name, handle: u.handle, classYear: u.class_year, instagram: u.instagram || "", favoritePin: u.fav || null,
-      owned: parse(u.owned, []), wants: parse(u.wants, []), extras: parse(u.extras, []), extraCounts: parse(u.counts, {}), verified, officer: !!u.officer, updated: u.updated };
+      owned: parse(u.owned, []), wants: parse(u.wants, []), extras: parse(u.extras, []), extraCounts: parse(u.counts, {}), verified, officer: !!u.officer, updated: u.updated,
+      joined: u.created, memberNo: this.memberNo(u.id) };
+  }
+  // Membership numbers: the order people joined (deleted accounts keep their number, so nobody's changes).
+  memberNo(id) {
+    if (!this._mn || Date.now() - this._mnAt > 60000 || !(id in this._mn)) {
+      const m = {}; this.rows("SELECT id FROM users ORDER BY created, id").forEach((r, i) => { m[r.id] = i + 1; });
+      this._mn = m; this._mnAt = Date.now();
+    }
+    return this._mn[id] || 0;
   }
   privateUser(u) { return Object.assign(this.publicUser(u), { email: u.email, history: parse(u.history, []), traded: (this.tradeCounts()[u.id] || 0), tradeTimes: this._tcTimes[u.id] || [], invites: this.inviteCounts()[u.id] || 0, chDone: this.chDoneFor(u.id) }); }
   // Trade points: each completed swap or gift earns 1 point for every person who gave at least one pin in it.
