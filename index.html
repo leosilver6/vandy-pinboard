@@ -412,15 +412,15 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </div>
 
 <div onClick="{{ goLeaderboard }}" data-g="card" style="background:var(--card);border-radius:28px;padding:18px 20px;margin-bottom:14px;cursor:pointer;box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05))">
-<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px">
-<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Leaderboard</div>
-<div style="font-size:13px;font-weight:700;color:var(--gold-deep)">See all →</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+<div style="min-width:0;font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ stTag }}</div>
+<div style="flex:none;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:999px;background:{{ stChipBg }};color:{{ stChipFg }};font-size:12px;font-weight:800;white-space:nowrap"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2.5M9.5 2h5"></path></svg>{{ stChip }}</div>
 </div>
 <div style="display:flex;align-items:baseline;gap:9px;margin-bottom:14px">
-<div style="font-family:'Caprasimo',serif;font-size:38px;line-height:1">#{{ myPlace }}</div>
-<div style="font-size:14px;color:var(--ink2)">of {{ boardCount }} collectors</div>
+<div style="flex:none;font-family:'Caprasimo',serif;font-size:38px;line-height:1">{{ stPlace }}</div>
+<div style="min-width:0;font-size:14px;color:var(--ink2)">{{ stLine }}</div>
 </div>
-<sc-if value="{{ hasAhead }}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{ stAhead }}" hint-placeholder-val="{{ true }}">
 <div onClick="{{ openAhead }}" style="display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:18px;background:var(--surface2);cursor:pointer">
 <div style="width:34px;height:34px;flex:none;border-radius:999px;overflow:hidden;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px"><sc-if value="{{ aheadHasFav }}" hint-placeholder-val="{{ false }}"><img src="{{ aheadFavImg }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ aheadNoFav }}" hint-placeholder-val="{{ true }}">{{ aheadInitial }}</sc-if></div>
 <div style="flex:1;min-width:0">
@@ -428,6 +428,15 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="font-size:12px;color:var(--ink2)">{{ aheadGap }}</div>
 </div>
 <div style="font-size:13px;font-weight:800;color:var(--ink3)">#{{ aheadPlace }}</div>
+</div>
+</sc-if>
+<sc-if value="{{ stLive }}" hint-placeholder-val="{{ true }}">
+<div style="height:5px;border-radius:999px;background:var(--surface);overflow:hidden;margin-top:14px"><div style="height:100%;border-radius:999px;background:var(--gold);width:{{ stElapsed }}"></div></div>
+<div style="display:flex;justify-content:space-between;margin-top:5px;font-size:11.5px;color:var(--ink4)"><span>{{ stFrom }}</span><span>{{ stTo }}</span></div>
+</sc-if>
+<sc-if value="{{ stBreak }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:6px;padding-top:11px;border-top:1px solid var(--line);font-size:12.5px">
+<sc-for list="{{ stTop }}" as="t" hint-placeholder-count="3"><div style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b style="color:{{ t.color }}">{{ t.place }}</b> {{ t.name }}</div></sc-for>
 </div>
 </sc-if>
 </div>
@@ -3388,7 +3397,7 @@ class Component extends DCLogic {
   }, IS_NATIVE ? modeState(true) : {}, { native: IS_NATIVE, wants: [], extras: [], extraCounts: {}, scanned: [], scan: null, scanOpen: false, deleteOpen: false, deleteText: "", policyOpen: false });
 
   componentDidMount() {
-    this._clockT = setInterval(() => { if (this.state.tab === "leaderboard" && !document.hidden) this.setState({ clock: Date.now() }); }, 60000);
+    this._clockT = setInterval(() => { if ((this.state.tab === "leaderboard" || this.state.tab === "home") && !document.hidden) this.setState({ clock: Date.now() }); }, 60000);
     this._onResize = () => { const w = window.innerWidth; if (w !== this.state.vw) this.setState({ vw: w }); };
     window.addEventListener("resize", this._onResize); window.addEventListener("orientationchange", this._onResize); this._onResize();
     this._onScroll = () => {
@@ -4617,6 +4626,21 @@ class Component extends DCLogic {
       goAwards: () => this.setState({ tab: "profile", viewId: null }, () => setTimeout(() => { const e = document.getElementById("vp-awards"); if (e) e.scrollIntoView({ block: "start", behavior: "smooth" }); }, 80)),
       mySecretOwned: st.secretOwned, mySecretTotal: st.secretTotal, myTraded: st.traded, goTrade: () => this.setState({ tab: "trade" }),
       myPlace: mine.place, boardCount: rows.length,
+      // Season tracker on the Leaderboard card: season, countdown and how far through it; during a break, the final standings
+      ...(() => {
+        const brk = inBreak(), nx = upcomingSeason(Date.now()), a = seasonStart(CUR_SEASON), b = seasonEnd(CUR_SEASON), late = !brk && b - Date.now() < 3 * 864e5;
+        const ord = k => k + (k % 100 >= 11 && k % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][k % 10] || "th");
+        return {
+          stTag: "Season " + seasonNum(CUR_SEASON) + " · " + (brk ? "Final" : CUR_SEASON),
+          stChip: brk ? (nx ? nx.replace(/ \d{4}$/, "") + " in " + untilText(seasonStart(nx)).replace(/ days$/, "d") : "Season over") : untilText(b).replace(/ days$/, "d") + " left",
+          stChipBg: brk || late ? "var(--gold)" : "var(--navy)", stChipFg: brk || late ? "var(--on-gold)" : "#ffffff",
+          stLine: brk ? "You finished " + ord(mine.place) + " in " + CUR_SEASON : "of " + rows.length + " collectors · " + ss.score + " pt" + (ss.score === 1 ? "" : "s"),
+          stPlace: !brk && ss.score <= 0 ? "–" : "#" + mine.place,
+          stAhead: !brk && !!ahead, stLive: !brk, stBreak: brk,
+          stElapsed: Math.max(2, Math.min(100, Math.round(100 * (Date.now() - a) / Math.max(1, b - a)))) + "%", stFrom: shortDate(a), stTo: shortDate(b - 1),
+          stTop: rows.slice(0, 3).map(r => ({ place: r.place, name: r.person.isMe ? "You" : r.person.name, color: ({ 1: "#b8901e", 2: "#7c8792", 3: "#a86b38" })[r.place] || "#a86b38" }))
+        };
+      })(),
       hasAhead: !!ahead,
       aheadName: ahead ? ahead.person.name : "",
       aheadInitial: ahead ? ahead.person.name.charAt(0) : "",
