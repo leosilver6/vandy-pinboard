@@ -4279,7 +4279,7 @@ class Component extends DCLogic {
           preview: (last.me ? "You: " : "") + (last.deleted ? "Message deleted" : (last.text.length > 58 ? last.text.slice(0, 58) + "…" : last.text)),
           when: last.at ? whenShort(last.at) : "",
           unread, read: !unread, nameWeight: unread ? "800" : "700", previewWeight: unread ? "700" : "400", previewColor: unread ? "var(--ink)" : "var(--ink4)",
-          mine: last.me, open: () => this.setState({ threadId: t.id, draft: "", draftError: "", msgSel: null }, () => this.markRead())
+          mine: last.me, open: () => this.setState({ threadReturn: null, threadId: t.id, draft: "", draftError: "", msgSel: null }, () => this.markRead())
         };
       }),
       threadOpen: !!thread,
@@ -4320,7 +4320,7 @@ class Component extends DCLogic {
       archivedLabel: (s.showArchived ? "Hide archived" : "Archived") + " (" + archivedThreads.length + ")",
       toggleArchived: () => this.setState({ showArchived: !s.showArchived }),
       archivedList: archivedThreads.map(t => { const last = t.msgs[t.msgs.length - 1]; return { name: nameOf(t.with), preview: last.deleted ? "Message deleted" : last.text,
-        open: () => this.setState({ threadId: t.id, draft: "" }, () => this.markRead()),
+        open: () => this.setState({ threadReturn: null, threadId: t.id, draft: "" }, () => this.markRead()),
         unarchive: () => { const a = Object.assign({}, s.archived || {}); delete a[t.with]; this.setState({ archived: a, toast: "Moved back to Messages" }, () => this.persist()); } }; }),
       canMute: net && !!thread,
       muteLabel: thread && (s.muted || []).indexOf(thread.with) > -1 ? "Unmute" : "Mute",
@@ -4346,7 +4346,7 @@ class Component extends DCLogic {
         if (net && thread && e.target.value.trim() && Date.now() - (this._typingSent || 0) > 4000) { this._typingSent = Date.now(); apiCall("POST", "/typing", { to: thread.with }); }
       },
       threadTyping: !!(thread && s.peerTyping === thread.with), typingName: thread ? nameOf(thread.with).split(" ")[0] : "",
-      closeThread: () => this.setState({ threadId: null, draft: "", draftError: "", subjPick: false }),
+      closeThread: () => this.closeThreadNow(),
       sendMsg: () => {
         const text = s.draft.trim();
         if (!text) return;
@@ -4367,13 +4367,13 @@ class Component extends DCLogic {
           draft: "", draftError: ""
         });
       },
-      startThread: id => {
+      startThread: (id, ret) => {
         const other = OTHERS.find(c => c.id === id);
         const existing = threads.find(t => t.with === id);
-        if (existing) return this.setState({ tab: "trade", tradeTab: "messages", viewId: null, pinId: null, threadId: existing.id });
+        if (existing) return this.setState({ tab: "trade", tradeTab: "messages", viewId: null, pinId: null, threadId: existing.id, threadReturn: ret || null });
         if (!other) return;
         const t = { id: net ? "t-" + id : "t" + Date.now(), with: id, subject: null, msgs: [] };
-        this.setState({ threads: (s.threads || []).filter(x => x.with !== id).concat(t), tab: "trade", tradeTab: "messages", viewId: null, pinId: null, threadId: t.id });
+        this.setState({ threads: (s.threads || []).filter(x => x.with !== id).concat(t), tab: "trade", tradeTab: "messages", viewId: null, pinId: null, threadId: t.id, threadReturn: ret || null });
       }
     };
   }
@@ -4769,7 +4769,7 @@ class Component extends DCLogic {
       detailBtnBg: this.state.requested.indexOf(id) > -1 ? "var(--surface)" : "var(--gold)",
       detailBtnFg: this.state.requested.indexOf(id) > -1 ? "var(--ink2)" : "var(--on-gold)",
       detailRequest: () => this.setState({ swapWith: id, swapGive: [], swapGet: [] }),
-      detailMessage: () => this.dmVals().startThread(id),
+      detailMessage: () => this.dmVals().startThread(id, { tab: this.state.tab, viewId: id, tradeTab: this.state.tradeTab }),
       detailSeasons: [dy === "Overall" ? CUR_SEASON : dy, "Overall"].map(y => ({ label: seasonName(y), bg: y === dy ? "var(--bg)" : "transparent", fg: y === dy ? "var(--ink)" : "var(--ink3)", pick: () => this.setState({ detailFor: id, detailYear: y }) })),
       detailTiles: (rt => PINS.filter(p => dy === "Overall" || p.year === dy).map(p => this.pinTile(person, p, rt)))(rarityTable(this.everyone())),
       detailBoardCount: PINS.filter(p => (dy === "Overall" || p.year === dy) && person.owned.has(p.id)).length,
@@ -5269,6 +5269,11 @@ class Component extends DCLogic {
     if (bg && bg !== this._shellBg) { this._shellBg = bg; document.documentElement.style.setProperty("--shell", bg); document.body.style.background = bg; }
   }
   // iPhone-style gestures: swipe in from the left edge to go back; pull pin details down to close them
+  // Leaving a conversation opened from someone's profile goes back to that profile
+  closeThreadNow() {
+    const r = this.state.threadReturn;
+    this.setState(Object.assign({ threadId: null, draft: "", draftError: "", subjPick: false, threadReturn: null }, r ? { tab: r.tab, viewId: r.viewId, tradeTab: r.tradeTab || this.state.tradeTab } : {}));
+  }
   backAction() {
     const s = this.state, v = () => this.renderVals();
     if (s.tourSeen === false) return null;
@@ -5278,7 +5283,7 @@ class Component extends DCLogic {
     if (s.subjPick) return () => this.setState({ subjPick: false });
     if (s.picker) return () => this.setState({ picker: null });
     if (s.swapWith) return () => this.setState({ swapWith: null, swapGive: [], swapGet: [] });
-    if (s.threadId) return () => this.setState({ threadId: null, draft: "", draftError: "", subjPick: false });
+    if (s.threadId) return () => this.closeThreadNow();
     if (s.notifOpen) return () => this.setState({ notifOpen: false });
     if (s.dropsOpen) return () => this.setState({ dropsOpen: false });
     if (s.settingsOpen) return () => this.setState(s.settingsSec ? { settingsSec: null } : { settingsOpen: false });
