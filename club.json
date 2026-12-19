@@ -1,6 +1,6 @@
 {
   "_help": "Edit this file to update the app for everyone. Guide: see README.md, section 'Updating club content'.",
-  "updated": "2026-12-18T07:58:13.813Z",
+  "updated": "2026-12-19T18:33:16.642Z",
   "seasons": ["Spring 2027", "Fall 2026", "Spring 2026", "Fall 2025"],
   "seasonDates": {"Fall 2025": ["2025-08-20", "2025-12-13"], "Spring 2026": ["2026-01-19", "2026-05-08"], "Fall 2026": ["2026-08-26", "2026-12-19"], "Spring 2027": ["2027-01-11", "2027-05-14"], "Fall 2027": ["2027-08-25", "2027-12-18"], "Spring 2028": ["2028-01-10", "2028-05-12"], "Fall 2028": ["2028-08-23", "2028-12-16"], "Spring 2029": ["2029-01-08", "2029-05-11"]},
   "rankPoints": {"Silver": 5, "Gold": 12, "Platinum": 22, "Diamond": 35, "Pin Warrior": 50},
@@ -91,7 +91,9 @@
   "challenges": [
     {"id": "ch-mxs419ze", "lib": "extras3", "season": "Fall 2026", "title": "Open for Business", "desc": "List 3 extras to trade", "type": "extras", "n": 3, "pts": 2, "icon": "swaps", "pin": null, "start": 1797545258186, "end": 1798754858186}
   ],
-  "drops": [],
+  "drops": [
+    {"pin": "homecoming-2025", "date": "2027-01-01", "start": "16:00", "end": "18:00", "place": "Zeppos Tower", "note": "Test DROP"}
+  ],
   "announcements": [],
   "push": "https://pinboard-push.vandypinboard.workers.dev"
 }
