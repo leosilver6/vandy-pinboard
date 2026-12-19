@@ -1125,21 +1125,19 @@ Only you see this
 </div>
 <div style="display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{ historyList }}" as="h" hint-placeholder-count="2">
-<div data-g="card" style="padding:13px 15px;border-radius:22px;background:var(--card)">
-<div style="display:flex;align-items:center;gap:11px">
-<div style="width:34px;height:34px;flex:none;border-radius:999px;overflow:hidden;background:var(--blue-tint);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px"><sc-if value="{{ h.hasAv }}" hint-placeholder-val="{{ false }}"><img src="{{ h.av }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ h.noAv }}" hint-placeholder-val="{{ true }}"><span>{{ h.initial }}</span></sc-if></div>
-<div style="flex:1;min-width:0">
-<div style="font-size:14px;font-weight:700">{{ h.name }}</div>
+<div data-g="card" style="padding:12px 14px;border-radius:22px;background:var(--card);display:flex;align-items:center;gap:12px">
+<div style="display:flex;align-items:center;gap:6px;flex:none">
+<sc-for list="{{ h.gaveImgs }}" as="g" hint-placeholder-count="1"><img src="{{ g.img }}" alt="{{ g.name }}" style="width:44px;height:44px;border-radius:11px;object-fit:cover;display:block;background:var(--surface)"></sc-for>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold-deep)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-label="traded for"><path d="M4 8h15l-4-4M20 16H5l4 4"></path></svg>
+<sc-for list="{{ h.gotImgs }}" as="g" hint-placeholder-count="1"><img src="{{ g.img }}" alt="{{ g.name }}" style="width:44px;height:44px;border-radius:11px;object-fit:cover;display:block;background:var(--surface)"></sc-for>
+</div>
+<div style="flex:1;min-width:0;text-align:right">
+<div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ h.name }}</div>
 <div style="font-size:12.5px;color:var(--ink4)">{{ h.date }}</div>
-</div>
-<sc-if value="{{ h.rated }}" hint-placeholder-val="{{ true }}">
-<div style="flex:none;padding:4px 10px;border-radius:999px;background:{{ h.tagBg }};color:{{ h.tagFg }};font-size:11px;font-weight:800">{{ h.tag }}</div>
-</sc-if>
 <sc-if value="{{ h.unrated }}" hint-placeholder-val="{{ false }}">
-<button onClick="{{ h.rate }}" style="flex:none;height:30px;padding:0 13px;border:1.5px solid var(--gold);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Inter',system-ui,sans-serif;font-size:12px;font-weight:800;cursor:pointer">Rate</button>
+<button onClick="{{ h.rate }}" style="margin-top:6px;height:28px;padding:0 12px;border:1.5px solid var(--gold);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Inter',system-ui,sans-serif;font-size:12px;font-weight:800;cursor:pointer">Rate</button>
 </sc-if>
 </div>
-<div style="font-size:12px;line-height:1.5;color:var(--ink2);margin-top:9px">{{ h.line }}</div>
 </div>
 </sc-for>
 </div>
@@ -4812,7 +4810,7 @@ class Component extends DCLogic {
       onLeadQuery: e => this.setState({ leadQuery: e.target.value }), clearLeadQuery: () => this.setState({ leadQuery: "" }),
       leadNoHits: !!leadQ && !leadHits.length,
       leadRows: leadHits.map(r => ({
-        line: byScore && !r.s.score && !(r.s.owned + r.s.secretOwned) ? "No points yet" : byScore ? r.s.score + " pt" + (r.s.score === 1 ? "" : "s") + " · " + (r.s.owned + r.s.secretOwned) + " pin" + (r.s.owned + r.s.secretOwned === 1 ? "" : "s") : r.s.owned + "/" + r.s.total + " official · " + r.s.secretOwned + " secret",
+        line: byScore ? r.s.score + " pt" + (r.s.score === 1 ? "" : "s") + " · " + (r.s.owned + r.s.secretOwned) + " pin" + (r.s.owned + r.s.secretOwned === 1 ? "" : "s") : r.s.owned + "/" + r.s.total + " official · " + r.s.secretOwned + " secret",
         place: r.place <= 3 ? String(r.place) : "#" + r.place,
         placeColor: r.place <= 3 ? MEDAL[r.place].fg : "var(--ink4)", medalBg: r.place <= 3 ? MEDAL[r.place].bg : "transparent", placeSize: r.place <= 3 ? "15px" : "14px",
         initial: r.person.name.charAt(0),
@@ -4971,6 +4969,8 @@ class Component extends DCLogic {
     const s = this.state;
     const hist = s.history || [];
     const nameOf = id => (OTHERS.find(c => c.id === id) || { name: "Collector" }).name;
+    // a swap stores pin names; show up to 2 pictures a side
+    const pinImgs = names => (names || []).map(n => PINS.find(p => p.name === n)).filter(Boolean).slice(0, 2).map(p => ({ img: p.img, name: p.name }));
     const rec = s.rateFor ? hist.find(x => x.id === s.rateFor) : null;
     const v = s.rateVal;
     const canSubmit = v === "good" || (v === "bad" && (s.rateNote || "").trim().length > 0);
@@ -4983,6 +4983,7 @@ class Component extends DCLogic {
         return {
           id: x.id, name: nameOf(x.with), ...this.avF(x.with), initial: nameOf(x.with).charAt(0), date: x.date,
           line: parts.join(" · "),
+          gaveImgs: pinImgs(x.gave), gotImgs: pinImgs(x.got && x.got.length ? x.got : x.about ? [x.about] : []),
           rated: !!x.rating, unrated: !x.rating,
           tag: x.rating === "good" ? "Smooth" : "Reported",
           tagBg: x.rating === "good" ? "var(--blue-tint2)" : "var(--gold-tint2)",
