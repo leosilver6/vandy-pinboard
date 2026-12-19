@@ -979,7 +979,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div class="mc" onClick="{{ openCompare }}" role="button" aria-label="Membership card. Tap to compare boards" style="cursor:pointer;margin-bottom:20px">
 <div class="rg"></div>
 <div class="sl">V</div><div class="cl">VANDERBILT<br>PIN COLLECTORS CLUB</div>
-<div class="ph"><sc-if value="{{ profHasAvatar }}" hint-placeholder-val="{{ false }}"><img src="{{ profAvatar }}" alt=""></sc-if><sc-if value="{{ profNoAvatar }}" hint-placeholder-val="{{ true }}"><span>{{ profInitial }}</span></sc-if></div>
+<div class="ph" onClick="{{ tapAvatar }}" role="button" aria-label="Change favorite pin" style="cursor:pointer"><sc-if value="{{ profHasAvatar }}" hint-placeholder-val="{{ false }}"><img src="{{ profAvatar }}" alt=""></sc-if><sc-if value="{{ profNoAvatar }}" hint-placeholder-val="{{ true }}"><span>{{ profInitial }}</span></sc-if></div>
 <sc-if value="{{ myHasMedal }}" hint-placeholder-val="{{ false }}"><button class="md" onClick="{{ openMyMedals }}" aria-label="Season finishes" style="background:{{ myMedalBg }};color:{{ myMedalFg }}">{{ myMedalN }}</button></sc-if>
 <div class="nm"><div class="nn">{{ profName }}<sc-if value="{{ profOfficer }}" hint-placeholder-val="{{ false }}"><div class="ad">Admin</div></sc-if></div><div class="nd">{{ profHandle }} · {{ profClass }}</div></div>
 <div class="fl"><sc-if value="{{ profHasNo }}" hint-placeholder-val="{{ false }}"><div><div class="k">MEMBER NO.</div><div class="no">{{ profNo }}</div></div></sc-if><sc-if value="{{ profHasSince }}" hint-placeholder-val="{{ false }}"><div><div class="k">SINCE</div><div class="sn">{{ profSince }}</div></div></sc-if></div>
@@ -995,37 +995,6 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div onClick="{{ openPoints }}" style="cursor:pointer;flex:1;background:var(--gold);color:var(--on-gold);border-radius:16px;padding:12px 4px;text-align:center"><div style="font-family:'Oswald',sans-serif;font-size:21px;line-height:1">{{ profScore }}</div><div style="font-size:11.5px;color:rgba(28,28,28,.7);margin-top:5px">Points</div></div>
 </div>
 
-<sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}">
-<div data-g="card" style="background:var(--card);border-radius:26px;padding:18px;margin-bottom:18px;box-shadow:var(--sh-card, 0 2px 10px rgba(28,28,28,.05))">
-<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:12px">Edit profile</div>
-<label style="display:block;font-size:12.5px;font-weight:700;color:var(--ink3);margin-bottom:6px">Display name</label>
-<input value="{{ displayName }}" onInput="{{ onName }}" style="width:100%;height:46px;padding:0 16px;font:inherit;font-size:15px;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;outline:none">
-<div style="min-height:18px;padding:5px 6px 0;margin-bottom:9px;font-size:12px;line-height:1.35;font-weight:600;color:{{ nameNoteColor }}">{{ nameNote }}</div>
-<label style="display:block;font-size:12.5px;font-weight:700;color:var(--ink3);margin-bottom:6px">Instagram</label>
-<input value="{{ profInstagram }}" onInput="{{ onInstagram }}" placeholder="@yourhandle" style="width:100%;height:46px;margin-bottom:14px;padding:0 16px;font:inherit;font-size:15px;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;outline:none">
-<label style="display:block;font-size:12.5px;font-weight:700;color:var(--ink3);margin-bottom:6px">I'm a</label>
-<div style="display:flex;flex-wrap:wrap;gap:8px">
-<sc-for list="{{ roleOpts }}" as="ro" hint-placeholder-count="5">
-<button onClick="{{ ro.pick }}" style="flex:1 1 auto;height:40px;padding:0 14px;border-radius:999px;border:1.5px solid {{ ro.border }};background:{{ ro.bg }};color:{{ ro.fg }};font-family:'Inter',system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer">{{ ro.label }}</button>
-</sc-for>
-</div>
-<sc-if value="{{ isUndergrad }}" hint-placeholder-val="{{ true }}">
-<select value="{{ classYearVal }}" onChange="{{ onClassYear }}" aria-label="Class year" style="width:100%;height:46px;box-sizing:border-box;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-top:9px">
-<sc-for list="{{ yearOpts }}" as="yo" hint-placeholder-count="6"><option value="{{ yo.v }}">{{ yo.label }}</option></sc-for>
-</select>
-</sc-if>
-<div style="height:14px"></div>
-<label style="display:block;font-size:12.5px;font-weight:700;color:var(--ink3);margin-bottom:6px">Favorite pin</label>
-<button onClick="{{ openFavPicker }}" style="display:flex;align-items:center;gap:11px;width:100%;padding:9px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;text-align:left">
-<span style="width:34px;height:34px;flex:none;border-radius:999px;overflow:hidden;background:var(--surface);display:block">
-<sc-if value="{{ profHasAvatar }}" hint-placeholder-val="{{ false }}"><img src="{{ profAvatar }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
-</span>
-<span style="flex:1;min-width:0;font-family:'Inter',system-ui,sans-serif;font-size:13.5px;font-weight:700;color:var(--ink)">{{ profFavName }}</span>
-<span style="color:var(--ink5);font-size:16px">›</span>
-</button>
-<button onClick="{{ toggleEdit }}" style="width:100%;height:46px;margin-top:16px;border:none;border-radius:999px;background:{{ saveBtnBg }};color:{{ saveBtnFg }};font-family:'Inter',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">Save profile</button>
-</div>
-</sc-if>
 
 <sc-if value="{{ noAccount }}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;align-items:center;gap:13px;padding:15px 16px;margin-bottom:16px;border-radius:24px;background:var(--panel);color:var(--panel-fg)">
@@ -2157,6 +2126,41 @@ Only you see this
 </div>
 </sc-if>
 
+<sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;z-index:8">
+<div onClick="{{ closeEdit }}" data-g="veil" style="position:absolute;inset:0;background:rgba(28,28,28,.44);animation:vpVeil .3s ease both"></div>
+<div data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;max-height:90%;overflow-y:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 22px calc(26px + env(safe-area-inset-bottom));box-shadow:0 -8px 32px rgba(28,28,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
+<div style="width:42px;height:4.5px;border-radius:999px;background:var(--line);margin:0 auto 16px"></div>
+<div style="font-family:'Oswald',sans-serif;font-size:24px;line-height:1.1;margin-bottom:16px">Edit profile</div>
+<label style="display:block;font-size:12.5px;font-weight:700;color:var(--ink3);margin-bottom:6px">Display name</label>
+<input value="{{ displayName }}" onInput="{{ onName }}" style="width:100%;height:46px;padding:0 16px;font:inherit;font-size:15px;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;outline:none">
+<div style="min-height:18px;padding:5px 6px 0;margin-bottom:9px;font-size:12px;line-height:1.35;font-weight:600;color:{{ nameNoteColor }}">{{ nameNote }}</div>
+<label style="display:block;font-size:12.5px;font-weight:700;color:var(--ink3);margin-bottom:6px">Instagram</label>
+<input value="{{ profInstagram }}" onInput="{{ onInstagram }}" placeholder="@yourhandle" style="width:100%;height:46px;margin-bottom:14px;padding:0 16px;font:inherit;font-size:15px;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;outline:none">
+<label style="display:block;font-size:12.5px;font-weight:700;color:var(--ink3);margin-bottom:6px">I'm a</label>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ roleOpts }}" as="ro" hint-placeholder-count="5">
+<button onClick="{{ ro.pick }}" style="flex:1 1 auto;height:40px;padding:0 14px;border-radius:999px;border:1.5px solid {{ ro.border }};background:{{ ro.bg }};color:{{ ro.fg }};font-family:'Inter',system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer">{{ ro.label }}</button>
+</sc-for>
+</div>
+<sc-if value="{{ isUndergrad }}" hint-placeholder-val="{{ true }}">
+<select value="{{ classYearVal }}" onChange="{{ onClassYear }}" aria-label="Class year" style="width:100%;height:46px;box-sizing:border-box;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;outline:none;margin-top:9px">
+<sc-for list="{{ yearOpts }}" as="yo" hint-placeholder-count="6"><option value="{{ yo.v }}">{{ yo.label }}</option></sc-for>
+</select>
+</sc-if>
+<div style="height:14px"></div>
+<label style="display:block;font-size:12.5px;font-weight:700;color:var(--ink3);margin-bottom:6px">Favorite pin</label>
+<button onClick="{{ openFavPicker }}" style="display:flex;align-items:center;gap:11px;width:100%;padding:9px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;text-align:left">
+<span style="width:34px;height:34px;flex:none;border-radius:999px;overflow:hidden;background:var(--surface);display:block">
+<sc-if value="{{ profHasAvatar }}" hint-placeholder-val="{{ false }}"><img src="{{ profAvatar }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+</span>
+<span style="flex:1;min-width:0;font-family:'Inter',system-ui,sans-serif;font-size:13.5px;font-weight:700;color:var(--ink)">{{ profFavName }}</span>
+<span style="color:var(--ink5);font-size:16px">›</span>
+</button>
+<button onClick="{{ toggleEdit }}" style="width:100%;height:46px;margin-top:16px;border:none;border-radius:999px;background:{{ saveBtnBg }};color:{{ saveBtnFg }};font-family:'Inter',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">Save profile</button>
+</div>
+</div>
+</sc-if>
 <sc-if value="{{ pickerOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:8;background:var(--bg);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:56px max(20px, calc((100% - 700px) / 2)) 24px;animation:vpPanel .38s cubic-bezier(.32,.72,0,1) both">
 <button onClick="{{ closePicker }}" data-g="back" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(28,28,28,.08),0 4px 14px rgba(28,28,28,.08);border:1px solid var(--line2);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Profile</button>
@@ -4692,6 +4696,8 @@ class Component extends DCLogic {
       },
       onInstagram: e => this.setState({ instagram: e.target.value }),
       openFavPicker: () => this.setState({ picker: "favorite" }),
+      closeEdit: () => this.setState({ editing: false }),
+      tapAvatar: e => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ picker: "favorite" }); },
       resetDemo: () => { if (!this.state.clearArmed) { this.setState({ clearArmed: true }); clearTimeout(this._clrT); this._clrT = setTimeout(() => this.setState({ clearArmed: false }), 4000); return; } this.setState({ clearArmed: false }); const b = this.state.blank; const base = b ? new Set() : new Set(ME_START); this.persist(base); this.setState({ owned: base, requested: [], resolved: {}, swaps: [], wants: [], extras: [], extraCounts: {}, scanned: [], toast: b ? "Board cleared" : "Demo board reset" }); },
       signOutLabel: s.signOutArmed ? "Tap again to sign out" : "Sign out",
       signOut: () => { if (!s.signOutArmed) { this.setState({ signOutArmed: true }); clearTimeout(this._soT); this._soT = setTimeout(() => this.setState({ signOutArmed: false }), 4000); return; } this.setState({ signOutArmed: false }); try { ["vp-gh-token", "vp-gh-user", "vp-gh-admin"].forEach(k => localStorage.removeItem(k)); } catch (e) {} this.stopCamera(); if (API && getTok()) { this.netSignOut(); return; } this.setState({ ccOpen: false, ccClub: null, cmpOpen: false, stage: "email", hasAccount: false, email: "", code: "", pw: "", pw2: "", settingsOpen: false, settingsSec: null }, () => this.persist()) },
@@ -7184,7 +7190,7 @@ class Component extends DCLogic {
       blockedSub: nb === 0 ? "No one blocked" : nb + " blocked",
       backendLive, notifPrefsLive: false,
       acctSub: s.hasAccount ? (s.email || s.handle || "Signed in") : "Not signed in",
-      editFromSettings: () => this.setState({ settingsOpen: false, settingsSec: null, tab: "profile", editing: true }),
+      editFromSettings: () => this.setState({ editing: true }),
       // Settings opens on a menu of topics, grouped like Control Center; each opens on its own with a way back
       ...(() => {
         const names = { look: "Appearance", alerts: "Notifications", blocked: "Blocked collectors", help: "Questions & help", about: "Privacy & about", officer: "Admin tools", acct: "Account" };
