@@ -1242,6 +1242,25 @@ Only you see this
 </div>
 </sc-if>
 
+<sc-if value="{{ detailHasAwards }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px">
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);white-space:nowrap">Awards</div>
+<button onClick="{{ openMemberAwards }}" style="flex:none;border:none;background:none;padding:0;font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:800;color:var(--gold-deep);cursor:pointer;white-space:nowrap">See all {{ detailAwardN }} ›</button>
+</div>
+<div onClick="{{ openMemberAwards }}" role="button" aria-label="See all their awards" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 22px;cursor:pointer">
+<sc-for list="{{ detailAwardRecent }}" as="mb" hint-placeholder-count="5"><div style="position:relative;width:100%;max-width:62px;aspect-ratio:1;margin:0 auto">
+<sc-if value="{{ mb.hasArt }}" hint-placeholder-val="{{ false }}"><img src="{{ mb.art }}" alt="" style="position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(22,24,28,.25))"></sc-if>
+<sc-if value="{{ mb.noArt }}" hint-placeholder-val="{{ true }}"><svg viewBox="-3 -3 106 106" width="100%" height="100%" aria-hidden="true" style="display:block;overflow:visible;filter:drop-shadow(0 2px 3px rgba(22,24,28,.28))">
+<defs><linearGradient id="{{ mb.mid }}-r" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="{{ mb.r1 }}"></stop><stop offset=".45" stop-color="{{ mb.r2 }}"></stop><stop offset="1" stop-color="{{ mb.r3 }}"></stop></linearGradient><linearGradient id="{{ mb.mid }}-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{ mb.c1 }}"></stop><stop offset="1" stop-color="{{ mb.c2 }}"></stop></linearGradient></defs>
+<path d="{{ mb.shapeD }}" fill="url(#{{ mb.mid }}-r)" transform="translate(50 50) scale(.94) translate(-50 -50)"></path>
+<path d="{{ mb.shapeD }}" fill="url(#{{ mb.mid }}-f)" transform="translate(50 50) scale(.8) translate(-50 -50)"></path>
+<sc-if value="{{ mb.notText }}" hint-placeholder-val="{{ true }}"><g transform="translate(32 32) scale(1.5)"><path d="{{ mb.iconD }}" fill="none" stroke="{{ mb.inkColor }}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></g></sc-if>
+</svg></sc-if>
+<sc-if value="{{ mb.isText }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Caprasimo',serif;font-size:calc({{ mb.bigFont }} * .8);letter-spacing:-.02em;line-height:1;color:{{ mb.inkColor }}">{{ mb.label }}</div></sc-if>
+</div></sc-for>
+</div>
+</sc-if>
+
 <sc-if value="{{ detailHasWants }}" hint-placeholder-val="{{ false }}">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:0 0 10px">Looking for</div>
 <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin:0 -20px;padding-left:20px;padding-right:20px">
@@ -4508,7 +4527,7 @@ class Component extends DCLogic {
     list.forEach(a => { if (a.type !== "pins" && a.type !== "season" && a.type !== "invites" && a.type !== "challenge" && a.type !== "finish") { const k = a.type === "percent" ? "count" : a.type; (lines[k] = lines[k] || []).push(a); } });
     Object.values(lines).forEach(g => g.forEach((a, i) => { const n = g.length, f = n < 2 ? 1 : i / (n - 1); a.metal = n === 1 ? "gold" : n === 2 ? (i ? "gold" : "silver") : f < 0.34 ? "bronze" : f < 0.67 ? "silver" : "gold"; }));
     return list.map(a => Object.assign(this.badgeLook(a), {
-      id: a.id, mark: a.mark, name: a.name, req: a.req, earned: a.earned, locked: !a.earned,
+      id: a.id, mark: a.mark, name: a.name, req: a.req, earned: a.earned, locked: !a.earned, kind: a.type, season: a.season || "", tgt: a.tgt,
       progW: (100 * a.cur / Math.max(1, a.tgt)).toFixed(1) + "%", progText: a.cur + "/" + a.tgt,
       stateText: a.earned ? "Earned" : "", stateColor: "var(--on-gold)",
       cardBg: a.earned ? "linear-gradient(150deg, #f3d98a 0%, #d9b24a 100%)" : "var(--card)",
@@ -4633,7 +4652,7 @@ class Component extends DCLogic {
   detailVals() {
     const id = this.state.viewId;
     const person = id ? this.everyone().find(p => p.id === id) : null;
-    if (!person) return { detailName: "", detailTiles: [], detailHasAwards: false, detailAwardStrip: [], detailAwardAll: [], memberAwardsTitle: "" };
+    if (!person) return { detailName: "", detailTiles: [], detailHasAwards: false, detailAwardStrip: [], detailAwardRecent: [], detailAwardN: 0, detailAwardAll: [], memberAwardsTitle: "" };
     // opened from a season's leaderboard: show that season first, with a switch to all time
     const s0 = this.state, dy = s0.detailFor === id && YEARS.indexOf(s0.detailYear) > -1 ? s0.detailYear : CUR_SEASON;
     const st = this.statsFor(person, dy);
@@ -4656,7 +4675,13 @@ class Component extends DCLogic {
       detailPlace: place, detailIsMe: !!person.isMe, detailNotMe: !person.isMe,
       ...(() => { const got = person.isMe ? [] : this.awards(person).filter(a => a.earned).map((a, i) => Object.assign({}, a, { mid: "mb" + i + "-" + a.gid, ...(n => { const k = n <= 2 ? .34 : n === 3 ? .29 : .24; return { miniFont: (42 * .755 * k).toFixed(1) + "px", bigFont: (78 * .755 * k).toFixed(1) + "px" }; })(String(a.label).length) }));
         const more = got.length > 5;
-        return { detailHasAwards: got.length > 0, detailAwardStrip: got.slice(0, 5), detailAwardAll: got.map(a => Object.assign({}, a, { mid: "ma" + a.mid })),
+        // Profile row: their 5 most recent awards. Earned dates aren't stored, so order by what must have come last:
+        // this season's awards, then higher tiers before lower ones (Half Century after Quarter Century), then older seasons.
+        const sAt = a => seasonStart(a.season) + (a.kind === "finish" ? 150 * 864e5 : 0);
+        const bucket = a => !a.season ? 1 : a.season === CUR_SEASON ? 0 : 2;
+        const recent = got.map((a, i) => ({ a, i })).sort((x, y) => (bucket(x.a) - bucket(y.a)) || (sAt(y.a) - sAt(x.a)) || (y.a.tgt - x.a.tgt) || (y.i - x.i)).slice(0, 5)
+          .map(x => Object.assign({}, x.a, { mid: "mr" + x.a.mid }));
+        return { detailHasAwards: got.length > 0, detailAwardStrip: got.slice(0, 5), detailAwardRecent: recent, detailAwardN: got.length, detailAwardAll: got.map(a => Object.assign({}, a, { mid: "ma" + a.mid })),
           detailAwardCount: got.length + (got.length === 1 ? " award" : " awards"),
           openMemberAwards: () => this.setState({ memberAwardsOpen: id }), memberAwardsTitle: person.name.split(" ")[0] + "’s awards" }; })(),
       detailTheyHave: theyHave, detailTheyNeed: theyNeed, detailTraded: st.traded,
