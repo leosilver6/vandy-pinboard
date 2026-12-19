@@ -303,6 +303,25 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 .vp-ios [data-g="hero"]{background:linear-gradient(155deg,#2E2E2E 0%,#222222 55%,#1C1C1C 100%)!important;box-shadow:var(--sh-hero)!important}
 .vp-ios [data-vp-theme="dark"] [data-g="hero"]{background:linear-gradient(155deg,#323232 0%,#282828 55%,#232323 100%)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)!important}
 @media (prefers-color-scheme: dark){.vp-ios [data-vp-theme]:not([data-vp-theme="light"]) [data-g="hero"]{background:linear-gradient(155deg,#323232 0%,#282828 55%,#232323 100%)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)!important}}
+/* dark mode: the Leaderboard, Collection and profile stat cards flip to cream */
+[data-vp-theme="dark"] [data-g="hero"][data-inv][data-inv]{background:#F5F3EF!important;color:#1C1C1C!important;box-shadow:none!important}
+[data-vp-theme="dark"] [data-g="hero"][data-inv][data-inv] [style*="color: rgb(255, 255, 255)"]{color:#1C1C1C!important}
+[data-vp-theme="dark"] [data-g="hero"][data-inv][data-inv] [style*="color: rgba(255, 255, 255"]{color:rgba(28,28,28,.62)!important}
+[data-vp-theme="dark"] [data-g="hero"][data-inv][data-inv] [style*="background: rgba(255, 255, 255"]{background:rgba(28,28,28,.08)!important}
+[data-vp-theme="dark"] [data-g="hero"][data-inv][data-inv] [style*="border-top: 1px solid rgba(255, 255, 255"]{border-top-color:rgba(28,28,28,.12)!important}
+[data-vp-theme="dark"] [data-g="hero"][data-inv][data-inv] [style*="color: rgb(243, 217, 138)"]{color:#946E24!important}
+[data-vp-theme="dark"] [data-g="hero"][data-inv][data-inv] [style*="color: rgba(243, 217, 138"]{color:rgba(148,110,36,.75)!important}
+[data-vp-theme="dark"] [data-g="hero"][data-inv][data-inv] [style*="background: rgb(254, 238, 182)"]{background:#946E24!important;box-shadow:0 0 0 3px rgba(148,110,36,.22)!important}
+[data-vp-theme="dark"] [data-g="hero"][data-inv][data-inv] path[stroke^="rgba(255,255,255"]{stroke:rgba(28,28,28,.1)!important}
+@media (prefers-color-scheme: dark){[data-vp-theme]:not([data-vp-theme="light"]) [data-g="hero"][data-inv][data-inv]{background:#F5F3EF!important;color:#1C1C1C!important;box-shadow:none!important}
+[data-vp-theme]:not([data-vp-theme="light"]) [data-g="hero"][data-inv][data-inv] [style*="color: rgb(255, 255, 255)"]{color:#1C1C1C!important}
+[data-vp-theme]:not([data-vp-theme="light"]) [data-g="hero"][data-inv][data-inv] [style*="color: rgba(255, 255, 255"]{color:rgba(28,28,28,.62)!important}
+[data-vp-theme]:not([data-vp-theme="light"]) [data-g="hero"][data-inv][data-inv] [style*="background: rgba(255, 255, 255"]{background:rgba(28,28,28,.08)!important}
+[data-vp-theme]:not([data-vp-theme="light"]) [data-g="hero"][data-inv][data-inv] [style*="border-top: 1px solid rgba(255, 255, 255"]{border-top-color:rgba(28,28,28,.12)!important}
+[data-vp-theme]:not([data-vp-theme="light"]) [data-g="hero"][data-inv][data-inv] [style*="color: rgb(243, 217, 138)"]{color:#946E24!important}
+[data-vp-theme]:not([data-vp-theme="light"]) [data-g="hero"][data-inv][data-inv] [style*="color: rgba(243, 217, 138"]{color:rgba(148,110,36,.75)!important}
+[data-vp-theme]:not([data-vp-theme="light"]) [data-g="hero"][data-inv][data-inv] [style*="background: rgb(254, 238, 182)"]{background:#946E24!important;box-shadow:0 0 0 3px rgba(148,110,36,.22)!important}
+[data-vp-theme]:not([data-vp-theme="light"]) [data-g="hero"][data-inv][data-inv] path[stroke^="rgba(255,255,255"]{stroke:rgba(28,28,28,.1)!important}}
 .vp-ios [data-g="card"]{box-shadow:var(--sh-card)!important}
 .vp-ios [data-g="sheet"]{background:var(--sheet-glass)!important;box-shadow:inset 0 1px 0 var(--hl),0 -6px 26px rgba(22,24,28,.12)!important}
 .vp-ios [data-g="veil"]{background:rgba(22,24,28,.22)!important}
@@ -593,7 +612,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <sc-if value="{{ onColl }}" hint-placeholder-val="{{ false }}">
 <div style="padding:0 max(20px, calc((100% - 1080px) / 2));animation:vpTabIn .16s linear both">
 <div style="font-family:'Oswald',sans-serif;font-size:29px;line-height:1.05;margin-bottom:16px;text-align:center">My Collection</div>
-<div data-g="hero" style="background:var(--navy);color:#ffffff;border-radius:26px;padding:16px 20px 18px;margin-bottom:14px;box-shadow:var(--sh-hero, 0 6px 18px rgba(28,28,28,.18))">
+<div data-g="hero" data-inv="1" style="background:var(--navy);color:#ffffff;border-radius:26px;padding:16px 20px 18px;margin-bottom:14px;box-shadow:var(--sh-hero, 0 6px 18px rgba(28,28,28,.18))">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
 <div style="position:relative;flex:none;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:12.5px;font-weight:800;color:#ffffff;white-space:nowrap">{{ seasonLabel }}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
 <select value="{{ seasonVal }}" onChange="{{ onSeason }}" aria-label="Season" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer">
@@ -686,7 +705,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <sc-if value="{{ onLead }}" hint-placeholder-val="{{ false }}">
 <div style="padding:0 max(20px, calc((100% - 700px) / 2));animation:vpTabIn .16s linear both">
 <div style="font-family:'Oswald',sans-serif;font-size:29px;line-height:1.05;margin-bottom:16px;text-align:center">Leaderboard</div>
-<div data-g="hero" style="background:var(--navy);color:#ffffff;border-radius:26px;padding:16px 18px 16px;margin-bottom:12px;box-shadow:var(--sh-hero, 0 6px 18px rgba(28,28,28,.18))">
+<div data-g="hero" data-inv="1" style="background:var(--navy);color:#ffffff;border-radius:26px;padding:16px 18px 16px;margin-bottom:12px;box-shadow:var(--sh-hero, 0 6px 18px rgba(28,28,28,.18))">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px">
 <div style="position:relative;flex:none;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:12.5px;font-weight:800;color:#ffffff;white-space:nowrap">{{ leadSeasonLabel }}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
 <select value="{{ leadSeasonVal }}" onChange="{{ onLeadSeason }}" aria-label="Season" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer">
@@ -969,7 +988,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:12px">
 <sc-for list="{{ profViewOpts }}" as="pv" hint-placeholder-count="2"><button onClick="{{ pv.pick }}" style="flex:1;height:38px;border:none;border-radius:999px;background:{{ pv.bg }};color:{{ pv.fg }};box-shadow:{{ pv.sh }};font-family:'Inter',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">{{ pv.label }}</button></sc-for>
 </div>
-<div data-g="hero" style="display:flex;gap:7px;margin-bottom:16px;padding:10px;border-radius:24px;background:var(--navy);color:#ffffff;box-shadow:var(--sh-hero, 0 6px 18px rgba(28,28,28,.18))">
+<div data-g="hero" data-inv="1" style="display:flex;gap:7px;margin-bottom:16px;padding:10px;border-radius:24px;background:var(--navy);color:#ffffff;box-shadow:var(--sh-hero, 0 6px 18px rgba(28,28,28,.18))">
 <div style="flex:1;background:rgba(255,255,255,.1);border-radius:16px;padding:12px 4px;text-align:center"><div style="font-family:'Oswald',sans-serif;font-size:21px;line-height:1">{{ profOwned }}</div><div style="font-size:11.5px;color:rgba(255,255,255,.65);margin-top:5px">Official</div></div>
 <div style="flex:1;background:rgba(255,255,255,.1);border-radius:16px;padding:12px 4px;text-align:center"><div style="font-family:'Oswald',sans-serif;font-size:21px;line-height:1">{{ profSecret }}</div><div style="font-size:11.5px;color:rgba(255,255,255,.65);margin-top:5px">Secret</div></div>
 <div style="flex:1;background:rgba(255,255,255,.1);border-radius:16px;padding:12px 4px;text-align:center"><div style="font-family:'Oswald',sans-serif;font-size:21px;line-height:1">#{{ profPlace }}</div><div style="font-size:11.5px;color:rgba(255,255,255,.65);margin-top:5px">Place</div></div>
@@ -1188,7 +1207,7 @@ Only you see this
 <div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:12px">
 <sc-for list="{{ detailSeasons }}" as="ds" hint-placeholder-count="2"><button onClick="{{ ds.pick }}" style="flex:1;height:34px;border:none;border-radius:999px;background:{{ ds.bg }};color:{{ ds.fg }};font-family:'Inter',system-ui,sans-serif;font-size:13px;font-weight:700;cursor:pointer">{{ ds.label }}</button></sc-for>
 </div>
-<div data-g="hero" style="background:var(--navy);color:#ffffff;border-radius:26px;padding:18px 20px;margin-bottom:16px;box-shadow:var(--sh-hero, 0 6px 18px rgba(28,28,28,.18))">
+<div data-g="hero" data-inv="1" style="background:var(--navy);color:#ffffff;border-radius:26px;padding:18px 20px;margin-bottom:16px;box-shadow:var(--sh-hero, 0 6px 18px rgba(28,28,28,.18))">
 <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:12px">
 <div>
 <div style="font-family:'Oswald',sans-serif;font-size:27px;line-height:1">{{ detailOwned }} <span style="font-size:16px;color:rgba(255,255,255,.6)">/ {{ detailTotal }}</span></div>
@@ -3210,11 +3229,11 @@ function dayLabel(t) {
 // Every pin (official and secret): tier from the share of active collectors who own it, blended with a starting
 // guess while the club is small. Each tier is worth points; score = points owned.
 const TIERS = [
-  { key: "Legendary", max: 0.04, pts: 8, color: "var(--navy-deep)", bg: "var(--blue-l)", ring: "#ECB748" },
-  { key: "Epic", max: 0.10, pts: 5, color: "var(--gold-3)", bg: "var(--gold-soft)", ring: "#946E24" },
-  { key: "Rare", max: 0.25, pts: 3, color: "var(--navy-fg)", bg: "var(--blue-tint)", ring: "#5f7a8f" },
-  { key: "Uncommon", max: 0.50, pts: 2, color: "var(--gold-deep)", bg: "var(--gold-tint2)", ring: "#8BA18E" },
-  { key: "Common", max: 1.01, pts: 1, color: "var(--ink2)", bg: "var(--line2)", ring: "#777777" }
+  { key: "Legendary", max: 0.04, pts: 8, color: "var(--navy-deep)", bg: "var(--blue-l)", ring: "#F2A900" },
+  { key: "Epic", max: 0.10, pts: 5, color: "var(--gold-3)", bg: "var(--gold-soft)", ring: "#9B51E0" },
+  { key: "Rare", max: 0.25, pts: 3, color: "var(--navy-fg)", bg: "var(--blue-tint)", ring: "#2F80ED" },
+  { key: "Uncommon", max: 0.50, pts: 2, color: "var(--gold-deep)", bg: "var(--gold-tint2)", ring: "#3FAE5A" },
+  { key: "Common", max: 1.01, pts: 1, color: "var(--ink2)", bg: "var(--line2)", ring: "#9AA0A6" }
 ];
 // Season challenges. Officers turn on up to two at a time from this list (Control Center → More).
 // Each runs for the time it's designed for (days), or the whole season (days: 0).
@@ -4429,17 +4448,17 @@ class Component extends DCLogic {
     const KIND = { percent: "collect", count: "collect", secrets: "secret", swaps: "trade", groups: "trade", season: "season", pins: "set", invites: "set", challenge: "challenge", finish: "season" };
     const LOOK = {
       collect: { f1: "#3a3a3a", f2: "#1C1C1C", ink: "#FEEEB6", ring: "#B49248", shape: "M41.3 6.0 Q50.0 1.0 58.7 6.0 L83.8 20.5 Q92.4 25.5 92.4 35.5 L92.4 64.5 Q92.4 74.5 83.8 79.5 L58.7 94.0 Q50.0 99.0 41.3 94.0 L16.2 79.5 Q7.6 74.5 7.6 64.5 L7.6 35.5 Q7.6 25.5 16.2 20.5 Z" },
-      secret: { f1: "#8C9DAB", f2: "#46586A", ink: "#ffffff", ring: "#6F8597", shape: "M41.4 5.5 Q50.0 3.0 58.6 5.5 L82.4 12.5 Q91.0 15.0 91.0 24.0 L91.0 37.0 Q91.0 46.0 87.7 54.4 L83.3 65.6 Q80.0 74.0 72.9 79.5 L57.1 91.5 Q50.0 97.0 42.9 91.5 L27.1 79.5 Q20.0 74.0 16.7 65.6 L12.3 54.4 Q9.0 46.0 9.0 37.0 L9.0 24.0 Q9.0 15.0 17.6 12.5 Z" },
-      trade: { f1: "#9DB3A0", f2: "#4E6652", ink: "#ffffff", ring: "#6F8A73", shape: "M50.0 0.0 Q57.9 5.2 67.1 3.0 Q72.8 10.6 82.1 11.7 Q84.9 20.8 93.3 25.0 Q92.8 34.4 99.2 41.3 Q95.5 50.0 99.2 58.7 Q92.8 65.6 93.3 75.0 Q84.9 79.2 82.1 88.3 Q72.8 89.4 67.1 97.0 Q57.9 94.8 50.0 100.0 Q42.1 94.8 32.9 97.0 Q27.3 89.4 17.9 88.3 Q15.1 79.2 6.7 75.0 Q7.2 65.6 0.8 58.7 Q4.5 50.0 0.8 41.3 Q7.2 34.4 6.7 25.0 Q15.1 20.8 17.9 11.7 Q27.2 10.6 32.9 3.0 Q42.1 5.2 50.0 0.0 Z" },
+      secret: { f1: "#6E9FCF", f2: "#2E5F8F", ink: "#ffffff", ring: "#4A86C0", shape: "M41.4 5.5 Q50.0 3.0 58.6 5.5 L82.4 12.5 Q91.0 15.0 91.0 24.0 L91.0 37.0 Q91.0 46.0 87.7 54.4 L83.3 65.6 Q80.0 74.0 72.9 79.5 L57.1 91.5 Q50.0 97.0 42.9 91.5 L27.1 79.5 Q20.0 74.0 16.7 65.6 L12.3 54.4 Q9.0 46.0 9.0 37.0 L9.0 24.0 Q9.0 15.0 17.6 12.5 Z" },
+      trade: { f1: "#7DBA88", f2: "#2F6E3C", ink: "#ffffff", ring: "#5E9E6A", shape: "M50.0 0.0 Q57.9 5.2 67.1 3.0 Q72.8 10.6 82.1 11.7 Q84.9 20.8 93.3 25.0 Q92.8 34.4 99.2 41.3 Q95.5 50.0 99.2 58.7 Q92.8 65.6 93.3 75.0 Q84.9 79.2 82.1 88.3 Q72.8 89.4 67.1 97.0 Q57.9 94.8 50.0 100.0 Q42.1 94.8 32.9 97.0 Q27.3 89.4 17.9 88.3 Q15.1 79.2 6.7 75.0 Q7.2 65.6 0.8 58.7 Q4.5 50.0 0.8 41.3 Q7.2 34.4 6.7 25.0 Q15.1 20.8 17.9 11.7 Q27.2 10.6 32.9 3.0 Q42.1 5.2 50.0 0.0 Z" },
       season: { f1: "#5cbb7c", f2: "#22703f", ink: "#ffffff", ring: "#3f9d5f", shape: "M50.0 0.0 Q60.6 10.4 75.0 6.7 Q79.0 21.0 93.3 25.0 Q89.6 39.4 100.0 50.0 Q89.6 60.6 93.3 75.0 Q79.0 79.0 75.0 93.3 Q60.6 89.6 50.0 100.0 Q39.4 89.6 25.0 93.3 Q21.0 79.0 6.7 75.0 Q10.4 60.6 0.0 50.0 Q10.4 39.4 6.7 25.0 Q21.0 21.0 25.0 6.7 Q39.4 10.4 50.0 0.0 Z" },
-      set: { f1: "#B08A44", f2: "#6B4C14", ink: "#FEEEB6", ring: "#946E24", shape: "M41.5 8.5 Q50.0 0.0 58.5 8.5 L91.5 41.5 Q100.0 50.0 91.5 58.5 L58.5 91.5 Q50.0 100.0 41.5 91.5 L8.5 58.5 Q0.0 50.0 8.5 41.5 Z" },
+      set: { f1: "#D07E4E", f2: "#6E2E12", ink: "#ffffff", ring: "#B25A2E", shape: "M41.5 8.5 Q50.0 0.0 58.5 8.5 L91.5 41.5 Q100.0 50.0 91.5 58.5 L58.5 91.5 Q50.0 100.0 41.5 91.5 L8.5 58.5 Q0.0 50.0 8.5 41.5 Z" },
       // season challenges: a red enamel pennant with a swallowtail, only shown once earned
-      challenge: { f1: "#F2C866", f2: "#B4862A", ink: "#1C1C1C", ring: "#ECB748", shape: "M20 2 L80 2 Q88 2 88 10 L88 96 Q88 99 85.5 97.6 L50 78 L14.5 97.6 Q12 99 12 96 L12 10 Q12 2 20 2 Z" }
+      challenge: { f1: "#FFD55A", f2: "#D49B0C", ink: "#1C1C1C", ring: "#F5B323", shape: "M20 2 L80 2 Q88 2 88 10 L88 96 Q88 99 85.5 97.6 L50 78 L14.5 97.6 Q12 99 12 96 L12 10 Q12 2 20 2 Z" }
     };
     const ICON = BADGE_ICON;
     const kind = KIND[a.type] || "collect", on = a.earned;
     // each season gets its own color, so different years never look the same
-    const SEASON_COL = [["#9DB3A0", "#4E6652", "#6F8A73"], ["#8C9DAB", "#46586A", "#6F8597"], ["#B08A44", "#6B4C14", "#946E24"], ["#F2C866", "#B4862A", "#ECB748"], ["#9a9a9a", "#4a4a4a", "#777777"]];
+    const SEASON_COL = [["#7DBA88", "#2F6E3C", "#5E9E6A"], ["#6E9FCF", "#2E5F8F", "#4A86C0"], ["#D07E4E", "#6E2E12", "#B25A2E"], ["#FFD55A", "#D49B0C", "#F5B323"], ["#a8a8a8", "#555555", "#8C8C8C"]];
     let L = LOOK[kind];
     if (a.type === "season" || a.type === "finish") { const c = SEASON_COL[Math.max(0, a.seasonIdx || 0) % SEASON_COL.length]; L = Object.assign({}, L, { f1: c[0], f2: c[1], ring: c[2] }); }
     // tiers of the same line (10 / 25 / 50 pins, 3 / 8 secrets...) get bronze, silver and gold rims
@@ -4968,7 +4987,7 @@ class Component extends DCLogic {
       hasChallenges: chs.length > 0, chSeason: seasonName(CUR_SEASON),
       homeChallenges: chs.map(c => { const pr = this.challengeProgress(me, c); return {
         title: c.title, desc: c.desc + (c.end < seasonEnd(c.season) ? " · ends " + shortDate(c.end - 1) : ""), reward: "+" + c.pts + " pts",
-        gid: "chp-" + c.key, c1: pr.done ? "#f3d98a" : "#B08A44", c2: pr.done ? "#b8901e" : "#6B4C14", markSize: (pr.done ? "✓" : pr.cur + "/" + pr.tgt).length > 4 ? "11px" : (pr.done ? "✓" : pr.cur + "/" + pr.tgt).length > 3 ? "13px" : "18px",
+        gid: "chp-" + c.key, c1: pr.done ? "#FFD55A" : "#D07E4E", c2: pr.done ? "#D49B0C" : "#6E2E12", markSize: (pr.done ? "✓" : pr.cur + "/" + pr.tgt).length > 4 ? "11px" : (pr.done ? "✓" : pr.cur + "/" + pr.tgt).length > 3 ? "13px" : "18px",
         // one step per item when it's a small count, otherwise ten equal steps
         steps: Array.from({ length: Math.min(pr.tgt, 10) }, (_, k) => ({ bg: (k + 1) <= Math.round(pr.cur * Math.min(pr.tgt, 10) / pr.tgt) ? "var(--gold)" : "var(--surface)" })),
         count: pr.done ? "✓" : pr.cur + "/" + pr.tgt, pctW: (100 * pr.cur / pr.tgt).toFixed(1) + "%",
