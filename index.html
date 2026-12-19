@@ -4370,10 +4370,11 @@ class Component extends DCLogic {
       startThread: (id, ret) => {
         const other = OTHERS.find(c => c.id === id);
         const existing = threads.find(t => t.with === id);
-        if (existing) return this.setState({ tab: "trade", tradeTab: "messages", viewId: null, pinId: null, threadId: existing.id, threadReturn: ret || null });
+        // From a profile: open the conversation on top of it, so going back just slides it away
+        if (existing) return this.setState(ret ? { pinId: null, threadId: existing.id, threadReturn: true } : { tab: "trade", tradeTab: "messages", viewId: null, pinId: null, threadId: existing.id, threadReturn: null });
         if (!other) return;
         const t = { id: net ? "t-" + id : "t" + Date.now(), with: id, subject: null, msgs: [] };
-        this.setState({ threads: (s.threads || []).filter(x => x.with !== id).concat(t), tab: "trade", tradeTab: "messages", viewId: null, pinId: null, threadId: t.id, threadReturn: ret || null });
+        this.setState(Object.assign({ threads: (s.threads || []).filter(x => x.with !== id).concat(t), pinId: null, threadId: t.id }, ret ? { threadReturn: true } : { tab: "trade", tradeTab: "messages", viewId: null, threadReturn: null }));
       }
     };
   }
@@ -4769,7 +4770,7 @@ class Component extends DCLogic {
       detailBtnBg: this.state.requested.indexOf(id) > -1 ? "var(--surface)" : "var(--gold)",
       detailBtnFg: this.state.requested.indexOf(id) > -1 ? "var(--ink2)" : "var(--on-gold)",
       detailRequest: () => this.setState({ swapWith: id, swapGive: [], swapGet: [] }),
-      detailMessage: () => this.dmVals().startThread(id, { tab: this.state.tab, viewId: id, tradeTab: this.state.tradeTab }),
+      detailMessage: () => this.dmVals().startThread(id, true),
       detailSeasons: [dy === "Overall" ? CUR_SEASON : dy, "Overall"].map(y => ({ label: seasonName(y), bg: y === dy ? "var(--bg)" : "transparent", fg: y === dy ? "var(--ink)" : "var(--ink3)", pick: () => this.setState({ detailFor: id, detailYear: y }) })),
       detailTiles: (rt => PINS.filter(p => dy === "Overall" || p.year === dy).map(p => this.pinTile(person, p, rt)))(rarityTable(this.everyone())),
       detailBoardCount: PINS.filter(p => (dy === "Overall" || p.year === dy) && person.owned.has(p.id)).length,
@@ -5269,11 +5270,8 @@ class Component extends DCLogic {
     if (bg && bg !== this._shellBg) { this._shellBg = bg; document.documentElement.style.setProperty("--shell", bg); document.body.style.background = bg; }
   }
   // iPhone-style gestures: swipe in from the left edge to go back; pull pin details down to close them
-  // Leaving a conversation opened from someone's profile goes back to that profile
-  closeThreadNow() {
-    const r = this.state.threadReturn;
-    this.setState(Object.assign({ threadId: null, draft: "", draftError: "", subjPick: false, threadReturn: null }, r ? { tab: r.tab, viewId: r.viewId, tradeTab: r.tradeTab || this.state.tradeTab } : {}));
-  }
+  // A conversation opened from someone's profile sits on top of it, so closing it reveals the profile again
+  closeThreadNow() { this.setState({ threadId: null, draft: "", draftError: "", subjPick: false, threadReturn: null }); }
   backAction() {
     const s = this.state, v = () => this.renderVals();
     if (s.tourSeen === false) return null;
