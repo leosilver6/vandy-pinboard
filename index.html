@@ -141,7 +141,7 @@ html.vp-gate #vp-install{color:#F5F3EF}
 #vp-install .foot{color:#8A8A8A}
 }
 /* membership card: 362x228 design grid, sized in container units so it scales evenly */
-.mc{position:relative;width:100%;aspect-ratio:362/228;container-type:inline-size;border-radius:4.7cqw;overflow:hidden;color:#1C1C1C;background:linear-gradient(125deg,#DCC488 0%,#FEEEB6 38%,#B49248 62%,#EAD9A6 100%);box-shadow:0 6px 18px rgba(90,66,10,.25);margin-bottom:12px}
+.mc{position:relative;width:100%;aspect-ratio:362/228;container-type:inline-size;border-radius:4.7cqw;overflow:hidden;color:#1C1C1C;background:linear-gradient(125deg,#DCC488 0%,#FEEEB6 38%,#B49248 62%,#EAD9A6 100%);box-shadow:0 3px 8px rgba(90,66,10,.2);margin-bottom:12px}
 .mc>*{position:absolute}
 .mc .rg{inset:0;background:repeating-radial-gradient(circle at 120% -20%,transparent 0 2.5cqw,rgba(255,255,255,.22) 2.5cqw 2.76cqw);pointer-events:none}
 .mc .sl{left:4.42cqw;top:4.42cqw;width:6.63cqw;height:6.63cqw;border-radius:50%;background:#1C1C1C;color:#E0C48A;font:400 3.87cqw/6.63cqw 'Oswald',sans-serif;text-align:center}
@@ -280,7 +280,7 @@ button,a,input,textarea,[role=button]{transition:background-color .17s ease,bord
 .vp-pressed{transform:scale(.975)!important;transition:transform .12s cubic-bezier(.2,.8,.3,1)!important}
 .vp-pressed-sm{transform:scale(.94)!important;transition:transform .12s cubic-bezier(.2,.8,.3,1)!important}
 #appscroll{-webkit-overflow-scrolling:touch}
-#appscroll > div > :first-child:not([data-g="hero"]){opacity:var(--vp-bigop,1)}
+#appscroll > div > :first-child:not([data-g="hero"]):not(.mc){opacity:var(--vp-bigop,1)}
 html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
@@ -551,7 +551,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="display:flex;flex-direction:column;gap:10px">
 <sc-for list="{{ homeChallenges }}" as="ch" hint-placeholder-count="2">
 <div style="display:flex;gap:13px;align-items:center;padding:12px 14px 12px 12px;border-radius:18px;background:var(--bg);border:1.5px solid var(--ink);box-shadow:2px 2px 0 rgba(28,28,28,.55)">
-<div style="position:relative;width:42px;height:50px;flex:none"><svg viewBox="0 0 100 112" width="42" height="50" aria-hidden="true" style="display:block"><defs><linearGradient id="{{ ch.gid }}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{ ch.c1 }}"></stop><stop offset="1" stop-color="{{ ch.c2 }}"></stop></linearGradient></defs><path d="M14 4 L86 4 Q94 4 94 12 L94 104 L50 84 L6 104 L6 12 Q6 4 14 4Z" fill="#CFAE70"></path><path d="M18 11 L82 11 Q87 11 87 16 L87 92 L50 75 L13 92 L13 16 Q13 11 18 11Z" fill="url(#{{ ch.gid }})"></path></svg><div style="position:absolute;left:0;right:0;top:9px;text-align:center;font-family:'Oswald',sans-serif;font-size:{{ ch.markSize }};line-height:1.2;color:#ffffff">{{ ch.count }}</div></div>
+<div style="position:relative;width:42px;height:50px;flex:none"><svg viewBox="0 0 100 112" width="42" height="50" aria-hidden="true" style="display:block"><defs><linearGradient id="{{ ch.gid }}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{ ch.c1 }}"></stop><stop offset="1" stop-color="{{ ch.c2 }}"></stop></linearGradient></defs><path d="M14 4 L86 4 Q94 4 94 12 L94 104 L50 84 L6 104 L6 12 Q6 4 14 4Z" fill="#CFAE70"></path><path d="M18 11 L82 11 Q87 11 87 16 L87 92 L50 75 L13 92 L13 16 Q13 11 18 11Z" fill="url(#{{ ch.gid }})"></path></svg><sc-if value="{{ ch.notDone }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;left:0;right:0;top:9px;text-align:center;font-family:'Oswald',sans-serif;font-size:{{ ch.markSize }};line-height:1.2;color:#ffffff">{{ ch.count }}</div></sc-if><sc-if value="{{ ch.done }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" width="22" height="22" aria-label="Done" style="position:absolute;left:10px;top:8px"><path d="{{ ch.iconD }}" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if></div>
 <div style="flex:1;min-width:0">
 <div style="font-family:'Oswald',sans-serif;font-size:17px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ ch.title }}</div>
 <div style="font-size:12.5px;line-height:1.35;color:var(--ink2);margin-top:2px">{{ ch.desc }}</div>
@@ -647,7 +647,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <button onClick="{{ chip.pick }}" style="flex:1;height:32px;border:none;border-radius:999px;background:{{ chip.bg }};color:{{ chip.fg }};font-family:'Inter',system-ui,sans-serif;font-size:12.5px;font-weight:700;cursor:pointer">{{ chip.label }}</button>
 </sc-for>
 </div>
-<button onClick="{{ toggleSortMenu }}" aria-label="Sort pins" style="flex:none;height:40px;padding:0 13px;border:1.5px solid var(--gold);border-radius:999px;background:var(--gold-tint3);color:var(--gold-deep);display:inline-flex;align-items:center;gap:6px;font-family:'Inter',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"></path></svg>{{ sortNow }}</button>
+<button onClick="{{ toggleSortMenu }}" aria-label="Sort pins" style="flex:none;height:40px;padding:0 14px;border:none;border-radius:999px;background:var(--surface);color:var(--ink);display:inline-flex;align-items:center;gap:6px;font-family:'Inter',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold-deep)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"></path></svg>{{ sortNow }}</button>
 <sc-if value="{{ sortMenuOpen }}" hint-placeholder-val="{{ false }}">
 <div onClick="{{ toggleSortMenu }}" style="position:fixed;inset:0;z-index:6"></div>
 <div data-g="card" style="position:absolute;right:0;top:46px;z-index:7;width:236px;padding:6px;border-radius:20px;background:var(--card);box-shadow:0 12px 30px rgba(28,28,28,.2);animation:vpFade .16s ease both">
@@ -669,7 +669,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </sc-if>
 
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 4px;margin:0 2px 12px;font-size:11px;font-weight:700;color:var(--ink3)">
-<sc-for list="{{ rarityKey }}" as="rk" hint-placeholder-count="5"><span style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap"><span style="width:10px;height:10px;border-radius:50%;background:{{ rk.color }};box-shadow:inset 0 -1.5px 1.5px rgba(0,0,0,.2),inset 0 1px 1px rgba(255,255,255,.55),0 0 0 1px rgba(0,0,0,.08)"></span>{{ rk.label }}</span></sc-for>
+<sc-for list="{{ rarityKey }}" as="rk" hint-placeholder-count="5"><span style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap"><span style="width:10px;height:10px;border-radius:50%;background:{{ rk.color }}"></span>{{ rk.label }}</span></sc-for>
 </div>
 <div style="display:grid;grid-template-columns:{{ gridCols }};gap:{{ gridGap }}">
 <sc-for list="{{ collPins }}" as="pin" hint-placeholder-count="12">
@@ -977,7 +977,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 
 <sc-if value="{{ onProf }}" hint-placeholder-val="{{ false }}">
 <div style="padding:0 max(20px, calc((100% - 700px) / 2));animation:vpTabIn .16s linear both">
-<div class="mc" onClick="{{ openCompare }}" role="button" aria-label="Membership card. Tap to compare boards" style="cursor:pointer">
+<div class="mc" onClick="{{ openCompare }}" role="button" aria-label="Membership card. Tap to compare boards" style="cursor:pointer;margin-bottom:20px">
 <div class="rg"></div>
 <div class="sl">V</div><div class="cl">VANDERBILT<br>PIN COLLECTORS CLUB</div>
 <div class="ph"><sc-if value="{{ profHasAvatar }}" hint-placeholder-val="{{ false }}"><img src="{{ profAvatar }}" alt=""></sc-if><sc-if value="{{ profNoAvatar }}" hint-placeholder-val="{{ true }}"><span>{{ profInitial }}</span></sc-if></div>
@@ -1195,7 +1195,7 @@ Only you see this
 <div data-g="tabpanel" style="position:absolute;top:0;left:0;right:0;bottom:92px;background:var(--bg);overflow-y:auto;padding:56px max(20px, calc((100% - 700px) / 2)) 24px;animation:vpPanel .38s cubic-bezier(.32,.72,0,1) both">
 <button onClick="{{ closeDetail }}" style="display:inline-flex;align-items:center;gap:6px;border:none;background:none;padding:0 0 16px;font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Leaderboard</button>
 
-<div class="mc" role="group" aria-label="Membership card" style="margin-bottom:14px">
+<div class="mc" role="group" aria-label="Membership card" style="margin-bottom:20px">
 <div class="rg"></div>
 <div class="sl">V</div><div class="cl">VANDERBILT<br>PIN COLLECTORS CLUB</div>
 <div class="ph"><sc-if value="{{ detailHasAvatar }}" hint-placeholder-val="{{ false }}"><img src="{{ detailAvatar }}" alt=""></sc-if><sc-if value="{{ detailNoAvatar }}" hint-placeholder-val="{{ true }}"><span>{{ detailInitial }}</span></sc-if></div>
@@ -1252,8 +1252,8 @@ Only you see this
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);white-space:nowrap">Awards</div>
 <button onClick="{{ openMemberAwards }}" style="flex:none;border:none;background:none;padding:0;font-family:'Inter',system-ui,sans-serif;font-size:13px;font-weight:800;color:var(--gold-deep);cursor:pointer;white-space:nowrap">See all {{ detailAwardN }} ›</button>
 </div>
-<div onClick="{{ openMemberAwards }}" role="button" aria-label="See all their awards" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 22px;cursor:pointer">
-<sc-for list="{{ detailAwardRecent }}" as="mb" hint-placeholder-count="5"><div style="position:relative;width:100%;max-width:62px;aspect-ratio:1;margin:0 auto">
+<div role="group" aria-label="Their recent awards" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 22px">
+<sc-for list="{{ detailAwardRecent }}" as="mb" hint-placeholder-count="5"><div onClick="{{ mb.open }}" role="button" aria-label="{{ mb.name }}" style="cursor:pointer;position:relative;width:100%;max-width:62px;aspect-ratio:1;margin:0 auto">
 <sc-if value="{{ mb.hasArt }}" hint-placeholder-val="{{ false }}"><img src="{{ mb.art }}" alt="" style="position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(28,28,28,.25))"></sc-if>
 <sc-if value="{{ mb.noArt }}" hint-placeholder-val="{{ true }}"><svg viewBox="-3 -3 106 106" width="100%" height="100%" aria-hidden="true" style="display:block;overflow:visible;filter:drop-shadow(0 2px 3px rgba(28,28,28,.28))">
 <defs><linearGradient id="{{ mb.mid }}-r" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="{{ mb.r1 }}"></stop><stop offset=".45" stop-color="{{ mb.r2 }}"></stop><stop offset="1" stop-color="{{ mb.r3 }}"></stop></linearGradient><linearGradient id="{{ mb.mid }}-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{ mb.c1 }}"></stop><stop offset="1" stop-color="{{ mb.c2 }}"></stop></linearGradient></defs>
@@ -1267,22 +1267,22 @@ Only you see this
 </sc-if>
 
 <sc-if value="{{ detailHasWants }}" hint-placeholder-val="{{ false }}">
-<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:0 0 10px">Looking for</div>
-<div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin:0 -20px;padding-left:20px;padding-right:20px">
-<sc-for list="{{ detailWants }}" as="t" hint-placeholder-count="4">
-<div onClick="{{ t.open }}" style="width:76px;flex:none;cursor:pointer">
-<div style="width:76px;height:76px;border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:var(--sh-tile, 0 2px 8px rgba(28,28,28,.08))"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin:0 0 10px"><div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Looking for</div><sc-if value="{{ detailWantsMore }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openMemberWants }}" style="flex:none;border:none;background:none;padding:0;font-family:'Inter',system-ui,sans-serif;font-size:13px;font-weight:800;color:var(--gold-deep);cursor:pointer;white-space:nowrap">See all {{ detailWantsN }} ›</button></sc-if></div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+<sc-for list="{{ detailWants4 }}" as="t" hint-placeholder-count="4">
+<div onClick="{{ t.open }}" style="min-width:0;cursor:pointer">
+<div style="width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:var(--sh-tile, 0 2px 8px rgba(28,28,28,.08))"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
 </div>
 </sc-for>
 </div>
 <div style="height:18px"></div>
 </sc-if>
 <sc-if value="{{ detailHasExtras }}" hint-placeholder-val="{{ false }}">
-<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:0 0 10px">Up for trade</div>
-<div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin:0 -20px;padding-left:20px;padding-right:20px">
-<sc-for list="{{ detailExtras }}" as="t" hint-placeholder-count="4">
-<div onClick="{{ t.open }}" style="width:76px;flex:none;cursor:pointer">
-<div style="position:relative;width:76px;height:76px;border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:var(--sh-tile, 0 2px 8px rgba(28,28,28,.08))"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ t.multi }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:4px;bottom:4px;padding:1px 6px;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:10.5px;font-weight:800">×{{ t.count }}</div></sc-if></div>
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin:0 0 10px"><div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Up for trade</div><sc-if value="{{ detailExtrasMore }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openMemberExtras }}" style="flex:none;border:none;background:none;padding:0;font-family:'Inter',system-ui,sans-serif;font-size:13px;font-weight:800;color:var(--gold-deep);cursor:pointer;white-space:nowrap">See all {{ detailExtrasN }} ›</button></sc-if></div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+<sc-for list="{{ detailExtras4 }}" as="t" hint-placeholder-count="4">
+<div onClick="{{ t.open }}" style="min-width:0;cursor:pointer">
+<div style="position:relative;width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:var(--sh-tile, 0 2px 8px rgba(28,28,28,.08))"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ t.multi }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:4px;bottom:4px;padding:1px 6px;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:10.5px;font-weight:800">×{{ t.count }}</div></sc-if></div>
 </div>
 </sc-for>
 </div>
@@ -1290,10 +1290,9 @@ Only you see this
 </sc-if>
 <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">{{ detailBoardLabel }}</div>
-<div style="font-size:12.5px;color:var(--ink4)">{{ detailBoardCount }} owned</div>
 </div>
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 4px;margin:0 2px 12px;font-size:11px;font-weight:700;color:var(--ink3)">
-<sc-for list="{{ rarityKey }}" as="rk" hint-placeholder-count="5"><span style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap"><span style="width:10px;height:10px;border-radius:50%;background:{{ rk.color }};box-shadow:inset 0 -1.5px 1.5px rgba(0,0,0,.2),inset 0 1px 1px rgba(255,255,255,.55),0 0 0 1px rgba(0,0,0,.08)"></span>{{ rk.label }}</span></sc-for>
+<sc-for list="{{ rarityKey }}" as="rk" hint-placeholder-count="5"><span style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap"><span style="width:10px;height:10px;border-radius:50%;background:{{ rk.color }}"></span>{{ rk.label }}</span></sc-for>
 </div>
 <div style="display:grid;grid-template-columns:{{ gridCols }};gap:{{ gridGap }}">
 <sc-for list="{{ detailTiles }}" as="pin" hint-placeholder-count="12">
@@ -1934,6 +1933,20 @@ Only you see this
 </sc-if>
 
 
+
+<sc-if value="{{ memberListSheet }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;z-index:40">
+<div onClick="{{ closeMemberList }}" data-g="veil" style="position:absolute;inset:0;background:rgba(28,28,28,.44);animation:vpVeil .3s ease both"></div>
+<div data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;max-height:84%;overflow-y:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 22px 28px;box-shadow:0 -8px 32px rgba(28,28,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
+<div style="width:42px;height:4.5px;border-radius:999px;background:var(--line);margin:0 auto 18px"></div>
+<div style="font-family:'Oswald',sans-serif;font-size:24px;line-height:1.1;margin-bottom:18px">{{ memberListTitle }}</div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px">
+<sc-for list="{{ memberList }}" as="t" hint-placeholder-count="8"><div onClick="{{ t.open }}" style="min-width:0;cursor:pointer"><div style="width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--surface)"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div><div style="font-size:11.5px;font-weight:700;line-height:1.2;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ t.name }}</div></div></sc-for>
+</div>
+<button onClick="{{ closeMemberList }}" data-g="glassbtn" style="width:100%;height:48px;margin-top:24px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Inter',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Done</button>
+</div>
+</div>
+</sc-if>
 <sc-if value="{{ memberAwardsOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0;z-index:40">
 <div onClick="{{ closeMemberAwards }}" data-g="veil" style="position:absolute;inset:0;background:rgba(28,28,28,.44);animation:vpVeil .3s ease both"></div>
@@ -1941,7 +1954,7 @@ Only you see this
 <div style="width:42px;height:4.5px;border-radius:999px;background:var(--line);margin:0 auto 18px"></div>
 <div style="font-family:'Oswald',sans-serif;font-size:24px;line-height:1.1;margin-bottom:18px">{{ memberAwardsTitle }}</div>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px 8px">
-<sc-for list="{{ detailAwardAll }}" as="mb" hint-placeholder-count="6"><div style="display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0"><div style="position:relative;width:78px;height:78px;flex:none">
+<sc-for list="{{ detailAwardAll }}" as="mb" hint-placeholder-count="6"><div onClick="{{ mb.open }}" role="button" style="cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0"><div style="position:relative;width:78px;height:78px;flex:none">
 <sc-if value="{{ mb.hasArt }}" hint-placeholder-val="{{ false }}"><img src="{{ mb.art }}" alt="" style="position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(28,28,28,.25))"></sc-if>
 <sc-if value="{{ mb.noArt }}" hint-placeholder-val="{{ true }}"><svg viewBox="-3 -3 106 106" width="78" height="78" aria-hidden="true" style="display:block;overflow:visible;filter:drop-shadow(0 2px 3px rgba(28,28,28,.28))">
 <defs><linearGradient id="{{ mb.mid }}-r" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="{{ mb.r1 }}"></stop><stop offset=".45" stop-color="{{ mb.r2 }}"></stop><stop offset="1" stop-color="{{ mb.r3 }}"></stop></linearGradient><linearGradient id="{{ mb.mid }}-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{ mb.c1 }}"></stop><stop offset="1" stop-color="{{ mb.c2 }}"></stop></linearGradient><clipPath id="{{ mb.mid }}-c"><path d="{{ mb.shapeD }}" transform="translate(50 50) scale(.8) translate(-50 -50)"></path></clipPath></defs>
@@ -2036,7 +2049,7 @@ Only you see this
 </div>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">Each pin from this season</div>
 <div data-g="card" style="background:var(--card);border-radius:20px;padding:6px 16px;margin-bottom:8px">
-<sc-for list="{{ ptsTiers }}" as="t" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line2)"><div style="width:13px;height:13px;border-radius:50%;flex:none;background:{{ t.ring }};box-shadow:inset 0 -1.5px 1.5px rgba(0,0,0,.2),inset 0 1px 1px rgba(255,255,255,.55),0 0 0 1px rgba(0,0,0,.08)"></div><div style="flex:1;font-size:14.5px;font-weight:700">{{ t.key }}</div><div style="font-family:'Oswald',sans-serif;font-size:17px">{{ t.pts }}</div></div></sc-for>
+<sc-for list="{{ ptsTiers }}" as="t" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line2)"><div style="width:13px;height:13px;border-radius:50%;flex:none;background:{{ t.ring }}"></div><div style="flex:1;font-size:14.5px;font-weight:700">{{ t.key }}</div><div style="font-family:'Oswald',sans-serif;font-size:17px">{{ t.pts }}</div></div></sc-for>
 </div>
 <div style="font-size:12.5px;line-height:1.45;color:var(--ink3);margin:0 4px 6px">Rarer pins are worth more. A pin's rarity can change as more members collect it, so its points can too.</div>
 <div style="height:10px"></div>
@@ -3433,8 +3446,8 @@ function rankProgress(pts) {
 // Rank pills: polished metal (a diagonal shine). "116deg" marks them for the shared edge/shadow rule in CSS.
 // Home ring: the rank's metal (four stops along the ring) and a text color that reads on navy
 const RANK_METAL = { "Bronze": ["#c27d47", "#e7b588", "#b9773f", "#8c5a2b", "#e7b588"], "Silver": ["#9aa0a8", "#f5f6f8", "#b6bbc2", "#8b9097", "#e6e9ed"], "Gold": ["#B49248", "#FEEEB6", "#CFAE70", "#946E24", "#E0C48A"], "Platinum": ["#8ea4b6", "#f1f6fa", "#a9bccb", "#7d94a8", "#dfe9f1"], "Diamond": ["#5f9fca", "#e3f3ff", "#86bde3", "#3f79a3", "#bfe2fb"], "Pin Warrior": ["#CFAE70", "#FEEEB6", "#CFAE70", "#946E24", "#E0C48A"] };
-const RANK_COLOR = { "Bronze":"#ffffff", "Silver":"#2a2e33", "Gold":"#3e2f05", "Platinum":"#1f3344", "Diamond":"#0e2a3f", "Pin Warrior":"#E0C48A" };
-const RANK_BG = { "Bronze":"linear-gradient(116deg,#a86b38 0%,#e7b588 38%,#b9773f 55%,#8c5a2b 100%)", "Silver":"linear-gradient(116deg,#9aa0a8 0%,#f5f6f8 40%,#b6bbc2 58%,#8b9097 100%)", "Gold":"linear-gradient(116deg,#B49248 0%,#FEEEB6 40%,#CFAE70 58%,#946E24 100%)", "Platinum":"linear-gradient(116deg,#8ea4b6 0%,#f1f6fa 40%,#a9bccb 58%,#7d94a8 100%)", "Diamond":"linear-gradient(116deg,#5f9fca 0%,#e3f3ff 38%,#86bde3 56%,#3f79a3 100%)", "Pin Warrior":"linear-gradient(116deg,#1C1C1C 0%,#3A3A3A 40%,#1C1C1C 60%,#101010 100%)" };
+const RANK_COLOR = { "Bronze":"#ffffff", "Silver":"#2a2e33", "Gold":"#3e2f05", "Platinum":"#1f3344", "Diamond":"#0b2235", "Pin Warrior":"#E0C48A" };
+const RANK_BG = { "Bronze":"linear-gradient(116deg,#a86b38 0%,#e7b588 38%,#b9773f 55%,#8c5a2b 100%)", "Silver":"linear-gradient(116deg,#9aa0a8 0%,#f5f6f8 40%,#b6bbc2 58%,#8b9097 100%)", "Gold":"linear-gradient(116deg,#B49248 0%,#FEEEB6 40%,#CFAE70 58%,#946E24 100%)", "Platinum":"linear-gradient(116deg,#8ea4b6 0%,#f1f6fa 40%,#a9bccb 58%,#7d94a8 100%)", "Diamond":"linear-gradient(116deg,#8fc3e6 0%,#e6f4ff 40%,#a9d2ee 58%,#6fa8d0 100%)", "Pin Warrior":"linear-gradient(116deg,#1C1C1C 0%,#3A3A3A 40%,#1C1C1C 60%,#101010 100%)" };
 
 const INBOX = [
   { id:"r1", from:"c3", pin:"mr-c", note:"Saw you got Mr. C at the WBB game — can I see it in person Thursday?" },
@@ -3996,8 +4009,8 @@ class Component extends DCLogic {
         const on = k === sortKey, next = on ? (sortDir === "asc" ? "desc" : "asc") : SORT_DEFAULT[k];
         return {
           name: SORT_LABEL[k].name, on,
-          sub: (on ? SORT_LABEL[k][sortDir] : SORT_LABEL[k][SORT_DEFAULT[k]]) + (k === "az" ? "" : " first") + (on ? " · tap to reverse" : ""),
-          aria: on ? "Sorted " + SORT_LABEL[k][sortDir] + " first. Tap to reverse" : "Sort by " + SORT_LABEL[k].name,
+          sub: (on ? SORT_LABEL[k][sortDir] : SORT_LABEL[k][SORT_DEFAULT[k]]) + (k === "az" ? "" : " first"),
+          aria: on ? "Sorted " + SORT_LABEL[k][sortDir] + " first" : "Sort by " + SORT_LABEL[k].name,
           bg: on ? "var(--gold-tint3)" : "transparent",
           pick: () => this.setState({ sortKey: k, sortDir: next, sortMenu: false })
         };
@@ -4042,7 +4055,7 @@ class Component extends DCLogic {
       id: p.id, name: p.name, img: p.img || "", noImg: !p.img, hasImg: !!p.img,
       have, secret: p.secret && (this.props.showSecretBadges ?? true),
       filter: have ? "none" : this.missingFilter(),
-      ring: tier.ring + (have ? "" : "8c"), tierName: tier.key,
+      ring: have ? tier.ring : "color-mix(in srgb, " + tier.ring + " 42%, var(--surface))", tierName: tier.key,
       hasSpare: spare > 0, spareLabel: "×" + spare,
       nameColor: have ? "var(--ink)" : "var(--ink3)",
       down: e => { this._tapXY = e && e.clientX != null ? [e.clientX, e.clientY] : null; },
@@ -4589,6 +4602,7 @@ class Component extends DCLogic {
   }
 
   // what's left for an award, shown in its detail sheet (groups traded with, pins owned)
+  closeAwardSheet() { const b = this.state.awardBack; this.setState({ awardOpen: null, awardWho: null, awardBack: null, memberAwardsOpen: b || null }); }
   awardChecklist(id) {
     const s = this.state, a = (CLUB.awards || []).find(x => String(x.id || x.name) === String(id)), r = (a && a.rule) || {};
     const row = (label, done, img) => ({ label, done, img: img || "", hasImg: !!img, mark: done ? "✓" : "", dotBg: done ? "var(--gold)" : "transparent", dotBorder: done ? "var(--gold)" : "var(--line)", fg: done ? "var(--ink)" : "var(--ink3)" });
@@ -4644,9 +4658,10 @@ class Component extends DCLogic {
       ...(() => { const c = s.celebrate ? awards.find(a => a.id === s.celebrate) : null; return c ? { celebrateOn: true, cb: Object.assign({}, c, { gid: c.gid + "-cb" }),
         closeCelebrate: () => this.setState({ celebrate: null }), viewCelebrate: () => this.setState({ celebrate: null, awardOpen: c.id, tab: "profile", viewId: null }) }
         : { celebrateOn: false, cb: {}, closeCelebrate: () => this.setState({ celebrate: null }), viewCelebrate: () => {} }; })(),
-      ...(() => { const d = awards.find(a => a.id === s.awardOpen); return d ? { awardSheet: true, ad: Object.assign({}, d, { gid: d.gid + "-big" }),
-        adProgW: d.progW, adLocked: !d.earned, adEarned: d.earned, ...this.awardChecklist(d.id), closeAward: () => this.setState({ awardOpen: null }) }
-        : { awardSheet: false, ad: {}, closeAward: () => this.setState({ awardOpen: null }) }; })(),
+      ...(() => { const who = s.awardWho && this.everyone().find(p => p.id === s.awardWho);
+        const d = (who ? this.awards(who) : awards).find(a => a.id === s.awardOpen); return d ? { awardSheet: true, ad: Object.assign({}, d, { gid: d.gid + "-big" }),
+        adProgW: d.progW, adLocked: !d.earned, adEarned: d.earned, ...(who ? { adHasList: false, adList: [], adListTitle: "" } : this.awardChecklist(d.id)), closeAward: () => this.closeAwardSheet() }
+        : { awardSheet: false, ad: {}, closeAward: () => this.closeAwardSheet() }; })(),
       helpKinds: ["Question", "Suggestion", "Problem"].map(k => {
         const on = (s.helpKind || "Question") === k;
         return {
@@ -4699,7 +4714,7 @@ class Component extends DCLogic {
   detailVals() {
     const id = this.state.viewId;
     const person = id ? this.everyone().find(p => p.id === id) : null;
-    if (!person) return { detailName: "", detailTiles: [], detailHasAwards: false, detailAwardStrip: [], detailAwardRecent: [], detailAwardN: 0, detailAwardAll: [], memberAwardsTitle: "" };
+    if (!person) return { memberListSheet: false, memberList: [], detailWants4: [], detailExtras4: [], detailName: "", detailTiles: [], detailHasAwards: false, detailAwardStrip: [], detailAwardRecent: [], detailAwardN: 0, detailAwardAll: [], memberAwardsTitle: "" };
     // opened from a season's leaderboard: show that season first, with a switch to all time
     const s0 = this.state, dy = s0.detailFor === id && YEARS.indexOf(s0.detailYear) > -1 ? s0.detailYear : CUR_SEASON;
     const st = this.statsFor(person, dy);
@@ -4728,12 +4743,16 @@ class Component extends DCLogic {
         const bucket = a => !a.season ? 1 : a.season === CUR_SEASON ? 0 : 2;
         const when = person.awardAt || {}, at = a => Number(when[a.id]) || 0;
         const recent = got.map((a, i) => ({ a, i })).sort((x, y) => (at(y.a) - at(x.a)) || (bucket(x.a) - bucket(y.a)) || (sAt(y.a) - sAt(x.a)) || (y.a.tgt - x.a.tgt) || (y.i - x.i)).slice(0, 5)
-          .map(x => Object.assign({}, x.a, { mid: "mr" + x.a.mid }));
-        return { detailHasAwards: got.length > 0, detailAwardStrip: got.slice(0, 5), detailAwardRecent: recent, detailAwardN: got.length, detailAwardAll: got.map(a => Object.assign({}, a, { mid: "ma" + a.mid })),
+          .map(x => Object.assign({}, x.a, { mid: "mr" + x.a.mid, open: () => this.setState({ awardOpen: x.a.id, awardWho: id, awardBack: null }) }));
+        return { detailHasAwards: got.length > 0, detailAwardStrip: got.slice(0, 5), detailAwardRecent: recent, detailAwardN: got.length, detailAwardAll: got.map(a => Object.assign({}, a, { mid: "ma" + a.mid, open: () => this.setState({ awardOpen: a.id, awardWho: id, awardBack: id, memberAwardsOpen: null }) })),
           detailAwardCount: got.length + (got.length === 1 ? " award" : " awards"),
           openMemberAwards: () => this.setState({ memberAwardsOpen: id }), memberAwardsTitle: person.name.split(" ")[0] + "’s awards" }; })(),
       detailTheyHave: theyHave, detailTheyNeed: theyNeed, detailTraded: st.traded,
-      detailWants: pthumbs(person.wants), detailExtras: pthumbs(person.extras, person.extraCounts || {}),
+      ...(() => { const w = pthumbs(person.wants), x = pthumbs(person.extras, person.extraCounts || {});
+        return { detailWants: w, detailExtras: x, detailWants4: w.slice(0, 4), detailExtras4: x.slice(0, 4), detailWantsMore: w.length > 4, detailExtrasMore: x.length > 4, detailWantsN: w.length, detailExtrasN: x.length,
+          openMemberWants: () => this.setState({ memberListOpen: "wants", memberListFor: id }), openMemberExtras: () => this.setState({ memberListOpen: "extras", memberListFor: id }),
+          memberListSheet: !!s0.memberListOpen && s0.memberListFor === id, memberListTitle: person.name.split(" ")[0] + (s0.memberListOpen === "extras" ? "’s extras" : " is looking for"),
+          memberList: (s0.memberListOpen === "extras" ? x : w).map(t => Object.assign({}, t, { open: () => { this.setState({ memberListOpen: null }); t.open(); } })), closeMemberList: () => this.setState({ memberListOpen: null }) }; })(),
       detailHasWants: (person.wants || []).length > 0, detailHasExtras: (person.extras || []).length > 0,
       detailRequested: this.state.requested.indexOf(id) > -1,
       detailBtnLabel: this.state.requested.indexOf(id) > -1 ? "Swap requested" : "Build a swap",
@@ -4800,8 +4819,8 @@ class Component extends DCLogic {
         initial: r.person.name.charAt(0),
         favImg: this.favImg(r.person), hasFav: !!this.favImg(r.person), noFav: !this.favImg(r.person),
         name: r.person.name, isMe: !!r.person.isMe, isOfficer: !!r.person.officer,
-        avatarBg: r.person.isMe ? "var(--panel)" : "var(--blue-tint)",
-        avatarFg: r.person.isMe ? "var(--panel-fg)" : "var(--ink)",
+        avatarBg: r.person.isMe ? "var(--gold)" : "var(--blue-tint)",
+        avatarFg: r.person.isMe ? "var(--on-gold)" : "var(--ink)",
         bg: r.person.isMe ? "var(--gold-tint3)" : "var(--card)",
         border: r.person.isMe ? "var(--gold-soft)" : "transparent",
         barColor: r.person.isMe ? "var(--gold)" : "var(--blue)",
@@ -5105,7 +5124,7 @@ class Component extends DCLogic {
         gid: "chp-" + c.key, c1: pr.done ? "#FFD55A" : "#D07E4E", c2: pr.done ? "#D49B0C" : "#6E2E12", markSize: (pr.done ? "✓" : pr.cur + "/" + pr.tgt).length > 4 ? "11px" : (pr.done ? "✓" : pr.cur + "/" + pr.tgt).length > 3 ? "13px" : "18px",
         // one step per item when it's a small count, otherwise ten equal steps
         steps: Array.from({ length: Math.min(pr.tgt, 10) }, (_, k) => ({ bg: (k + 1) <= Math.round(pr.cur * Math.min(pr.tgt, 10) / pr.tgt) ? "var(--gold)" : "var(--surface)" })),
-        count: pr.done ? "✓" : pr.cur + "/" + pr.tgt, pctW: (100 * pr.cur / pr.tgt).toFixed(1) + "%",
+        count: pr.done ? "✓" : pr.cur + "/" + pr.tgt, done: pr.done, notDone: !pr.done, pctW: (100 * pr.cur / pr.tgt).toFixed(1) + "%",
         bg: pr.done ? "var(--gold-tint3)" : "var(--card)", iconD: BADGE_ICON[c.icon] || BADGE_ICON.star,
         iconBg: pr.done ? "var(--gold)" : "var(--surface)", iconFg: pr.done ? "var(--on-gold)" : "var(--ink3)", iconRing: pr.done ? "inset 0 0 0 2px rgba(255,255,255,.45), 0 2px 6px rgba(150,110,20,.3)" : "none"
       }; }),
@@ -5328,8 +5347,8 @@ class Component extends DCLogic {
       mode = null; el = null;
       if (e.touches.length !== 1) return;
       const t = e.touches[0]; sx = t.clientX; sy = t.clientY; t0 = Date.now(); dx = dy = 0;
-      const sh = e.target.closest && e.target.closest("#vp-pin-sheet, #vp-award-sheet, #vp-points-sheet");
-      const open = sh && (sh.id === "vp-award-sheet" ? this.state.awardOpen : sh.id === "vp-points-sheet" ? this.state.pointsOpen : this.state.pinId);
+      const sh = e.target.closest && e.target.closest('#vp-pin-sheet, #vp-award-sheet, #vp-points-sheet, [data-g="sheet"]');
+      const open = sh && (sh.id === "vp-award-sheet" ? this.state.awardOpen : sh.id === "vp-points-sheet" ? this.state.pointsOpen : sh.id === "vp-pin-sheet" ? this.state.pinId : true);
       if (sh && sh.scrollTop <= 0 && open) { mode = "sheet"; el = sh; }
       else if (sx < 26 && this.backAction()) { mode = "edge"; el = topPanel(); }
     }, { passive: true });
@@ -5355,7 +5374,7 @@ class Component extends DCLogic {
       const fast = Date.now() - t0 < 260;
       if (mode === "sheet" && el) {
         const node = el;
-        if (dy > 110 || (fast && dy > 50)) settle(node, "translateY(110%)", () => this.setState(node.id === "vp-award-sheet" ? { awardOpen: null } : node.id === "vp-points-sheet" ? { pointsOpen: false } : { pinId: null }));
+        if (dy > 110 || (fast && dy > 50)) settle(node, "translateY(110%)", () => { if (node.id === "vp-award-sheet") this.closeAwardSheet(); else if (node.id === "vp-points-sheet") this.setState({ pointsOpen: false }); else if (node.id === "vp-pin-sheet") this.setState({ pinId: null }); else { const v = node.previousElementSibling; if (v && v.onclick !== undefined) v.click(); } });
         else settle(node, "translateY(0)");
       } else if (mode === "edge") {
         const back = this.backAction(), node = el, go = back && dx > 40 && Math.abs(dy) < Math.max(80, dx);
