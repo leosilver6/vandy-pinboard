@@ -72,7 +72,7 @@ document.addEventListener("touchmove", function (e) { if (e.touches && e.touches
 })();
 </script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link id="vp-fonts" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 #vp-install{display:none}
 [style*="linear-gradient(116deg"]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 1px 2px rgba(0,0,0,.2)!important}
@@ -170,7 +170,9 @@ html.vp-gate #vp-install{color:#f2efe6}
   var t0 = Date.now(), done = false;
   window.__vpReady = function (imgs) {
     if (done) return; done = true;
-    var fonts = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    var sheet = document.getElementById("vp-fonts");
+    var sheetOn = new Promise(function (r) { if (!sheet || sheet.media !== "print") return r(); sheet.addEventListener("load", r); sheet.addEventListener("error", r); });
+    var fonts = sheetOn.then(function () { return (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load("800 16px Figtree"), document.fonts.load("400 16px Figtree"), document.fonts.load("16px Caprasimo")]) : null; }).then(function () { return document.fonts && document.fonts.ready; }).catch(function () {});
     // warm up the pin art so tiles appear complete, not one by one
     var art = Promise.all((imgs || []).slice(0, 80).map(function (src) { return new Promise(function (r) { var im = new Image(); im.onload = im.onerror = r; im.src = src; }); }));
     var cap = new Promise(function (r) { setTimeout(r, 2000); });
@@ -3532,7 +3534,8 @@ class Component extends DCLogic {
         this.setState(patch);
       }
     } catch (e) {}
-    setTimeout(() => { this.netBoot(); setTimeout(() => window.__vpReady && window.__vpReady(PINS.map(p => p.img).filter(Boolean)), 60); }, 0);
+    // the launch screen stays up until your board, the leaderboard and your inbox are current (3.5 s at most, instantly if offline)
+    setTimeout(() => { Promise.resolve(this.netBoot()).catch(() => {}).then(() => setTimeout(() => window.__vpReady && window.__vpReady(PINS.map(p => p.img).filter(Boolean)), 60)); }, 0);
   }
   snapshot(owned) {
     const s = this.state;
@@ -5619,18 +5622,22 @@ class Component extends DCLogic {
     const swSub = "serviceWorker" in navigator ? navigator.serviceWorker.ready.then(r => r.pushManager && r.pushManager.getSubscription()) : Promise.resolve(null);
     Promise.race([swSub, new Promise(res => setTimeout(() => res(null), 1500))]).then(sub => go(sub && sub.endpoint), () => go());
   }
+  // Returns a promise that settles once your board, the member list, your inbox and season results are current
+  // (or after 3.5 s / when offline), so the launch screen can wait for it and the app opens already correct.
   netBoot() {
-    if (!API) return;
+    if (!API) return Promise.resolve();
     apiCall("GET", "/config").then(r => { if (r.ok) this.setState({ emailOn: !!r.data.email }); });
     this.loadNetCache();
+    let boot = Promise.resolve();
     if (getTok()) {
-      apiCall("GET", "/me").then(r => {
+      const me = apiCall("GET", "/me").then(r => {
         if (r.status === 401) return this.sessionEnded();
         if (!r.ok) return;
         let dirty = false; try { dirty = !!localStorage.getItem("vp-dirty"); } catch (e) {}
-        if (dirty) { this._boardSig = null; this.setState({ uid: r.data.user.id, stage: "app", hasAccount: true }, () => { this.scheduleBoardPush(); this.syncAll(); }); }
-        else this.applyUser(r.data.user, { stage: this.state.stage === "app" ? "app" : "app" });
+        if (dirty) { this._boardSig = null; return new Promise(done => this.setState({ uid: r.data.user.id, stage: "app", hasAccount: true }, () => { this.scheduleBoardPush(); Promise.resolve(this.syncAll()).then(done, done); })); }
+        return this.applyUser(r.data.user, { stage: this.state.stage === "app" ? "app" : "app" });
       });
+      boot = Promise.all([me, this.loadFinals()]).catch(() => {});
     } else if (this.state.hasAccount && this.state.pwHash) {
       this.setState({ stage: "migrate", pw: "", migrateError: "" });
     }
@@ -5657,6 +5664,7 @@ class Component extends DCLogic {
     }, 4000);
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") this.syncAll(); });
     window.addEventListener("online", () => { this.scheduleBoardPush(); this.syncAll(); });
+    return Promise.race([boot, new Promise(res => setTimeout(res, 3500))]);
   }
   netVals() {
     const s = this.state;
@@ -5770,7 +5778,7 @@ class Component extends DCLogic {
       history: Array.isArray(u.history) ? u.history : [], email: u.email, acctEmail: u.email, verified: !!u.verified, officer: !!u.officer, tradedNet: Number(u.traded || 0), tradeTimes: u.tradeTimes || [], chDone: u.chDone || {}, invites: Number(u.invites || 0), joined: Number(u.joined || 0), memberNo: Number(u.memberNo || 0), hasAccount: true, stage: "app", authBusy: false, authError: "" }, extra || {});
     this._boardSig = JSON.stringify({ owned: u.owned, wants: u.wants, extras: u.extras, extraCounts: u.extraCounts, history: u.history, instagram: u.instagram || "", favoritePin: u.favoritePin || null, name: u.name, handle: u.handle, classYear: u.classYear });
     try { localStorage.removeItem("vp-dirty"); } catch (e) {}
-    this.setState(patch, () => { this.persist(); this.linkPush(); this.syncAll(true); });
+    return new Promise(done => this.setState(patch, () => { this.persist(); this.linkPush(); Promise.resolve(this.syncAll(true)).then(done, done); }));
   }
   scheduleBoardPush() {
     if (!this.online() || this.state.stage !== "app") return;
@@ -5807,16 +5815,17 @@ class Component extends DCLogic {
     } catch (e) {}
   }
   loadFinals() {
-    if (!this.online() || this._finalsAt && Date.now() - this._finalsAt < 10 * 60e3) return;
+    if (!this.online() || this._finalsAt && Date.now() - this._finalsAt < 10 * 60e3) return Promise.resolve();
     this._finalsAt = Date.now();
-    apiCall("GET", "/seasons/final").then(r => { if (r.ok && r.data && r.data.finals && JSON.stringify(r.data.finals) !== JSON.stringify(this.state.finals || {})) this.setState({ finals: r.data.finals }); });
+    return apiCall("GET", "/seasons/final").then(r => { if (r.ok && r.data && r.data.finals && JSON.stringify(r.data.finals) !== JSON.stringify(this.state.finals || {})) this.setState({ finals: r.data.finals }); });
   }
   syncAll(full) {
-    if (!this.online() || this._syncing) return;
+    if (!this.online()) return Promise.resolve();
+    if (this._syncing) return this._syncP || Promise.resolve();
     this.loadFinals();
     this._syncing = true;
     const since = full ? 0 : (this._membersSince || 0), isince = full ? 0 : (this._inboxSince || 0);
-    Promise.all([apiCall("GET", "/members?since=" + since), apiCall("GET", "/inbox?since=" + isince)]).then(([mr, ir]) => {
+    this._syncP = Promise.all([apiCall("GET", "/members?since=" + since), apiCall("GET", "/inbox?since=" + isince)]).then(([mr, ir]) => {
       this._syncing = false;
       if (mr.status === 401 || ir.status === 401) return this.sessionEnded();
       const patch = {};
@@ -5844,6 +5853,7 @@ class Component extends DCLogic {
       }
       this.setState(patch, () => this.applyCompletedSwaps());
     }).catch(() => { this._syncing = false; });
+    return this._syncP;
   }
   applyCompletedSwaps() {
     const s = this.state, me = s.uid, done = s.appliedSwaps || [];
