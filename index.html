@@ -589,19 +589,20 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <button onClick="{{ openDrops }}" style="display:block;margin:8px 0 0 auto;border:none;background:none;padding:2px 4px;font-family:'Inter',system-ui,sans-serif;font-size:12.5px;font-weight:800;color:var(--gold-deep);cursor:pointer">All drops →</button>
 </sc-if>
 <sc-if value="{{ noNextDrop }}" hint-placeholder-val="{{ true }}">
-<a href="https://groupme.com/join_group/113953985/wTyqZvW5" target="_blank" rel="noopener" aria-label="No drop announced yet. Join the club GroupMe to hear first." style="position:relative;display:flex;align-items:stretch;min-height:96px;border-radius:18px;overflow:hidden;background:#1C1C1C;color:#ffffff;text-decoration:none;cursor:pointer;filter:drop-shadow(0 3px 8px rgba(28,28,28,.16));-webkit-mask:radial-gradient(circle 9px at 77px 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 9px at 77px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;mask:radial-gradient(circle 9px at 77px 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 9px at 77px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat">
-<div style="width:76px;flex:none;background:var(--gold);color:#1C1C1C;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0;border-right:2px dashed #1C1C1C">
+<div class="vp-tk"><div style="-webkit-mask:linear-gradient(#000,#000) left / 76px 100% no-repeat, linear-gradient(#000,#000) right / calc(100% - 78px) 100% no-repeat, repeating-linear-gradient(#000 0 6px, transparent 6px 11px) 76px 11px / 2px calc(100% - 22px) no-repeat;mask:linear-gradient(#000,#000) left / 76px 100% no-repeat, linear-gradient(#000,#000) right / calc(100% - 78px) 100% no-repeat, repeating-linear-gradient(#000 0 6px, transparent 6px 11px) 76px 11px / 2px calc(100% - 22px) no-repeat"><a href="https://groupme.com/join_group/113953985/wTyqZvW5" target="_blank" rel="noopener" aria-label="No drop announced yet. Join the club GroupMe to hear first." style="position:relative;display:flex;align-items:stretch;min-height:100px;border-radius:0;overflow:hidden;background:var(--tk-bg);color:var(--tk-ink);text-decoration:none;cursor:pointer;filter:drop-shadow(0 3px 8px rgba(28,28,28,.16));-webkit-mask:radial-gradient(circle 9px at 77px 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 9px at 77px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;mask:radial-gradient(circle 9px at 77px 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 9px at 77px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat">
+<div style="position:relative;z-index:1;width:76px;flex:none;background:transparent;color:var(--tk-stub-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0">
 <div style="font-size:11px;font-weight:900;letter-spacing:.14em">DATE</div>
 <div style="font-family:'Oswald',sans-serif;font-size:32px;line-height:1">?</div>
 <div style="font-size:11px;font-weight:800;letter-spacing:.06em">TBA</div>
 </div>
-<div style="flex:1;min-width:0;padding:11px 10px 11px 14px;display:flex;flex-direction:column;justify-content:center">
-<div style="font-size:10px;font-weight:900;letter-spacing:.16em;color:#E0C48A;white-space:nowrap">COMING SOON</div>
+<div class="vp-tkf" aria-hidden="true"></div>
+<div style="position:relative;flex:1;min-width:0;padding:15px 10px 15px 22px;display:flex;flex-direction:column;justify-content:center">
+<div style="font-size:10px;font-weight:900;letter-spacing:.16em;color:var(--tk-tag);white-space:nowrap">COMING SOON</div>
 <div style="font-family:'Oswald',sans-serif;font-size:19px;line-height:1.12;margin-top:3px">No drop announced yet</div>
-<div style="font-size:11.5px;line-height:1.35;color:rgba(255,255,255,.75);margin-top:4px">Join the GroupMe to hear first ↗</div>
+<div style="font-size:11.5px;line-height:1.35;color:var(--tk-sub);margin-top:4px">Join the GroupMe to hear first ↗</div>
 </div>
-<div style="width:64px;height:64px;flex:none;align-self:center;margin-right:12px;border-radius:999px;border:3px dashed rgba(224,196,138,.55);box-sizing:border-box"></div>
-</a>
+<div style="position:relative;width:64px;height:64px;flex:none;align-self:center;margin-right:20px;border-radius:999px;border:3px dashed color-mix(in srgb, var(--tk-tag) 60%, var(--tk-bg));background:var(--tk-bg);box-sizing:border-box"></div>
+</a></div></div>
 </sc-if>
 
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 12px">Newest pins</div>
