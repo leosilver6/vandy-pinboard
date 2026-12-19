@@ -1507,6 +1507,12 @@ Only you see this
 </div>
 </sc-for>
 </div>
+<sc-if value="{{ noDrops }}" hint-placeholder-val="{{ false }}">
+<div data-g="card" style="background:var(--card);border-radius:24px;padding:26px 20px;text-align:center">
+<div style="font-family:'Oswald',sans-serif;font-size:19px;line-height:1.15">No drop announced yet</div>
+<div style="font-size:13px;color:var(--ink3);margin-top:6px;line-height:1.4">New drops are posted in the club GroupMe first.</div>
+</div>
+</sc-if>
 </div>
 </sc-if>
 
@@ -4128,6 +4134,7 @@ class Component extends DCLogic {
           ddAllDrops: () => this.setState({ dropDetail: null, dropsOpen: true })
         };
       })(),
+      noDrops: !DROPS.length,
       dropRows: DROPS.map(d => {
         const p = BY_ID[d.pin];
         const on = s.reminders.indexOf(d.id) > -1;
@@ -7245,7 +7252,7 @@ class Component extends DCLogic {
         if (backendLive) club.push(T("help", "Help", "blue"));
         club.push(T("tour", "App tour", "gold", () => this.setState({ tourSeen: false, tourStep: 0, tab: "home", settingsOpen: false, settingsSec: null })));
         const groups = [
-          { title: "You", items: [T("look", "Appearance", "blue"), T("alerts", "Notifications", "gold"), T("blocked", "Blocked", "gray")] },
+          { title: "You", items: [T("look", "Appearance", "blue"), T("alerts", "Alerts", "gold"), T("blocked", "Blocked", "gray")] },
           { title: "Club", items: club },
           { title: "More", items: [T("about", "Privacy & about", "blue"), T("officer", "Admin tools", "navy"), T("acct", "Account", "gray")] }
         ];
