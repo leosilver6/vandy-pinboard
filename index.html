@@ -563,8 +563,8 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </sc-if>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 12px">Next pin drop</div>
 <sc-if value="{{ hasNextDrop }}" hint-placeholder-val="{{ false }}">
-<div onClick="{{ openDropDetail }}" style="position:relative;display:flex;align-items:stretch;min-height:96px;border-radius:18px;overflow:hidden;background:#1C1C1C;color:#ffffff;cursor:pointer;filter:drop-shadow(0 3px 8px rgba(28,28,28,.16));-webkit-mask:radial-gradient(circle 9px at 77px 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 9px at 77px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;mask:radial-gradient(circle 9px at 77px 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 9px at 77px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat">
-<div style="width:76px;flex:none;background:var(--gold);color:#1C1C1C;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0;border-right:2px dashed #1C1C1C">
+<div style="-webkit-mask:linear-gradient(#000,#000) left / 76px 100% no-repeat, linear-gradient(#000,#000) right / calc(100% - 78px) 100% no-repeat, repeating-linear-gradient(#000 0 6px, transparent 6px 11px) 76px 11px / 2px calc(100% - 22px) no-repeat;mask:linear-gradient(#000,#000) left / 76px 100% no-repeat, linear-gradient(#000,#000) right / calc(100% - 78px) 100% no-repeat, repeating-linear-gradient(#000 0 6px, transparent 6px 11px) 76px 11px / 2px calc(100% - 22px) no-repeat"><div onClick="{{ openDropDetail }}" style="position:relative;display:flex;align-items:stretch;min-height:96px;border-radius:18px;overflow:hidden;background:#1C1C1C;color:#ffffff;cursor:pointer;filter:drop-shadow(0 3px 8px rgba(28,28,28,.16));-webkit-mask:radial-gradient(circle 9px at 77px 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 9px at 77px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;mask:radial-gradient(circle 9px at 77px 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 9px at 77px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat">
+<div style="width:76px;flex:none;background:var(--gold);color:#1C1C1C;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0">
 <div style="font-size:11px;font-weight:900;letter-spacing:.14em">{{ dropMon }}</div>
 <div style="font-family:'Oswald',sans-serif;font-size:32px;line-height:1">{{ dropDay }}</div>
 <div style="font-size:11px;font-weight:800;letter-spacing:.06em">{{ dropWd }}</div>
@@ -576,7 +576,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="font-size:11.5px;line-height:1.35;color:rgba(255,255,255,.75);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ nextDropPlace }}</div>
 </div>
 <div style="width:64px;height:64px;flex:none;align-self:center;margin-right:12px;border-radius:999px;overflow:hidden;border:3px solid #E0C48A;background:var(--surface)"><sc-if value="{{ nextDropHasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ nextDropImg }}" alt="{{ nextDropName }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
-</div>
+</div></div>
 <button onClick="{{ openDrops }}" style="display:block;margin:8px 0 0 auto;border:none;background:none;padding:2px 4px;font-family:'Inter',system-ui,sans-serif;font-size:12.5px;font-weight:800;color:var(--gold-deep);cursor:pointer">All drops →</button>
 </sc-if>
 <sc-if value="{{ noNextDrop }}" hint-placeholder-val="{{ true }}">
