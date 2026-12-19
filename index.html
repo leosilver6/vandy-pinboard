@@ -158,7 +158,7 @@ html.vp-gate #vp-install{color:#F5F3EF}
 .mc .no{font:400 4.7cqw/1.05 'Oswald',sans-serif;letter-spacing:.04em}
 .mc .sn{font:800 3.87cqw/1.25 'Inter',sans-serif}
 .mc .cr{right:4.42cqw;bottom:4.42cqw}
-.mc .qr{display:block;padding:1.1cqw;border:none;border-radius:2.5cqw;background:none;box-shadow:0 0 0 .41cqw rgba(28,28,28,.5);cursor:pointer}
+.mc .qr{display:block;padding:0;border:none;border-radius:0;background:none;box-shadow:none;cursor:pointer}.mc .qr img{mix-blend-mode:multiply}
 .mc .qr img,.mc .qq{display:block;width:13.26cqw;height:13.26cqw}
 .mc .rk{padding:1.1cqw 3cqw;border-radius:999px;font:800 3.04cqw/1.2 'Inter',sans-serif;box-shadow:0 0 0 .41cqw rgba(28,28,28,.8),0 .5cqw 1.1cqw rgba(0,0,0,.2)}
 </style>
@@ -1134,9 +1134,6 @@ Only you see this
 <div style="flex:1;min-width:0;text-align:right">
 <div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ h.name }}</div>
 <div style="font-size:12.5px;color:var(--ink4)">{{ h.date }}</div>
-<sc-if value="{{ h.unrated }}" hint-placeholder-val="{{ false }}">
-<button onClick="{{ h.rate }}" style="margin-top:6px;height:28px;padding:0 12px;border:1.5px solid var(--gold);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Inter',system-ui,sans-serif;font-size:12px;font-weight:800;cursor:pointer">Rate</button>
-</sc-if>
 </div>
 </div>
 </sc-for>
@@ -4962,7 +4959,7 @@ class Component extends DCLogic {
     const d = new Date();
     const id = "h" + Date.now();
     const rec = Object.assign({ id, date: d.toLocaleDateString("en-US", { month: "short", day: "numeric" }), rating: null }, entry);
-    this.setState(Object.assign({ history: [rec].concat(s.history || []), rateFor: id, rateVal: "", rateNote: "" }, extra || {}));
+    this.setState(Object.assign({ history: [rec].concat(s.history || []), toast: "Swap logged" }, extra || {}));
   }
 
   historyVals() {
@@ -5553,8 +5550,11 @@ class Component extends DCLogic {
     loadScript("app/vendor/qrcode.js").then(() => {
       if (this._cardCode !== code) return;
       const q = window.qrcode(0, "M"); q.addData(code); q.make();
-      const n = q.getModuleCount(); let r = ""; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) r += "M" + x + " " + y + "h1v1h-1z";
-      this._cardQr = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + n + " " + n + '" shape-rendering="crispEdges"><path fill="#1C1C1C" d="' + r + '"/></svg>'); this.setState({ cardQrAt: Date.now() });
+      // Printed into the gold: dark brown ink, softened squares, rounded finder eyes. The tap-to-enlarge QR stays sharp black on white.
+      const n = q.getModuleCount(), eyeAt = (x, y) => (x < 7 && y < 7) || (x >= n - 7 && y < 7) || (x < 7 && y >= n - 7); let r = "";
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x) && !eyeAt(x, y)) r += "M" + (x + .12) + " " + y + "h.76a.12 .12 0 0 1 .12 .12v.76a.12 .12 0 0 1-.12 .12h-.76a.12 .12 0 0 1-.12-.12v-.76a.12 .12 0 0 1 .12-.12z";
+      const ink = "#3a2a08", eye = (x, y) => '<rect x="' + (x + .5) + '" y="' + (y + .5) + '" width="6" height="6" rx="1.6" fill="none" stroke="' + ink + '"/><rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="3" height="3" rx=".8" fill="' + ink + '"/>';
+      this._cardQr = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + n + " " + n + '"><path fill="' + ink + '" d="' + r + '"/>' + eye(0, 0) + eye(n - 7, 0) + eye(0, n - 7) + '</svg>'); this.setState({ cardQrAt: Date.now() });
     }).catch(() => { this._cardCode = ""; });
   }
   componentDidUpdate() {
