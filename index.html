@@ -161,6 +161,21 @@ html.vp-gate #vp-install{color:#F5F3EF}
 .mc .qr{display:block;padding:0;border:none;border-radius:0;background:none;box-shadow:none;cursor:pointer}.mc .qr img{mix-blend-mode:multiply}
 .mc .qr img,.mc .qq{display:block;width:13.26cqw;height:13.26cqw}
 .mc .rk{padding:1.1cqw 3cqw;border-radius:999px;font:800 3.04cqw/1.2 'Inter',sans-serif;box-shadow:0 0 0 .41cqw rgba(28,28,28,.8),0 .5cqw 1.1cqw rgba(0,0,0,.2)}
+
+/* Next pin drop ticket: cut-in outer corners, notched double frame, sunburst behind the pin */
+.vp-tk{--tk-bg:#1C1C1C;--tk-ink:#ffffff;--tk-sub:rgba(255,255,255,.75);--tk-tag:#E0C48A;--tk-frame:#CFAE70;--tk-ray:rgba(207,174,112,.16);--tk-stub:#CFAE70;--tk-stub-ink:#1C1C1C;--tk-stub-frame:rgba(28,28,28,.55);
+  -webkit-mask:radial-gradient(circle at 0 0,#0000 10px,#000 10.5px) top left/51% 51% no-repeat,radial-gradient(circle at 100% 0,#0000 10px,#000 10.5px) top right/51% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 10px,#000 10.5px) bottom left/51% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 10px,#000 10.5px) bottom right/51% 51% no-repeat;
+  mask:radial-gradient(circle at 0 0,#0000 10px,#000 10.5px) top left/51% 51% no-repeat,radial-gradient(circle at 100% 0,#0000 10px,#000 10.5px) top right/51% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 10px,#000 10.5px) bottom left/51% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 10px,#000 10.5px) bottom right/51% 51% no-repeat}
+.vp-fr{position:absolute;inset:var(--i);border:var(--w) solid var(--c);overflow:hidden;pointer-events:none;
+  -webkit-mask:radial-gradient(circle at 0 0,#0000 calc(var(--k) - var(--w)),#000 0) top left/51% 51% no-repeat,radial-gradient(circle at 100% 0,#0000 calc(var(--k) - var(--w)),#000 0) top right/51% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 calc(var(--k) - var(--w)),#000 0) bottom left/51% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 calc(var(--k) - var(--w)),#000 0) bottom right/51% 51% no-repeat;
+  mask:radial-gradient(circle at 0 0,#0000 calc(var(--k) - var(--w)),#000 0) top left/51% 51% no-repeat,radial-gradient(circle at 100% 0,#0000 calc(var(--k) - var(--w)),#000 0) top right/51% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 calc(var(--k) - var(--w)),#000 0) bottom left/51% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 calc(var(--k) - var(--w)),#000 0) bottom right/51% 51% no-repeat}
+.vp-fr i{position:absolute;width:calc(2 * var(--k));height:calc(2 * var(--k));box-sizing:border-box;border:var(--w) solid var(--c);border-radius:50%}
+.vp-fr i:nth-child(1){left:calc(-1 * var(--k) - var(--w));top:calc(-1 * var(--k) - var(--w))}
+.vp-fr i:nth-child(2){right:calc(-1 * var(--k) - var(--w));top:calc(-1 * var(--k) - var(--w))}
+.vp-fr i:nth-child(3){left:calc(-1 * var(--k) - var(--w));bottom:calc(-1 * var(--k) - var(--w))}
+.vp-fr i:nth-child(4){right:calc(-1 * var(--k) - var(--w));bottom:calc(-1 * var(--k) - var(--w))}
+.vp-ray{position:absolute;inset:7px 7px 7px 85px;pointer-events:none;background:repeating-conic-gradient(from 0deg at calc(100% - 47px) 50%,var(--tk-ray) 0 5deg,transparent 5deg 10deg);
+  -webkit-mask:radial-gradient(circle at calc(100% - 47px) 50%,#000 20%,transparent 70%);mask:radial-gradient(circle at calc(100% - 47px) 50%,#000 20%,transparent 70%)}
 </style>
 </head>
 <body>
@@ -563,20 +578,21 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </sc-if>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 12px">Next pin drop</div>
 <sc-if value="{{ hasNextDrop }}" hint-placeholder-val="{{ false }}">
-<div style="-webkit-mask:linear-gradient(#000,#000) left / 76px 100% no-repeat, linear-gradient(#000,#000) right / calc(100% - 78px) 100% no-repeat, repeating-linear-gradient(#000 0 6px, transparent 6px 11px) 76px 11px / 2px calc(100% - 22px) no-repeat;mask:linear-gradient(#000,#000) left / 76px 100% no-repeat, linear-gradient(#000,#000) right / calc(100% - 78px) 100% no-repeat, repeating-linear-gradient(#000 0 6px, transparent 6px 11px) 76px 11px / 2px calc(100% - 22px) no-repeat"><div onClick="{{ openDropDetail }}" style="position:relative;display:flex;align-items:stretch;min-height:96px;border-radius:18px;overflow:hidden;background:#1C1C1C;color:#ffffff;cursor:pointer;filter:drop-shadow(0 3px 8px rgba(28,28,28,.16));-webkit-mask:radial-gradient(circle 9px at 77px 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 9px at 77px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;mask:radial-gradient(circle 9px at 77px 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 9px at 77px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat">
-<div style="width:76px;flex:none;background:var(--gold);color:#1C1C1C;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0">
+<div class="vp-tk"><div style="-webkit-mask:linear-gradient(#000,#000) left / 76px 100% no-repeat, linear-gradient(#000,#000) right / calc(100% - 78px) 100% no-repeat, repeating-linear-gradient(#000 0 6px, transparent 6px 11px) 76px 11px / 2px calc(100% - 22px) no-repeat;mask:linear-gradient(#000,#000) left / 76px 100% no-repeat, linear-gradient(#000,#000) right / calc(100% - 78px) 100% no-repeat, repeating-linear-gradient(#000 0 6px, transparent 6px 11px) 76px 11px / 2px calc(100% - 22px) no-repeat"><div onClick="{{ openDropDetail }}" style="position:relative;display:flex;align-items:stretch;min-height:100px;border-radius:0;overflow:hidden;background:var(--tk-bg);color:var(--tk-ink);cursor:pointer;filter:drop-shadow(0 3px 8px rgba(28,28,28,.16));-webkit-mask:radial-gradient(circle 9px at 77px 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 9px at 77px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;mask:radial-gradient(circle 9px at 77px 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 9px at 77px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat">
+<div style="position:relative;width:76px;flex:none;background:var(--tk-stub);color:var(--tk-stub-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0"><div class="vp-fr" style="--i:7px;--k:7px;--w:1.4px;--c:var(--tk-stub-frame)"><i></i><i></i><i></i><i></i></div>
 <div style="font-size:11px;font-weight:900;letter-spacing:.14em">{{ dropMon }}</div>
 <div style="font-family:'Oswald',sans-serif;font-size:32px;line-height:1">{{ dropDay }}</div>
 <div style="font-size:11px;font-weight:800;letter-spacing:.06em">{{ dropWd }}</div>
 </div>
-<div style="flex:1;min-width:0;padding:11px 10px 11px 14px;display:flex;flex-direction:column;justify-content:center">
-<div style="font-size:10px;font-weight:900;letter-spacing:.16em;color:#E0C48A;white-space:nowrap">{{ dropTag }}</div>
+<div class="vp-ray"></div><div class="vp-fr" style="--i:6px 6px 6px 84px;--k:9px;--w:1.6px;--c:var(--tk-frame)"><i></i><i></i><i></i><i></i></div><div class="vp-fr" style="--i:10px 10px 10px 88px;--k:7px;--w:.7px;--c:var(--tk-frame)"><i></i><i></i><i></i><i></i></div>
+<div style="position:relative;flex:1;min-width:0;padding:15px 10px 15px 22px;display:flex;flex-direction:column;justify-content:center">
+<div style="font-size:10px;font-weight:900;letter-spacing:.16em;color:var(--tk-tag);white-space:nowrap">{{ dropTag }}</div>
 <div style="font-family:'Oswald',sans-serif;font-size:{{ dropNameSize }};line-height:1.12;margin-top:3px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ nextDropName }}</div>
-<div style="font-size:11.5px;line-height:1.35;color:rgba(255,255,255,.75);margin-top:4px">{{ nextDropTime }}</div>
-<div style="font-size:11.5px;line-height:1.35;color:rgba(255,255,255,.75);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ nextDropPlace }}</div>
+<div style="font-size:11.5px;line-height:1.35;color:var(--tk-sub);margin-top:4px">{{ nextDropTime }}</div>
+<div style="font-size:11.5px;line-height:1.35;color:var(--tk-sub);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ nextDropPlace }}</div>
 </div>
-<div style="width:64px;height:64px;flex:none;align-self:center;margin-right:12px;border-radius:999px;overflow:hidden;border:3px solid #E0C48A;background:var(--surface)"><sc-if value="{{ nextDropHasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ nextDropImg }}" alt="{{ nextDropName }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
-</div></div>
+<div style="position:relative;width:64px;height:64px;flex:none;align-self:center;margin-right:20px;border-radius:999px;overflow:hidden;border:3px solid var(--tk-tag);background:var(--surface)"><sc-if value="{{ nextDropHasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ nextDropImg }}" alt="{{ nextDropName }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
+</div></div></div>
 <button onClick="{{ openDrops }}" style="display:block;margin:8px 0 0 auto;border:none;background:none;padding:2px 4px;font-family:'Inter',system-ui,sans-serif;font-size:12.5px;font-weight:800;color:var(--gold-deep);cursor:pointer">All drops →</button>
 </sc-if>
 <sc-if value="{{ noNextDrop }}" hint-placeholder-val="{{ true }}">
