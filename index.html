@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Pinboard">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#101215" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -76,7 +76,7 @@ document.addEventListener("touchmove", function (e) { if (e.touches && e.touches
 <style>
 #vp-install{display:none}
 [style*="linear-gradient(116deg"]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 1px 2px rgba(0,0,0,.2)!important}
-[style*="#111a21"]{box-shadow:inset 0 0 0 1.5px #c19a2e,0 1px 2px rgba(0,0,0,.3)!important}
+[style*="rgb(16, 16, 16)"]{box-shadow:inset 0 0 0 1.5px #CFAE70,0 1px 2px rgba(0,0,0,.3)!important}
 @keyframes vpPop{0%{transform:scale(.2) rotate(-12deg);opacity:0}60%{transform:scale(1.08) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0)}}
 @keyframes vpSweep{from{transform:translateX(0)}to{transform:translateX(180px)}}
 @keyframes vpSpin{to{transform:rotate(360deg)}}
@@ -96,62 +96,62 @@ x-dc button{transition:transform .12s ease, opacity .12s ease}
 
 /* launch screen: shows until the app has drawn your saved board */
 #vp-splash{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:#ffffff;transition:opacity .28s ease}
-@media (prefers-color-scheme: dark){#vp-splash{background:#101215}}
+@media (prefers-color-scheme: dark){#vp-splash{background:#141414}}
 html.vp-gate #vp-splash,html.vp-loaderr #vp-splash{display:none}
 #vp-splash.vp-out{opacity:0;pointer-events:none}
 #vp-splash .logo{position:relative;width:120px;height:120px}
 #vp-splash .c{position:absolute;left:0;top:0;width:45px;height:45px;border-radius:50%;box-sizing:border-box;transform-origin:22.5px 22.5px;animation:3.4s cubic-bezier(.65,0,.35,1) infinite}
-#vp-splash .c1{background:#d2ab48;box-shadow:inset 0 0 0 9.5px #d2ab48,inset 0 0 0 14.4px #ffffff;animation-name:vpS0}
-#vp-splash .c2{background:#7fa3bf;box-shadow:inset 0 0 0 10.6px #7fa3bf,inset 0 0 0 16.2px #eef6fb;animation-name:vpS1}
-#vp-splash .c3{background:#f4e8cd;box-shadow:inset 0 0 0 10.2px #f4e8cd,inset 0 0 0 15.4px #c19a2e;animation-name:vpS2}
-#vp-splash .c4{background:transparent;border:8.6px solid #57534a;transform-origin:22.5px 22.5px;animation-name:vpS3}
-@media (prefers-color-scheme: dark){#vp-splash .c4{border-color:#8f887a}}
+#vp-splash .c1{background:#CFAE70;box-shadow:inset 0 0 0 9.5px #CFAE70,inset 0 0 0 14.4px #ffffff;animation-name:vpS0}
+#vp-splash .c2{background:#8C9DAB;box-shadow:inset 0 0 0 10.6px #8C9DAB,inset 0 0 0 16.2px #EDF1F4;animation-name:vpS1}
+#vp-splash .c3{background:#EFEBE3;box-shadow:inset 0 0 0 10.2px #EFEBE3,inset 0 0 0 15.4px #CFAE70;animation-name:vpS2}
+#vp-splash .c4{background:transparent;border:8.6px solid #4A4A4A;transform-origin:22.5px 22.5px;animation-name:vpS3}
+@media (prefers-color-scheme: dark){#vp-splash .c4{border-color:#777777}}
 @media (prefers-reduced-motion: reduce){#vp-splash .c{animation-duration:9s}}
 @keyframes vpS0{0%{transform:translate(22.5px,26.2px) scale(1.000)}14%{transform:translate(22.5px,26.2px) scale(1.000)}25%{transform:translate(61.9px,18.8px) scale(0.708)}39%{transform:translate(61.9px,18.8px) scale(0.708)}50%{transform:translate(50.6px,61.9px) scale(0.833)}64%{transform:translate(50.6px,61.9px) scale(0.833)}75%{transform:translate(9.4px,65.6px) scale(0.500)}89%{transform:translate(9.4px,65.6px) scale(0.500)}100%{transform:translate(22.5px,26.2px) scale(1.000)}}
 @keyframes vpS1{0%{transform:translate(61.9px,18.8px) scale(0.708)}14%{transform:translate(61.9px,18.8px) scale(0.708)}25%{transform:translate(50.6px,61.9px) scale(0.833)}39%{transform:translate(50.6px,61.9px) scale(0.833)}50%{transform:translate(9.4px,65.6px) scale(0.500)}64%{transform:translate(9.4px,65.6px) scale(0.500)}75%{transform:translate(22.5px,26.2px) scale(1.000)}89%{transform:translate(22.5px,26.2px) scale(1.000)}100%{transform:translate(61.9px,18.8px) scale(0.708)}}
 @keyframes vpS2{0%{transform:translate(50.6px,61.9px) scale(0.833)}14%{transform:translate(50.6px,61.9px) scale(0.833)}25%{transform:translate(9.4px,65.6px) scale(0.500)}39%{transform:translate(9.4px,65.6px) scale(0.500)}50%{transform:translate(22.5px,26.2px) scale(1.000)}64%{transform:translate(22.5px,26.2px) scale(1.000)}75%{transform:translate(61.9px,18.8px) scale(0.708)}89%{transform:translate(61.9px,18.8px) scale(0.708)}100%{transform:translate(50.6px,61.9px) scale(0.833)}}
 @keyframes vpS3{0%{transform:translate(9.4px,65.6px) scale(0.500)}14%{transform:translate(9.4px,65.6px) scale(0.500)}25%{transform:translate(22.5px,26.2px) scale(1.000)}39%{transform:translate(22.5px,26.2px) scale(1.000)}50%{transform:translate(61.9px,18.8px) scale(0.708)}64%{transform:translate(61.9px,18.8px) scale(0.708)}75%{transform:translate(50.6px,61.9px) scale(0.833)}89%{transform:translate(50.6px,61.9px) scale(0.833)}100%{transform:translate(9.4px,65.6px) scale(0.500)}}
 html:not(.vp-gate) body{background:#ffffff}
-@media (prefers-color-scheme: dark){html:not(.vp-gate) body{background:#101215}}
+@media (prefers-color-scheme: dark){html:not(.vp-gate) body{background:#141414}}
 #vp-loaderr{display:none}
 html.vp-loaderr #vp-install{display:none !important}
-html.vp-loaderr #vp-loaderr{display:flex;flex-direction:column;justify-content:center;min-height:100vh;box-sizing:border-box;max-width:460px;margin:0 auto;padding:40px 26px;font-family:'Inter',system-ui,sans-serif;color:#16181c}
+html.vp-loaderr #vp-loaderr{display:flex;flex-direction:column;justify-content:center;min-height:100vh;box-sizing:border-box;max-width:460px;margin:0 auto;padding:40px 26px;font-family:'Inter',system-ui,sans-serif;color:#1C1C1C}
 #vp-loaderr h1{margin:0 0 10px;font-family:'Oswald',sans-serif;font-weight:400;font-size:30px;line-height:1.08}
-#vp-loaderr p{margin:0 0 22px;font-size:15px;line-height:1.5;color:#57534a}
-#vp-loaderr button{height:54px;border:none;border-radius:999px;background:#c19a2e;color:#16181c;font-family:'Inter',system-ui,sans-serif;font-size:16px;font-weight:800}
-@media (prefers-color-scheme: dark){html.vp-loaderr #vp-loaderr{color:#f2efe6} #vp-loaderr p{color:#bdb7a8}}
+#vp-loaderr p{margin:0 0 22px;font-size:15px;line-height:1.5;color:#4A4A4A}
+#vp-loaderr button{height:54px;border:none;border-radius:999px;background:#CFAE70;color:#1C1C1C;font-family:'Inter',system-ui,sans-serif;font-size:16px;font-weight:800}
+@media (prefers-color-scheme: dark){html.vp-loaderr #vp-loaderr{color:#F5F3EF} #vp-loaderr p{color:#CFCAC0}}
 html.vp-gate,html.vp-gate body{margin:0;min-height:100%;background:#ffffff}
 html.vp-gate x-dc{display:none !important}
-html.vp-gate #vp-install{display:flex;flex-direction:column;min-height:100vh;box-sizing:border-box;max-width:460px;margin:0 auto;padding:78px 26px 34px;font-family:'Inter',system-ui,sans-serif;color:#16181c}
-#vp-install .icon{width:104px;height:104px;border-radius:30px;overflow:hidden;box-shadow:0 14px 30px rgba(22,24,28,.22);margin-bottom:26px}
+html.vp-gate #vp-install{display:flex;flex-direction:column;min-height:100vh;box-sizing:border-box;max-width:460px;margin:0 auto;padding:78px 26px 34px;font-family:'Inter',system-ui,sans-serif;color:#1C1C1C}
+#vp-install .icon{width:104px;height:104px;border-radius:30px;overflow:hidden;box-shadow:0 14px 30px rgba(28,28,28,.22);margin-bottom:26px}
 #vp-install .icon svg{width:100%;height:100%;display:block}
 #vp-install h1{margin:0 0 12px;font-family:'Oswald',sans-serif;font-weight:400;font-size:40px;line-height:1.02;letter-spacing:-.02em}
-#vp-install .sub{margin:0 0 26px;font-size:15.5px;line-height:1.5;color:#57534a;max-width:300px}
-#vp-install .card{background:#faf1de;border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05))}
+#vp-install .sub{margin:0 0 26px;font-size:15.5px;line-height:1.5;color:#4A4A4A;max-width:300px}
+#vp-install .card{background:#F5F3EF;border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--sh-card, 0 2px 10px rgba(28,28,28,.05))}
 #vp-install .step{display:flex;gap:13px;align-items:flex-start}
-#vp-install .num{width:27px;height:27px;flex:none;border-radius:999px;background:#c19a2e;color:#16181c;display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:13px}
+#vp-install .num{width:27px;height:27px;flex:none;border-radius:999px;background:#CFAE70;color:#1C1C1C;display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:13px}
 #vp-install .t{flex:1;min-width:0;padding-top:3px;font-size:14px;font-weight:800;line-height:1.25}
-#vp-install .t span{display:block;margin-top:3px;font-size:12.5px;line-height:1.4;font-weight:500;color:#57534a}
-#vp-install .foot{margin:auto 0 0;padding-top:28px;font-size:12px;line-height:1.5;color:#7f7869;text-align:center}
+#vp-install .t span{display:block;margin-top:3px;font-size:12.5px;line-height:1.4;font-weight:500;color:#4A4A4A}
+#vp-install .foot{margin:auto 0 0;padding-top:28px;font-size:12px;line-height:1.5;color:#777777;text-align:center}
 @media (prefers-color-scheme: dark){
-html.vp-gate,html.vp-gate body{background:#101215}
-html.vp-gate #vp-install{color:#f2efe6}
-#vp-install .sub,#vp-install .t span{color:#bdb7a8}
-#vp-install .card{background:#1b1f25}
-#vp-install .foot{color:#98917f}
+html.vp-gate,html.vp-gate body{background:#141414}
+html.vp-gate #vp-install{color:#F5F3EF}
+#vp-install .sub,#vp-install .t span{color:#CFCAC0}
+#vp-install .card{background:#1F1F1F}
+#vp-install .foot{color:#8A8A8A}
 }
 /* membership card: 362x228 design grid, sized in container units so it scales evenly */
-.mc{position:relative;width:100%;aspect-ratio:362/228;container-type:inline-size;border-radius:4.7cqw;overflow:hidden;color:#1C1C1C;background:linear-gradient(125deg,#e9cd7a 0%,#f7e7b0 38%,#d8b04e 62%,#f3dc94 100%);box-shadow:0 6px 18px rgba(90,66,10,.25);margin-bottom:12px}
+.mc{position:relative;width:100%;aspect-ratio:362/228;container-type:inline-size;border-radius:4.7cqw;overflow:hidden;color:#1C1C1C;background:linear-gradient(125deg,#DCC488 0%,#FEEEB6 38%,#B49248 62%,#EAD9A6 100%);box-shadow:0 6px 18px rgba(90,66,10,.25);margin-bottom:12px}
 .mc>*{position:absolute}
 .mc .rg{inset:0;background:repeating-radial-gradient(circle at 120% -20%,transparent 0 2.5cqw,rgba(255,255,255,.22) 2.5cqw 2.76cqw);pointer-events:none}
-.mc .sl{left:4.42cqw;top:4.42cqw;width:6.63cqw;height:6.63cqw;border-radius:50%;background:#1C1C1C;color:#e6c86a;font:400 3.87cqw/6.63cqw 'Oswald',sans-serif;text-align:center}
+.mc .sl{left:4.42cqw;top:4.42cqw;width:6.63cqw;height:6.63cqw;border-radius:50%;background:#1C1C1C;color:#E0C48A;font:400 3.87cqw/6.63cqw 'Oswald',sans-serif;text-align:center}
 .mc .cl{left:12.98cqw;top:4.7cqw;font:900 2.35cqw/1.2 'Inter',sans-serif;letter-spacing:.15em}
-.mc .ph{right:4.42cqw;top:4.42cqw;width:18.23cqw;height:18.23cqw;border-radius:50%;overflow:hidden;background:#1C1C1C;color:#e6c86a;box-shadow:0 0 0 .83cqw #1C1C1C;display:flex;align-items:center;justify-content:center;font:400 7.7cqw 'Oswald',sans-serif}
+.mc .ph{right:4.42cqw;top:4.42cqw;width:18.23cqw;height:18.23cqw;border-radius:50%;overflow:hidden;background:#1C1C1C;color:#E0C48A;box-shadow:0 0 0 .83cqw #1C1C1C;display:flex;align-items:center;justify-content:center;font:400 7.7cqw 'Oswald',sans-serif}
 .mc .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .mc .md{right:3.3cqw;top:17.1cqw;width:7.2cqw;height:7.2cqw;padding:0;border:none;border-radius:50%;font:400 3.6cqw/7.2cqw 'Oswald',sans-serif;text-align:center;box-shadow:0 0 0 .55cqw #1C1C1C,0 .5cqw 1.2cqw rgba(0,0,0,.3);cursor:pointer}
 .mc .nm{left:4.42cqw;right:26cqw;top:14.4cqw}
 .mc .nn{font:400 6.08cqw/1.05 'Oswald',sans-serif;overflow-wrap:anywhere}
-.mc .ad{display:inline-block;vertical-align:middle;margin-left:1.6cqw;padding:.3cqw 1.9cqw;border-radius:999px;background:#1C1C1C;color:#f3d98a;font:800 2.5cqw/1.4 'Inter',sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase}
+.mc .ad{display:inline-block;vertical-align:middle;margin-left:1.6cqw;padding:.3cqw 1.9cqw;border-radius:999px;background:#1C1C1C;color:#E0C48A;font:800 2.5cqw/1.4 'Inter',sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase}
 .mc .nd{margin-top:1.1cqw;font:600 3.18cqw/1.35 'Inter',sans-serif;color:rgba(28,28,28,.72)}
 .mc .fl{left:4.42cqw;bottom:4.42cqw;display:flex;gap:5cqw;align-items:flex-end}
 .mc .k{font:800 2.21cqw/1 'Inter',sans-serif;letter-spacing:.16em;color:rgba(28,28,28,.62);margin-bottom:.9cqw}
@@ -191,14 +191,14 @@ html.vp-gate #vp-install{color:#f2efe6}
 <div id="vp-loaderr"><h1>Can't reach Pinboard</h1><p>The pin list didn't load. Check your connection and try again.</p><button onclick="location.reload()">Try again</button></div>
 <div id="vp-install">
 <div class="icon"><svg viewBox="0 0 64 64" role="img" aria-label="Vandy Pinboard">
-<rect width="64" height="64" rx="19" fill="#16181c"></rect>
-<circle cx="24" cy="26" r="12" fill="#d2ab48"></circle>
+<rect width="64" height="64" rx="19" fill="#1C1C1C"></rect>
+<circle cx="24" cy="26" r="12" fill="#CFAE70"></circle>
 <circle cx="24" cy="26" r="6.8" fill="none" stroke="#ffffff" stroke-width="2.6"></circle>
-<circle cx="45" cy="22" r="8.5" fill="#7fa3bf"></circle>
-<circle cx="45" cy="22" r="4.4" fill="none" stroke="#eef6fb" stroke-width="2.1"></circle>
-<circle cx="39" cy="45" r="10" fill="#f4e8cd"></circle>
-<circle cx="39" cy="45" r="5.4" fill="none" stroke="#c19a2e" stroke-width="2.3"></circle>
-<circle cx="17" cy="47" r="6" fill="none" stroke="#57534a" stroke-width="2.3"></circle>
+<circle cx="45" cy="22" r="8.5" fill="#8C9DAB"></circle>
+<circle cx="45" cy="22" r="4.4" fill="none" stroke="#EDF1F4" stroke-width="2.1"></circle>
+<circle cx="39" cy="45" r="10" fill="#EFEBE3"></circle>
+<circle cx="39" cy="45" r="5.4" fill="none" stroke="#CFAE70" stroke-width="2.3"></circle>
+<circle cx="17" cy="47" r="6" fill="none" stroke="#4A4A4A" stroke-width="2.3"></circle>
 </svg></div>
 <h1>Vandy<br>Pinboard</h1>
 <p class="sub">Add Pinboard to your Home Screen to open it.</p>
@@ -297,9 +297,9 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 [data-vp-in],[data-vp-ghost],[data-g="tabbub"],.vp-seg-bub{will-change:transform,opacity;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 
 /* ---- Liquid Glass (Apple devices only: html.vp-ios) ---- */
-.vp-ios{--hl:rgba(255,255,255,.8);--edge:rgba(22,24,28,.06);--sheet-glass:var(--bg);--island:rgba(255,255,255,.62);--island-edge:rgba(255,255,255,.8);--glass-btn:rgba(255,255,255,.72);--bubble:linear-gradient(180deg,rgba(246,224,150,.85),rgba(232,203,110,.55))}
-@media (prefers-color-scheme: dark){.vp-ios [data-vp-theme]:not([data-vp-theme="light"]){--hl:rgba(255,255,255,.06);--edge:rgba(255,255,255,.07);--sheet-glass:var(--bg);--island:rgba(36,40,48,.62);--island-edge:rgba(255,255,255,.1);--glass-btn:rgba(44,49,58,.7);--bubble:linear-gradient(180deg,rgba(214,176,72,.45),rgba(193,154,46,.25))}}
-.vp-ios [data-vp-theme="dark"]{--hl:rgba(255,255,255,.06);--edge:rgba(255,255,255,.07);--sheet-glass:var(--bg);--island:rgba(36,40,48,.62);--island-edge:rgba(255,255,255,.1);--glass-btn:rgba(44,49,58,.7);--bubble:linear-gradient(180deg,rgba(214,176,72,.45),rgba(193,154,46,.25))}
+.vp-ios{--hl:rgba(255,255,255,.8);--edge:rgba(28,28,28,.06);--sheet-glass:var(--bg);--island:rgba(255,255,255,.62);--island-edge:rgba(255,255,255,.8);--glass-btn:rgba(255,255,255,.72);--bubble:linear-gradient(180deg,rgba(232,212,160,.85),rgba(207,174,112,.55))}
+@media (prefers-color-scheme: dark){.vp-ios [data-vp-theme]:not([data-vp-theme="light"]){--hl:rgba(255,255,255,.06);--edge:rgba(255,255,255,.07);--sheet-glass:var(--bg);--island:rgba(38,38,38,.62);--island-edge:rgba(255,255,255,.1);--glass-btn:rgba(46,46,46,.7);--bubble:linear-gradient(180deg,rgba(207,174,112,.45),rgba(207,174,112,.25))}}
+.vp-ios [data-vp-theme="dark"]{--hl:rgba(255,255,255,.06);--edge:rgba(255,255,255,.07);--sheet-glass:var(--bg);--island:rgba(38,38,38,.62);--island-edge:rgba(255,255,255,.1);--glass-btn:rgba(46,46,46,.7);--bubble:linear-gradient(180deg,rgba(207,174,112,.45),rgba(207,174,112,.25))}
 .vp-ios [data-g="hero"]{background:linear-gradient(155deg,#2E2E2E 0%,#222222 55%,#1C1C1C 100%)!important;box-shadow:var(--sh-hero)!important}
 .vp-ios [data-vp-theme="dark"] [data-g="hero"]{background:linear-gradient(155deg,#323232 0%,#282828 55%,#232323 100%)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)!important}
 @media (prefers-color-scheme: dark){.vp-ios [data-vp-theme]:not([data-vp-theme="light"]) [data-g="hero"]{background:linear-gradient(155deg,#323232 0%,#282828 55%,#232323 100%)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)!important}}
@@ -309,8 +309,8 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 [data-vp-theme="dark"] [data-g="hero"][data-inv][data-inv] [style*="color: rgba(255, 255, 255"]{color:rgba(28,28,28,.62)!important}
 [data-vp-theme="dark"] [data-g="hero"][data-inv][data-inv] [style*="background: rgba(255, 255, 255"]{background:rgba(28,28,28,.08)!important}
 [data-vp-theme="dark"] [data-g="hero"][data-inv][data-inv] [style*="border-top: 1px solid rgba(255, 255, 255"]{border-top-color:rgba(28,28,28,.12)!important}
-[data-vp-theme="dark"] [data-g="hero"][data-inv][data-inv] [style*="color: rgb(243, 217, 138)"]{color:#946E24!important}
-[data-vp-theme="dark"] [data-g="hero"][data-inv][data-inv] [style*="color: rgba(243, 217, 138"]{color:rgba(148,110,36,.75)!important}
+[data-vp-theme="dark"] [data-g="hero"][data-inv][data-inv] [style*="color: rgb(224, 196, 138)"]{color:#946E24!important}
+[data-vp-theme="dark"] [data-g="hero"][data-inv][data-inv] [style*="color: rgba(224, 196, 138"]{color:rgba(148,110,36,.75)!important}
 [data-vp-theme="dark"] [data-g="hero"][data-inv][data-inv] [style*="background: rgb(254, 238, 182)"]{background:#946E24!important;box-shadow:0 0 0 3px rgba(148,110,36,.22)!important}
 [data-vp-theme="dark"] [data-g="hero"][data-inv][data-inv] path[stroke^="rgba(255,255,255"]{stroke:rgba(28,28,28,.1)!important}
 @media (prefers-color-scheme: dark){[data-vp-theme]:not([data-vp-theme="light"]) [data-g="hero"][data-inv][data-inv]{background:#F5F3EF!important;color:#1C1C1C!important;box-shadow:none!important}
@@ -318,13 +318,13 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 [data-vp-theme]:not([data-vp-theme="light"]) [data-g="hero"][data-inv][data-inv] [style*="color: rgba(255, 255, 255"]{color:rgba(28,28,28,.62)!important}
 [data-vp-theme]:not([data-vp-theme="light"]) [data-g="hero"][data-inv][data-inv] [style*="background: rgba(255, 255, 255"]{background:rgba(28,28,28,.08)!important}
 [data-vp-theme]:not([data-vp-theme="light"]) [data-g="hero"][data-inv][data-inv] [style*="border-top: 1px solid rgba(255, 255, 255"]{border-top-color:rgba(28,28,28,.12)!important}
-[data-vp-theme]:not([data-vp-theme="light"]) [data-g="hero"][data-inv][data-inv] [style*="color: rgb(243, 217, 138)"]{color:#946E24!important}
-[data-vp-theme]:not([data-vp-theme="light"]) [data-g="hero"][data-inv][data-inv] [style*="color: rgba(243, 217, 138"]{color:rgba(148,110,36,.75)!important}
+[data-vp-theme]:not([data-vp-theme="light"]) [data-g="hero"][data-inv][data-inv] [style*="color: rgb(224, 196, 138)"]{color:#946E24!important}
+[data-vp-theme]:not([data-vp-theme="light"]) [data-g="hero"][data-inv][data-inv] [style*="color: rgba(224, 196, 138"]{color:rgba(148,110,36,.75)!important}
 [data-vp-theme]:not([data-vp-theme="light"]) [data-g="hero"][data-inv][data-inv] [style*="background: rgb(254, 238, 182)"]{background:#946E24!important;box-shadow:0 0 0 3px rgba(148,110,36,.22)!important}
 [data-vp-theme]:not([data-vp-theme="light"]) [data-g="hero"][data-inv][data-inv] path[stroke^="rgba(255,255,255"]{stroke:rgba(28,28,28,.1)!important}}
 .vp-ios [data-g="card"]{box-shadow:var(--sh-card)!important}
-.vp-ios [data-g="sheet"]{background:var(--sheet-glass)!important;box-shadow:inset 0 1px 0 var(--hl),0 -6px 26px rgba(22,24,28,.12)!important}
-.vp-ios [data-g="veil"]{background:rgba(22,24,28,.22)!important}
+.vp-ios [data-g="sheet"]{background:var(--sheet-glass)!important;box-shadow:inset 0 1px 0 var(--hl),0 -6px 26px rgba(28,28,28,.12)!important}
+.vp-ios [data-g="veil"]{background:rgba(28,28,28,.22)!important}
 .vp-ios [data-vp-tabbar]{left:max(10px, calc((100% - 560px) / 2))!important;right:max(10px, calc((100% - 560px) / 2))!important;bottom:max(10px, calc(env(safe-area-inset-bottom, 0px) - 2px))!important;height:66px!important;padding:5px!important;border:0!important;border-radius:33px!important;background:var(--island)!important;-webkit-backdrop-filter:blur(24px) saturate(180%)!important;backdrop-filter:blur(24px) saturate(180%)!important;box-shadow:inset 0 1px 0 var(--island-edge),0 0 0 1px var(--edge),0 6px 20px rgba(0,0,0,.11)!important}
 .vp-ios [data-vp-tabbar]{z-index:6}
 /* iPhone fades content right under the clock: keep that zone solid and start each page just below it */
@@ -349,10 +349,10 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 @media (prefers-color-scheme: dark){.vp-ios [data-vp-theme]:not([data-vp-theme="light"]){--rim-a:rgba(255,255,255,.35);--rim-b:rgba(255,255,255,.08);--rim-c:rgba(255,255,255,.18)}}
 /* Tab bar: frosted glass, thin edge, flat gold bubble (no shine or shadow) */
 /* One rule: glass only on floating controls; everything on the page is flat with a thin edge and a tiny shadow */
-.vp-ios{--sh-card:0 0 0 1px var(--edge),0 1px 4px rgba(22,24,28,.06);--sh-row:0 1px 4px rgba(22,24,28,.06);--sh-tile:0 1px 4px rgba(22,24,28,.08);--sh-badge:0 1px 4px rgba(22,24,28,.08);--sh-hero:0 2px 8px rgba(23,36,48,.12);--sh-float:0 0 0 1px var(--tb-edge),0 2px 8px rgba(22,24,28,.07)}
-.vp-ios{--tb-bg:rgba(255,255,255,.72);--tb-edge:rgba(22,24,28,.08);--tb-bub:#f3dc97}
-.vp-ios [data-vp-theme="dark"]{--tb-bg:rgba(36,40,48,.72);--tb-edge:rgba(255,255,255,.09);--tb-bub:rgba(193,154,46,.42)}
-@media (prefers-color-scheme: dark){.vp-ios [data-vp-theme]:not([data-vp-theme="light"]){--tb-bg:rgba(36,40,48,.72);--tb-edge:rgba(255,255,255,.09);--tb-bub:rgba(193,154,46,.42)}}
+.vp-ios{--sh-card:0 0 0 1px var(--edge),0 1px 4px rgba(28,28,28,.06);--sh-row:0 1px 4px rgba(28,28,28,.06);--sh-tile:0 1px 4px rgba(28,28,28,.08);--sh-badge:0 1px 4px rgba(28,28,28,.08);--sh-hero:0 2px 8px rgba(20,20,20,.12);--sh-float:0 0 0 1px var(--tb-edge),0 2px 8px rgba(28,28,28,.07)}
+.vp-ios{--tb-bg:rgba(255,255,255,.72);--tb-edge:rgba(28,28,28,.08);--tb-bub:#E0D5C0}
+.vp-ios [data-vp-theme="dark"]{--tb-bg:rgba(38,38,38,.72);--tb-edge:rgba(255,255,255,.09);--tb-bub:rgba(207,174,112,.42)}
+@media (prefers-color-scheme: dark){.vp-ios [data-vp-theme]:not([data-vp-theme="light"]){--tb-bg:rgba(38,38,38,.72);--tb-edge:rgba(255,255,255,.09);--tb-bub:rgba(207,174,112,.42)}}
 .vp-ios [data-vp-tabbar]{background:var(--tb-bg)!important;-webkit-backdrop-filter:blur(20px) saturate(140%)!important;backdrop-filter:blur(20px) saturate(140%)!important;box-shadow:var(--sh-float)!important}
 .vp-ios [data-g="tabbub"]{background:var(--tb-bub)!important;box-shadow:none!important}
 .vp-ios [data-g="tabbtn"].vp-pressed-sm,.vp-ios [data-g="tabbtn"].vp-pressed{transform:none!important}
@@ -392,13 +392,13 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </div>
 </div>
 <div style="display:flex;align-items:center;gap:8px">
-<button onClick="{{ openNotifs }}" aria-label="Notifications" style="position:relative;width:46px;height:46px;flex:none;border:none;border-radius:999px;background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--sh-card, 0 2px 8px rgba(22,24,28,.06))">
+<button onClick="{{ openNotifs }}" aria-label="Notifications" style="position:relative;width:46px;height:46px;flex:none;border:none;border-radius:999px;background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--sh-card, 0 2px 8px rgba(28,28,28,.06))">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
 <sc-if value="{{ hasUnread }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;top:7px;right:7px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:999px;background:var(--gold);color:var(--on-gold);border:2px solid var(--card);font-size:9.5px;font-weight:800;display:flex;align-items:center;justify-content:center">{{ unreadCount }}</div>
 </sc-if>
 </button>
-<button onClick="{{ goProfile }}" aria-label="My profile" data-g="avatar" style="width:46px;height:46px;flex:none;padding:0;border:none;border-radius:999px;overflow:hidden;background:var(--panel);color:var(--panel-fg);display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:18px;cursor:pointer;box-shadow:var(--sh-card, 0 2px 8px rgba(22,24,28,.06))"><sc-if value="{{ myHasFav }}" hint-placeholder-val="{{ false }}"><img src="{{ myFavImg }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ myNoFav }}" hint-placeholder-val="{{ true }}">{{ myInitial }}</sc-if></button>
+<button onClick="{{ goProfile }}" aria-label="My profile" data-g="avatar" style="width:46px;height:46px;flex:none;padding:0;border:none;border-radius:999px;overflow:hidden;background:var(--panel);color:var(--panel-fg);display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:18px;cursor:pointer;box-shadow:var(--sh-card, 0 2px 8px rgba(28,28,28,.06))"><sc-if value="{{ myHasFav }}" hint-placeholder-val="{{ false }}"><img src="{{ myFavImg }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ myNoFav }}" hint-placeholder-val="{{ true }}">{{ myInitial }}</sc-if></button>
 </div>
 </div>
 
@@ -414,7 +414,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </sc-if>
 
 <sc-if value="{{ firstRun }}" hint-placeholder-val="{{ false }}">
-<div data-g="card" style="background:var(--card);border-radius:28px;padding:24px 22px;margin-bottom:14px;box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05))">
+<div data-g="card" style="background:var(--card);border-radius:28px;padding:24px 22px;margin-bottom:14px;box-shadow:var(--sh-card, 0 2px 10px rgba(28,28,28,.05))">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:8px">Welcome</div>
 <div style="font-family:'Oswald',sans-serif;font-size:27px;line-height:1.08;margin-bottom:18px;text-wrap:pretty">Your board is empty</div>
 <div style="display:flex;flex-direction:column;gap:11px">
@@ -459,7 +459,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </div>
 </div>
 <div style="flex:1;min-width:0">
-<div style="font-family:'Oswald',sans-serif;font-size:40px;line-height:1;color:#f3d98a">{{ myScore }} <span style="font-size:17px;color:rgba(243,217,138,.7)">{{ hubPtsWord }}</span></div>
+<div style="font-family:'Oswald',sans-serif;font-size:40px;line-height:1;color:#E0C48A">{{ myScore }} <span style="font-size:17px;color:rgba(224,196,138,.7)">{{ hubPtsWord }}</span></div>
 <div style="font-size:13.5px;color:rgba(255,255,255,.72);margin-top:7px">{{ hubNext }}</div>
 </div>
 </div>
@@ -498,15 +498,15 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="font-family:'Oswald',sans-serif;font-size:28px;line-height:1;color:var(--navy-fg)">{{ myTraded }}</div>
 </div>
 <div onClick="{{ goAwards }}" style="flex:1;min-width:0;background:var(--gold);color:var(--on-gold);border-radius:24px;padding:16px 14px;cursor:pointer">
-<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;color:rgba(22,24,28,.65)">Awards</div>
-<div style="font-family:'Oswald',sans-serif;font-size:28px;line-height:1">{{ myAwardsEarned }}<span style="font-size:15px;color:rgba(22,24,28,.55)">/{{ myAwardsTotal }}</span></div>
+<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;color:rgba(28,28,28,.65)">Awards</div>
+<div style="font-family:'Oswald',sans-serif;font-size:28px;line-height:1">{{ myAwardsEarned }}<span style="font-size:15px;color:rgba(28,28,28,.55)">/{{ myAwardsTotal }}</span></div>
 </div>
 </div>
 
 </sc-if>
 
 <sc-if value="{{ hasMatchCard }}" hint-placeholder-val="{{ false }}">
-<div onClick="{{ goMatches }}" data-g="card" style="display:flex;gap:12px;align-items:center;padding:14px 16px;margin-top:14px;border-radius:24px;background:var(--card);cursor:pointer;box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05))">
+<div onClick="{{ goMatches }}" data-g="card" style="display:flex;gap:12px;align-items:center;padding:14px 16px;margin-top:14px;border-radius:24px;background:var(--card);cursor:pointer;box-shadow:var(--sh-card, 0 2px 10px rgba(28,28,28,.05))">
 <div style="display:flex;flex:none">
 <sc-for list="{{ matchThumbs }}" as="t" hint-placeholder-count="3">
 <div style="width:40px;height:40px;margin-right:-10px;border-radius:12px;overflow:hidden;background:var(--surface);border:2px solid var(--card)"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
@@ -520,7 +520,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </div>
 </sc-if>
 <sc-if value="{{ needVerify }}" hint-placeholder-val="{{ false }}">
-<div data-g="card" style="padding:16px;margin-top:14px;border-radius:24px;background:var(--card);box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05))">
+<div data-g="card" style="padding:16px;margin-top:14px;border-radius:24px;background:var(--card);box-shadow:var(--sh-card, 0 2px 10px rgba(28,28,28,.05))">
 <div style="font-size:14.5px;font-weight:800;line-height:1.25">Verify your email</div>
 <div style="font-size:12.5px;line-height:1.4;color:var(--ink2);margin-top:3px">Confirm <strong style="color:var(--ink)">{{ acctEmailShown }}</strong> to trade and message.</div>
 <sc-if value="{{ verifySent }}" hint-placeholder-val="{{ false }}">
@@ -550,8 +550,8 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 12px">Season challenges</div>
 <div style="display:flex;flex-direction:column;gap:10px">
 <sc-for list="{{ homeChallenges }}" as="ch" hint-placeholder-count="2">
-<div style="display:flex;gap:13px;align-items:center;padding:12px 14px 12px 12px;border-radius:18px;background:var(--bg);border:1.5px solid var(--ink);box-shadow:2px 2px 0 rgba(22,24,28,.55)">
-<div style="position:relative;width:42px;height:50px;flex:none"><svg viewBox="0 0 100 112" width="42" height="50" aria-hidden="true" style="display:block"><defs><linearGradient id="{{ ch.gid }}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{ ch.c1 }}"></stop><stop offset="1" stop-color="{{ ch.c2 }}"></stop></linearGradient></defs><path d="M14 4 L86 4 Q94 4 94 12 L94 104 L50 84 L6 104 L6 12 Q6 4 14 4Z" fill="#d8ad45"></path><path d="M18 11 L82 11 Q87 11 87 16 L87 92 L50 75 L13 92 L13 16 Q13 11 18 11Z" fill="url(#{{ ch.gid }})"></path></svg><div style="position:absolute;left:0;right:0;top:9px;text-align:center;font-family:'Oswald',sans-serif;font-size:{{ ch.markSize }};line-height:1.2;color:#ffffff">{{ ch.count }}</div></div>
+<div style="display:flex;gap:13px;align-items:center;padding:12px 14px 12px 12px;border-radius:18px;background:var(--bg);border:1.5px solid var(--ink);box-shadow:2px 2px 0 rgba(28,28,28,.55)">
+<div style="position:relative;width:42px;height:50px;flex:none"><svg viewBox="0 0 100 112" width="42" height="50" aria-hidden="true" style="display:block"><defs><linearGradient id="{{ ch.gid }}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{ ch.c1 }}"></stop><stop offset="1" stop-color="{{ ch.c2 }}"></stop></linearGradient></defs><path d="M14 4 L86 4 Q94 4 94 12 L94 104 L50 84 L6 104 L6 12 Q6 4 14 4Z" fill="#CFAE70"></path><path d="M18 11 L82 11 Q87 11 87 16 L87 92 L50 75 L13 92 L13 16 Q13 11 18 11Z" fill="url(#{{ ch.gid }})"></path></svg><div style="position:absolute;left:0;right:0;top:9px;text-align:center;font-family:'Oswald',sans-serif;font-size:{{ ch.markSize }};line-height:1.2;color:#ffffff">{{ ch.count }}</div></div>
 <div style="flex:1;min-width:0">
 <div style="font-family:'Oswald',sans-serif;font-size:17px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ ch.title }}</div>
 <div style="font-size:12.5px;line-height:1.35;color:var(--ink2);margin-top:2px">{{ ch.desc }}</div>
@@ -564,35 +564,35 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </sc-if>
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:22px 0 12px">Next pin drop</div>
 <sc-if value="{{ hasNextDrop }}" hint-placeholder-val="{{ false }}">
-<div onClick="{{ openDropDetail }}" style="position:relative;display:flex;align-items:stretch;min-height:96px;border-radius:18px;overflow:hidden;background:#16181c;color:#ffffff;cursor:pointer;filter:drop-shadow(0 3px 8px rgba(22,24,28,.16));-webkit-mask:radial-gradient(circle 9px at 77px 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 9px at 77px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;mask:radial-gradient(circle 9px at 77px 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 9px at 77px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat">
-<div style="width:76px;flex:none;background:var(--gold);color:#16181c;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0;border-right:2px dashed #16181c">
+<div onClick="{{ openDropDetail }}" style="position:relative;display:flex;align-items:stretch;min-height:96px;border-radius:18px;overflow:hidden;background:#1C1C1C;color:#ffffff;cursor:pointer;filter:drop-shadow(0 3px 8px rgba(28,28,28,.16));-webkit-mask:radial-gradient(circle 9px at 77px 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 9px at 77px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;mask:radial-gradient(circle 9px at 77px 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 9px at 77px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat">
+<div style="width:76px;flex:none;background:var(--gold);color:#1C1C1C;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0;border-right:2px dashed #1C1C1C">
 <div style="font-size:11px;font-weight:900;letter-spacing:.14em">{{ dropMon }}</div>
 <div style="font-family:'Oswald',sans-serif;font-size:32px;line-height:1">{{ dropDay }}</div>
 <div style="font-size:11px;font-weight:800;letter-spacing:.06em">{{ dropWd }}</div>
 </div>
 <div style="flex:1;min-width:0;padding:11px 10px 11px 14px;display:flex;flex-direction:column;justify-content:center">
-<div style="font-size:10px;font-weight:900;letter-spacing:.16em;color:#f3d98a;white-space:nowrap">{{ dropTag }}</div>
+<div style="font-size:10px;font-weight:900;letter-spacing:.16em;color:#E0C48A;white-space:nowrap">{{ dropTag }}</div>
 <div style="font-family:'Oswald',sans-serif;font-size:{{ dropNameSize }};line-height:1.12;margin-top:3px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ nextDropName }}</div>
 <div style="font-size:11.5px;line-height:1.35;color:rgba(255,255,255,.75);margin-top:4px">{{ nextDropTime }}</div>
 <div style="font-size:11.5px;line-height:1.35;color:rgba(255,255,255,.75);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ nextDropPlace }}</div>
 </div>
-<div style="width:64px;height:64px;flex:none;align-self:center;margin-right:12px;border-radius:999px;overflow:hidden;border:3px solid #f3d98a;background:var(--surface)"><sc-if value="{{ nextDropHasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ nextDropImg }}" alt="{{ nextDropName }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
+<div style="width:64px;height:64px;flex:none;align-self:center;margin-right:12px;border-radius:999px;overflow:hidden;border:3px solid #E0C48A;background:var(--surface)"><sc-if value="{{ nextDropHasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ nextDropImg }}" alt="{{ nextDropName }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
 </div>
 <button onClick="{{ openDrops }}" style="display:block;margin:8px 0 0 auto;border:none;background:none;padding:2px 4px;font-family:'Inter',system-ui,sans-serif;font-size:12.5px;font-weight:800;color:var(--gold-deep);cursor:pointer">All drops →</button>
 </sc-if>
 <sc-if value="{{ noNextDrop }}" hint-placeholder-val="{{ true }}">
-<a href="https://groupme.com/join_group/113953985/wTyqZvW5" target="_blank" rel="noopener" aria-label="No drop announced yet. Join the club GroupMe to hear first." style="position:relative;display:flex;align-items:stretch;min-height:96px;border-radius:18px;overflow:hidden;background:#16181c;color:#ffffff;text-decoration:none;cursor:pointer;filter:drop-shadow(0 3px 8px rgba(22,24,28,.16));-webkit-mask:radial-gradient(circle 9px at 77px 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 9px at 77px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;mask:radial-gradient(circle 9px at 77px 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 9px at 77px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat">
-<div style="width:76px;flex:none;background:var(--gold);color:#16181c;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0;border-right:2px dashed #16181c">
+<a href="https://groupme.com/join_group/113953985/wTyqZvW5" target="_blank" rel="noopener" aria-label="No drop announced yet. Join the club GroupMe to hear first." style="position:relative;display:flex;align-items:stretch;min-height:96px;border-radius:18px;overflow:hidden;background:#1C1C1C;color:#ffffff;text-decoration:none;cursor:pointer;filter:drop-shadow(0 3px 8px rgba(28,28,28,.16));-webkit-mask:radial-gradient(circle 9px at 77px 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 9px at 77px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;mask:radial-gradient(circle 9px at 77px 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 9px at 77px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat">
+<div style="width:76px;flex:none;background:var(--gold);color:#1C1C1C;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0;border-right:2px dashed #1C1C1C">
 <div style="font-size:11px;font-weight:900;letter-spacing:.14em">DATE</div>
 <div style="font-family:'Oswald',sans-serif;font-size:32px;line-height:1">?</div>
 <div style="font-size:11px;font-weight:800;letter-spacing:.06em">TBA</div>
 </div>
 <div style="flex:1;min-width:0;padding:11px 10px 11px 14px;display:flex;flex-direction:column;justify-content:center">
-<div style="font-size:10px;font-weight:900;letter-spacing:.16em;color:#f3d98a;white-space:nowrap">COMING SOON</div>
+<div style="font-size:10px;font-weight:900;letter-spacing:.16em;color:#E0C48A;white-space:nowrap">COMING SOON</div>
 <div style="font-family:'Oswald',sans-serif;font-size:19px;line-height:1.12;margin-top:3px">No drop announced yet</div>
 <div style="font-size:11.5px;line-height:1.35;color:rgba(255,255,255,.75);margin-top:4px">Join the GroupMe to hear first ↗</div>
 </div>
-<div style="width:64px;height:64px;flex:none;align-self:center;margin-right:12px;border-radius:999px;border:3px dashed rgba(243,217,138,.55);box-sizing:border-box"></div>
+<div style="width:64px;height:64px;flex:none;align-self:center;margin-right:12px;border-radius:999px;border:3px dashed rgba(224,196,138,.55);box-sizing:border-box"></div>
 </a>
 </sc-if>
 
@@ -600,8 +600,8 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;margin:0 -20px;padding-left:20px;padding-right:20px">
 <sc-for list="{{ latest }}" as="pin" hint-placeholder-count="5">
 <div onClick="{{ pin.open }}" style="width:118px;flex:none;cursor:pointer">
-<div style="position:relative;width:118px;height:118px;border-radius:20px;overflow:hidden;background:var(--surface);box-shadow:var(--sh-tile, 0 2px 8px rgba(22,24,28,.08))"><sc-if value="{{ pin.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ pin.img }}" alt="{{ pin.name }}" style="width:100%;height:100%;object-fit:cover;display:block;filter:{{ pin.filter }}"></sc-if>
-<sc-if value="{{ pin.secret }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;top:7px;left:7px;display:inline-flex;align-items:center;gap:3px;padding:3px 7px 3px 6px;border-radius:999px;background:linear-gradient(160deg,#3A3A3A,#1C1C1C);box-shadow:inset 0 0 0 1.5px #d8ad45, 0 2px 5px rgba(22,24,28,.3);color:#f3d98a;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;pointer-events:none"><svg viewBox="0 0 24 24" aria-hidden="true" style="flex:none;width:10px;height:10px"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="#f3d98a"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#f3d98a" stroke-width="2.6" stroke-linecap="round"></path></svg>Secret</div></sc-if></div>
+<div style="position:relative;width:118px;height:118px;border-radius:20px;overflow:hidden;background:var(--surface);box-shadow:var(--sh-tile, 0 2px 8px rgba(28,28,28,.08))"><sc-if value="{{ pin.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ pin.img }}" alt="{{ pin.name }}" style="width:100%;height:100%;object-fit:cover;display:block;filter:{{ pin.filter }}"></sc-if>
+<sc-if value="{{ pin.secret }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;top:7px;left:7px;display:inline-flex;align-items:center;gap:3px;padding:3px 7px 3px 6px;border-radius:999px;background:linear-gradient(160deg,#3A3A3A,#1C1C1C);box-shadow:inset 0 0 0 1.5px #CFAE70, 0 2px 5px rgba(28,28,28,.3);color:#E0C48A;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;pointer-events:none"><svg viewBox="0 0 24 24" aria-hidden="true" style="flex:none;width:10px;height:10px"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="#E0C48A"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#E0C48A" stroke-width="2.6" stroke-linecap="round"></path></svg>Secret</div></sc-if></div>
 <div style="font-size:12.5px;font-weight:700;line-height:1.25;margin-top:8px">{{ pin.name }}</div>
 </div>
 </sc-for>
@@ -650,7 +650,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <button onClick="{{ toggleSortMenu }}" aria-label="Sort pins" style="flex:none;height:40px;padding:0 13px;border:1.5px solid var(--gold);border-radius:999px;background:var(--gold-tint3);color:var(--gold-deep);display:inline-flex;align-items:center;gap:6px;font-family:'Inter',system-ui,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"></path></svg>{{ sortNow }}</button>
 <sc-if value="{{ sortMenuOpen }}" hint-placeholder-val="{{ false }}">
 <div onClick="{{ toggleSortMenu }}" style="position:fixed;inset:0;z-index:6"></div>
-<div data-g="card" style="position:absolute;right:0;top:46px;z-index:7;width:236px;padding:6px;border-radius:20px;background:var(--card);box-shadow:0 12px 30px rgba(22,24,28,.2);animation:vpFade .16s ease both">
+<div data-g="card" style="position:absolute;right:0;top:46px;z-index:7;width:236px;padding:6px;border-radius:20px;background:var(--card);box-shadow:0 12px 30px rgba(28,28,28,.2);animation:vpFade .16s ease both">
 <div style="padding:8px 12px 6px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink4)">Sort by</div>
 <sc-for list="{{ sortChips }}" as="sc" hint-placeholder-count="3">
 <button onClick="{{ sc.pick }}" aria-label="{{ sc.aria }}" style="display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:none;border-radius:14px;background:{{ sc.bg }};color:var(--ink);font-family:'Inter',system-ui,sans-serif;text-align:left;cursor:pointer">
@@ -674,13 +674,13 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="display:grid;grid-template-columns:{{ gridCols }};gap:{{ gridGap }}">
 <sc-for list="{{ collPins }}" as="pin" hint-placeholder-count="12">
 <div onPointerDown="{{ pin.down }}" onContextMenu="{{ pin.ctx }}" onClick="{{ pin.click }}" style="min-width:0;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation">
-<div style="position:relative;width:100%;aspect-ratio:1;border-radius:{{ tileRadius }};overflow:hidden;background:var(--surface);border:3px solid {{ pin.ring }};box-shadow:var(--sh-tile, 0 2px 8px rgba(22,24,28,.07));">
+<div style="position:relative;width:100%;aspect-ratio:1;border-radius:{{ tileRadius }};overflow:hidden;background:var(--surface);border:3px solid {{ pin.ring }};box-shadow:var(--sh-tile, 0 2px 8px rgba(28,28,28,.07));">
 <sc-if value="{{ pin.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ pin.img }}" alt="{{ pin.name }}" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;filter:{{ pin.filter }};pointer-events:none"></sc-if>
 <sc-if value="{{ pin.noImg }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4px;text-align:center;background:var(--surface);font-size:{{ soonSize }};line-height:1.2;font-weight:700;color:var(--ink3);filter:{{ pin.filter }}">Image coming soon</div>
 </sc-if>
 <sc-if value="{{ pin.secret }}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;top:{{ badgeInset }};left:{{ badgeInset }};display:inline-flex;align-items:center;gap:3px;padding:{{ secretPad }};border-radius:999px;background:linear-gradient(160deg,#3A3A3A,#1C1C1C);box-shadow:inset 0 0 0 1.5px #d8ad45, 0 2px 5px rgba(22,24,28,.3);color:#f3d98a;font-size:{{ secretSize }};font-weight:800;letter-spacing:.06em;text-transform:uppercase;pointer-events:none"><svg viewBox="0 0 24 24" aria-hidden="true" style="flex:none;width:{{ secretIconPx }};height:{{ secretIconPx }}"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="#f3d98a"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#f3d98a" stroke-width="2.6" stroke-linecap="round"></path></svg>{{ secretLabel }}</div>
+<div style="position:absolute;top:{{ badgeInset }};left:{{ badgeInset }};display:inline-flex;align-items:center;gap:3px;padding:{{ secretPad }};border-radius:999px;background:linear-gradient(160deg,#3A3A3A,#1C1C1C);box-shadow:inset 0 0 0 1.5px #CFAE70, 0 2px 5px rgba(28,28,28,.3);color:#E0C48A;font-size:{{ secretSize }};font-weight:800;letter-spacing:.06em;text-transform:uppercase;pointer-events:none"><svg viewBox="0 0 24 24" aria-hidden="true" style="flex:none;width:{{ secretIconPx }};height:{{ secretIconPx }}"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="#E0C48A"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#E0C48A" stroke-width="2.6" stroke-linecap="round"></path></svg>{{ secretLabel }}</div>
 </sc-if>
 <sc-if value="{{ pin.hasSpare }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;left:{{ badgeInset }};bottom:{{ badgeInset }};padding:{{ sparePad }};border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:{{ spareSize }};font-weight:800;pointer-events:none">{{ pin.spareLabel }}</div>
@@ -731,8 +731,8 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <sc-if value="{{ leadNoHits }}" hint-placeholder-val="{{ false }}"><div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:10px">No member matches “{{ leadQuery }}”.</div></sc-if>
 <div style="display:flex;flex-direction:column;gap:9px">
 <sc-for list="{{ leadRows }}" as="row" hint-placeholder-count="8">
-<div onClick="{{ row.open }}" style="display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:22px;background:{{ row.bg }};border:1.5px solid {{ row.border }};cursor:pointer;box-shadow:var(--sh-row, 0 2px 8px rgba(22,24,28,.05))">
-<sc-if value="{{ row.isTop3 }}" hint-placeholder-val="{{ false }}"><div style="position:relative;width:34px;height:34px;flex:none"><svg viewBox="0 0 100 100" width="34" height="34" aria-hidden="true" style="display:block;filter:drop-shadow(0 2px 3px rgba(22,24,28,.25))"><defs><linearGradient id="{{ row.coin.gid }}-r" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="{{ row.coin.r1 }}"></stop><stop offset=".45" stop-color="{{ row.coin.r2 }}"></stop><stop offset="1" stop-color="{{ row.coin.r3 }}"></stop></linearGradient><linearGradient id="{{ row.coin.gid }}-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#333333"></stop><stop offset="1" stop-color="#161616"></stop></linearGradient></defs><path d="{{ row.coin.shape }}" fill="url(#{{ row.coin.gid }}-r)"></path><circle cx="50" cy="50" r="33" fill="url(#{{ row.coin.gid }}-f)"></circle><circle cx="50" cy="50" r="29" fill="none" stroke="{{ row.coin.r2 }}" stroke-opacity=".7" stroke-width="2"></circle></svg><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:15px;color:{{ row.coin.r1 }}">{{ row.place }}</div></div></sc-if><sc-if value="{{ row.notTop3 }}" hint-placeholder-val="{{ true }}"><div style="width:34px;flex:none;text-align:center;font-family:'Oswald',sans-serif;font-size:14px;color:var(--ink4)">{{ row.place }}</div></sc-if>
+<div onClick="{{ row.open }}" style="display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:22px;background:{{ row.bg }};border:1.5px solid {{ row.border }};cursor:pointer;box-shadow:var(--sh-row, 0 2px 8px rgba(28,28,28,.05))">
+<sc-if value="{{ row.isTop3 }}" hint-placeholder-val="{{ false }}"><div style="position:relative;width:34px;height:34px;flex:none"><svg viewBox="0 0 100 100" width="34" height="34" aria-hidden="true" style="display:block;filter:drop-shadow(0 2px 3px rgba(28,28,28,.25))"><defs><linearGradient id="{{ row.coin.gid }}-r" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="{{ row.coin.r1 }}"></stop><stop offset=".45" stop-color="{{ row.coin.r2 }}"></stop><stop offset="1" stop-color="{{ row.coin.r3 }}"></stop></linearGradient><linearGradient id="{{ row.coin.gid }}-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#333333"></stop><stop offset="1" stop-color="#161616"></stop></linearGradient></defs><path d="{{ row.coin.shape }}" fill="url(#{{ row.coin.gid }}-r)"></path><circle cx="50" cy="50" r="33" fill="url(#{{ row.coin.gid }}-f)"></circle><circle cx="50" cy="50" r="29" fill="none" stroke="{{ row.coin.r2 }}" stroke-opacity=".7" stroke-width="2"></circle></svg><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:15px;color:{{ row.coin.r1 }}">{{ row.place }}</div></div></sc-if><sc-if value="{{ row.notTop3 }}" hint-placeholder-val="{{ true }}"><div style="width:34px;flex:none;text-align:center;font-family:'Oswald',sans-serif;font-size:14px;color:var(--ink4)">{{ row.place }}</div></sc-if>
 <div style="width:40px;height:40px;flex:none;border-radius:999px;overflow:hidden;background:{{ row.avatarBg }};color:{{ row.avatarFg }};display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px"><sc-if value="{{ row.hasFav }}" hint-placeholder-val="{{ false }}"><img src="{{ row.favImg }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ row.noFav }}" hint-placeholder-val="{{ true }}">{{ row.initial }}</sc-if></div>
 <div style="flex:1;min-width:0">
 <div style="display:flex;align-items:center;gap:7px">
@@ -767,7 +767,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </sc-if>
 <div style="display:flex;flex-direction:column;gap:10px">
 <sc-for list="{{ threadList }}" as="th" hint-placeholder-count="3">
-<div onClick="{{ th.open }}" data-g="card" style="display:flex;align-items:center;gap:12px;padding:14px 15px;border-radius:22px;background:var(--card);cursor:pointer;box-shadow:var(--sh-card, 0 2px 8px rgba(22,24,28,.05))">
+<div onClick="{{ th.open }}" data-g="card" style="display:flex;align-items:center;gap:12px;padding:14px 15px;border-radius:22px;background:var(--card);cursor:pointer;box-shadow:var(--sh-card, 0 2px 8px rgba(28,28,28,.05))">
 <div style="width:40px;height:40px;flex:none;border-radius:999px;overflow:hidden;background:var(--blue-tint);color:var(--navy-fg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px"><sc-if value="{{ th.hasAv }}" hint-placeholder-val="{{ false }}"><img src="{{ th.av }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ th.noAv }}" hint-placeholder-val="{{ true }}"><span>{{ th.initial }}</span></sc-if></div>
 <div style="flex:1;min-width:0">
 <div style="display:flex;align-items:baseline;gap:7px">
@@ -808,7 +808,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:0 4px 10px">Sent by you</div>
 <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:22px">
 <sc-for list="{{ outgoing }}" as="sw" hint-placeholder-count="1">
-<div data-g="card" style="background:var(--card);border-radius:22px;padding:15px;box-shadow:var(--sh-card, 0 2px 8px rgba(22,24,28,.05))">
+<div data-g="card" style="background:var(--card);border-radius:22px;padding:15px;box-shadow:var(--sh-card, 0 2px 8px rgba(28,28,28,.05))">
 <div style="display:flex;align-items:center;gap:11px;margin-bottom:11px">
 <div style="width:34px;height:34px;flex:none;border-radius:999px;overflow:hidden;background:var(--gold-tint);color:var(--gold-3);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px"><sc-if value="{{ sw.hasAv }}" hint-placeholder-val="{{ false }}"><img src="{{ sw.av }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ sw.noAv }}" hint-placeholder-val="{{ true }}"><span>{{ sw.initial }}</span></sc-if></div>
 <div style="flex:1;min-width:0;font-size:14px;font-weight:700">{{ sw.name }}</div>
@@ -824,7 +824,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </sc-if>
 <div style="display:flex;flex-direction:column;gap:12px">
 <sc-for list="{{ inboxRows }}" as="req" hint-placeholder-count="3">
-<div data-g="card" style="background:var(--card);border-radius:24px;padding:16px;box-shadow:var(--sh-card, 0 2px 8px rgba(22,24,28,.05))">
+<div data-g="card" style="background:var(--card);border-radius:24px;padding:16px;box-shadow:var(--sh-card, 0 2px 8px rgba(28,28,28,.05))">
 <div style="display:flex;align-items:center;gap:11px;margin-bottom:12px">
 <div style="width:38px;height:38px;flex:none;border-radius:999px;overflow:hidden;background:var(--surface);color:var(--ink2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px"><sc-if value="{{ req.hasAv }}" hint-placeholder-val="{{ false }}"><img src="{{ req.av }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ req.noAv }}" hint-placeholder-val="{{ true }}"><span>{{ req.initial }}</span></sc-if></div>
 <div style="flex:1;min-width:0">
@@ -857,7 +857,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </sc-if>
 
 <sc-if value="{{ onMatches }}" hint-placeholder-val="{{ false }}">
-<div data-g="card" style="background:var(--card);border-radius:24px;padding:16px 16px 12px;margin-bottom:6px;box-shadow:var(--sh-card, 0 2px 8px rgba(22,24,28,.05))">
+<div data-g="card" style="background:var(--card);border-radius:24px;padding:16px 16px 12px;margin-bottom:6px;box-shadow:var(--sh-card, 0 2px 8px rgba(28,28,28,.05))">
 <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">Looking for</div>
 <button onClick="{{ editWants }}" style="border:none;background:none;padding:0;font-family:'Inter',system-ui,sans-serif;font-size:12.5px;font-weight:800;color:var(--gold-deep);cursor:pointer">{{ wantEditLabel }}</button>
@@ -992,11 +992,11 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="flex:1;background:rgba(255,255,255,.1);border-radius:16px;padding:12px 4px;text-align:center"><div style="font-family:'Oswald',sans-serif;font-size:21px;line-height:1">{{ profOwned }}</div><div style="font-size:11.5px;color:rgba(255,255,255,.65);margin-top:5px">Official</div></div>
 <div style="flex:1;background:rgba(255,255,255,.1);border-radius:16px;padding:12px 4px;text-align:center"><div style="font-family:'Oswald',sans-serif;font-size:21px;line-height:1">{{ profSecret }}</div><div style="font-size:11.5px;color:rgba(255,255,255,.65);margin-top:5px">Secret</div></div>
 <div style="flex:1;background:rgba(255,255,255,.1);border-radius:16px;padding:12px 4px;text-align:center"><div style="font-family:'Oswald',sans-serif;font-size:21px;line-height:1">#{{ profPlace }}</div><div style="font-size:11.5px;color:rgba(255,255,255,.65);margin-top:5px">Place</div></div>
-<div onClick="{{ openPoints }}" style="cursor:pointer;flex:1;background:var(--gold);color:var(--on-gold);border-radius:16px;padding:12px 4px;text-align:center"><div style="font-family:'Oswald',sans-serif;font-size:21px;line-height:1">{{ profScore }}</div><div style="font-size:11.5px;color:rgba(22,24,28,.7);margin-top:5px">Points</div></div>
+<div onClick="{{ openPoints }}" style="cursor:pointer;flex:1;background:var(--gold);color:var(--on-gold);border-radius:16px;padding:12px 4px;text-align:center"><div style="font-family:'Oswald',sans-serif;font-size:21px;line-height:1">{{ profScore }}</div><div style="font-size:11.5px;color:rgba(28,28,28,.7);margin-top:5px">Points</div></div>
 </div>
 
 <sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}">
-<div data-g="card" style="background:var(--card);border-radius:26px;padding:18px;margin-bottom:18px;box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05))">
+<div data-g="card" style="background:var(--card);border-radius:26px;padding:18px;margin-bottom:18px;box-shadow:var(--sh-card, 0 2px 10px rgba(28,28,28,.05))">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin-bottom:12px">Edit profile</div>
 <label style="display:block;font-size:12.5px;font-weight:700;color:var(--ink3);margin-bottom:6px">Display name</label>
 <input value="{{ displayName }}" onInput="{{ onName }}" style="width:100%;height:46px;padding:0 16px;font:inherit;font-size:15px;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;outline:none">
@@ -1031,14 +1031,14 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="display:flex;align-items:center;gap:13px;padding:15px 16px;margin-bottom:16px;border-radius:24px;background:var(--panel);color:var(--panel-fg)">
 <div style="width:42px;height:42px;flex:none;border-radius:13px;overflow:hidden;background:var(--panel2)">
 <svg viewBox="0 0 64 64" role="img" aria-label="Vandy Pinboard" style="width:100%;height:100%;display:block">
-<rect width="64" height="64" rx="19" fill="#22262c"></rect>
-<circle cx="24" cy="26" r="12" fill="#d2ab48"></circle>
+<rect width="64" height="64" rx="19" fill="#1C1C1C"></rect>
+<circle cx="24" cy="26" r="12" fill="#CFAE70"></circle>
 <circle cx="24" cy="26" r="6.8" fill="none" stroke="#ffffff" stroke-width="2.6"></circle>
-<circle cx="45" cy="22" r="8.5" fill="#7fa3bf"></circle>
-<circle cx="45" cy="22" r="4.4" fill="none" stroke="#eef6fb" stroke-width="2.1"></circle>
-<circle cx="39" cy="45" r="10" fill="#f4e8cd"></circle>
-<circle cx="39" cy="45" r="5.4" fill="none" stroke="#c19a2e" stroke-width="2.3"></circle>
-<circle cx="17" cy="47" r="6" fill="none" stroke="#7c7568" stroke-width="2.3"></circle>
+<circle cx="45" cy="22" r="8.5" fill="#8C9DAB"></circle>
+<circle cx="45" cy="22" r="4.4" fill="none" stroke="#EDF1F4" stroke-width="2.1"></circle>
+<circle cx="39" cy="45" r="10" fill="#EFEBE3"></circle>
+<circle cx="39" cy="45" r="5.4" fill="none" stroke="#CFAE70" stroke-width="2.3"></circle>
+<circle cx="17" cy="47" r="6" fill="none" stroke="#777777" stroke-width="2.3"></circle>
 </svg>
 </div>
 <div style="flex:1;min-width:0">
@@ -1092,7 +1092,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin:0 -20px;padding-left:20px;padding-right:20px">
 <sc-for list="{{ myWants }}" as="t" hint-placeholder-count="4">
 <div onClick="{{ t.open }}" style="width:76px;flex:none;cursor:pointer">
-<div style="width:76px;height:76px;border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:var(--sh-tile, 0 2px 8px rgba(22,24,28,.08))"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
+<div style="width:76px;height:76px;border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:var(--sh-tile, 0 2px 8px rgba(28,28,28,.08))"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
 </div>
 </sc-for>
 </div>
@@ -1108,7 +1108,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin:0 -20px;padding-left:20px;padding-right:20px">
 <sc-for list="{{ myExtras }}" as="t" hint-placeholder-count="4">
 <div onClick="{{ t.open }}" style="width:76px;flex:none;cursor:pointer">
-<div style="position:relative;width:76px;height:76px;border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:var(--sh-tile, 0 2px 8px rgba(22,24,28,.08))"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ t.multi }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:4px;bottom:4px;padding:1px 6px;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:10.5px;font-weight:800">×{{ t.count }}</div></sc-if></div>
+<div style="position:relative;width:76px;height:76px;border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:var(--sh-tile, 0 2px 8px rgba(28,28,28,.08))"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ t.multi }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:4px;bottom:4px;padding:1px 6px;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:10.5px;font-weight:800">×{{ t.count }}</div></sc-if></div>
 </div>
 </sc-for>
 </div>
@@ -1149,7 +1149,7 @@ Only you see this
 
 <button onClick="{{ shareBoard }}" data-g="glassbtn" style="width:100%;height:46px;margin-top:22px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Inter',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">{{ shareLabel }}</button>
 <button onClick="{{ inviteFriends }}" data-g="glassbtn" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Inter',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">Invite friends to Pinboard</button>
-<div data-g="card" style="margin-top:26px;background:var(--card);border-radius:26px;overflow:hidden;box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05))">
+<div data-g="card" style="margin-top:26px;background:var(--card);border-radius:26px;overflow:hidden;box-shadow:var(--sh-card, 0 2px 10px rgba(28,28,28,.05))">
 <button onClick="{{ toggleSettings }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:16px;border:none;background:transparent;color:var(--ink);font-family:'Inter',system-ui,sans-serif;text-align:left;cursor:pointer">
 <div style="width:36px;height:36px;flex:none;border-radius:999px;background:var(--surface);color:var(--ink2);display:flex;align-items:center;justify-content:center">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
@@ -1164,7 +1164,7 @@ Only you see this
 
 </div>
 
-<div data-vp-tabbar="1" style="position:absolute;left:0;right:0;bottom:0;height:92px;padding:8px max(8px, calc((100% - 640px) / 2)) 0;display:flex;background:var(--bar);backdrop-filter:blur(18px);border-top:1px solid rgba(22,24,28,.08)"><div data-g="tabbub" aria-hidden="true" style="transform:translateX({{ bubbleX }});opacity:{{ bubbleOp }}"></div>
+<div data-vp-tabbar="1" style="position:absolute;left:0;right:0;bottom:0;height:92px;padding:8px max(8px, calc((100% - 640px) / 2)) 0;display:flex;background:var(--bar);backdrop-filter:blur(18px);border-top:1px solid rgba(28,28,28,.08)"><div data-g="tabbub" aria-hidden="true" style="transform:translateX({{ bubbleX }});opacity:{{ bubbleOp }}"></div>
 <button onClick="{{ goCollection }}" data-g="tabbtn" style="flex:1;border:none;background:none;padding:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;color:{{ cColl }}">
 <span data-g="tabpill" style="display:flex;align-items:center;justify-content:center;width:56px;height:30px;border-radius:999px;background:{{ pColl }};transition:background .2s ease"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"></rect></svg></span>
 <span data-g="tablabel" style="font-size:11.5px;font-weight:700">Collection</span>
@@ -1220,7 +1220,7 @@ Only you see this
 <div style="display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:13px;border-top:1px solid rgba(255,255,255,.14)">
 <div style="display:flex;color:rgba(255,255,255,.7)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="4" y="11" width="16" height="10" rx="2.5"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></div>
 <div style="font-size:12.5px;color:rgba(255,255,255,.75);flex:1">Secret pins <strong style="color:#ffffff">{{ detailSecret }}/{{ detailSecretTotal }}</strong></div>
-<div style="font-size:12.5px;color:rgba(255,255,255,.75)"><strong style="color:#f3d98a">{{ detailScore }}</strong> pts</div>
+<div style="font-size:12.5px;color:rgba(255,255,255,.75)"><strong style="color:#E0C48A">{{ detailScore }}</strong> pts</div>
 </div>
 
 </div>
@@ -1253,8 +1253,8 @@ Only you see this
 </div>
 <div onClick="{{ openMemberAwards }}" role="button" aria-label="See all their awards" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 22px;cursor:pointer">
 <sc-for list="{{ detailAwardRecent }}" as="mb" hint-placeholder-count="5"><div style="position:relative;width:100%;max-width:62px;aspect-ratio:1;margin:0 auto">
-<sc-if value="{{ mb.hasArt }}" hint-placeholder-val="{{ false }}"><img src="{{ mb.art }}" alt="" style="position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(22,24,28,.25))"></sc-if>
-<sc-if value="{{ mb.noArt }}" hint-placeholder-val="{{ true }}"><svg viewBox="-3 -3 106 106" width="100%" height="100%" aria-hidden="true" style="display:block;overflow:visible;filter:drop-shadow(0 2px 3px rgba(22,24,28,.28))">
+<sc-if value="{{ mb.hasArt }}" hint-placeholder-val="{{ false }}"><img src="{{ mb.art }}" alt="" style="position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(28,28,28,.25))"></sc-if>
+<sc-if value="{{ mb.noArt }}" hint-placeholder-val="{{ true }}"><svg viewBox="-3 -3 106 106" width="100%" height="100%" aria-hidden="true" style="display:block;overflow:visible;filter:drop-shadow(0 2px 3px rgba(28,28,28,.28))">
 <defs><linearGradient id="{{ mb.mid }}-r" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="{{ mb.r1 }}"></stop><stop offset=".45" stop-color="{{ mb.r2 }}"></stop><stop offset="1" stop-color="{{ mb.r3 }}"></stop></linearGradient><linearGradient id="{{ mb.mid }}-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{ mb.c1 }}"></stop><stop offset="1" stop-color="{{ mb.c2 }}"></stop></linearGradient></defs>
 <path d="{{ mb.shapeD }}" fill="url(#{{ mb.mid }}-r)" transform="translate(50 50) scale(.94) translate(-50 -50)"></path>
 <path d="{{ mb.shapeD }}" fill="url(#{{ mb.mid }}-f)" transform="translate(50 50) scale(.8) translate(-50 -50)"></path>
@@ -1270,7 +1270,7 @@ Only you see this
 <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin:0 -20px;padding-left:20px;padding-right:20px">
 <sc-for list="{{ detailWants }}" as="t" hint-placeholder-count="4">
 <div onClick="{{ t.open }}" style="width:76px;flex:none;cursor:pointer">
-<div style="width:76px;height:76px;border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:var(--sh-tile, 0 2px 8px rgba(22,24,28,.08))"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
+<div style="width:76px;height:76px;border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:var(--sh-tile, 0 2px 8px rgba(28,28,28,.08))"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
 </div>
 </sc-for>
 </div>
@@ -1281,7 +1281,7 @@ Only you see this
 <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin:0 -20px;padding-left:20px;padding-right:20px">
 <sc-for list="{{ detailExtras }}" as="t" hint-placeholder-count="4">
 <div onClick="{{ t.open }}" style="width:76px;flex:none;cursor:pointer">
-<div style="position:relative;width:76px;height:76px;border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:var(--sh-tile, 0 2px 8px rgba(22,24,28,.08))"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ t.multi }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:4px;bottom:4px;padding:1px 6px;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:10.5px;font-weight:800">×{{ t.count }}</div></sc-if></div>
+<div style="position:relative;width:76px;height:76px;border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:var(--sh-tile, 0 2px 8px rgba(28,28,28,.08))"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ t.multi }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:4px;bottom:4px;padding:1px 6px;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:10.5px;font-weight:800">×{{ t.count }}</div></sc-if></div>
 </div>
 </sc-for>
 </div>
@@ -1297,13 +1297,13 @@ Only you see this
 <div style="display:grid;grid-template-columns:{{ gridCols }};gap:{{ gridGap }}">
 <sc-for list="{{ detailTiles }}" as="pin" hint-placeholder-count="12">
 <div onPointerDown="{{ pin.down }}" onContextMenu="{{ pin.ctx }}" onClick="{{ pin.click }}" style="min-width:0;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation">
-<div style="position:relative;width:100%;aspect-ratio:1;border-radius:{{ tileRadius }};overflow:hidden;background:var(--surface);border:3px solid {{ pin.ring }};box-shadow:var(--sh-tile, 0 2px 8px rgba(22,24,28,.07));">
+<div style="position:relative;width:100%;aspect-ratio:1;border-radius:{{ tileRadius }};overflow:hidden;background:var(--surface);border:3px solid {{ pin.ring }};box-shadow:var(--sh-tile, 0 2px 8px rgba(28,28,28,.07));">
 <sc-if value="{{ pin.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ pin.img }}" alt="{{ pin.name }}" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;filter:{{ pin.filter }};pointer-events:none"></sc-if>
 <sc-if value="{{ pin.noImg }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4px;text-align:center;background:var(--surface);font-size:{{ soonSize }};line-height:1.2;font-weight:700;color:var(--ink3);filter:{{ pin.filter }}">Image coming soon</div>
 </sc-if>
 <sc-if value="{{ pin.secret }}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;top:{{ badgeInset }};left:{{ badgeInset }};display:inline-flex;align-items:center;gap:3px;padding:{{ secretPad }};border-radius:999px;background:linear-gradient(160deg,#3A3A3A,#1C1C1C);box-shadow:inset 0 0 0 1.5px #d8ad45, 0 2px 5px rgba(22,24,28,.3);color:#f3d98a;font-size:{{ secretSize }};font-weight:800;letter-spacing:.06em;text-transform:uppercase;pointer-events:none"><svg viewBox="0 0 24 24" aria-hidden="true" style="flex:none;width:{{ secretIconPx }};height:{{ secretIconPx }}"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="#f3d98a"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#f3d98a" stroke-width="2.6" stroke-linecap="round"></path></svg>{{ secretLabel }}</div>
+<div style="position:absolute;top:{{ badgeInset }};left:{{ badgeInset }};display:inline-flex;align-items:center;gap:3px;padding:{{ secretPad }};border-radius:999px;background:linear-gradient(160deg,#3A3A3A,#1C1C1C);box-shadow:inset 0 0 0 1.5px #CFAE70, 0 2px 5px rgba(28,28,28,.3);color:#E0C48A;font-size:{{ secretSize }};font-weight:800;letter-spacing:.06em;text-transform:uppercase;pointer-events:none"><svg viewBox="0 0 24 24" aria-hidden="true" style="flex:none;width:{{ secretIconPx }};height:{{ secretIconPx }}"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="#E0C48A"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#E0C48A" stroke-width="2.6" stroke-linecap="round"></path></svg>{{ secretLabel }}</div>
 </sc-if>
 <sc-if value="{{ pin.hasSpare }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;left:{{ badgeInset }};bottom:{{ badgeInset }};padding:{{ sparePad }};border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:{{ spareSize }};font-weight:800;pointer-events:none">{{ pin.spareLabel }}</div>
@@ -1321,9 +1321,9 @@ Only you see this
 
 <sc-if value="{{ tourOn }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0;z-index:60"></div>
-<div id="vp-tour-spot" aria-hidden="true" style="position:fixed;z-index:60;left:50%;top:50%;width:0;height:0;border-radius:20px;box-shadow:0 0 0 2.5px rgba(193,154,46,0),0 0 0 200vmax rgba(22,24,28,.48);pointer-events:none;transition:left .38s cubic-bezier(.32,.72,0,1),top .38s cubic-bezier(.32,.72,0,1),width .38s cubic-bezier(.32,.72,0,1),height .38s cubic-bezier(.32,.72,0,1),border-radius .38s ease,box-shadow .3s ease"></div>
-<div id="vp-tour-arrow" aria-hidden="true" style="position:fixed;left:0;top:0;z-index:61;width:30px;height:34px;margin-left:-15px;pointer-events:none;opacity:0;transition:opacity .25s ease"><svg viewBox="0 0 30 34" width="30" height="34" style="display:block;overflow:visible;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));animation:vpTourBob 1.1s ease-in-out infinite"><path d="M15 33 L28 17 H20 V3 Q20 1 18 1 H12 Q10 1 10 3 V17 H2 Z" fill="#e6c86a" stroke="#c19a2e" stroke-width="1.5" stroke-linejoin="round"></path></svg></div>
-<div id="vp-tour-card" role="dialog" aria-label="App tour" style="position:fixed;left:14px;right:14px;bottom:calc(160px + env(safe-area-inset-bottom, 0px));z-index:62;max-width:520px;margin:0 auto;background:var(--bg);border-radius:26px;padding:18px 18px 16px;box-shadow:0 10px 36px rgba(22,24,28,.3);transition:top .38s cubic-bezier(.32,.72,0,1),bottom .38s cubic-bezier(.32,.72,0,1)">
+<div id="vp-tour-spot" aria-hidden="true" style="position:fixed;z-index:60;left:50%;top:50%;width:0;height:0;border-radius:20px;box-shadow:0 0 0 2.5px rgba(207,174,112,0),0 0 0 200vmax rgba(28,28,28,.48);pointer-events:none;transition:left .38s cubic-bezier(.32,.72,0,1),top .38s cubic-bezier(.32,.72,0,1),width .38s cubic-bezier(.32,.72,0,1),height .38s cubic-bezier(.32,.72,0,1),border-radius .38s ease,box-shadow .3s ease"></div>
+<div id="vp-tour-arrow" aria-hidden="true" style="position:fixed;left:0;top:0;z-index:61;width:30px;height:34px;margin-left:-15px;pointer-events:none;opacity:0;transition:opacity .25s ease"><svg viewBox="0 0 30 34" width="30" height="34" style="display:block;overflow:visible;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));animation:vpTourBob 1.1s ease-in-out infinite"><path d="M15 33 L28 17 H20 V3 Q20 1 18 1 H12 Q10 1 10 3 V17 H2 Z" fill="#E0C48A" stroke="#CFAE70" stroke-width="1.5" stroke-linejoin="round"></path></svg></div>
+<div id="vp-tour-card" role="dialog" aria-label="App tour" style="position:fixed;left:14px;right:14px;bottom:calc(160px + env(safe-area-inset-bottom, 0px));z-index:62;max-width:520px;margin:0 auto;background:var(--bg);border-radius:26px;padding:18px 18px 16px;box-shadow:0 10px 36px rgba(28,28,28,.3);transition:top .38s cubic-bezier(.32,.72,0,1),bottom .38s cubic-bezier(.32,.72,0,1)">
 <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
 <div style="font-family:'Oswald',sans-serif;font-size:22px;line-height:1.12;text-wrap:pretty">{{ tourTitle }}</div>
 <sc-if value="{{ tourNotLast }}" hint-placeholder-val="{{ true }}"><button onClick="{{ tourSkip }}" style="flex:none;height:30px;padding:0 12px;border:none;border-radius:999px;background:var(--surface);color:var(--ink2);font-family:'Inter',system-ui,sans-serif;font-size:12px;font-weight:800;cursor:pointer">Skip</button></sc-if>
@@ -1340,8 +1340,8 @@ Only you see this
 </sc-if>
 
 <sc-if value="{{ pinOpen }}" hint-placeholder-val="{{ false }}">
-<div onClick="{{ closePin }}" data-g="veil" style="position:absolute;inset:0;background:rgba(22,24,28,.44);animation:vpVeil .3s ease both"></div>
-<div id="vp-pin-sheet" data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;max-height:84%;overflow-y:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 20px 26px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
+<div onClick="{{ closePin }}" data-g="veil" style="position:absolute;inset:0;background:rgba(28,28,28,.44);animation:vpVeil .3s ease both"></div>
+<div id="vp-pin-sheet" data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;max-height:84%;overflow-y:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 20px 26px;box-shadow:0 -8px 32px rgba(28,28,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
 <div style="display:flex;justify-content:center;padding-bottom:12px"><div style="width:42px;height:4.5px;border-radius:999px;background:var(--line)"></div></div>
 <button onClick="{{ pinShare }}" aria-label="Share this pin" data-g="circle" style="position:absolute;top:16px;right:16px;z-index:2;width:38px;height:38px;border:none;border-radius:999px;background:var(--surface);color:var(--ink2);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:{{ pinShareOp }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"></path><path d="M7.5 7.5 12 3l4.5 4.5"></path><path d="M6 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"></path></svg></button>
 <div style="display:flex;gap:16px;margin-bottom:18px">
@@ -1355,7 +1355,7 @@ Only you see this
 <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px">
 <div style="padding:4px 11px;border-radius:999px;background:{{ pinStatusBg }};color:{{ pinStatusFg }};font-size:11.5px;font-weight:800">{{ pinStatusText }}</div>
 <sc-if value="{{ pinSecret }}" hint-placeholder-val="{{ false }}">
-<div style="display:inline-flex;align-items:center;gap:5px;padding:4px 11px 4px 8px;border-radius:999px;background:linear-gradient(160deg,#3A3A3A,#1C1C1C);box-shadow:inset 0 0 0 1.5px #d8ad45;color:#f3d98a;font-size:11.5px;font-weight:800"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" style="flex:none"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="#f3d98a"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#f3d98a" stroke-width="2.6" stroke-linecap="round"></path></svg>Secret</div>
+<div style="display:inline-flex;align-items:center;gap:5px;padding:4px 11px 4px 8px;border-radius:999px;background:linear-gradient(160deg,#3A3A3A,#1C1C1C);box-shadow:inset 0 0 0 1.5px #CFAE70;color:#E0C48A;font-size:11.5px;font-weight:800"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" style="flex:none"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="#E0C48A"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#E0C48A" stroke-width="2.6" stroke-linecap="round"></path></svg>Secret</div>
 </sc-if>
 </div>
 <div style="font-family:'Oswald',sans-serif;font-size:23px;line-height:1.1;text-wrap:pretty">{{ pinName }}</div>
@@ -1437,7 +1437,7 @@ Only you see this
 <button onClick="{{ closePin }}" data-g="glassbtn" style="width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Inter',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Close</button>
 </div>
 <sc-if value="{{ pinZoomed }}" hint-placeholder-val="{{ false }}">
-<div id="vp-pin-zoom" onClick="{{ pinZoomClose }}" role="dialog" aria-label="{{ pinName }}" style="position:fixed;inset:0;z-index:90;background:rgba(8,10,14,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(64px + env(safe-area-inset-top, 0px)) 20px calc(40px + env(safe-area-inset-bottom, 0px));animation:vpVeil .25s ease both">
+<div id="vp-pin-zoom" onClick="{{ pinZoomClose }}" role="dialog" aria-label="{{ pinName }}" style="position:fixed;inset:0;z-index:90;background:rgba(10,10,10,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(64px + env(safe-area-inset-top, 0px)) 20px calc(40px + env(safe-area-inset-bottom, 0px));animation:vpVeil .25s ease both">
 <button onClick="{{ pinZoomClose }}" aria-label="Close" style="position:absolute;top:calc(16px + env(safe-area-inset-top, 0px));right:16px;width:40px;height:40px;border:none;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
 <img src="{{ pinImg }}" alt="{{ pinName }}" style="max-width:min(100%, 560px);max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:20px;filter:{{ pinFilter }};animation:vpZoomIn .32s cubic-bezier(.32,.72,0,1) both">
 <div style="margin-top:18px;font-family:'Oswald',sans-serif;font-size:20px;color:#fff;text-align:center">{{ pinName }}</div>
@@ -1458,7 +1458,7 @@ Only you see this
 <div style="display:flex;flex-direction:column;gap:9px">
 <sc-for list="{{ notifList }}" as="n" hint-placeholder-count="4">
 <div onClick="{{ n.open }}" style="display:flex;gap:12px;align-items:flex-start;padding:14px 15px;border-radius:22px;background:{{ n.bg }};cursor:pointer">
-<div style="width:38px;height:38px;flex:none;border-radius:999px;background:{{ n.iconBg }};color:{{ n.iconFg }};display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:14px"><sc-if value="{{ n.isMsg }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg></sc-if><sc-if value="{{ n.isNews }}" hint-placeholder-val="{{ false }}"><svg viewBox="8 12 48 44" width="26" height="26" style="display:block"><circle cx="24" cy="26" r="12" fill="#d2ab48"></circle><circle cx="24" cy="26" r="6.8" fill="none" stroke="#ffffff" stroke-width="2.6"></circle><circle cx="45" cy="22" r="8.5" fill="#7fa3bf"></circle><circle cx="45" cy="22" r="4.4" fill="none" stroke="#eef6fb" stroke-width="2.1"></circle><circle cx="39" cy="45" r="10" fill="#f4e8cd"></circle><circle cx="39" cy="45" r="5.4" fill="none" stroke="#c19a2e" stroke-width="2.3"></circle><circle cx="17" cy="47" r="6" fill="none" stroke="#8d8778" stroke-width="2.3"></circle></svg></sc-if><sc-if value="{{ n.plainMark }}" hint-placeholder-val="{{ true }}">{{ n.mark }}</sc-if></div>
+<div style="width:38px;height:38px;flex:none;border-radius:999px;background:{{ n.iconBg }};color:{{ n.iconFg }};display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:14px"><sc-if value="{{ n.isMsg }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg></sc-if><sc-if value="{{ n.isNews }}" hint-placeholder-val="{{ false }}"><svg viewBox="8 12 48 44" width="26" height="26" style="display:block"><circle cx="24" cy="26" r="12" fill="#CFAE70"></circle><circle cx="24" cy="26" r="6.8" fill="none" stroke="#ffffff" stroke-width="2.6"></circle><circle cx="45" cy="22" r="8.5" fill="#8C9DAB"></circle><circle cx="45" cy="22" r="4.4" fill="none" stroke="#EDF1F4" stroke-width="2.1"></circle><circle cx="39" cy="45" r="10" fill="#EFEBE3"></circle><circle cx="39" cy="45" r="5.4" fill="none" stroke="#CFAE70" stroke-width="2.3"></circle><circle cx="17" cy="47" r="6" fill="none" stroke="#777777" stroke-width="2.3"></circle></svg></sc-if><sc-if value="{{ n.plainMark }}" hint-placeholder-val="{{ true }}">{{ n.mark }}</sc-if></div>
 <div style="flex:1;min-width:0">
 <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
 <div style="font-size:14px;font-weight:800;line-height:1.3">{{ n.title }}</div>
@@ -1480,8 +1480,8 @@ Only you see this
 </sc-if>
 
 <sc-if value="{{ rateOpen }}" hint-placeholder-val="{{ false }}">
-<div onClick="{{ skipRate }}" style="position:absolute;inset:0;background:rgba(22,24,28,.44);animation:vpVeil .3s ease both;z-index:20"></div>
-<div data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;z-index:21;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 20px 26px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
+<div onClick="{{ skipRate }}" style="position:absolute;inset:0;background:rgba(28,28,28,.44);animation:vpVeil .3s ease both;z-index:20"></div>
+<div data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;z-index:21;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 20px 26px;box-shadow:0 -8px 32px rgba(28,28,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
 <div style="display:flex;justify-content:center;padding-bottom:14px"><div style="width:42px;height:4.5px;border-radius:999px;background:var(--line)"></div></div>
 <div style="font-family:'Oswald',sans-serif;font-size:22px;line-height:1.12;margin-bottom:6px">How did the swap with {{ rateName }} go?</div>
 <div style="font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:16px;text-wrap:pretty">Only club moderators see this. {{ rateName }} is never told what you picked.</div>
@@ -1510,7 +1510,7 @@ Only you see this
 <p style="margin:0 0 20px;font-size:13.5px;line-height:1.5;color:var(--ink2)">Add a drop to your calendar for a reminder.</p>
 <div style="display:flex;flex-direction:column;gap:12px">
 <sc-for list="{{ dropRows }}" as="d" hint-placeholder-count="6">
-<div data-g="card" style="background:var(--card);border-radius:24px;padding:16px;box-shadow:var(--sh-card, 0 2px 8px rgba(22,24,28,.05))">
+<div data-g="card" style="background:var(--card);border-radius:24px;padding:16px;box-shadow:var(--sh-card, 0 2px 8px rgba(28,28,28,.05))">
 <div style="display:flex;gap:13px;margin-bottom:13px">
 <div style="width:62px;height:62px;flex:none;border-radius:16px;overflow:hidden;background:var(--surface)">
 <sc-if value="{{ d.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ d.img }}" alt="{{ d.pinName }}" style="width:100%;height:100%;object-fit:cover;display:block;filter:{{ d.filter }}"></sc-if>
@@ -1522,7 +1522,7 @@ Only you see this
 </div>
 </div>
 <div style="display:flex;align-items:flex-start;gap:8px;padding:11px 13px;border-radius:16px;background:var(--surface2);margin-bottom:12px">
-<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7a6110" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#946E24" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
 <div style="flex:1;min-width:0">
 <div style="font-size:12.5px;font-weight:700;line-height:1.35">{{ d.place }}</div>
 <div style="font-size:12.5px;color:var(--ink4);margin-top:2px">{{ d.note }}</div>
@@ -1539,7 +1539,7 @@ Only you see this
 
 <sc-if value="{{ swapOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:8;background:var(--bg);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:56px max(20px, calc((100% - 700px) / 2)) 24px;animation:vpPanel .38s cubic-bezier(.32,.72,0,1) both">
-<button onClick="{{ closeSwap }}" data-g="back" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(22,24,28,.08),0 4px 14px rgba(22,24,28,.08);border:1px solid var(--line2);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Cancel</button>
+<button onClick="{{ closeSwap }}" data-g="back" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(28,28,28,.08),0 4px 14px rgba(28,28,28,.08);border:1px solid var(--line2);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Cancel</button>
 <div style="font-family:'Oswald',sans-serif;font-size:26px;line-height:1.05;margin-bottom:12px">{{ swapTitle }}</div>
 <div style="display:flex;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:14px">
 <button onClick="{{ swapModeSwap }}" style="flex:1;height:38px;border:none;border-radius:999px;background:{{ swapTabSwapBg }};color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer;box-shadow:{{ swapTabSwapSh }}">Swap</button>
@@ -1625,8 +1625,8 @@ Only you see this
 </div>
 
 <sc-if value="{{ safetyOpen }}" hint-placeholder-val="{{ false }}">
-<div onClick="{{ closeSafety }}" style="position:absolute;inset:0;background:rgba(22,24,28,.44);animation:vpVeil .3s ease both"></div>
-<div data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 20px 26px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
+<div onClick="{{ closeSafety }}" style="position:absolute;inset:0;background:rgba(28,28,28,.44);animation:vpVeil .3s ease both"></div>
+<div data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 20px 26px;box-shadow:0 -8px 32px rgba(28,28,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
 <div style="display:flex;justify-content:center;padding-bottom:14px"><div style="width:42px;height:4.5px;border-radius:999px;background:var(--line)"></div></div>
 
 <sc-if value="{{ safetyMenu }}" hint-placeholder-val="{{ true }}">
@@ -1675,7 +1675,7 @@ Only you see this
 
 <sc-if value="{{ subjPickOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:8;background:var(--bg);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:56px max(20px, calc((100% - 700px) / 2)) 30px;animation:vpPanel .38s cubic-bezier(.32,.72,0,1) both">
-<button onClick="{{ closeSubjPick }}" data-g="back" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(22,24,28,.08),0 4px 14px rgba(22,24,28,.08);border:1px solid var(--line2);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Chat</button>
+<button onClick="{{ closeSubjPick }}" data-g="back" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(28,28,28,.08),0 4px 14px rgba(28,28,28,.08);border:1px solid var(--line2);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Chat</button>
 <div style="font-family:'Oswald',sans-serif;font-size:26px;line-height:1.05;margin-bottom:6px">What pin is this about?</div>
 <p style="margin:0 0 14px;font-size:13px;line-height:1.5;color:var(--ink2)">Shown at the top of the chat.</p>
 <input value="{{ subjQuery }}" onInput="{{ onSubjQuery }}" placeholder="Search pins" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:100%;height:44px;box-sizing:border-box;padding:0 18px;margin-bottom:12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:16px;outline:none">
@@ -1697,14 +1697,14 @@ Only you see this
 
 <sc-if value="{{ settingsOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:8;background:var(--bg);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:56px max(20px, calc((100% - 700px) / 2)) 40px;box-sizing:border-box;animation:vpPanel .38s cubic-bezier(.32,.72,0,1) both">
-<button onClick="{{ setBack }}" data-g="back" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(22,24,28,.08),0 4px 14px rgba(22,24,28,.08);border:1px solid var(--line2);font-family:'Inter',system-ui,sans-serif;font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">{{ setBackLabel }}</button>
+<button onClick="{{ setBack }}" data-g="back" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(28,28,28,.08),0 4px 14px rgba(28,28,28,.08);border:1px solid var(--line2);font-family:'Inter',system-ui,sans-serif;font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">{{ setBackLabel }}</button>
 <sc-if value="{{ setOnMenu }}" hint-placeholder-val="{{ true }}"><div style="font-family:'Oswald',sans-serif;font-size:30px;line-height:1.05;margin-bottom:16px">Settings</div></sc-if>
 <sc-if value="{{ setOnMenu }}" hint-placeholder-val="{{ true }}">
 <sc-for list="{{ setGroups }}" as="g" hint-placeholder-count="3">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:4px 2px 9px">{{ g.title }}</div>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:18px">
 <sc-for list="{{ g.items }}" as="t" hint-placeholder-count="3">
-<button onClick="{{ t.pick }}" data-g="card" style="display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:96px;padding:13px 12px;border:none;border-radius:20px;background:var(--card);box-shadow:var(--sh-card, 0 2px 8px rgba(22,24,28,.05));font-family:'Inter',system-ui,sans-serif;color:var(--ink);text-align:left;cursor:pointer">
+<button onClick="{{ t.pick }}" data-g="card" style="display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:96px;padding:13px 12px;border:none;border-radius:20px;background:var(--card);box-shadow:var(--sh-card, 0 2px 8px rgba(28,28,28,.05));font-family:'Inter',system-ui,sans-serif;color:var(--ink);text-align:left;cursor:pointer">
 <span style="width:36px;height:36px;border-radius:11px;background:{{ t.iconBg }};color:{{ t.iconFg }};display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ t.iconD }}"></path></svg></span>
 <span style="display:block;font-size:13.5px;font-weight:800;line-height:1.2;overflow-wrap:anywhere">{{ t.label }}</span>
 </button>
@@ -1714,7 +1714,7 @@ Only you see this
 </sc-if>
 <sc-if value="{{ setInSec }}" hint-placeholder-val="{{ false }}">
 <div style="font-family:'Oswald',sans-serif;font-size:22px;line-height:1.1;margin-bottom:14px">{{ setSecTitle }}</div>
-<div data-g="card" style="background:var(--card);border-radius:26px;overflow:hidden;box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05));padding:10px 0 2px">
+<div data-g="card" style="background:var(--card);border-radius:26px;overflow:hidden;box-shadow:var(--sh-card, 0 2px 10px rgba(28,28,28,.05));padding:10px 0 2px">
 <sc-if value="{{ notifPrefsLive }}" hint-placeholder-val="{{ false }}">
 <sc-if value="{{ sec_notifs.open }}" hint-placeholder-val="{{ false }}">
 <div style="margin:2px 12px 12px;padding:4px 14px 14px;border-radius:18px;background:var(--bg);animation:vpFade .22s cubic-bezier(.2,.8,.3,1) both">
@@ -1725,7 +1725,7 @@ Only you see this
 <div style="font-size:12px;line-height:1.35;color:var(--ink3);margin-top:1px">{{ p.sub }}</div>
 </div>
 <div style="width:46px;height:28px;flex:none;border-radius:999px;background:{{ p.track }};padding:3px;box-sizing:border-box;display:flex;justify-content:{{ p.align }};transition:background-color .18s ease">
-<div style="width:22px;height:22px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(22,24,28,.25)"></div>
+<div style="width:22px;height:22px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(28,28,28,.25)"></div>
 </div>
 </div>
 </sc-for>
@@ -1736,7 +1736,7 @@ Only you see this
 <div style="margin:2px 12px 12px;padding:4px 14px 6px;border-radius:18px;background:var(--bg)">
 <div onClick="{{ toggleSfx }}" role="switch" aria-checked="{{ sfxOnAttr }}" style="display:flex;align-items:center;gap:12px;padding:11px 0;cursor:pointer">
 <div style="flex:1;min-width:0"><div style="font-size:13.5px;font-weight:700">Sound effects</div><div style="font-size:12px;line-height:1.35;color:var(--ink3);margin-top:1px">Awards, new notifications, adding pins</div></div>
-<div style="width:46px;height:28px;flex:none;border-radius:999px;background:{{ sfxTrack }};padding:3px;box-sizing:border-box;display:flex;justify-content:{{ sfxAlign }};transition:background-color .18s ease"><div style="width:22px;height:22px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(22,24,28,.25)"></div></div>
+<div style="width:46px;height:28px;flex:none;border-radius:999px;background:{{ sfxTrack }};padding:3px;box-sizing:border-box;display:flex;justify-content:{{ sfxAlign }};transition:background-color .18s ease"><div style="width:22px;height:22px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(28,28,28,.25)"></div></div>
 </div>
 </div>
 </sc-if>
@@ -1896,8 +1896,8 @@ Only you see this
 
 <sc-if value="{{ awardSheet }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0;z-index:40">
-<div onClick="{{ closeAward }}" data-g="veil" style="position:absolute;inset:0;background:rgba(22,24,28,.44);animation:vpVeil .3s ease both"></div>
-<div id="vp-award-sheet" data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 24px 30px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both;display:flex;flex-direction:column;align-items:center;text-align:center">
+<div onClick="{{ closeAward }}" data-g="veil" style="position:absolute;inset:0;background:rgba(28,28,28,.44);animation:vpVeil .3s ease both"></div>
+<div id="vp-award-sheet" data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 24px 30px;box-shadow:0 -8px 32px rgba(28,28,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both;display:flex;flex-direction:column;align-items:center;text-align:center">
 <div style="width:42px;height:4.5px;border-radius:999px;background:var(--line);margin-bottom:18px"></div>
 <div style="position:relative;width:150px;height:150px;flex:none">
 <sc-if value="{{ ad.hasArt }}" hint-placeholder-val="{{ false }}"><img src="{{ ad.art }}" alt="" style="position:absolute;inset:13%;width:74%;height:74%;object-fit:contain;filter:{{ ad.artFilter }}"><svg viewBox="-8 -8 116 116" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none"><circle cx="50" cy="50" r="55" fill="none" stroke="{{ ad.ringBg }}" stroke-width="3" opacity="{{ ad.ringBgOp }}"></circle><circle cx="50" cy="50" r="55" fill="none" stroke="{{ ad.ringColor }}" stroke-width="3" stroke-linecap="round" stroke-dasharray="{{ ad.ringDash }}" opacity="{{ ad.ringOp }}" transform="rotate(-90 50 50)"></circle></svg></sc-if>
@@ -1923,7 +1923,7 @@ Only you see this
 <div style="font-family:'Oswald',sans-serif;font-size:27px;line-height:1.1;margin-top:4px">{{ ad.name }}</div>
 <div style="font-size:14.5px;line-height:1.45;color:var(--ink2);margin-top:6px;max-width:300px">{{ ad.req }}</div>
 <sc-if value="{{ adHasList }}" hint-placeholder-val="{{ false }}"><div style="width:100%;max-width:300px;margin-top:16px;text-align:left"><div style="font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">{{ adListTitle }}</div><div style="display:flex;flex-direction:column;gap:7px">
-<sc-for list="{{ adList }}" as="li" hint-placeholder-count="4"><div style="display:flex;align-items:center;gap:10px"><div style="width:22px;height:22px;flex:none;border-radius:999px;border:1.5px solid {{ li.dotBorder }};background:{{ li.dotBg }};color:#16181c;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;box-sizing:border-box">{{ li.mark }}</div><sc-if value="{{ li.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ li.img }}" alt="" style="width:30px;height:30px;flex:none;border-radius:8px;object-fit:cover"></sc-if><div style="font-size:14px;font-weight:700;line-height:1.25;color:{{ li.fg }};min-width:0">{{ li.label }}</div></div></sc-for>
+<sc-for list="{{ adList }}" as="li" hint-placeholder-count="4"><div style="display:flex;align-items:center;gap:10px"><div style="width:22px;height:22px;flex:none;border-radius:999px;border:1.5px solid {{ li.dotBorder }};background:{{ li.dotBg }};color:#1C1C1C;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;box-sizing:border-box">{{ li.mark }}</div><sc-if value="{{ li.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ li.img }}" alt="" style="width:30px;height:30px;flex:none;border-radius:8px;object-fit:cover"></sc-if><div style="font-size:14px;font-weight:700;line-height:1.25;color:{{ li.fg }};min-width:0">{{ li.label }}</div></div></sc-for>
 </div></div></sc-if>
 <sc-if value="{{ adLocked }}" hint-placeholder-val="{{ true }}"><div style="width:100%;max-width:300px;margin-top:16px"><div style="height:8px;border-radius:999px;background:var(--surface4);overflow:hidden"><div style="height:100%;border-radius:999px;background:{{ ad.ringColor }};width:{{ adProgW }}"></div></div><div style="font-size:13px;font-weight:800;color:var(--ink3);margin-top:7px">{{ ad.status }}</div></div></sc-if>
 <sc-if value="{{ adEarned }}" hint-placeholder-val="{{ false }}"><div style="margin-top:16px;padding:6px 14px;border-radius:999px;background:{{ ad.ringColor }};color:#ffffff;font-size:13px;font-weight:800">Earned</div></sc-if>
@@ -1935,14 +1935,14 @@ Only you see this
 
 <sc-if value="{{ memberAwardsOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0;z-index:40">
-<div onClick="{{ closeMemberAwards }}" data-g="veil" style="position:absolute;inset:0;background:rgba(22,24,28,.44);animation:vpVeil .3s ease both"></div>
-<div data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;max-height:84%;overflow-y:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 22px 28px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
+<div onClick="{{ closeMemberAwards }}" data-g="veil" style="position:absolute;inset:0;background:rgba(28,28,28,.44);animation:vpVeil .3s ease both"></div>
+<div data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;max-height:84%;overflow-y:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 22px 28px;box-shadow:0 -8px 32px rgba(28,28,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
 <div style="width:42px;height:4.5px;border-radius:999px;background:var(--line);margin:0 auto 18px"></div>
 <div style="font-family:'Oswald',sans-serif;font-size:24px;line-height:1.1;margin-bottom:18px">{{ memberAwardsTitle }}</div>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px 8px">
 <sc-for list="{{ detailAwardAll }}" as="mb" hint-placeholder-count="6"><div style="display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0"><div style="position:relative;width:78px;height:78px;flex:none">
-<sc-if value="{{ mb.hasArt }}" hint-placeholder-val="{{ false }}"><img src="{{ mb.art }}" alt="" style="position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(22,24,28,.25))"></sc-if>
-<sc-if value="{{ mb.noArt }}" hint-placeholder-val="{{ true }}"><svg viewBox="-3 -3 106 106" width="78" height="78" aria-hidden="true" style="display:block;overflow:visible;filter:drop-shadow(0 2px 3px rgba(22,24,28,.28))">
+<sc-if value="{{ mb.hasArt }}" hint-placeholder-val="{{ false }}"><img src="{{ mb.art }}" alt="" style="position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(28,28,28,.25))"></sc-if>
+<sc-if value="{{ mb.noArt }}" hint-placeholder-val="{{ true }}"><svg viewBox="-3 -3 106 106" width="78" height="78" aria-hidden="true" style="display:block;overflow:visible;filter:drop-shadow(0 2px 3px rgba(28,28,28,.28))">
 <defs><linearGradient id="{{ mb.mid }}-r" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="{{ mb.r1 }}"></stop><stop offset=".45" stop-color="{{ mb.r2 }}"></stop><stop offset="1" stop-color="{{ mb.r3 }}"></stop></linearGradient><linearGradient id="{{ mb.mid }}-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{ mb.c1 }}"></stop><stop offset="1" stop-color="{{ mb.c2 }}"></stop></linearGradient><clipPath id="{{ mb.mid }}-c"><path d="{{ mb.shapeD }}" transform="translate(50 50) scale(.8) translate(-50 -50)"></path></clipPath></defs>
 <path d="{{ mb.shapeD }}" fill="url(#{{ mb.mid }}-r)" transform="translate(50 50) scale(.94) translate(-50 -50)"></path>
 <path d="{{ mb.shapeD }}" fill="url(#{{ mb.mid }}-f)" transform="translate(50 50) scale(.8) translate(-50 -50)"></path>
@@ -1960,11 +1960,11 @@ Only you see this
 
 <sc-if value="{{ ddOn }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0;z-index:44">
-<div onClick="{{ closeDropDetail }}" data-g="veil" style="position:absolute;inset:0;background:rgba(22,24,28,.44);animation:vpVeil .3s ease both"></div>
-<div data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;max-height:90%;overflow-y:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 24px 30px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
+<div onClick="{{ closeDropDetail }}" data-g="veil" style="position:absolute;inset:0;background:rgba(28,28,28,.44);animation:vpVeil .3s ease both"></div>
+<div data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;max-height:90%;overflow-y:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 24px 30px;box-shadow:0 -8px 32px rgba(28,28,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
 <div style="width:42px;height:4.5px;border-radius:999px;background:var(--line);margin:0 auto 18px"></div>
 <div style="display:flex;gap:14px;align-items:center;margin-bottom:16px">
-<div style="width:86px;height:86px;flex:none;border-radius:999px;overflow:hidden;border:3px solid #f3d98a;background:var(--surface)"><sc-if value="{{ ddHasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ ddImg }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
+<div style="width:86px;height:86px;flex:none;border-radius:999px;overflow:hidden;border:3px solid #E0C48A;background:var(--surface)"><sc-if value="{{ ddHasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ ddImg }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
 <div style="flex:1;min-width:0">
 <div style="font-size:10.5px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep)">{{ ddTag }}</div>
 <div style="font-family:'Oswald',sans-serif;font-size:24px;line-height:1.1;margin-top:3px;overflow-wrap:anywhere">{{ ddName }}</div>
@@ -1992,8 +1992,8 @@ Only you see this
 
 <sc-if value="{{ nvOn }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0;z-index:45">
-<div onClick="{{ closeNotifView }}" data-g="veil" style="position:absolute;inset:0;background:rgba(22,24,28,.44);animation:vpVeil .3s ease both"></div>
-<div data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;max-height:88%;overflow-y:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 24px 30px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
+<div onClick="{{ closeNotifView }}" data-g="veil" style="position:absolute;inset:0;background:rgba(28,28,28,.44);animation:vpVeil .3s ease both"></div>
+<div data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;max-height:88%;overflow-y:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 24px 30px;box-shadow:0 -8px 32px rgba(28,28,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
 <div style="width:42px;height:4.5px;border-radius:999px;background:var(--line);margin:0 auto 18px"></div>
 <div style="font-size:12px;font-weight:700;color:var(--ink4);margin-bottom:6px">{{ nvWhen }}</div>
 <div style="font-family:'Oswald',sans-serif;font-size:26px;line-height:1.1;margin-bottom:14px;text-wrap:pretty">{{ nvTitle }}</div>
@@ -2008,13 +2008,13 @@ Only you see this
 
 <sc-if value="{{ medalSheetOn }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0;z-index:41">
-<div onClick="{{ closeMedals }}" data-g="veil" style="position:absolute;inset:0;background:rgba(22,24,28,.44);animation:vpVeil .3s ease both"></div>
-<div data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;max-height:80%;overflow-y:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 24px 30px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
+<div onClick="{{ closeMedals }}" data-g="veil" style="position:absolute;inset:0;background:rgba(28,28,28,.44);animation:vpVeil .3s ease both"></div>
+<div data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;max-height:80%;overflow-y:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 24px 30px;box-shadow:0 -8px 32px rgba(28,28,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
 <div style="width:42px;height:4.5px;border-radius:999px;background:var(--line);margin:0 auto 18px"></div>
 <div style="font-family:'Oswald',sans-serif;font-size:25px;line-height:1.1">{{ medalTitle }}</div>
 <div style="font-size:13px;color:var(--ink3);margin:5px 0 14px">Top 3 season finishes</div>
 <div data-g="card" style="background:var(--card);border-radius:20px;padding:4px 16px;margin-bottom:18px">
-<sc-for list="{{ medalList }}" as="md" hint-placeholder-count="2"><div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line2)"><span style="width:30px;height:30px;flex:none;border-radius:999px;background:{{ md.bg }};color:{{ md.fg }};font-family:'Oswald',sans-serif;font-size:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 4px rgba(22,24,28,.25)">{{ md.n }}</span><div style="flex:1;font-size:14.5px;font-weight:700">{{ md.place }}</div><div style="font-size:13px;color:var(--ink3)">{{ md.season }}</div></div></sc-for>
+<sc-for list="{{ medalList }}" as="md" hint-placeholder-count="2"><div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line2)"><span style="width:30px;height:30px;flex:none;border-radius:999px;background:{{ md.bg }};color:{{ md.fg }};font-family:'Oswald',sans-serif;font-size:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 4px rgba(28,28,28,.25)">{{ md.n }}</span><div style="flex:1;font-size:14.5px;font-weight:700">{{ md.place }}</div><div style="font-size:13px;color:var(--ink3)">{{ md.season }}</div></div></sc-for>
 </div>
 <button onClick="{{ closeMedals }}" data-g="glassbtn" style="width:100%;height:48px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Inter',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Close</button>
 </div>
@@ -2023,13 +2023,13 @@ Only you see this
 
 <sc-if value="{{ pointsSheet }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0;z-index:40">
-<div onClick="{{ closePoints }}" data-g="veil" style="position:absolute;inset:0;background:rgba(22,24,28,.44);animation:vpVeil .3s ease both"></div>
-<div id="vp-points-sheet" data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;max-height:88%;overflow-y:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 24px 30px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
+<div onClick="{{ closePoints }}" data-g="veil" style="position:absolute;inset:0;background:rgba(28,28,28,.44);animation:vpVeil .3s ease both"></div>
+<div id="vp-points-sheet" data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;max-height:88%;overflow-y:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 24px 30px;box-shadow:0 -8px 32px rgba(28,28,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
 <div style="width:42px;height:4.5px;border-radius:999px;background:var(--line);margin:0 auto 18px"></div>
 <div style="font-family:'Oswald',sans-serif;font-size:27px;line-height:1.1">How points work</div>
 <div style="font-size:13px;color:var(--ink3);margin-top:5px">{{ ptsSub }}</div>
 <div style="display:flex;gap:10px;margin:16px 0 20px">
-<div style="flex:1;background:var(--gold);color:var(--on-gold);border-radius:18px;padding:12px;text-align:center"><div style="font-family:'Oswald',sans-serif;font-size:24px;line-height:1">{{ ptsTotal }}</div><div style="font-size:12px;margin-top:4px;color:rgba(22,24,28,.7)">Your points</div></div>
+<div style="flex:1;background:var(--gold);color:var(--on-gold);border-radius:18px;padding:12px;text-align:center"><div style="font-family:'Oswald',sans-serif;font-size:24px;line-height:1">{{ ptsTotal }}</div><div style="font-size:12px;margin-top:4px;color:rgba(28,28,28,.7)">Your points</div></div>
 <div style="flex:1;background:var(--surface);border-radius:18px;padding:12px;text-align:center"><div style="font-family:'Oswald',sans-serif;font-size:24px;line-height:1">{{ ptsPins }}</div><div style="font-size:12px;margin-top:4px;color:var(--ink3)">from pins</div></div>
 <div style="flex:1;background:var(--blue-tint2);border-radius:18px;padding:12px;text-align:center"><div style="font-family:'Oswald',sans-serif;font-size:24px;line-height:1;color:var(--navy-fg)">{{ ptsTrade }}</div><div style="font-size:12px;margin-top:4px;color:var(--ink3)">from trading</div></div>
 </div>
@@ -2059,8 +2059,8 @@ Only you see this
 
 <sc-if value="{{ revealOn }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0;z-index:61;display:flex;flex-direction:column;align-items:center;padding:max(64px, calc(env(safe-area-inset-top) + 40px)) 26px max(28px, calc(env(safe-area-inset-bottom) + 18px));text-align:center;color:#ffffff;overflow:hidden;background:radial-gradient(120% 80% at 50% 30%, #3A3A3A 0%, #1C1C1C 70%);animation:vpVeil .35s ease both">
-<div aria-hidden="true" style="position:absolute;left:50%;top:200px;width:440px;height:440px;margin:-220px 0 0 -220px;border-radius:50%;background:repeating-conic-gradient(from 0deg, rgba(243,217,138,.16) 0deg 9deg, transparent 9deg 24deg);-webkit-mask:radial-gradient(circle, #000 25%, transparent 68%);mask:radial-gradient(circle, #000 25%, transparent 68%);animation:vpSpin 18s linear infinite"></div>
-<div style="position:relative;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#f3d98a;animation:vpRise .5s .1s ease both">{{ revealTag }}</div>
+<div aria-hidden="true" style="position:absolute;left:50%;top:200px;width:440px;height:440px;margin:-220px 0 0 -220px;border-radius:50%;background:repeating-conic-gradient(from 0deg, rgba(224,196,138,.16) 0deg 9deg, transparent 9deg 24deg);-webkit-mask:radial-gradient(circle, #000 25%, transparent 68%);mask:radial-gradient(circle, #000 25%, transparent 68%);animation:vpSpin 18s linear infinite"></div>
+<div style="position:relative;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#E0C48A;animation:vpRise .5s .1s ease both">{{ revealTag }}</div>
 <div style="position:relative;font-family:'Oswald',sans-serif;font-size:50px;line-height:.98;margin-top:12px;animation:vpPop .7s .15s cubic-bezier(.2,1.4,.4,1) both">{{ revealName1 }}<br>{{ revealName2 }}</div>
 <div style="position:relative;font-size:13.5px;color:rgba(255,255,255,.72);margin-top:12px;animation:vpRise .5s .35s ease both">{{ revealDates }}</div>
 <sc-if value="{{ revealHasLast }}" hint-placeholder-val="{{ false }}">
@@ -2072,16 +2072,16 @@ Only you see this
 </sc-if>
 <div style="position:relative;width:100%;max-width:420px;margin-top:10px;padding:14px 16px;border-radius:20px;background:rgba(255,255,255,.08);text-align:left;animation:vpRise .5s .55s ease both">
 <div style="font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)">This season</div>
-<sc-for list="{{ revealBits }}" as="rb" hint-placeholder-count="3"><div style="display:flex;gap:8px;font-size:13.5px;line-height:1.45;margin-top:6px"><span style="color:#f3d98a">•</span><span>{{ rb.text }}</span></div></sc-for>
+<sc-for list="{{ revealBits }}" as="rb" hint-placeholder-count="3"><div style="display:flex;gap:8px;font-size:13.5px;line-height:1.45;margin-top:6px"><span style="color:#E0C48A">•</span><span>{{ rb.text }}</span></div></sc-for>
 </div>
-<button onClick="{{ closeReveal }}" style="position:relative;margin-top:auto;width:100%;max-width:420px;height:52px;border:none;border-radius:999px;background:linear-gradient(180deg,#f3d98a,#c19a2e);color:#16181c;font-family:'Inter',system-ui,sans-serif;font-size:15.5px;font-weight:800;cursor:pointer;animation:vpRise .5s .65s ease both">Let's go</button>
+<button onClick="{{ closeReveal }}" style="position:relative;margin-top:auto;width:100%;max-width:420px;height:52px;border:none;border-radius:999px;background:linear-gradient(180deg,#E0C48A,#CFAE70);color:#1C1C1C;font-family:'Inter',system-ui,sans-serif;font-size:15.5px;font-weight:800;cursor:pointer;animation:vpRise .5s .65s ease both">Let's go</button>
 </div>
 </sc-if>
 
 <sc-if value="{{ celebrateOn }}" hint-placeholder-val="{{ false }}">
-<div onClick="{{ closeCelebrate }}" style="position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;text-align:center;background:radial-gradient(120% 80% at 50% 40%, rgba(35,56,74,.92), rgba(12,18,24,.97));color:#ffffff;animation:vpVeil .3s ease both">
+<div onClick="{{ closeCelebrate }}" style="position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;text-align:center;background:radial-gradient(120% 80% at 50% 40%, rgba(28,28,28,.92), rgba(10,10,10,.97));color:#ffffff;animation:vpVeil .3s ease both">
 <div style="position:relative;display:flex;align-items:center;justify-content:center;width:300px;height:300px">
-<div aria-hidden="true" style="position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg, rgba(243,217,138,.16) 0deg 9deg, transparent 9deg 24deg);-webkit-mask:radial-gradient(circle, #000 30%, transparent 70%);mask:radial-gradient(circle, #000 30%, transparent 70%);animation:vpSpin 14s linear infinite"></div>
+<div aria-hidden="true" style="position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg, rgba(224,196,138,.16) 0deg 9deg, transparent 9deg 24deg);-webkit-mask:radial-gradient(circle, #000 30%, transparent 70%);mask:radial-gradient(circle, #000 30%, transparent 70%);animation:vpSpin 14s linear infinite"></div>
 <div style="animation:vpPop .7s cubic-bezier(.2,1.4,.4,1) both">
 <div style="position:relative;width:190px;height:190px;flex:none">
 <sc-if value="{{ cb.hasArt }}" hint-placeholder-val="{{ false }}"><img src="{{ cb.art }}" alt="" style="position:absolute;inset:13%;width:74%;height:74%;object-fit:contain;filter:{{ cb.artFilter }}"><svg viewBox="-8 -8 116 116" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none"><circle cx="50" cy="50" r="55" fill="none" stroke="{{ cb.ringBg }}" stroke-width="3" opacity="{{ cb.ringBgOp }}"></circle><circle cx="50" cy="50" r="55" fill="none" stroke="{{ cb.ringColor }}" stroke-width="3" stroke-linecap="round" stroke-dasharray="{{ cb.ringDash }}" opacity="{{ cb.ringOp }}" transform="rotate(-90 50 50)"></circle></svg></sc-if>
@@ -2106,16 +2106,16 @@ Only you see this
 </div>
 </div>
 </div>
-<div style="font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#f3d98a;margin-top:6px;animation:vpRise .5s .35s ease both">Award earned</div>
+<div style="font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#E0C48A;margin-top:6px;animation:vpRise .5s .35s ease both">Award earned</div>
 <div style="font-family:'Oswald',sans-serif;font-size:34px;line-height:1.08;margin-top:8px;animation:vpRise .5s .45s ease both">{{ cb.name }}</div>
 <div style="font-size:15px;line-height:1.45;color:rgba(255,255,255,.75);margin-top:8px;max-width:300px;animation:vpRise .5s .55s ease both">{{ cb.req }}</div>
-<button onClick="{{ viewCelebrate }}" style="margin-top:28px;height:50px;padding:0 34px;border:none;border-radius:999px;background:linear-gradient(180deg,#f3d98a,#c19a2e);color:#16181c;font-family:'Inter',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 8px 22px rgba(193,154,46,.35);animation:vpRise .5s .65s ease both">Nice!</button>
+<button onClick="{{ viewCelebrate }}" style="margin-top:28px;height:50px;padding:0 34px;border:none;border-radius:999px;background:linear-gradient(180deg,#E0C48A,#CFAE70);color:#1C1C1C;font-family:'Inter',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 8px 22px rgba(207,174,112,.35);animation:vpRise .5s .65s ease both">Nice!</button>
 </div>
 </sc-if>
 
 <sc-if value="{{ pickerOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:8;background:var(--bg);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:56px max(20px, calc((100% - 700px) / 2)) 24px;animation:vpPanel .38s cubic-bezier(.32,.72,0,1) both">
-<button onClick="{{ closePicker }}" data-g="back" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(22,24,28,.08),0 4px 14px rgba(22,24,28,.08);border:1px solid var(--line2);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Profile</button>
+<button onClick="{{ closePicker }}" data-g="back" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(28,28,28,.08),0 4px 14px rgba(28,28,28,.08);border:1px solid var(--line2);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Profile</button>
 <div style="font-family:'Oswald',sans-serif;font-size:26px;line-height:1.05;margin-bottom:6px">Pick your favorite pin</div>
 <p style="margin:0 0 18px;font-size:13px;line-height:1.5;color:var(--ink2)">Shown as your picture. Choose from pins you own.</p>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:11px">
@@ -2132,14 +2132,14 @@ Only you see this
 
 <sc-if value="{{ ccOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:25;background:var(--bg);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:56px max(20px, calc((100% - 700px) / 2)) 30px;animation:vpPanel .38s cubic-bezier(.32,.72,0,1) both">
-<button onClick="{{ closeCC }}" data-g="back" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(22,24,28,.08),0 4px 14px rgba(22,24,28,.08);border:1px solid var(--line2);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Profile</button>
+<button onClick="{{ closeCC }}" data-g="back" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(28,28,28,.08),0 4px 14px rgba(28,28,28,.08);border:1px solid var(--line2);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Profile</button>
 <div style="font-family:'Oswald',sans-serif;font-size:26px;line-height:1.05;margin-bottom:6px">Control Center</div>
 <sc-if value="{{ ccOnHome }}" hint-placeholder-val="{{ true }}">
 <sc-for list="{{ ccGroups }}" as="g" hint-placeholder-count="3">
 <div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4);margin:14px 2px 9px">{{ g.title }}</div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px">
 <sc-for list="{{ g.items }}" as="t" hint-placeholder-count="2">
-<button onClick="{{ t.pick }}" data-g="card" style="position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:104px;padding:14px;border:none;border-radius:22px;background:var(--card);box-shadow:var(--sh-card, 0 2px 8px rgba(22,24,28,.05));font-family:'Inter',system-ui,sans-serif;color:var(--ink);text-align:left;cursor:pointer">
+<button onClick="{{ t.pick }}" data-g="card" style="position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:104px;padding:14px;border:none;border-radius:22px;background:var(--card);box-shadow:var(--sh-card, 0 2px 8px rgba(28,28,28,.05));font-family:'Inter',system-ui,sans-serif;color:var(--ink);text-align:left;cursor:pointer">
 <span style="width:38px;height:38px;border-radius:12px;background:{{ t.iconBg }};color:{{ t.iconFg }};display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ t.iconD }}"></path></svg></span>
 <span style="display:block"><span style="display:block;font-size:15px;font-weight:800;line-height:1.2">{{ t.label }}</span><span style="display:block;font-size:12px;font-weight:600;color:var(--ink3);margin-top:2px;line-height:1.3">{{ t.sub }}</span></span>
 <sc-if value="{{ t.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:12px;right:12px;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:12px;font-weight:800;line-height:22px;text-align:center">{{ t.badge }}</span></sc-if>
@@ -2599,26 +2599,26 @@ Only you see this
 
 <sc-if value="{{ cmpOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:8;background:var(--bg);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:56px max(20px, calc((100% - 700px) / 2)) 24px;animation:vpPanel .38s cubic-bezier(.32,.72,0,1) both">
-<button onClick="{{ closeCompare }}" data-g="back" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(22,24,28,.08),0 4px 14px rgba(22,24,28,.08);border:1px solid var(--line2);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Profile</button>
+<button onClick="{{ closeCompare }}" data-g="back" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(28,28,28,.08),0 4px 14px rgba(28,28,28,.08);border:1px solid var(--line2);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Profile</button>
 <div style="font-family:'Oswald',sans-serif;font-size:26px;line-height:1.05;margin-bottom:6px">{{ cmpTitle }}</div>
 
 <sc-if value="{{ cmpShow }}" hint-placeholder-val="{{ true }}">
 <div data-g="hero" style="margin-top:12px;background:var(--navy);color:#ffffff;border-radius:28px;padding:22px 22px 20px;display:flex;flex-direction:column;align-items:center;box-shadow:var(--sh-hero, 0 6px 18px rgba(28,28,28,.18))">
-<div style="width:224px;height:224px;border-radius:20px;background:#ffffff;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 0 0 3px #d2ab48">
+<div style="width:224px;height:224px;border-radius:20px;background:#ffffff;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 0 0 3px #CFAE70">
 <sc-if value="{{ cmpHasQr }}" hint-placeholder-val="{{ false }}"><img src="{{ cmpQr }}" alt="Your Pinboard code" style="width:206px;height:206px;display:block;image-rendering:pixelated"></sc-if>
-<sc-if value="{{ cmpNoQr }}" hint-placeholder-val="{{ true }}"><div style="font-size:12.5px;font-weight:700;color:#7f7869">Making your code…</div></sc-if>
+<sc-if value="{{ cmpNoQr }}" hint-placeholder-val="{{ true }}"><div style="font-size:12.5px;font-weight:700;color:#777777">Making your code…</div></sc-if>
 </div>
-<div style="font-family:'Oswald',sans-serif;font-size:21px;line-height:1.1;margin-top:16px;color:#f3d98a;text-align:center">{{ cmpMyName }}</div>
+<div style="font-family:'Oswald',sans-serif;font-size:21px;line-height:1.1;margin-top:16px;color:#E0C48A;text-align:center">{{ cmpMyName }}</div>
 <div style="display:flex;gap:8px;margin-top:12px">
-<div style="padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);font-size:12.5px;font-weight:700"><b style="font-weight:800;color:#f3d98a">{{ cmpWantN }}</b> wanted</div>
-<div style="padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);font-size:12.5px;font-weight:700"><b style="font-weight:800;color:#f3d98a">{{ cmpExtraN }}</b> extras</div>
+<div style="padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);font-size:12.5px;font-weight:700"><b style="font-weight:800;color:#E0C48A">{{ cmpWantN }}</b> wanted</div>
+<div style="padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);font-size:12.5px;font-weight:700"><b style="font-weight:800;color:#E0C48A">{{ cmpExtraN }}</b> extras</div>
 </div>
 </div>
 <button onClick="{{ startScan }}" style="width:100%;height:54px;margin-top:16px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Inter',system-ui,sans-serif;font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3"></path><path d="M16 3h3a2 2 0 0 1 2 2v3"></path><path d="M21 16v3a2 2 0 0 1-2 2h-3"></path><path d="M8 21H5a2 2 0 0 1-2-2v-3"></path><path d="M7 12h10"></path></svg>Scan their code</button>
 </sc-if>
 
 <sc-if value="{{ cmpScan }}" hint-placeholder-val="{{ false }}">
-<div style="position:relative;width:100%;aspect-ratio:1;border-radius:28px;overflow:hidden;background:#16181c;margin-top:12px">
+<div style="position:relative;width:100%;aspect-ratio:1;border-radius:28px;overflow:hidden;background:#1C1C1C;margin-top:12px">
 <video id="vp-cmp-video" style="width:100%;height:100%;object-fit:cover;display:block"></video>
 <div style="position:absolute;inset:18%;border:3px solid var(--gold);border-radius:22px;pointer-events:none"></div>
 </div>
@@ -2628,9 +2628,9 @@ Only you see this
 
 <sc-if value="{{ cmpResult }}" hint-placeholder-val="{{ false }}">
 <div data-g="hero" style="margin:12px 0 22px;display:flex;align-items:center;padding:16px 8px;border-radius:24px;background:var(--navy);color:#ffffff;box-shadow:var(--sh-hero, 0 6px 18px rgba(28,28,28,.18))">
-<div style="flex:1;text-align:center"><div style="font-family:'Oswald',sans-serif;font-size:32px;line-height:1;color:#f3d98a">{{ cmpGiveCount }}</div><div style="font-size:12px;font-weight:700;margin-top:6px;opacity:.8">You give</div></div>
-<div style="width:40px;height:40px;border-radius:999px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:#f3d98a"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3"></path><path d="M17 17H6l3 3"></path></svg></div>
-<div style="flex:1;text-align:center"><div style="font-family:'Oswald',sans-serif;font-size:32px;line-height:1;color:#f3d98a">{{ cmpGetCount }}</div><div style="font-size:12px;font-weight:700;margin-top:6px;opacity:.8">You get</div></div>
+<div style="flex:1;text-align:center"><div style="font-family:'Oswald',sans-serif;font-size:32px;line-height:1;color:#E0C48A">{{ cmpGiveCount }}</div><div style="font-size:12px;font-weight:700;margin-top:6px;opacity:.8">You give</div></div>
+<div style="width:40px;height:40px;border-radius:999px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:#E0C48A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3"></path><path d="M17 17H6l3 3"></path></svg></div>
+<div style="flex:1;text-align:center"><div style="font-family:'Oswald',sans-serif;font-size:32px;line-height:1;color:#E0C48A">{{ cmpGetCount }}</div><div style="font-size:12px;font-weight:700;margin-top:6px;opacity:.8">You get</div></div>
 </div>
 <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
 <div style="font-size:11.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--ink3)">You give</div>
@@ -2675,7 +2675,7 @@ Only you see this
 
 <sc-if value="{{ tradePickerOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:8;background:var(--bg);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:56px max(20px, calc((100% - 700px) / 2)) 24px;animation:vpPanel .38s cubic-bezier(.32,.72,0,1) both">
-<button onClick="{{ closePicker }}" data-g="back" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(22,24,28,.08),0 4px 14px rgba(22,24,28,.08);border:1px solid var(--line2);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Done</button>
+<button onClick="{{ closePicker }}" data-g="back" style="position:sticky;top:max(8px, env(safe-area-inset-top));z-index:3;display:inline-flex;align-items:center;gap:6px;border:none;background:var(--bg);border-radius:999px;padding:8px 15px 8px 12px;margin:-4px 0 18px 0;box-shadow:0 1px 3px rgba(28,28,28,.08),0 4px 14px rgba(28,28,28,.08);border:1px solid var(--line2);font-size:15px;font-weight:700;color:var(--gold-deep);cursor:pointer">← Done</button>
 <div style="font-family:'Oswald',sans-serif;font-size:26px;line-height:1.05;margin-bottom:6px">{{ tradePickerTitle }}</div>
 <p style="margin:0 0 18px;font-size:13px;line-height:1.5;color:var(--ink2)">{{ tradePickerSub }}</p>
 <sc-if value="{{ tradePickerEmpty }}" hint-placeholder-val="{{ false }}">
@@ -2699,8 +2699,8 @@ Only you see this
 </sc-if>
 
 <sc-if value="{{ deleteOpen }}" hint-placeholder-val="{{ false }}">
-<div onClick="{{ closeDelete }}" style="position:absolute;inset:0;background:rgba(22,24,28,.44);animation:vpVeil .3s ease both;z-index:20"></div>
-<div data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;z-index:21;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 20px 30px;box-shadow:0 -8px 32px rgba(22,24,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
+<div onClick="{{ closeDelete }}" style="position:absolute;inset:0;background:rgba(28,28,28,.44);animation:vpVeil .3s ease both;z-index:20"></div>
+<div data-g="sheet" style="position:absolute;left:max(0px, calc((100% - 620px) / 2));right:max(0px, calc((100% - 620px) / 2));bottom:0;z-index:21;background:var(--bg);border-radius:32px 32px 0 0;padding:12px 20px 30px;box-shadow:0 -8px 32px rgba(28,28,28,.24);animation:vpSheet .42s cubic-bezier(.32,.72,0,1) both">
 <div style="display:flex;justify-content:center;padding-bottom:14px"><div style="width:42px;height:4.5px;border-radius:999px;background:var(--line)"></div></div>
 <div style="font-family:'Oswald',sans-serif;font-size:22px;line-height:1.12;margin-bottom:8px">Delete your account?</div>
 <div style="font-size:13.5px;line-height:1.5;color:var(--ink2);margin-bottom:8px;text-wrap:pretty">Permanently deletes your account, board, messages and swap history.</div>
@@ -2732,24 +2732,24 @@ Only you see this
 <div style="flex:1;display:flex;flex-direction:column;padding:{{ welcomeTop }} 0 28px;overflow-y:auto;overflow-x:hidden">
 <div aria-hidden="true" style="display:flex;flex-direction:column;gap:10px;margin-bottom:{{ welcomeGap }}">
 <div style="display:flex;gap:10px;padding:3px 0;width:max-content;animation:vpDriftL 46s linear infinite">
-<sc-for list="{{ welcomeRowA }}" as="w" hint-placeholder-count="8"><div style="width:{{ welcomeTile }};height:{{ welcomeTile }};flex:none;border-radius:20px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 3px {{ w.ring }}, var(--sh-badge, 0 6px 14px rgba(22,24,28,.12))"><img src="{{ w.img }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div></sc-for>
+<sc-for list="{{ welcomeRowA }}" as="w" hint-placeholder-count="8"><div style="width:{{ welcomeTile }};height:{{ welcomeTile }};flex:none;border-radius:20px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 3px {{ w.ring }}, var(--sh-badge, 0 6px 14px rgba(28,28,28,.12))"><img src="{{ w.img }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div></sc-for>
 </div>
 <div style="display:flex;gap:10px;padding:3px 0;width:max-content;animation:vpDriftR 52s linear infinite">
-<sc-for list="{{ welcomeRowB }}" as="w" hint-placeholder-count="8"><div style="width:{{ welcomeTile }};height:{{ welcomeTile }};flex:none;border-radius:20px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 3px {{ w.ring }}, var(--sh-badge, 0 6px 14px rgba(22,24,28,.12))"><img src="{{ w.img }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div></sc-for>
+<sc-for list="{{ welcomeRowB }}" as="w" hint-placeholder-count="8"><div style="width:{{ welcomeTile }};height:{{ welcomeTile }};flex:none;border-radius:20px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 3px {{ w.ring }}, var(--sh-badge, 0 6px 14px rgba(28,28,28,.12))"><img src="{{ w.img }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div></sc-for>
 </div>
 </div>
 <div style="padding:0 max(26px, calc((100% - 460px) / 2));display:flex;flex-direction:column">
 <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px">
-<div style="width:{{ welcomeIcon }};height:{{ welcomeIcon }};flex:none;border-radius:15px;overflow:hidden;box-shadow:0 8px 18px rgba(22,24,28,.2)">
+<div style="width:{{ welcomeIcon }};height:{{ welcomeIcon }};flex:none;border-radius:15px;overflow:hidden;box-shadow:0 8px 18px rgba(28,28,28,.2)">
 <svg viewBox="0 0 64 64" role="img" aria-label="Vandy Pinboard" style="width:100%;height:100%;display:block">
-<rect width="64" height="64" rx="19" fill="#16181c"></rect>
-<circle cx="24" cy="26" r="12" fill="#d2ab48"></circle>
+<rect width="64" height="64" rx="19" fill="#1C1C1C"></rect>
+<circle cx="24" cy="26" r="12" fill="#CFAE70"></circle>
 <circle cx="24" cy="26" r="6.8" fill="none" stroke="#ffffff" stroke-width="2.6"></circle>
-<circle cx="45" cy="22" r="8.5" fill="#7fa3bf"></circle>
-<circle cx="45" cy="22" r="4.4" fill="none" stroke="#eef6fb" stroke-width="2.1"></circle>
-<circle cx="39" cy="45" r="10" fill="#f4e8cd"></circle>
-<circle cx="39" cy="45" r="5.4" fill="none" stroke="#c19a2e" stroke-width="2.3"></circle>
-<circle cx="17" cy="47" r="6" fill="none" stroke="#57534a" stroke-width="2.3"></circle>
+<circle cx="45" cy="22" r="8.5" fill="#8C9DAB"></circle>
+<circle cx="45" cy="22" r="4.4" fill="none" stroke="#EDF1F4" stroke-width="2.1"></circle>
+<circle cx="39" cy="45" r="10" fill="#EFEBE3"></circle>
+<circle cx="39" cy="45" r="5.4" fill="none" stroke="#CFAE70" stroke-width="2.3"></circle>
+<circle cx="17" cy="47" r="6" fill="none" stroke="#4A4A4A" stroke-width="2.3"></circle>
 </svg>
 </div>
 <div style="font-family:'Oswald',sans-serif;font-size:{{ welcomeTitle }};line-height:1.02;letter-spacing:-.02em;white-space:nowrap">Vandy Pinboard</div>
@@ -3186,9 +3186,9 @@ function deriveKey(email, pw) {
 const ROLES = [["undergrad", "Undergrad"], ["grad", "Grad student"], ["postdoc", "Postdoc"], ["faculty", "Faculty"], ["staff", "Staff"]];
 // (rank emblems: in preview, not live yet)
 // leaderboard top three: enamel coins
-const PLACE_COIN = { 1: ["#fff1bf", "#d8ad45", "#8f6a14"], 2: ["#ffffff", "#c9d0d7", "#7c8792"], 3: ["#f6d2ad", "#c27d47", "#7a4420"] };
+const PLACE_COIN = { 1: ["#FEEEB6", "#CFAE70", "#946E24"], 2: ["#ffffff", "#c9d0d7", "#7c8792"], 3: ["#f6d2ad", "#c27d47", "#7a4420"] };
 const COIN_SHAPE = "M50.0 0.0 Q58.8 5.9 69.1 3.8 Q75.0 12.6 85.4 14.6 Q87.4 25.0 96.2 30.9 Q94.1 41.2 100.0 50.0 Q94.1 58.8 96.2 69.1 Q87.4 75.0 85.4 85.4 Q75.0 87.4 69.1 96.2 Q58.8 94.1 50.0 100.0 Q41.2 94.1 30.9 96.2 Q25.0 87.4 14.6 85.4 Q12.6 75.0 3.8 69.1 Q5.9 58.8 0.0 50.0 Q5.9 41.2 3.8 30.9 Q12.6 25.0 14.6 14.6 Q25.0 12.6 30.9 3.8 Q41.2 5.9 50.0 0.0 Z";
-const MEDAL = { 1: { bg: "#e0a91b", fg: "#16181c" }, 2: { bg: "#c9d2db", fg: "#1C1C1C" }, 3: { bg: "#d39360", fg: "#16181c" } };
+const MEDAL = { 1: { bg: "#CFAE70", fg: "#1C1C1C" }, 2: { bg: "#c9d2db", fg: "#1C1C1C" }, 3: { bg: "#d39360", fg: "#1C1C1C" } };
 const SORT_DEFAULT = { date: "desc", az: "asc", rare: "desc" };
 const SORT_LABEL = { date: { name: "Date", desc: "Newest", asc: "Oldest" }, az: { name: "Name", asc: "A–Z", desc: "Z–A" }, rare: { name: "Rarity", desc: "Rarest", asc: "Most common" } };
 function groupOf(v) {
@@ -3208,7 +3208,7 @@ function classYearList(cur) {
 }
 function memberFrom(u) {
   return { id: u.id, name: u.name || "Collector", handle: u.handle || "", classYear: u.classYear || "", instagram: u.instagram || "", favoritePin: u.favoritePin || null,
-    owned: new Set(u.owned || []), wants: u.wants || [], extras: u.extras || [], extraCounts: u.extraCounts || {}, officer: !!u.officer, traded: Number(u.traded || 0), tradeTimes: u.tradeTimes || [], chDone: u.chDone || {}, invites: Number(u.invites || 0), joined: Number(u.joined || 0), memberNo: Number(u.memberNo || 0), swaps: Number(u.swaps || 0), groups: Number(u.groups || 0) };
+    owned: new Set(u.owned || []), wants: u.wants || [], extras: u.extras || [], extraCounts: u.extraCounts || {}, officer: !!u.officer, traded: Number(u.traded || 0), tradeTimes: u.tradeTimes || [], chDone: u.chDone || {}, invites: Number(u.invites || 0), joined: Number(u.joined || 0), memberNo: Number(u.memberNo || 0), swaps: Number(u.swaps || 0), groups: Number(u.groups || 0), awardAt: u.awardAt && typeof u.awardAt === "object" ? u.awardAt : {} };
 }
 function pushSupported() { return !!(PUSH_BASE && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window); }
 function b64uToBytes(s) { s = String(s).replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
@@ -3395,9 +3395,9 @@ function rankProgress(pts) {
 }
 // Rank pills: polished metal (a diagonal shine). "116deg" marks them for the shared edge/shadow rule in CSS.
 // Home ring: the rank's metal (four stops along the ring) and a text color that reads on navy
-const RANK_METAL = { "Bronze": ["#c27d47", "#e7b588", "#b9773f", "#8c5a2b", "#e7b588"], "Silver": ["#9aa0a8", "#f5f6f8", "#b6bbc2", "#8b9097", "#e6e9ed"], "Gold": ["#b8901e", "#f8e39a", "#cfa431", "#9c7d1c", "#f3d98a"], "Platinum": ["#8ea4b6", "#f1f6fa", "#a9bccb", "#7d94a8", "#dfe9f1"], "Diamond": ["#5f9fca", "#e3f3ff", "#86bde3", "#3f79a3", "#bfe2fb"], "Pin Warrior": ["#c19a2e", "#fff1bf", "#d8ad45", "#8f6a14", "#f3d27a"] };
-const RANK_COLOR = { "Bronze":"#ffffff", "Silver":"#2a2e33", "Gold":"#3e2f05", "Platinum":"#1f3344", "Diamond":"#0e2a3f", "Pin Warrior":"#f3d27a" };
-const RANK_BG = { "Bronze":"linear-gradient(116deg,#a86b38 0%,#e7b588 38%,#b9773f 55%,#8c5a2b 100%)", "Silver":"linear-gradient(116deg,#9aa0a8 0%,#f5f6f8 40%,#b6bbc2 58%,#8b9097 100%)", "Gold":"linear-gradient(116deg,#b8901e 0%,#f8e39a 40%,#cfa431 58%,#9c7d1c 100%)", "Platinum":"linear-gradient(116deg,#8ea4b6 0%,#f1f6fa 40%,#a9bccb 58%,#7d94a8 100%)", "Diamond":"linear-gradient(116deg,#5f9fca 0%,#e3f3ff 38%,#86bde3 56%,#3f79a3 100%)", "Pin Warrior":"linear-gradient(116deg,#1C1C1C 0%,#3A3A3A 40%,#1C1C1C 60%,#101010 100%)" };
+const RANK_METAL = { "Bronze": ["#c27d47", "#e7b588", "#b9773f", "#8c5a2b", "#e7b588"], "Silver": ["#9aa0a8", "#f5f6f8", "#b6bbc2", "#8b9097", "#e6e9ed"], "Gold": ["#B49248", "#FEEEB6", "#CFAE70", "#946E24", "#E0C48A"], "Platinum": ["#8ea4b6", "#f1f6fa", "#a9bccb", "#7d94a8", "#dfe9f1"], "Diamond": ["#5f9fca", "#e3f3ff", "#86bde3", "#3f79a3", "#bfe2fb"], "Pin Warrior": ["#CFAE70", "#FEEEB6", "#CFAE70", "#946E24", "#E0C48A"] };
+const RANK_COLOR = { "Bronze":"#ffffff", "Silver":"#2a2e33", "Gold":"#3e2f05", "Platinum":"#1f3344", "Diamond":"#0e2a3f", "Pin Warrior":"#E0C48A" };
+const RANK_BG = { "Bronze":"linear-gradient(116deg,#a86b38 0%,#e7b588 38%,#b9773f 55%,#8c5a2b 100%)", "Silver":"linear-gradient(116deg,#9aa0a8 0%,#f5f6f8 40%,#b6bbc2 58%,#8b9097 100%)", "Gold":"linear-gradient(116deg,#B49248 0%,#FEEEB6 40%,#CFAE70 58%,#946E24 100%)", "Platinum":"linear-gradient(116deg,#8ea4b6 0%,#f1f6fa 40%,#a9bccb 58%,#7d94a8 100%)", "Diamond":"linear-gradient(116deg,#5f9fca 0%,#e3f3ff 38%,#86bde3 56%,#3f79a3 100%)", "Pin Warrior":"linear-gradient(116deg,#1C1C1C 0%,#3A3A3A 40%,#1C1C1C 60%,#101010 100%)" };
 
 const INBOX = [
   { id:"r1", from:"c3", pin:"mr-c", note:"Saw you got Mr. C at the WBB game — can I see it in person Thursday?" },
@@ -3636,7 +3636,7 @@ class Component extends DCLogic {
     return out;
   }
   medalLook(place) {
-    const c = { 1: ["#fff1bf", "#d8ad45", "#8f6a14", "#3e2f05"], 2: ["#ffffff", "#c9d0d7", "#7c8792", "#2a2e33"], 3: ["#f6d2ad", "#c27d47", "#7a4420", "#2f1706"] }[place] || [];
+    const c = { 1: ["#FEEEB6", "#CFAE70", "#946E24", "#3e2f05"], 2: ["#ffffff", "#c9d0d7", "#7c8792", "#2a2e33"], 3: ["#f6d2ad", "#c27d47", "#7a4420", "#2f1706"] }[place] || [];
     return { bg: "radial-gradient(circle at 35% 30%, " + c[0] + ", " + c[1] + " 55%, " + c[2] + ")", fg: c[3] };
   }
   medalVals() {
@@ -4119,7 +4119,7 @@ class Component extends DCLogic {
       ...(gift => ({ swapIsSwap: !gift, swapTitle: (gift ? "Gift to " : "Swap with ") + other.name,
         swapHint: gift ? "Pick the pins you're giving." : "Pick what you bring and what you want back.",
         swapTabSwapBg: gift ? "transparent" : "var(--bg)", swapTabGiftBg: gift ? "var(--bg)" : "transparent",
-        swapTabSwapSh: gift ? "none" : "0 1px 4px rgba(22,24,28,.12)", swapTabGiftSh: gift ? "0 1px 4px rgba(22,24,28,.12)" : "none",
+        swapTabSwapSh: gift ? "none" : "0 1px 4px rgba(28,28,28,.12)", swapTabGiftSh: gift ? "0 1px 4px rgba(28,28,28,.12)" : "none",
         swapModeSwap: () => this.setState({ swapMode: "swap" }), swapModeGift: () => this.setState({ swapMode: "gift", swapGet: [] }),
         swapSendLabel: gift ? "Send gift" : "Send swap request" }))(s.swapMode === "gift"),
       swapGiveList: give.map(p => tile(p, s.swapGive.indexOf(p.id) > -1, () => this.setState({
@@ -4450,7 +4450,7 @@ class Component extends DCLogic {
       collect: { f1: "#3a3a3a", f2: "#1C1C1C", ink: "#FEEEB6", ring: "#B49248", shape: "M41.3 6.0 Q50.0 1.0 58.7 6.0 L83.8 20.5 Q92.4 25.5 92.4 35.5 L92.4 64.5 Q92.4 74.5 83.8 79.5 L58.7 94.0 Q50.0 99.0 41.3 94.0 L16.2 79.5 Q7.6 74.5 7.6 64.5 L7.6 35.5 Q7.6 25.5 16.2 20.5 Z" },
       secret: { f1: "#6E9FCF", f2: "#2E5F8F", ink: "#ffffff", ring: "#4A86C0", shape: "M41.4 5.5 Q50.0 3.0 58.6 5.5 L82.4 12.5 Q91.0 15.0 91.0 24.0 L91.0 37.0 Q91.0 46.0 87.7 54.4 L83.3 65.6 Q80.0 74.0 72.9 79.5 L57.1 91.5 Q50.0 97.0 42.9 91.5 L27.1 79.5 Q20.0 74.0 16.7 65.6 L12.3 54.4 Q9.0 46.0 9.0 37.0 L9.0 24.0 Q9.0 15.0 17.6 12.5 Z" },
       trade: { f1: "#7DBA88", f2: "#2F6E3C", ink: "#ffffff", ring: "#5E9E6A", shape: "M50.0 0.0 Q57.9 5.2 67.1 3.0 Q72.8 10.6 82.1 11.7 Q84.9 20.8 93.3 25.0 Q92.8 34.4 99.2 41.3 Q95.5 50.0 99.2 58.7 Q92.8 65.6 93.3 75.0 Q84.9 79.2 82.1 88.3 Q72.8 89.4 67.1 97.0 Q57.9 94.8 50.0 100.0 Q42.1 94.8 32.9 97.0 Q27.3 89.4 17.9 88.3 Q15.1 79.2 6.7 75.0 Q7.2 65.6 0.8 58.7 Q4.5 50.0 0.8 41.3 Q7.2 34.4 6.7 25.0 Q15.1 20.8 17.9 11.7 Q27.2 10.6 32.9 3.0 Q42.1 5.2 50.0 0.0 Z" },
-      season: { f1: "#5cbb7c", f2: "#22703f", ink: "#ffffff", ring: "#3f9d5f", shape: "M50.0 0.0 Q60.6 10.4 75.0 6.7 Q79.0 21.0 93.3 25.0 Q89.6 39.4 100.0 50.0 Q89.6 60.6 93.3 75.0 Q79.0 79.0 75.0 93.3 Q60.6 89.6 50.0 100.0 Q39.4 89.6 25.0 93.3 Q21.0 79.0 6.7 75.0 Q10.4 60.6 0.0 50.0 Q10.4 39.4 6.7 25.0 Q21.0 21.0 25.0 6.7 Q39.4 10.4 50.0 0.0 Z" },
+      season: { f1: "#7DBA88", f2: "#2F6E3C", ink: "#ffffff", ring: "#5E9E6A", shape: "M50.0 0.0 Q60.6 10.4 75.0 6.7 Q79.0 21.0 93.3 25.0 Q89.6 39.4 100.0 50.0 Q89.6 60.6 93.3 75.0 Q79.0 79.0 75.0 93.3 Q60.6 89.6 50.0 100.0 Q39.4 89.6 25.0 93.3 Q21.0 79.0 6.7 75.0 Q10.4 60.6 0.0 50.0 Q10.4 39.4 6.7 25.0 Q21.0 21.0 25.0 6.7 Q39.4 10.4 50.0 0.0 Z" },
       set: { f1: "#D07E4E", f2: "#6E2E12", ink: "#ffffff", ring: "#B25A2E", shape: "M41.5 8.5 Q50.0 0.0 58.5 8.5 L91.5 41.5 Q100.0 50.0 91.5 58.5 L58.5 91.5 Q50.0 100.0 41.5 91.5 L8.5 58.5 Q0.0 50.0 8.5 41.5 Z" },
       // season challenges: a red enamel pennant with a swallowtail, only shown once earned
       challenge: { f1: "#FFD55A", f2: "#D49B0C", ink: "#1C1C1C", ring: "#F5B323", shape: "M20 2 L80 2 Q88 2 88 10 L88 96 Q88 99 85.5 97.6 L50 78 L14.5 97.6 Q12 99 12 96 L12 10 Q12 2 20 2 Z" }
@@ -4462,7 +4462,7 @@ class Component extends DCLogic {
     let L = LOOK[kind];
     if (a.type === "season" || a.type === "finish") { const c = SEASON_COL[Math.max(0, a.seasonIdx || 0) % SEASON_COL.length]; L = Object.assign({}, L, { f1: c[0], f2: c[1], ring: c[2] }); }
     // tiers of the same line (10 / 25 / 50 pins, 3 / 8 secrets...) get bronze, silver and gold rims
-    const METAL = { bronze: [["#f6d2ad", "#b8733f", "#6e3c1a"], ["#f3e6da", "#d8bba1", "#a98563"]], silver: [["#ffffff", "#c3cbd3", "#6f7a85"], ["#f6f7f8", "#d3d8dd", "#9ea7b0"]], gold: [["#fff1bf", "#d8ad45", "#8f6a14"], ["#f4efe2", "#dbcfaf", "#ad9a68"]] };
+    const METAL = { bronze: [["#f6d2ad", "#b8733f", "#6e3c1a"], ["#f3e6da", "#d8bba1", "#a98563"]], silver: [["#ffffff", "#c3cbd3", "#6f7a85"], ["#f6f7f8", "#d3d8dd", "#9ea7b0"]], gold: [["#FEEEB6", "#CFAE70", "#946E24"], ["#F5F3EF", "#E0D5C0", "#B49248"]] };
     const M = (METAL[a.metal] || METAL.gold)[on ? 0 : 1];
     const pick = a.icon && ICON[a.icon] ? ICON[a.icon] : "";
     const isText = !pick && (a.type === "percent" || a.type === "count" || a.type === "finish" || (a.type === "season" && /^(\d{4}-\d{2}|(Fall|Spring) \d{4})$/.test(String(a.season || ""))));
@@ -4471,12 +4471,12 @@ class Component extends DCLogic {
     return {
       gid: "g-" + String(a.id).replace(/[^a-z0-9]/gi, ""), shapeD: L.shape,
       r1: M[0], r2: M[1], r3: M[2],
-      c1: on ? L.f1 : "#f7f4ee", c2: on ? L.f2 : "#e6e0d4", inkColor: on ? L.ink : "#aba291",
-      shine: on ? ".22" : ".5", edge: on ? ".35" : ".7", drop: on ? "drop-shadow(0 5px 9px rgba(22,24,28,.22))" : "none",
-      ringColor: L.ring, ringBg: "#e7e1d4", ringDash: (C * frac).toFixed(1) + " " + C.toFixed(1), ringOp: !on && frac > 0 ? "1" : "0", ringBgOp: on ? "0" : ".9",
+      c1: on ? L.f1 : "#F5F3EF", c2: on ? L.f2 : "#E4E4E4", inkColor: on ? L.ink : "#8A8A8A",
+      shine: on ? ".22" : ".5", edge: on ? ".35" : ".7", drop: on ? "drop-shadow(0 5px 9px rgba(28,28,28,.22))" : "none",
+      ringColor: L.ring, ringBg: "#E4E4E4", ringDash: (C * frac).toFixed(1) + " " + C.toFixed(1), ringOp: !on && frac > 0 ? "1" : "0", ringBgOp: on ? "0" : ".9",
       isText, notText: !isText, label: a.type === "percent" ? a.value + "%" : a.type === "finish" ? a.mark : a.type === "season" ? (/^(Fall|Spring) /.test(String(a.season || "")) ? String(a.season).charAt(0) + "’" : "’") + String(a.season || "").slice(-2) : String(a.value || a.mark), iconD,
       status: on ? "" : a.cur + " of " + a.tgt, statusColor: on ? (kind === "collect" ? "var(--gold-deep)" : L.ring) : "var(--ink3)",
-      hasArt: !!a.image, noArt: !a.image, art: a.image || "", artFilter: on ? "drop-shadow(0 5px 9px rgba(22,24,28,.22))" : "grayscale(1) opacity(.45)",
+      hasArt: !!a.image, noArt: !a.image, art: a.image || "", artFilter: on ? "drop-shadow(0 5px 9px rgba(28,28,28,.22))" : "grayscale(1) opacity(.45)",
       kindName: a.type === "finish" ? "Season finish" : { collect: "Collecting", secret: "Secret pins", trade: "Trading", season: "Seasons", set: "Pin sets", challenge: "Season challenge" }[kind]
     };
   }
@@ -4540,13 +4540,13 @@ class Component extends DCLogic {
       id: a.id, mark: a.mark, name: a.name, req: a.req, earned: a.earned, locked: !a.earned, kind: a.type, season: a.season || "", tgt: a.tgt,
       progW: (100 * a.cur / Math.max(1, a.tgt)).toFixed(1) + "%", progText: a.cur + "/" + a.tgt,
       stateText: a.earned ? "Earned" : "", stateColor: "var(--on-gold)",
-      cardBg: a.earned ? "linear-gradient(150deg, #f3d98a 0%, #d9b24a 100%)" : "var(--card)",
-      shadow: a.earned ? "0 6px 16px rgba(193,154,46,.28)" : "none",
-      badgeBg: a.earned ? "#16181c" : "var(--surface)",
-      badgeFg: a.earned ? "#f3d98a" : "var(--ink4)",
-      badgeShadow: a.earned ? "0 2px 6px rgba(22,24,28,.25)" : "none",
-      nameColor: a.earned ? "#16181c" : "var(--ink)",
-      reqColor: a.earned ? "rgba(22,24,28,.7)" : "var(--ink3)",
+      cardBg: a.earned ? "linear-gradient(150deg, #E0C48A 0%, #B49248 100%)" : "var(--card)",
+      shadow: a.earned ? "0 6px 16px rgba(207,174,112,.28)" : "none",
+      badgeBg: a.earned ? "#1C1C1C" : "var(--surface)",
+      badgeFg: a.earned ? "#E0C48A" : "var(--ink4)",
+      badgeShadow: a.earned ? "0 2px 6px rgba(28,28,28,.25)" : "none",
+      nameColor: a.earned ? "#1C1C1C" : "var(--ink)",
+      reqColor: a.earned ? "rgba(28,28,28,.7)" : "var(--ink3)",
       ring: a.earned ? "transparent" : "var(--line2)"
     }));
   }
@@ -4595,7 +4595,7 @@ class Component extends DCLogic {
       profOwned: (pAll ? all : st).owned, profTotal: all.total, profPct: all.pct.toFixed(0),
       profRank: st.rank, profRankBg: RANK_BG[st.rank], profRankFg: RANK_COLOR[st.rank],
       profSecret: (pAll ? all : st).secretOwned, profSecretTotal: all.secretTotal, profPlace: place,
-      profViewOpts: [["season", seasonName(CUR_SEASON)], ["all", "All time"]].map(([k, l]) => { const on = (s.profView || "season") === k; return { label: l, bg: on ? "var(--bg)" : "transparent", fg: on ? "var(--ink)" : "var(--ink3)", sh: on ? "0 1px 4px rgba(22,24,28,.12)" : "none", pick: () => this.setState({ profView: k }) }; }),
+      profViewOpts: [["season", seasonName(CUR_SEASON)], ["all", "All time"]].map(([k, l]) => { const on = (s.profView || "season") === k; return { label: l, bg: on ? "var(--bg)" : "transparent", fg: on ? "var(--ink)" : "var(--ink3)", sh: on ? "0 1px 4px rgba(28,28,28,.12)" : "none", pick: () => this.setState({ profView: k }) }; }),
       awardsEarned: awards.filter(a => a.earned).length, awardsTotal: awards.length,
       // your profile shows 9 awards: earned ones first (similar awards side by side), the ones still in progress after; tap to see the rest
       ...(() => {
@@ -4685,11 +4685,12 @@ class Component extends DCLogic {
       detailPlace: place, detailIsMe: !!person.isMe, detailNotMe: !person.isMe,
       ...(() => { const got = person.isMe ? [] : this.awards(person).filter(a => a.earned).map((a, i) => Object.assign({}, a, { mid: "mb" + i + "-" + a.gid, ...(n => { const k = n <= 2 ? .34 : n === 3 ? .29 : .24; return { miniFont: (42 * .755 * k).toFixed(1) + "px", bigFont: (78 * .755 * k).toFixed(1) + "px" }; })(String(a.label).length) }));
         const more = got.length > 5;
-        // Profile row: their 5 most recent awards. Earned dates aren't stored, so order by what must have come last:
+        // Profile row: their 5 most recent awards, by the date each was earned. Awards from before dates were kept fall back to what must have come last:
         // this season's awards, then higher tiers before lower ones (Half Century after Quarter Century), then older seasons.
         const sAt = a => seasonStart(a.season) + (a.kind === "finish" ? 150 * 864e5 : 0);
         const bucket = a => !a.season ? 1 : a.season === CUR_SEASON ? 0 : 2;
-        const recent = got.map((a, i) => ({ a, i })).sort((x, y) => (bucket(x.a) - bucket(y.a)) || (sAt(y.a) - sAt(x.a)) || (y.a.tgt - x.a.tgt) || (y.i - x.i)).slice(0, 5)
+        const when = person.awardAt || {}, at = a => Number(when[a.id]) || 0;
+        const recent = got.map((a, i) => ({ a, i })).sort((x, y) => (at(y.a) - at(x.a)) || (bucket(x.a) - bucket(y.a)) || (sAt(y.a) - sAt(x.a)) || (y.a.tgt - x.a.tgt) || (y.i - x.i)).slice(0, 5)
           .map(x => Object.assign({}, x.a, { mid: "mr" + x.a.mid }));
         return { detailHasAwards: got.length > 0, detailAwardStrip: got.slice(0, 5), detailAwardRecent: recent, detailAwardN: got.length, detailAwardAll: got.map(a => Object.assign({}, a, { mid: "ma" + a.mid })),
           detailAwardCount: got.length + (got.length === 1 ? " award" : " awards"),
@@ -4854,13 +4855,13 @@ class Component extends DCLogic {
         return {
           stTag: "Season " + seasonNum(CUR_SEASON) + " · " + (brk ? "Final" : CUR_SEASON),
           stChip: brk ? (nx ? nx.replace(/ \d{4}$/, "") + " in " + untilText(seasonStart(nx)).replace(/ days$/, "d") : "Season over") : untilText(b).replace(/ days$/, "d") + " left",
-          stChipBg: brk || late ? "var(--gold)" : "rgba(255,255,255,.12)", stChipFg: brk || late ? "var(--on-gold)" : "#f3d98a",
+          stChipBg: brk || late ? "var(--gold)" : "rgba(255,255,255,.12)", stChipFg: brk || late ? "var(--on-gold)" : "#E0C48A",
           stShowLine: brk || !(ss.score > 0 && rows.length > 1),
           stLine: brk ? "You finished " + ord(mine.place) + " in " + CUR_SEASON : ss.score <= 0 ? "No points yet. Trade or collect " + CUR_SEASON + " pins to score." : rows.length <= 1 ? "In first place" : "of " + rows.length + " collectors · " + ss.score + " pt" + (ss.score === 1 ? "" : "s"),
           stPlace: !brk && ss.score <= 0 ? "–" : "#" + mine.place, stPts: ss.score + " pt" + (ss.score === 1 ? "" : "s"),
           stAhead: !brk && !!(ahead || (ss.score > 0 && rows.some(r => r.place > mine.place))), stLive: !brk, stBreak: brk,
           stElapsed: Math.max(2, Math.min(100, Math.round(100 * (Date.now() - a) / Math.max(1, b - a)))) + "%", stFrom: shortDate(a), stTo: shortDate(b - 1),
-          stTop: rows.slice(0, 3).map(r => ({ place: r.place, name: r.person.isMe ? "You" : r.person.name, color: ({ 1: "#f3d98a", 2: "#d7dde3", 3: "#e7b588" })[r.place] || "#a86b38" }))
+          stTop: rows.slice(0, 3).map(r => ({ place: r.place, name: r.person.isMe ? "You" : r.person.name, color: ({ 1: "#E0C48A", 2: "#d7dde3", 3: "#e7b588" })[r.place] || "#a86b38" }))
         };
       })(),
       // the race row: who's just ahead of you and by how much; in first place, who's right behind you
@@ -5040,8 +5041,8 @@ class Component extends DCLogic {
       drop: { mark: "◉", bg: "var(--gold)", fg: "var(--on-gold)" },
       swap: { mark: "↔", bg: "var(--blue-tint)", fg: "var(--navy)" },
       msg: { mark: "M", bg: "var(--surface)", fg: "var(--ink2)" },
-      news: { mark: "", bg: "#16181c", fg: "#ffffff" },
-      officer: { mark: "!", bg: "var(--navy)", fg: "#f3d98a" }
+      news: { mark: "", bg: "#1C1C1C", fg: "#ffffff" },
+      officer: { mark: "!", bg: "var(--navy)", fg: "#E0C48A" }
     };
     return {
       hasUnread: unread > 0, unreadCount: unread,
@@ -5228,7 +5229,7 @@ class Component extends DCLogic {
         }
         else if (dy < -4) { el.style.transform = ""; mode = null; }
       } else if (mode === "edge" && el) {
-        if (dx > 0 && Math.abs(dx) > Math.abs(dy)) { el.style.animation = "none"; el.style.transition = "none"; el.style.transform = "translateX(" + dx + "px)"; el.style.boxShadow = "-12px 0 28px rgba(22,24,28,.14)"; if (e.cancelable) e.preventDefault(); }
+        if (dx > 0 && Math.abs(dx) > Math.abs(dy)) { el.style.animation = "none"; el.style.transition = "none"; el.style.transform = "translateX(" + dx + "px)"; el.style.boxShadow = "-12px 0 28px rgba(28,28,28,.14)"; if (e.cancelable) e.preventDefault(); }
       }
     }, { passive: false });
     document.addEventListener("touchcancel", () => {
@@ -5264,7 +5265,7 @@ class Component extends DCLogic {
       if (!t) {
         t = document.createElement("div"); t.className = "vp-ptr"; t.setAttribute("aria-live", "polite");
         const ios = document.documentElement.classList.contains("vp-ios");
-        t.style.cssText = "position:absolute;left:50%;top:" + (ios ? 66 : 52) + "px;z-index:4;width:40px;height:40px;margin-left:-20px;border-radius:999px;display:flex;align-items:center;justify-content:center;transform:translate3d(0,-46px,0) scale(.5);opacity:0;pointer-events:none;background:var(--bg);color:var(--gold-deep);box-shadow:0 0 0 1px var(--line2),0 4px 14px rgba(22,24,28,.10);will-change:transform,opacity;backface-visibility:hidden";
+        t.style.cssText = "position:absolute;left:50%;top:" + (ios ? 66 : 52) + "px;z-index:4;width:40px;height:40px;margin-left:-20px;border-radius:999px;display:flex;align-items:center;justify-content:center;transform:translate3d(0,-46px,0) scale(.5);opacity:0;pointer-events:none;background:var(--bg);color:var(--gold-deep);box-shadow:0 0 0 1px var(--line2),0 4px 14px rgba(28,28,28,.10);will-change:transform,opacity;backface-visibility:hidden";
         t.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="overflow:visible">'
           + '<circle cx="12" cy="12" r="10" stroke-width="1.8" opacity=".14"></circle>'
           + '<g class="vp-ptr-spin" style="transform-origin:12px 12px"><circle class="vp-ptr-arc" cx="12" cy="12" r="10" stroke-width="2.2" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100" transform="rotate(-90 12 12)" style="opacity:0"></circle></g>'
@@ -5393,12 +5394,12 @@ class Component extends DCLogic {
     else if (t === "bell") el = document.querySelector('button[aria-label="Notifications"]');
     else if (t.indexOf("tab:") === 0) el = [...document.querySelectorAll('[data-g="tabbtn"]')].find(b => b.textContent.trim() === t.slice(4));
     if (!el || !vis(el)) {
-      Object.assign(spot.style, { left: "50%", top: "50%", width: "0px", height: "0px", boxShadow: "0 0 0 2.5px rgba(193,154,46,0),0 0 0 200vmax rgba(22,24,28,.48)" });
+      Object.assign(spot.style, { left: "50%", top: "50%", width: "0px", height: "0px", boxShadow: "0 0 0 2.5px rgba(207,174,112,0),0 0 0 200vmax rgba(28,28,28,.48)" });
       card.style.top = ""; card.style.bottom = "calc(160px + env(safe-area-inset-bottom, 0px))"; svg.style.opacity = "0"; return;
     }
     const r = el.getBoundingClientRect(), pad = 6, round = Math.abs(r.width - r.height) < 6 && r.width < 70;
     const rad = round ? (r.width / 2 + pad) : Math.min(24, parseFloat(getComputedStyle(el).borderTopLeftRadius) + pad || 18);
-    Object.assign(spot.style, { left: (r.left - pad) + "px", top: (r.top - pad) + "px", width: (r.width + pad * 2) + "px", height: (r.height + pad * 2) + "px", borderRadius: rad + "px", boxShadow: "0 0 0 2.5px #e6c86a,0 0 0 200vmax rgba(22,24,28,.48)" });
+    Object.assign(spot.style, { left: (r.left - pad) + "px", top: (r.top - pad) + "px", width: (r.width + pad * 2) + "px", height: (r.height + pad * 2) + "px", borderRadius: rad + "px", boxShadow: "0 0 0 2.5px #E0C48A,0 0 0 200vmax rgba(28,28,28,.48)" });
     const low = r.top + r.height / 2 > innerHeight * 0.5;
     const ch = card.offsetHeight || 150, gap = 54;
     const top = Math.min(innerHeight - ch - 168, low ? Math.max(70, r.top - pad - ch - gap) : r.bottom + pad + gap);
@@ -5508,40 +5509,40 @@ class Component extends DCLogic {
     const pic = new Promise(res => { if (!p.img) return res(null); const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = p.img; });
     Promise.all([fonts, pic]).then(([, im]) => {
       c.fillStyle = "#1C1C1C"; c.fillRect(0, 0, W, H);
-      rr(48, 48, W - 96, H - 96, 64); c.fillStyle = "#faf1de"; c.fill();
+      rr(48, 48, W - 96, H - 96, 64); c.fillStyle = "#F5F3EF"; c.fill();
       // app mark + name
       c.save(); c.translate(104, 100); c.scale(1.1, 1.1);
-      rr(0, 0, 64, 64, 19); c.fillStyle = "#16181c"; c.fill();
+      rr(0, 0, 64, 64, 19); c.fillStyle = "#1C1C1C"; c.fill();
       const ring = (x, y, rad, fill, r2, stroke, lw) => { if (fill) { c.beginPath(); c.arc(x, y, rad, 0, 7); c.fillStyle = fill; c.fill(); } c.beginPath(); c.arc(x, y, r2, 0, 7); c.strokeStyle = stroke; c.lineWidth = lw; c.stroke(); };
-      ring(24, 26, 12, "#d2ab48", 6.8, "#ffffff", 2.6); ring(45, 22, 8.5, "#7fa3bf", 4.4, "#eef6fb", 2.1);
-      ring(39, 45, 10, "#f4e8cd", 5.4, "#c19a2e", 2.3); ring(17, 47, 0, null, 6, "#57534a", 2.3);
+      ring(24, 26, 12, "#CFAE70", 6.8, "#ffffff", 2.6); ring(45, 22, 8.5, "#8C9DAB", 4.4, "#EDF1F4", 2.1);
+      ring(39, 45, 10, "#EFEBE3", 5.4, "#CFAE70", 2.3); ring(17, 47, 0, null, 6, "#4A4A4A", 2.3);
       c.restore();
-      c.fillStyle = "#16181c"; c.font = "44px Oswald, Arial Narrow, sans-serif"; c.textBaseline = "middle"; c.fillText("Vandy Pinboard", 196, 136);
+      c.fillStyle = "#1C1C1C"; c.font = "44px Oswald, Arial Narrow, sans-serif"; c.textBaseline = "middle"; c.fillText("Vandy Pinboard", 196, 136);
       // the pin, framed in its rarity color
       const S = 600, x = (W - S) / 2, y = 222;
       rr(x - 16, y - 16, S + 32, S + 32, 76); c.fillStyle = r.tier.ring; c.fill();
       c.save(); rr(x, y, S, S, 62); c.clip();
       if (im) { const k = Math.max(S / im.width, S / im.height); c.drawImage(im, x + (S - im.width * k) / 2, y + (S - im.height * k) / 2, im.width * k, im.height * k); }
-      else { c.fillStyle = "#f2e6c8"; c.fillRect(x, y, S, S); }
+      else { c.fillStyle = "#E0D5C0"; c.fillRect(x, y, S, S); }
       c.restore();
       // status pill
       const label = have ? "In my collection" : "Looking for this one";
       c.font = "800 34px Inter, system-ui, sans-serif"; const lw = c.measureText(label).width + 64, ly = y + S + 56;
-      rr((W - lw) / 2, ly, lw, 64, 32); c.fillStyle = have ? "#c19a2e" : "#1C1C1C"; c.fill();
-      c.fillStyle = have ? "#16181c" : "#ffffff"; c.textAlign = "center"; c.fillText(label, W / 2, ly + 33);
+      rr((W - lw) / 2, ly, lw, 64, 32); c.fillStyle = have ? "#CFAE70" : "#1C1C1C"; c.fill();
+      c.fillStyle = have ? "#1C1C1C" : "#ffffff"; c.textAlign = "center"; c.fillText(label, W / 2, ly + 33);
       // name (up to two lines)
-      c.fillStyle = "#16181c"; c.font = "70px Oswald, Arial Narrow, sans-serif";
+      c.fillStyle = "#1C1C1C"; c.font = "70px Oswald, Arial Narrow, sans-serif";
       const words = p.name.split(" "), lines = []; let cur = "";
       words.forEach(w => { const t = cur ? cur + " " + w : w; if (c.measureText(t).width > W - 220 && cur) { lines.push(cur); cur = w; } else cur = t; });
       if (cur) lines.push(cur);
       if (lines.length > 2) { lines.length = 2; lines[1] = lines[1].replace(/\s*\S*$/, "") + "…"; }
       let ny = ly + 140; lines.forEach(l => { c.fillText(l, W / 2, ny); ny += 80; });
-      c.fillStyle = "#57534a"; c.font = "700 32px Inter, system-ui, sans-serif";
+      c.fillStyle = "#4A4A4A"; c.font = "700 32px Inter, system-ui, sans-serif";
       c.fillText(seasonName(p.year) + " · " + r.tier.key + (p.secret ? " · Secret pin" : ""), W / 2, ny - 4);
       // footer
-      c.textAlign = "left"; c.fillStyle = "#16181c"; c.font = "800 32px Inter, system-ui, sans-serif";
+      c.textAlign = "left"; c.fillStyle = "#1C1C1C"; c.font = "800 32px Inter, system-ui, sans-serif";
       c.fillText((s.displayName || "A collector") + (s.handle ? "  " + s.handle : ""), 104, H - 106);
-      c.fillStyle = "#7f7869"; c.font = "600 26px Inter, system-ui, sans-serif"; c.textAlign = "right";
+      c.fillStyle = "#777777"; c.font = "600 26px Inter, system-ui, sans-serif"; c.textAlign = "right";
       c.fillText((location.host + location.pathname).replace(/index\.html$/, "").replace(/\/$/, ""), W - 104, H - 106); c.textAlign = "left";
       cv.toBlob(blob => {
         const done = () => this.setState({ pinSharing: false });
@@ -5569,35 +5570,35 @@ class Component extends DCLogic {
     const fonts = document.fonts ? Promise.all([document.fonts.load("80px Oswald"), document.fonts.load("700 36px Inter"), document.fonts.load("800 36px Inter")]).catch(() => {}) : Promise.resolve();
     Promise.all([fonts, Promise.all(pics.map(load))]).then(([, imgs]) => {
       c.fillStyle = "#ffffff"; c.fillRect(0, 0, W, H);
-      rr(48, 48, W - 96, H - 96, 64); c.fillStyle = "#faf1de"; c.fill();
+      rr(48, 48, W - 96, H - 96, 64); c.fillStyle = "#F5F3EF"; c.fill();
       // app mark
       c.save(); c.translate(104, 104); c.scale(1.6, 1.6);
-      rr(0, 0, 64, 64, 19); c.fillStyle = "#16181c"; c.fill();
+      rr(0, 0, 64, 64, 19); c.fillStyle = "#1C1C1C"; c.fill();
       const ring = (x, y, r, fill, r2, stroke, lw) => { if (fill) { c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = fill; c.fill(); } c.beginPath(); c.arc(x, y, r2, 0, 7); c.strokeStyle = stroke; c.lineWidth = lw; c.stroke(); };
-      ring(24, 26, 12, "#d2ab48", 6.8, "#ffffff", 2.6); ring(45, 22, 8.5, "#7fa3bf", 4.4, "#eef6fb", 2.1);
-      ring(39, 45, 10, "#f4e8cd", 5.4, "#c19a2e", 2.3); ring(17, 47, 0, null, 6, "#57534a", 2.3);
+      ring(24, 26, 12, "#CFAE70", 6.8, "#ffffff", 2.6); ring(45, 22, 8.5, "#8C9DAB", 4.4, "#EDF1F4", 2.1);
+      ring(39, 45, 10, "#EFEBE3", 5.4, "#CFAE70", 2.3); ring(17, 47, 0, null, 6, "#4A4A4A", 2.3);
       c.restore();
-      c.fillStyle = "#16181c"; c.font = "76px Oswald, Arial Narrow, sans-serif"; c.textBaseline = "alphabetic";
+      c.fillStyle = "#1C1C1C"; c.font = "76px Oswald, Arial Narrow, sans-serif"; c.textBaseline = "alphabetic";
       c.fillText(s.displayName || "Collector", 104, 316);
-      c.fillStyle = "#57534a"; c.font = "600 34px Inter, system-ui, sans-serif";
+      c.fillStyle = "#4A4A4A"; c.font = "600 34px Inter, system-ui, sans-serif";
       c.fillText((s.handle || "") + " · " + classLabel(s.classYear), 104, 368);
-      c.fillStyle = "#16181c"; c.font = "150px Oswald, Arial Narrow, sans-serif";
+      c.fillStyle = "#1C1C1C"; c.font = "150px Oswald, Arial Narrow, sans-serif";
       const big = st.owned + "/" + st.total; c.fillText(big, 104, 540);
       const bw = c.measureText(big).width;
-      c.fillStyle = "#57534a"; c.font = "700 34px Inter, system-ui, sans-serif"; c.fillText("official pins", 104 + bw + 26, 488);
+      c.fillStyle = "#4A4A4A"; c.font = "700 34px Inter, system-ui, sans-serif"; c.fillText("official pins", 104 + bw + 26, 488);
       const rank = st.rank; c.font = "800 30px Inter, system-ui, sans-serif"; const rw = c.measureText(rank).width + 44;
-      rr(104 + bw + 26, 506, rw, 46, 23); c.fillStyle = "#f3dc97"; c.fill(); c.fillStyle = "#7a6110"; c.fillText(rank, 104 + bw + 48, 540);
-      rr(104, 582, W - 208, 22, 11); c.fillStyle = "#f2e6c8"; c.fill();
-      if (st.pct > 0) { rr(104, 582, Math.max(22, (W - 208) * st.pct / 100), 22, 11); c.fillStyle = "#c19a2e"; c.fill(); }
+      rr(104 + bw + 26, 506, rw, 46, 23); c.fillStyle = "#E0D5C0"; c.fill(); c.fillStyle = "#946E24"; c.fillText(rank, 104 + bw + 48, 540);
+      rr(104, 582, W - 208, 22, 11); c.fillStyle = "#E0D5C0"; c.fill();
+      if (st.pct > 0) { rr(104, 582, Math.max(22, (W - 208) * st.pct / 100), 22, 11); c.fillStyle = "#CFAE70"; c.fill(); }
       const cols = 4, gap = 22, size = (W - 208 - gap * (cols - 1)) / cols, top = 650;
-      if (!imgs.length) { c.fillStyle = "#7c7568"; c.font = "600 34px Inter, system-ui, sans-serif"; c.fillText("Just getting started.", 104, top + 60); }
+      if (!imgs.length) { c.fillStyle = "#777777"; c.font = "600 34px Inter, system-ui, sans-serif"; c.fillText("Just getting started.", 104, top + 60); }
       imgs.forEach((im, i) => {
         const x = 104 + (i % cols) * (size + gap), y = top + Math.floor(i / cols) * (size + gap);
         c.save(); rr(x, y, size, size, 30); c.clip();
         if (im) { const k = Math.max(size / im.width, size / im.height); c.drawImage(im, x + (size - im.width * k) / 2, y + (size - im.height * k) / 2, im.width * k, im.height * k); }
-        else { c.fillStyle = "#f2e6c8"; c.fillRect(x, y, size, size); }
+        else { c.fillStyle = "#E0D5C0"; c.fillRect(x, y, size, size); }
         if (i === 7 && owned.length > 8) {
-          c.fillStyle = "rgba(22,24,28,.62)"; c.fillRect(x, y, size, size);
+          c.fillStyle = "rgba(28,28,28,.62)"; c.fillRect(x, y, size, size);
           c.fillStyle = "#ffffff"; c.font = "64px Oswald, Arial Narrow, sans-serif"; c.textAlign = "center";
           c.fillText("+" + (owned.length - 7), x + size / 2, y + size / 2 + 22); c.textAlign = "left";
         }
@@ -5605,10 +5606,10 @@ class Component extends DCLogic {
       });
       const nw = (s.wants || []).filter(id => BY_ID[id] && !s.owned.has(id)).length;
       const ne = (s.extras || []).filter(id => BY_ID[id] && s.owned.has(id)).reduce((n, id) => n + ((s.extraCounts || {})[id] || 1), 0);
-      c.fillStyle = "#57534a"; c.font = "700 32px Inter, system-ui, sans-serif";
+      c.fillStyle = "#4A4A4A"; c.font = "700 32px Inter, system-ui, sans-serif";
       c.fillText((nw || ne) ? "Looking for " + nw + " · " + ne + " extra" + (ne === 1 ? "" : "s") + " to trade" : st.secretOwned + " secret pin" + (st.secretOwned === 1 ? "" : "s") + " found", 104, H - 148);
-      c.fillStyle = "#16181c"; c.font = "44px Oswald, Arial Narrow, sans-serif"; c.fillText("Vandy Pinboard", 104, H - 92);
-      c.fillStyle = "#7f7869"; c.font = "600 26px Inter, system-ui, sans-serif";
+      c.fillStyle = "#1C1C1C"; c.font = "44px Oswald, Arial Narrow, sans-serif"; c.fillText("Vandy Pinboard", 104, H - 92);
+      c.fillStyle = "#777777"; c.font = "600 26px Inter, system-ui, sans-serif";
       const link = (location.host + location.pathname).replace(/index\.html$/, "").replace(/\/$/, "");
       c.textAlign = "right"; c.fillText(link, W - 104, H - 96); c.textAlign = "left";
       cv.toBlob(blob => {
@@ -5821,7 +5822,17 @@ class Component extends DCLogic {
       history: Array.isArray(u.history) ? u.history : [], email: u.email, acctEmail: u.email, verified: !!u.verified, officer: !!u.officer, tradedNet: Number(u.traded || 0), tradeTimes: u.tradeTimes || [], chDone: u.chDone || {}, invites: Number(u.invites || 0), joined: Number(u.joined || 0), memberNo: Number(u.memberNo || 0), hasAccount: true, stage: "app", authBusy: false, authError: "" }, extra || {});
     this._boardSig = JSON.stringify({ owned: u.owned, wants: u.wants, extras: u.extras, extraCounts: u.extraCounts, history: u.history, instagram: u.instagram || "", favoritePin: u.favoritePin || null, name: u.name, handle: u.handle, classYear: u.classYear });
     try { localStorage.removeItem("vp-dirty"); } catch (e) {}
-    return new Promise(done => this.setState(patch, () => { this.persist(); this.linkPush(); Promise.resolve(this.syncAll(true)).then(done, done); }));
+    // hidden suggestions live on the account (union with any hidden on this phone before it synced)
+    let pushHid = null;
+    if (Array.isArray(u.sugHidden)) {
+      let loc = []; try { loc = JSON.parse(localStorage.getItem("vp-sug-hidden") || "[]"); } catch (e) {}
+      const all = Array.from(new Set(u.sugHidden.concat(loc)));
+      if (all.length > u.sugHidden.length) pushHid = all;
+      patch.sugHidden = all; try { localStorage.setItem("vp-sug-hidden", JSON.stringify(all)); } catch (e) {}
+    }
+    this._awardAtOn = !!(u.awardAt && typeof u.awardAt === "object");
+    if (this._awardAtOn) patch.awardAt = u.awardAt;
+    return new Promise(done => this.setState(patch, () => { this.persist(); this.linkPush(); if (pushHid) apiCall("PUT", "/me", { sugHidden: pushHid }); Promise.resolve(this.syncAll(true)).then(() => { this.recordAwards(); done(); }, done); }));
   }
   scheduleBoardPush() {
     if (!this.online() || this.state.stage !== "app") return;
@@ -5842,10 +5853,20 @@ class Component extends DCLogic {
     clearTimeout(this._boardTimer);
     const body = this.boardBody(), sig2 = JSON.stringify(body);
     return apiCall("PUT", "/me", body).then(r => {
-      if (r.ok) { this._boardSig = sig2; try { localStorage.removeItem("vp-dirty"); } catch (e) {} if (r.data && r.data.user) { const cd = r.data.user.chDone || {}; if (JSON.stringify(cd) !== JSON.stringify(this.state.chDone || {})) this.setState({ chDone: cd }); } }
+      if (r.ok) { this._boardSig = sig2; try { localStorage.removeItem("vp-dirty"); } catch (e) {} if (r.data && r.data.user) { const cd = r.data.user.chDone || {}; if (JSON.stringify(cd) !== JSON.stringify(this.state.chDone || {})) this.setState({ chDone: cd }, () => this.recordAwards()); else this.recordAwards(); } }
       else if (r.status === 409) { this._boardSig = sig2; this.setState({ toast: r.data.error || "That handle is taken." }); apiCall("GET", "/me").then(m => { if (m.ok) this.setState({ handle: m.data.user.handle }); }); }
       else if (r.status === 401) this.sessionEnded();
     });
+  }
+  // Saves when each of your awards was first earned, so profiles can show the most recent ones.
+  // Awards you already had before dates were kept are saved as 0 (unknown) and keep the estimated order.
+  recordAwards() {
+    if (!this._awardAtOn || !API || !getTok()) return;
+    const have = this.state.awardAt || {}, first = !Object.keys(have).length, now = Date.now(), add = {};
+    this.awards().forEach(a => { if (a.earned && !(a.id in have)) add[a.id] = first ? 0 : now; });
+    if (!Object.keys(add).length) return;
+    this.setState({ awardAt: Object.assign({}, have, add) });
+    apiCall("PUT", "/me", { awardAt: add });
   }
   sessionEnded() {
     setTok("");
@@ -6789,7 +6810,7 @@ class Component extends DCLogic {
       perfectRows: perfect.slice(0, 6).map(m => card(m.c, m.get, "Has " + m.get.length + " you're looking for · wants " + m.give.length + " of your extras", m.get, m.give)),
       hasRows: has.slice(0, 8).map(m => card(m.c, m.get, m.n ? "Has " + m.n + " you're looking for" : "Has " + plural(m.total, "extra") + " you're missing", m.pre, [])),
       hasPerfect: perfect.length > 0, hasHas: has.length > 0, hasSuggest: sug.length > 0,
-      sugHiddenAny: hid.length > 0, sugHiddenLabel: hid.length === 1 ? "1 suggestion hidden" : hid.length + " suggestions hidden", sugUnhide: () => { try { localStorage.removeItem("vp-sug-hidden"); } catch (e) {} this.setState({ sugHidden: [], sugOpen: null }); },
+      sugHiddenAny: hid.length > 0, sugHiddenLabel: hid.length === 1 ? "1 suggestion hidden" : hid.length + " suggestions hidden", sugUnhide: () => { try { localStorage.removeItem("vp-sug-hidden"); } catch (e) {} this.setState({ sugHidden: [], sugOpen: null }); if (API && getTok()) apiCall("PUT", "/me", { sugHidden: [] }); },
       suggestRows: sug.slice(0, 6).map(x => {
         const req = s.requested.indexOf(x.c.id) > -1, pin = (id, star) => ({ id, name: BY_ID[id].name, img: BY_ID[id].img || "", hasImg: !!BY_ID[id].img, star, ring: star ? "var(--gold)" : "transparent" });
         const cw = new Set(x.c.wants || []);
@@ -6797,7 +6818,7 @@ class Component extends DCLogic {
           give: x.give.map(id => pin(id, cw.has(id))), get: x.get.map(id => pin(id, wants.indexOf(id) > -1)),
           btnLabel: req ? "Requested" : "Propose swap", btnBg: req ? "var(--surface)" : "var(--gold)", btnFg: req ? "var(--ink2)" : "var(--on-gold)",
           dx: s.sugOpen === x.c.id ? "-84px" : "0px", hideOp: s.sugOpen === x.c.id ? "1" : "0",
-          hide: () => { const h = hid.concat(x.c.id); try { localStorage.setItem("vp-sug-hidden", JSON.stringify(h)); } catch (e) {} this.setState({ sugHidden: h, sugOpen: null }); },
+          hide: () => { const h = hid.concat(x.c.id); try { localStorage.setItem("vp-sug-hidden", JSON.stringify(h)); } catch (e) {} this.setState({ sugHidden: h, sugOpen: null }); if (API && getTok()) apiCall("PUT", "/me", { sugHidden: h }); },
           down: e => this.sugDrag(e, x.c.id),
           request: () => (Date.now() - (this._sugSwiped || 0) < 350 || s.sugOpen === x.c.id) ? this.setState({ sugOpen: null }) : this.setState({ swapWith: x.c.id, swapGive: x.give.slice(), swapGet: x.get.slice() }), open: () => this.setState({ viewId: x.c.id }) };
       }),

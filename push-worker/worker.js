@@ -286,6 +286,8 @@ export class Club {
     try { q(`ALTER TABLE users ADD COLUMN ref TEXT`); } catch (e) {}  // who invited them (their invite link)
     // membership number: given once at sign-up and never reused (accounts from before this get numbers in the order they joined)
     try { q(`ALTER TABLE users ADD COLUMN member_no INTEGER`); } catch (e) {}
+    try { q(`ALTER TABLE users ADD COLUMN hidden TEXT`); } catch (e) {}    // suggested trades they hid (member ids)
+    try { q(`ALTER TABLE users ADD COLUMN award_at TEXT`); } catch (e) {}  // when each award was first earned: { awardId: time } (0 = earned before dates were kept)
     { const todo = [...q(`SELECT id FROM users WHERE member_no IS NULL AND deleted = 0 ORDER BY created, id`)];
       let n = ([...q(`SELECT MAX(member_no) AS n FROM users`)][0] || {}).n || 0;
       todo.forEach(r => this.sql.exec(`UPDATE users SET member_no = ? WHERE id = ?`, ++n, r.id)); }
@@ -314,9 +316,9 @@ export class Club {
     const verified = !!u.verified;
     return { id: u.id, name: u.name, handle: u.handle, classYear: u.class_year, instagram: u.instagram || "", favoritePin: u.fav || null,
       owned: parse(u.owned, []), wants: parse(u.wants, []), extras: parse(u.extras, []), extraCounts: parse(u.counts, {}), verified, officer: !!u.officer, updated: u.updated,
-      joined: u.created, memberNo: u.member_no || 0 };
+      joined: u.created, memberNo: u.member_no || 0, awardAt: parse(u.award_at, {}) };
   }
-  privateUser(u) { return Object.assign(this.publicUser(u), { email: u.email, history: parse(u.history, []), traded: (this.tradeCounts()[u.id] || 0), tradeTimes: this._tcTimes[u.id] || [], invites: this.inviteCounts()[u.id] || 0, chDone: this.chDoneFor(u.id) }); }
+  privateUser(u) { return Object.assign(this.publicUser(u), { email: u.email, history: parse(u.history, []), traded: (this.tradeCounts()[u.id] || 0), tradeTimes: this._tcTimes[u.id] || [], invites: this.inviteCounts()[u.id] || 0, chDone: this.chDoneFor(u.id), sugHidden: parse(u.hidden, []) }); }
   // Trade points: each completed swap or gift earns 1 point for every person who gave at least one pin in it.
   // Anti-farming: a swap only counts for a giver if it moves a pin they haven't already earned a point for
   // giving to that same person, that isn't a pin they got from that person (no passing pins back and forth),
@@ -736,6 +738,13 @@ export class Club {
         if (!(this.emailOn() && !u.verified)) {
           const before = { extras: parse(u.extras, []), wants: parse(u.wants, []) }, after = { extras: parse(bf.extras, []), wants: parse(bf.wants, []) };
           this.ctx.waitUntil(this.matchAlerts(Object.assign({}, u, { name: p.name }), before, after).catch(() => {}));
+        }
+        if (Array.isArray(body.sugHidden)) this.run("UPDATE users SET hidden = ? WHERE id = ?", JSON.stringify(idList(body.sugHidden).slice(0, 300)), u.id);
+        if (body.awardAt && typeof body.awardAt === "object") {
+          // first time an award is seen earned wins; times are never moved later
+          const cur = parse(u.award_at, {}), lim = Date.now() + DAY;
+          for (const k of Object.keys(body.awardAt).slice(0, 300)) { const id = str(k, 64), t = Math.round(Number(body.awardAt[k])); if (!id || !(t === 0 || (t > 1.7e12 && t < lim))) continue; if (!(id in cur)) cur[id] = t; }
+          this.run("UPDATE users SET award_at = ? WHERE id = ?", JSON.stringify(cur), u.id);
         }
         await this.checkChallenges(u.id);
         if (u.ref) await this.checkChallenges(u.ref);  // their first pin may finish their inviter's Bring a Buddy

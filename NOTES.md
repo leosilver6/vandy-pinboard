@@ -133,6 +133,7 @@
 53. Dark cards are Vanderbilt black instead of navy (a touch lighter with a thin edge in dark mode). The season dates on Home sit on one line around a thin bar with a dot for today. No star badges on Suggested trades pins.
 54. Progress bars on the leaderboard, My Collection and member profiles match the Home date bar: a thin line with a dot. People with no favorite pin show a letter in a Sky circle on the leaderboard.
 55. Dark mode: the Leaderboard, My Collection, profile stats and member progress cards turn cream with dark text; the Home season card does too. Rarity rings use classic game colors (gray, green, blue, purple, gold) so they read at a glance. Awards use brighter brand colors: blue secrets, green trading, copper pin sets, gold challenges, so copper and gold never look alike.
+56. Color sweep: every leftover old gold, navy and warm gray (badges, coins, ranks, share images, launch screen, privacy page) now uses the Vanderbilt palette. Hidden suggested trades are saved to the account, and the server keeps the date each award was first earned so profiles show the truly most recent ones (awards from before this keep the estimated order). Needs the updated push-worker/worker.js deployed.
 
 ### Ask the comms / marketing team
 - Would they like to **redesign the award badges**? (We can upload their art straight into the app.)
