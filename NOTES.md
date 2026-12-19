@@ -131,6 +131,7 @@
 51. Trade opens on Find trades. Suggested trades replaces Perfect swaps and Has extras you need: one fair swap per member, with up to 3 pins each way. Swipe a suggestion left to hide it on this phone; Show again brings them back.
 52. Looking for and Up for trade on profiles show just the pin pictures. Member profile stats read You need, They want, Trades.
 53. Dark cards are Vanderbilt black instead of navy (a touch lighter with a thin edge in dark mode). The season dates on Home sit on one line around a thin bar with a dot for today. No star badges on Suggested trades pins.
+54. Progress bars on the leaderboard, My Collection and member profiles match the Home date bar: a thin line with a dot. People with no favorite pin show a letter in a Sky circle on the leaderboard.
 
 ### Ask the comms / marketing team
 - Would they like to **redesign the award badges**? (We can upload their art straight into the app.)

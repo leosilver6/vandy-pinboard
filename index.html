@@ -605,7 +605,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:12px">
 <div style="font-family:'Oswald',sans-serif;font-size:30px;line-height:1">{{ collOwned }}<span style="font-size:17px;color:rgba(255,255,255,.55)">/{{ collTotal }}</span> <span style="font-family:'Inter',system-ui,sans-serif;font-size:14px;font-weight:700;color:rgba(255,255,255,.62)">official pins</span></div>
 </div>
-<div style="height:9px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden"><div style="height:100%;border-radius:999px;background:var(--gold);width:{{ collPctW }}"></div></div>
+<div style="position:relative;height:3px;border-radius:999px;background:rgba(255,255,255,.16)"><div style="height:100%;border-radius:999px;background:var(--gold);width:{{ collPctW }}"></div><div style="position:absolute;top:50%;left:clamp(4.5px,{{ collPctW }},calc(100% - 4.5px));width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:999px;background:#FEEEB6;box-shadow:0 0 0 3px rgba(207,174,112,.3)"></div></div>
 <div style="display:flex;align-items:center;gap:8px;margin-top:13px;font-size:12.5px;color:rgba(255,255,255,.75)">
 <div style="display:flex;color:rgba(255,255,255,.7)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="4" y="11" width="16" height="10" rx="2.5"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></div>
 <div style="flex:1">Secret pins <strong style="color:#ffffff">{{ collSecretOwned }}/{{ collSecretTotal }}</strong></div>
@@ -723,7 +723,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </sc-if>
 <sc-if value="{{ row.isOfficer }}" hint-placeholder-val="{{ false }}"><span style="flex:none;padding:1px 7px;border-radius:999px;background:var(--navy);color:var(--blue-tint3);font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase">Admin</span></sc-if>
 </div>
-<div style="height:6px;border-radius:999px;background:var(--page1);overflow:hidden;margin:7px 0 5px"><div style="height:100%;border-radius:999px;background:{{ row.barColor }};width:{{ row.pctW }}"></div></div>
+<div style="position:relative;height:3px;border-radius:999px;background:var(--line);margin:10px 4px 8px 0"><div style="height:100%;border-radius:999px;background:{{ row.barColor }};width:{{ row.pctW }}"></div><div style="position:absolute;top:50%;left:clamp(4px,{{ row.pctW }},calc(100% - 4px));width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:999px;background:{{ row.barColor }};box-shadow:0 0 0 2.5px {{ row.bg }}"></div></div>
 <div style="font-size:12.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ row.line }}</div>
 </div>
 <div style="flex:none;padding:4px 10px;border-radius:999px;background:{{ row.rankBg }};color:{{ row.rankFg }};font-size:11px;font-weight:800">{{ row.rank }}</div>
@@ -1197,7 +1197,7 @@ Only you see this
 <div style="font-family:'Oswald',sans-serif;font-size:27px;line-height:1">#{{ detailPlace }}</div>
 </div>
 </div>
-<div style="height:9px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden"><div style="height:100%;border-radius:999px;background:var(--gold);width:{{ detailPctW }}"></div></div>
+<div style="position:relative;height:3px;border-radius:999px;background:rgba(255,255,255,.16)"><div style="height:100%;border-radius:999px;background:var(--gold);width:{{ detailPctW }}"></div><div style="position:absolute;top:50%;left:clamp(4.5px,{{ detailPctW }},calc(100% - 4.5px));width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:999px;background:#FEEEB6;box-shadow:0 0 0 3px rgba(207,174,112,.3)"></div></div>
 <div style="display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:13px;border-top:1px solid rgba(255,255,255,.14)">
 <div style="display:flex;color:rgba(255,255,255,.7)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="4" y="11" width="16" height="10" rx="2.5"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></div>
 <div style="font-size:12.5px;color:rgba(255,255,255,.75);flex:1">Secret pins <strong style="color:#ffffff">{{ detailSecret }}/{{ detailSecretTotal }}</strong></div>
@@ -4742,11 +4742,11 @@ class Component extends DCLogic {
         initial: r.person.name.charAt(0),
         favImg: this.favImg(r.person), hasFav: !!this.favImg(r.person), noFav: !this.favImg(r.person),
         name: r.person.name, isMe: !!r.person.isMe, isOfficer: !!r.person.officer,
-        avatarBg: r.person.isMe ? "var(--panel)" : "var(--surface)",
-        avatarFg: r.person.isMe ? "var(--panel-fg)" : "var(--ink2)",
+        avatarBg: r.person.isMe ? "var(--panel)" : "var(--blue-tint)",
+        avatarFg: r.person.isMe ? "var(--panel-fg)" : "var(--ink)",
         bg: r.person.isMe ? "var(--gold-tint3)" : "var(--card)",
         border: r.person.isMe ? "var(--gold-soft)" : "transparent",
-        barColor: r.person.isMe ? "var(--gold)" : "var(--blue-l)",
+        barColor: r.person.isMe ? "var(--gold)" : "var(--blue)",
         owned: r.s.owned, total: r.s.total,
         pctW: byScore ? (topScore ? (100 * r.s.score / topScore).toFixed(1) : "0") + "%" : r.s.pct.toFixed(1) + "%",
         secretOwned: r.s.secretOwned,
