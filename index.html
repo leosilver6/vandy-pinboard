@@ -377,7 +377,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 
 <div data-g="topcover" style="position:absolute;top:0;left:0;right:0;height:52px;background:var(--bg);z-index:5;pointer-events:none"></div>
 <div data-g="topbar" style="position:absolute;top:52px;left:0;right:0;height:44px;display:flex;align-items:center;justify-content:center;background:var(--bg);border-bottom:1px solid var(--line2);z-index:4;pointer-events:none;opacity:var(--vp-barop,0)">
-<div style="font-family:'Oswald',sans-serif;font-size:16px;line-height:1;color:var(--ink);opacity:var(--vp-titleop,0);transform:translateY(var(--vp-bary,8px))">{{ screenTitle }}</div>
+<div style="font-family:'Oswald',sans-serif;font-size:16px;line-height:1;color:var(--ink);opacity:var(--vp-titleop,0);transform:translateY(var(--vp-bary,-10px))">{{ screenTitle }}</div>
 </div>
 
 <div id="appscroll" style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:58px 0 104px">
@@ -514,7 +514,6 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </div>
 <div style="flex:1;min-width:0;margin-left:10px">
 <div style="font-size:14.5px;font-weight:800;line-height:1.25">{{ matchTitle }}</div>
-<div style="font-size:12.5px;line-height:1.4;color:var(--ink2);margin-top:2px">{{ matchSub }}</div>
 </div>
 <div style="font-size:18px;color:var(--ink5)">›</div>
 </div>
@@ -3580,7 +3579,7 @@ class Component extends DCLogic {
       const big = cl(1 - y / 34), bar = cl((y - 26) / 4), ttl = cl((y - 30) / 26);
       const key = big.toFixed(2) + bar.toFixed(2) + ttl.toFixed(2);
       if (key !== this._barKey) { this._barKey = key; const st = document.documentElement.style;
-        st.setProperty("--vp-bigop", big.toFixed(3)); st.setProperty("--vp-barop", bar.toFixed(3)); st.setProperty("--vp-titleop", ttl.toFixed(3)); st.setProperty("--vp-bary", ((1 - ttl) * 8).toFixed(1) + "px"); }
+        st.setProperty("--vp-bigop", big.toFixed(3)); st.setProperty("--vp-barop", bar.toFixed(3)); st.setProperty("--vp-titleop", ttl.toFixed(3)); st.setProperty("--vp-bary", (-(1 - ttl) * 10).toFixed(1) + "px"); }
       if (on !== this.state.scrolled) this.setState({ scrolled: on });
     };
     document.addEventListener("scroll", this._onScroll, true);
@@ -4813,7 +4812,7 @@ class Component extends DCLogic {
       onLeadQuery: e => this.setState({ leadQuery: e.target.value }), clearLeadQuery: () => this.setState({ leadQuery: "" }),
       leadNoHits: !!leadQ && !leadHits.length,
       leadRows: leadHits.map(r => ({
-        line: byScore ? r.s.score + " pt" + (r.s.score === 1 ? "" : "s") + " · " + (r.s.owned + r.s.secretOwned) + " pin" + (r.s.owned + r.s.secretOwned === 1 ? "" : "s") : r.s.owned + "/" + r.s.total + " official · " + r.s.secretOwned + " secret",
+        line: byScore && !r.s.score && !(r.s.owned + r.s.secretOwned) ? "No points yet" : byScore ? r.s.score + " pt" + (r.s.score === 1 ? "" : "s") + " · " + (r.s.owned + r.s.secretOwned) + " pin" + (r.s.owned + r.s.secretOwned === 1 ? "" : "s") : r.s.owned + "/" + r.s.total + " official · " + r.s.secretOwned + " secret",
         place: r.place <= 3 ? String(r.place) : "#" + r.place,
         placeColor: r.place <= 3 ? MEDAL[r.place].fg : "var(--ink4)", medalBg: r.place <= 3 ? MEDAL[r.place].bg : "transparent", placeSize: r.place <= 3 ? "15px" : "14px",
         initial: r.person.name.charAt(0),
