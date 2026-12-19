@@ -970,14 +970,14 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 
 <sc-if value="{{ onProf }}" hint-placeholder-val="{{ false }}">
 <div style="padding:0 max(20px, calc((100% - 700px) / 2));animation:vpTabIn .16s linear both">
-<div class="mc" role="group" aria-label="Membership card">
+<div class="mc" onClick="{{ openCompare }}" role="button" aria-label="Membership card. Tap to compare boards" style="cursor:pointer">
 <div class="rg"></div>
 <div class="sl">V</div><div class="cl">VANDERBILT<br>PIN COLLECTORS CLUB</div>
 <div class="ph"><sc-if value="{{ profHasAvatar }}" hint-placeholder-val="{{ false }}"><img src="{{ profAvatar }}" alt=""></sc-if><sc-if value="{{ profNoAvatar }}" hint-placeholder-val="{{ true }}"><span>{{ profInitial }}</span></sc-if></div>
 <sc-if value="{{ myHasMedal }}" hint-placeholder-val="{{ false }}"><button class="md" onClick="{{ openMyMedals }}" aria-label="Season finishes" style="background:{{ myMedalBg }};color:{{ myMedalFg }}">{{ myMedalN }}</button></sc-if>
 <div class="nm"><div class="nn">{{ profName }}<sc-if value="{{ profOfficer }}" hint-placeholder-val="{{ false }}"><div class="ad">Admin</div></sc-if></div><div class="nd">{{ profHandle }} · {{ profClass }}</div></div>
 <div class="fl"><sc-if value="{{ profHasNo }}" hint-placeholder-val="{{ false }}"><div><div class="k">MEMBER NO.</div><div class="no">{{ profNo }}</div></div></sc-if><sc-if value="{{ profHasSince }}" hint-placeholder-val="{{ false }}"><div><div class="k">SINCE</div><div class="sn">{{ profSince }}</div></div></sc-if></div>
-<div class="cr"><button class="qr" onClick="{{ openCompare }}" aria-label="Show my code to compare boards"><sc-if value="{{ profHasQr }}" hint-placeholder-val="{{ false }}"><img src="{{ profQr }}" alt=""></sc-if><sc-if value="{{ profNoQr }}" hint-placeholder-val="{{ true }}"><div class="qq"></div></sc-if></button></div>
+<div class="cr"><button class="qr" aria-label="Show my code to compare boards"><sc-if value="{{ profHasQr }}" hint-placeholder-val="{{ false }}"><img src="{{ profQr }}" alt=""></sc-if><sc-if value="{{ profNoQr }}" hint-placeholder-val="{{ true }}"><div class="qq"></div></sc-if></button></div>
 </div>
 <div style="display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--surface);margin-bottom:12px">
 <sc-for list="{{ profViewOpts }}" as="pv" hint-placeholder-count="2"><button onClick="{{ pv.pick }}" style="flex:1;height:38px;border:none;border-radius:999px;background:{{ pv.bg }};color:{{ pv.fg }};box-shadow:{{ pv.sh }};font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer">{{ pv.label }}</button></sc-for>
@@ -2582,68 +2582,72 @@ Only you see this
 <div style="font-family:'Caprasimo',serif;font-size:26px;line-height:1.05;margin-bottom:6px">{{ cmpTitle }}</div>
 
 <sc-if value="{{ cmpShow }}" hint-placeholder-val="{{ true }}">
-<p style="margin:0 0 18px;font-size:13px;line-height:1.5;color:var(--ink2)">Scan each other's codes to see which extras match. Works offline.</p>
-<div data-g="card" style="background:var(--card);border-radius:28px;padding:22px;display:flex;flex-direction:column;align-items:center;box-shadow:var(--sh-card, 0 2px 10px rgba(22,24,28,.05))">
-<div style="width:220px;height:220px;border-radius:18px;background:#ffffff;display:flex;align-items:center;justify-content:center;overflow:hidden">
-<sc-if value="{{ cmpHasQr }}" hint-placeholder-val="{{ false }}"><img src="{{ cmpQr }}" alt="Your Pinboard code" style="width:204px;height:204px;display:block;image-rendering:pixelated"></sc-if>
+<div data-g="hero" style="margin-top:12px;background:var(--navy);color:#ffffff;border-radius:28px;padding:22px 22px 20px;display:flex;flex-direction:column;align-items:center;box-shadow:var(--sh-hero, 0 6px 18px rgba(22,34,44,.18))">
+<div style="width:224px;height:224px;border-radius:20px;background:#ffffff;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 0 0 3px #d2ab48">
+<sc-if value="{{ cmpHasQr }}" hint-placeholder-val="{{ false }}"><img src="{{ cmpQr }}" alt="Your Pinboard code" style="width:206px;height:206px;display:block;image-rendering:pixelated"></sc-if>
 <sc-if value="{{ cmpNoQr }}" hint-placeholder-val="{{ true }}"><div style="font-size:12.5px;font-weight:700;color:#7f7869">Making your code…</div></sc-if>
 </div>
-<div style="font-family:'Caprasimo',serif;font-size:19px;line-height:1.1;margin-top:14px">{{ cmpMyName }}</div>
-<div style="font-size:12px;color:var(--ink3);margin-top:4px">{{ cmpMySummary }}</div>
+<div style="font-family:'Caprasimo',serif;font-size:21px;line-height:1.1;margin-top:16px;color:#f3d98a;text-align:center">{{ cmpMyName }}</div>
+<div style="display:flex;gap:8px;margin-top:12px">
+<div style="padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);font-size:12.5px;font-weight:700"><b style="font-weight:800;color:#f3d98a">{{ cmpWantN }}</b> wanted</div>
+<div style="padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);font-size:12.5px;font-weight:700"><b style="font-weight:800;color:#f3d98a">{{ cmpExtraN }}</b> extras</div>
 </div>
-<button onClick="{{ startScan }}" style="width:100%;height:50px;margin-top:18px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">Scan their code</button>
-<div style="font-size:12px;line-height:1.4;color:var(--ink4);text-align:center;margin-top:9px">Update your wants and extras first.</div>
+</div>
+<button onClick="{{ startScan }}" style="width:100%;height:54px;margin-top:16px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3"></path><path d="M16 3h3a2 2 0 0 1 2 2v3"></path><path d="M21 16v3a2 2 0 0 1-2 2h-3"></path><path d="M8 21H5a2 2 0 0 1-2-2v-3"></path><path d="M7 12h10"></path></svg>Scan their code</button>
 </sc-if>
 
 <sc-if value="{{ cmpScan }}" hint-placeholder-val="{{ false }}">
-<p style="margin:0 0 18px;font-size:13px;line-height:1.5;color:var(--ink2)">Scan their code</p>
-<div style="position:relative;width:100%;aspect-ratio:1;border-radius:28px;overflow:hidden;background:#16181c">
+<div style="position:relative;width:100%;aspect-ratio:1;border-radius:28px;overflow:hidden;background:#16181c;margin-top:12px">
 <video id="vp-cmp-video" style="width:100%;height:100%;object-fit:cover;display:block"></video>
 <div style="position:absolute;inset:18%;border:3px solid var(--gold);border-radius:22px;pointer-events:none"></div>
 </div>
 <div style="min-height:22px;padding:9px 4px 0;font-size:13px;line-height:1.4;font-weight:600;color:var(--gold-2);text-align:center">{{ cmpErr }}</div>
-<button onClick="{{ backToMyCode }}" data-g="glassbtn" style="width:100%;height:46px;margin-top:10px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Show my code instead</button>
+<button onClick="{{ backToMyCode }}" data-g="glassbtn" style="width:100%;height:46px;margin-top:10px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Show my code</button>
 </sc-if>
 
 <sc-if value="{{ cmpResult }}" hint-placeholder-val="{{ false }}">
-<p style="margin:0 0 18px;font-size:13px;line-height:1.5;color:var(--ink2)">{{ cmpHeadline }}</p>
-<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px">
-<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">You can give</div>
-<div style="font-size:12px;font-weight:800;color:var(--gold-deep)">{{ cmpGiveCount }}</div>
+<div data-g="hero" style="margin:12px 0 22px;display:flex;align-items:center;padding:16px 8px;border-radius:24px;background:var(--navy);color:#ffffff;box-shadow:var(--sh-hero, 0 6px 18px rgba(22,34,44,.18))">
+<div style="flex:1;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:32px;line-height:1;color:#f3d98a">{{ cmpGiveCount }}</div><div style="font-size:12px;font-weight:700;margin-top:6px;opacity:.8">You give</div></div>
+<div style="width:40px;height:40px;border-radius:999px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:#f3d98a"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3"></path><path d="M17 17H6l3 3"></path></svg></div>
+<div style="flex:1;text-align:center"><div style="font-family:'Caprasimo',serif;font-size:32px;line-height:1;color:#f3d98a">{{ cmpGetCount }}</div><div style="font-size:12px;font-weight:700;margin-top:6px;opacity:.8">You get</div></div>
 </div>
-<sc-if value="{{ cmpNoGive }}" hint-placeholder-val="{{ false }}"><div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:22px">None of your extras are pins {{ cmpOtherName }} is missing.</div></sc-if>
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:22px">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+<div style="font-size:11.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--ink3)">You give</div>
+<div style="min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:var(--gold-tint2, var(--surface));color:var(--gold-deep);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center">{{ cmpGiveCount }}</div>
+</div>
+<sc-if value="{{ cmpNoGive }}" hint-placeholder-val="{{ false }}"><div style="padding:14px 16px;border-radius:18px;border:1.5px dashed var(--line);font-size:13px;font-weight:600;color:var(--ink3);margin-bottom:22px">Nothing they need</div></sc-if>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px">
 <sc-for list="{{ cmpGive }}" as="p" hint-placeholder-count="4">
-<div onClick="{{ p.open }}" style="cursor:pointer">
-<div style="position:relative;width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--surface);border:2.5px solid {{ p.ring }}">
+<div onClick="{{ p.open }}" style="cursor:pointer;min-width:0">
+<div style="position:relative;width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--surface);border:2.5px solid {{ p.ring }}">
 <sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ p.img }}" alt="{{ p.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
-<sc-if value="{{ p.wanted }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:3px;right:3px;bottom:3px;padding:1px 0;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:9px;font-weight:800;text-align:center;letter-spacing:.03em">WANTED</div></sc-if>
+<sc-if value="{{ p.wanted }}" hint-placeholder-val="{{ false }}"><div aria-label="Wanted" style="position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:999px;background:var(--gold);color:var(--on-gold);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.3)"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"></path></svg></div></sc-if>
 </div>
-<div style="font-size:11.5px;font-weight:700;line-height:1.2;margin-top:5px">{{ p.name }}</div>
+<div style="font-size:11.5px;font-weight:700;line-height:1.25;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ p.name }}</div>
 </div>
 </sc-for>
 </div>
-
-<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px">
-<div style="font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink4)">You can get</div>
-<div style="font-size:12px;font-weight:800;color:var(--gold-deep)">{{ cmpGetCount }}</div>
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+<div style="font-size:11.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--ink3)">You get</div>
+<div style="min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:var(--gold-tint2, var(--surface));color:var(--gold-deep);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center">{{ cmpGetCount }}</div>
 </div>
-<sc-if value="{{ cmpNoGet }}" hint-placeholder-val="{{ false }}"><div data-g="card" style="padding:16px;border-radius:22px;background:var(--card);font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:22px">{{ cmpOtherName }} has no extras you're missing.</div></sc-if>
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:22px">
+<sc-if value="{{ cmpNoGet }}" hint-placeholder-val="{{ false }}"><div style="padding:14px 16px;border-radius:18px;border:1.5px dashed var(--line);font-size:13px;font-weight:600;color:var(--ink3);margin-bottom:22px">Nothing you need</div></sc-if>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px">
 <sc-for list="{{ cmpGet }}" as="p" hint-placeholder-count="4">
-<div onClick="{{ p.open }}" style="cursor:pointer">
-<div style="position:relative;width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--surface);border:2.5px solid {{ p.ring }}">
+<div onClick="{{ p.open }}" style="cursor:pointer;min-width:0">
+<div style="position:relative;width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--surface);border:2.5px solid {{ p.ring }}">
 <sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ p.img }}" alt="{{ p.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
-<sc-if value="{{ p.wanted }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:3px;right:3px;bottom:3px;padding:1px 0;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:9px;font-weight:800;text-align:center;letter-spacing:.03em">WANTED</div></sc-if>
+<sc-if value="{{ p.wanted }}" hint-placeholder-val="{{ false }}"><div aria-label="Wanted" style="position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:999px;background:var(--gold);color:var(--on-gold);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.3)"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"></path></svg></div></sc-if>
 </div>
-<div style="font-size:11.5px;font-weight:700;line-height:1.2;margin-top:5px">{{ p.name }}</div>
+<div style="font-size:11.5px;font-weight:700;line-height:1.25;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ p.name }}</div>
 </div>
 </sc-for>
 </div>
-
-<div style="font-size:12px;line-height:1.4;color:var(--ink4);margin:-8px 0 16px">After swapping, mark your new pin and update your extras.</div>
-<button onClick="{{ startScan }}" data-g="glassbtn" style="width:100%;height:46px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer">Scan someone else</button>
-<button onClick="{{ closeCompare }}" style="width:100%;height:50px;margin-top:9px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">Done</button>
+<div style="display:flex;align-items:center;gap:6px;margin:-10px 0 18px;font-size:12px;font-weight:700;color:var(--ink3)"><span style="width:16px;height:16px;border-radius:999px;background:var(--gold);color:var(--on-gold);display:inline-flex;align-items:center;justify-content:center"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"></path></svg></span>Wanted</div>
+<div style="display:flex;gap:10px">
+<button onClick="{{ startScan }}" data-g="glassbtn" style="flex:1;height:50px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-deep);font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">Scan again</button>
+<button onClick="{{ closeCompare }}" style="flex:1;height:50px;border:none;border-radius:999px;background:var(--gold);color:var(--on-gold);font-family:'Figtree',system-ui,sans-serif;font-size:15px;font-weight:800;cursor:pointer">Done</button>
+</div>
 </sc-if>
 </div>
 </sc-if>
@@ -3615,7 +3619,7 @@ class Component extends DCLogic {
     const list = who ? this.medalsFor(who).sort((a, b) => seasonStart(b.season) - seasonStart(a.season)) : [];
     return {
       myHasMedal: !!mb, myMedalN: mb ? mb.place : "", myMedalBg: mb ? this.medalLook(mb.place).bg : "", myMedalFg: mb ? this.medalLook(mb.place).fg : "",
-      myMedalMulti: mine.length > 1, myMedalCount: mine.length, openMyMedals: () => this.setState({ medalsFor: "me" }),
+      myMedalMulti: mine.length > 1, myMedalCount: mine.length, openMyMedals: e => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ medalsFor: "me" }); },
       detailHasMedal: !!db, detailMedalN: db ? db.place : "", detailMedalBg: db ? this.medalLook(db.place).bg : "", detailMedalFg: db ? this.medalLook(db.place).fg : "",
       openDetailMedals: () => this.setState({ medalsFor: det.id }),
       medalSheetOn: !!who && list.length > 0, medalTitle: who ? (who.isMe ? "Your medals" : who.name.split(" ")[0] + "’s medals") : "",
@@ -6672,7 +6676,8 @@ class Component extends DCLogic {
     return {
       cmpOpen: !!s.cmpOpen,
       cmpShow: stage === "show", cmpScan: stage === "scan", cmpResult: stage === "result" && !!o,
-      cmpTitle: stage === "result" && o ? "You and " + o.name : "Compare boards",
+      cmpTitle: stage === "result" && o ? "You and " + o.name : stage === "scan" ? "Scan their code" : "Compare boards",
+      cmpWantN: wants.length, cmpExtraN: extras.reduce((n, id) => n + ((s.extraCounts || {})[id] || 1), 0),
       cmpQr: s.cmpQr || "", cmpHasQr: !!s.cmpQr, cmpNoQr: !s.cmpQr,
       cmpMyName: s.displayName || "You",
       cmpMySummary: wants.length + " looking for · " + extras.reduce((n, id) => n + ((s.extraCounts || {})[id] || 1), 0) + " extras",
