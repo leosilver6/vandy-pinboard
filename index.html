@@ -180,7 +180,7 @@ html.vp-gate #vp-install{color:#f2efe6}
       setTimeout(function () {
         requestAnimationFrame(function () { requestAnimationFrame(function () {
           var el = document.getElementById("vp-splash"); if (!el) return;
-          el.className = "vp-out"; setTimeout(function () { el.parentNode && el.parentNode.removeChild(el); }, 320);
+          window.__vpOpen = true; el.className = "vp-out"; setTimeout(function () { el.parentNode && el.parentNode.removeChild(el); }, 320);
         }); });
       }, Math.max(0, 1500 - (Date.now() - t0)));
     });
@@ -3491,6 +3491,7 @@ class Component extends DCLogic {
   }, IS_NATIVE ? modeState(true) : {}, { native: IS_NATIVE, wants: [], extras: [], extraCounts: {}, scanned: [], scan: null, scanOpen: false, deleteOpen: false, deleteText: "", policyOpen: false });
 
   componentDidMount() {
+    this._bootWait = !!(API && getTok());   // until the server's copy of your board has answered
     this._clockT = setInterval(() => { if ((this.state.tab === "leaderboard" || this.state.tab === "home") && !document.hidden) this.setState({ clock: Date.now() }); }, 60000);
     this._onResize = () => { const w = window.innerWidth; if (w !== this.state.vw) this.setState({ vw: w }); };
     window.addEventListener("resize", this._onResize); window.addEventListener("orientationchange", this._onResize); this._onResize();
@@ -5631,12 +5632,15 @@ class Component extends DCLogic {
     let boot = Promise.resolve();
     if (getTok()) {
       const me = apiCall("GET", "/me").then(r => {
+        if (r.status !== 0) this._bootWait = false;   // no signal: keep ignoring launch re-saves until the app is open
         if (r.status === 401) return this.sessionEnded();
         if (!r.ok) return;
         let dirty = false; try { dirty = !!localStorage.getItem("vp-dirty"); } catch (e) {}
-        if (dirty) { this._boardSig = null; return new Promise(done => this.setState({ uid: r.data.user.id, stage: "app", hasAccount: true }, () => { this.scheduleBoardPush(); Promise.resolve(this.syncAll()).then(done, done); })); }
+        // Changes made on this phone that never reached the server: keep the board, but take everything the server
+        // works out (challenges, trades, verified), send the board right away and wait for the answer before opening.
+        if (dirty) { const u = r.data.user; this._boardSig = null; return new Promise(done => this.setState({ uid: u.id, stage: "app", hasAccount: true, chDone: u.chDone || {}, tradeTimes: u.tradeTimes || [], tradedNet: Number(u.traded || 0), verified: !!u.verified, officer: !!u.officer }, () => { this.pushBoard().then(() => this.syncAll()).then(done, done); })); }
         return this.applyUser(r.data.user, { stage: this.state.stage === "app" ? "app" : "app" });
-      });
+      }, () => { this._bootWait = false; });
       boot = Promise.all([me, this.loadFinals()]).catch(() => {});
     } else if (this.state.hasAccount && this.state.pwHash) {
       this.setState({ stage: "migrate", pw: "", migrateError: "" });
@@ -5784,17 +5788,25 @@ class Component extends DCLogic {
     if (!this.online() || this.state.stage !== "app") return;
     const b = this.boardBody();
     const sig = JSON.stringify(b);
+    // While opening, before the server has answered: only a real change since the saved copy counts as unsynced
+    // (just re-saving the same board must not make the app distrust the server's copy).
+    // While the launch screen is up nobody can have changed anything: the app is only re-saving the board it loaded,
+    // so don't mark it unsynced (that made the app distrust the server's copy and update after opening).
+    if (this._bootWait && !window.__vpOpen) return;
     if (sig === this._boardSig) return;
     try { localStorage.setItem("vp-dirty", "1"); } catch (e) {}
     clearTimeout(this._boardTimer);
-    this._boardTimer = setTimeout(() => {
-      const body = this.boardBody(), sig2 = JSON.stringify(body);
-      apiCall("PUT", "/me", body).then(r => {
-        if (r.ok) { this._boardSig = sig2; try { localStorage.removeItem("vp-dirty"); } catch (e) {} if (r.data && r.data.user) { const cd = r.data.user.chDone || {}; if (JSON.stringify(cd) !== JSON.stringify(this.state.chDone || {})) this.setState({ chDone: cd }); } }
-        else if (r.status === 409) { this._boardSig = sig2; this.setState({ toast: r.data.error || "That handle is taken." }); apiCall("GET", "/me").then(m => { if (m.ok) this.setState({ handle: m.data.user.handle }); }); }
-        else if (r.status === 401) this.sessionEnded();
-      });
-    }, 1200);
+    this._boardTimer = setTimeout(() => this.pushBoard(), 1200);
+  }
+  // Send the board now; settles when the server has answered (its reply carries challenges just finished).
+  pushBoard() {
+    clearTimeout(this._boardTimer);
+    const body = this.boardBody(), sig2 = JSON.stringify(body);
+    return apiCall("PUT", "/me", body).then(r => {
+      if (r.ok) { this._boardSig = sig2; try { localStorage.removeItem("vp-dirty"); } catch (e) {} if (r.data && r.data.user) { const cd = r.data.user.chDone || {}; if (JSON.stringify(cd) !== JSON.stringify(this.state.chDone || {})) this.setState({ chDone: cd }); } }
+      else if (r.status === 409) { this._boardSig = sig2; this.setState({ toast: r.data.error || "That handle is taken." }); apiCall("GET", "/me").then(m => { if (m.ok) this.setState({ handle: m.data.user.handle }); }); }
+      else if (r.status === 401) this.sessionEnded();
+    });
   }
   sessionEnded() {
     setTok("");
