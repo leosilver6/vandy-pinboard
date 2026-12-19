@@ -5538,7 +5538,7 @@ class Component extends DCLogic {
     const t = this._tourTarget || "", vis = e => { if (!e) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight; };
     let el = null;
     if (t === "pin") el = [...document.querySelectorAll('#appscroll img[draggable="false"]')].map(i => i.parentElement).find(vis);
-    else if (t === "addwant") el = [...document.querySelectorAll("#appscroll button")].find(b => /^\+ Add$/.test(b.textContent.trim()) && vis(b));
+    else if (t === "addwant") el = [...document.querySelectorAll("#appscroll button")].find(b => /^(\+ Add|Edit\b)/.test(b.textContent.trim()) && vis(b));
     else if (t === "points") el = [...document.querySelectorAll("#appscroll div")].find(d => d.style.cursor === "pointer" && /Points$/.test(d.textContent.trim()) && d.children.length === 2 && vis(d));
     else if (t === "bell") el = document.querySelector('button[aria-label="Notifications"]');
     else if (t.indexOf("tab:") === 0) el = [...document.querySelectorAll('[data-g="tabbtn"]')].find(b => b.textContent.trim() === t.slice(4));
@@ -7144,7 +7144,7 @@ class Component extends DCLogic {
       { tab: "collection", title: "Your collection", body: "Tap any pin to mark it as yours. Gray ones are still missing.", target: "pin" },
       { tab: "trade", trade: "matches", title: "Trading made easy", body: "List the pins you want and your extras. Send someone a swap, meet up in person, and you both tap \"We met and swapped\" to finish it.", target: "addwant" },
       { tab: "leaderboard", title: "Seasons", body: "Each semester is a new season. Only that season's new pins and trades count, and ranks reset. Tap anyone to see their board.", target: "tab:Ranks" },
-      { tab: "profile", title: "Your member card", body: "Tap the code on your card to compare boards in person. Tap Points to see how close you are to the next rank.", target: "points" },
+      { tab: "profile", title: "Your member card", body: "Tap your card to compare boards in person, or tap your picture to pick your favorite pin. Tap Points to see how close you are to the next rank.", target: "points" },
       { tab: "home", title: "Never miss a drop", body: "Get a heads-up for new pins, messages and swap offers.", target: "bell" },
       { tab: "home", title: "You're all set", body: "Start by logging the pins you already have. Replay this tour any time in Settings." }
     ];
